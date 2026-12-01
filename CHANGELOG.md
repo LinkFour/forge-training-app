@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.18.0] - 2026-12-01
+### Dodane
+- Rangi dla ok. 60 kolejnych ćwiczeń (razem 161 z 201). Nowe normy są wyliczone z głównych bojów (np. RDL = 75% martwego ciągu, suwnica Smitha = 110% wyciskania) i oznaczone jako orientacyjne (~).
+
+### Zmienione
+- Kolory rang na sylwetce są bardziej nasycone, a partie bez rangi ciemniejsze, więc rangi lepiej widać.
+- Animacje dokładniej odpowiadają wariantom: ściąganie ma osobną szerokość chwytu dla każdego wariantu (podchwyt i uchwyt V wąsko, szeroki nachwyt szeroko), uginanie rysuje sztangę, hantlę albo wyciąg, wspięcia na maszynie mają podpory barkowe, martwy ciąg na prostych nogach ma prawie proste kolana. Ćwiczenia wykonywane inaczej niż animacja (np. martwy ciąg klasyczny, pendulum, wykroki chodzone, pec deck) czekają na własną animację.
+
 ## [3.17.1] - 2026-12-01
 ### Zmienione
 - Ranga partii to teraz średnia z trzech najlepszych ćwiczeń (wagi 40, 35 i 25%) zamiast głównie jednego najlepszego, więc jedno mocne ćwiczenie nie podnosi rangi całej partii.

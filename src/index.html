@@ -582,7 +582,20 @@ const CLS={bench:[.55,.85,1.2,1.6,2.0,'SL'],incline:[.52,.76,1.04,1.37,1.73,'SL'
  rdfly:[.1,.2,.4,.7,1.1,'SL'],rdmach:[.25,.5,.75,1.25,1.5,'est'],rdcab:[.05,.1,.3,.5,.8,'est'],facep:[.15,.33,.58,.89,1.26,'est'],
  bbshrug:[.66,1.06,1.58,2.19,2.88,'SL'],dbshrug:[.2,.4,.8,1.2,1.7,'SL'],hipthrust:[.475,.95,1.61,2.45,3.41,'SL'],
  wrist:[0.05,.15,.35,.7,1.15,'est'],bext:[.65,1.16,1.89,2.78,3.79,'SL']};
-const CLSMAP={chestdip:'dips',tridip:'dips',chinup:'chinup',neutralpu:'pullup',widepu:'pullup',pushup:'pushup',diamondpu:'pushup',declpushup:'declpush',invrow:'invrow',hanglr:'hangleg',t2b:'hangleg',latdb:'latdb',latmach:'latmach',latcable:'latcab',rdmach:'rdmach',rdcable:'rdcab',rdcable2:'rdcab',facepull:'facep',rdfly:'rdfly',shrug:'dbshrug',bbshrug:'bbshrug',hipthrust:'hipthrust',wristcurl:'wrist',backext:'bext'};
+let CLSMAP={chestdip:'dips',tridip:'dips',chinup:'chinup',neutralpu:'pullup',widepu:'pullup',pushup:'pushup',diamondpu:'pushup',declpushup:'declpush',invrow:'invrow',hanglr:'hangleg',t2b:'hangleg',latdb:'latdb',latmach:'latmach',latcable:'latcab',rdmach:'rdmach',rdcable:'rdcab',rdcable2:'rdcab',facepull:'facep',rdfly:'rdfly',shrug:'dbshrug',bbshrug:'bbshrug',hipthrust:'hipthrust',wristcurl:'wrist',backext:'bext'};
+const DER=(b,m)=>CLS[b].slice(0,5).map(v=>+(v*m).toFixed(3)).concat(['est']);
+Object.assign(CLS,{rdl:DER('dead',.75),dbrdl:DER('dead',.6),smithbench:DER('bench',1.1),smithinc:DER('incline',1.1),cgbench:DER('bench',.9),floorpress:DER('bench',.95),jmpress:DER('bench',.55),
+ smithohp:DER('ohp',1.1),pushpress:DER('ohp',1.3),arnold:DER('ohp',.8),ohpm:DER('ohp',1.15),uprow:DER('ohp',.75),frontsq:DER('squat',.82),smithsq:DER('squat',1.05),goblet:DER('squat',.4),beltsq:DER('squat',1.1),
+ lungex:DER('squat',.45),splitx:DER('squat',.4),stepx:DER('squat',.4),goodm:DER('squat',.5),rackp:DER('dead',1.1),meadows:DER('row',.5),rowdb:DER('row',.7),row1:DER('row',.5),
+ pullm:DER('pulldown',.75),pullc:DER('pulldown',.5),pulldb:DER('pulldown',.4),straight:DER('pulldown',.45),sapd:DER('pulldown',.5),trim:DER('tri',1.1),kick:DER('tri',.4),skulldb:DER('tri',.6),ohtri1:DER('tri',.6),tri1:DER('tri',.5),trirev:DER('tri',.8),
+ curlx:DER('curl',.85),revcurl:DER('curl',.75),curl1:DER('curl',.4),frontr:DER('latdb',1.1),frontc:DER('latcab',1.2),cshrug:DER('bbshrug',.8),calfdb:DER('calf',.25),calfpr:DER('calf',1.3),
+ hipadd:DER('hipabd',1),kickc:[.05,.12,.22,.35,.5,'est'],sideb:[.15,.3,.45,.65,.85,'est'],chop:[.1,.2,.35,.5,.7,'est'],incpm:DER('pressm',.9)});
+Object.assign(CLSMAP,{rdl:'rdl',sldl:'rdl',dbrdl:'dbrdl',smithbench:'smithbench',smithinc:'smithinc',cgbench:'cgbench',floorpress:'floorpress',jmpress:'jmpress',smithohp:'smithohp',pushpress:'pushpress',arnold:'arnold',
+ shpress:'ohpm',shpresspl:'ohpm',uprightrow:'uprow',cableupright:'uprow',frontsquat:'frontsq',smithsquat:'smithsq',goblet:'goblet',beltsquat:'beltsq',lunge:'lungex',walklunge:'lungex',revlunge:'lungex',splitsq:'splitx',stepup:'stepx',
+ goodmorning:'goodm',rackpull:'rackp',pendlay:'row',smithrow:'row',highrow:'row',highrowpl:'row',meadows:'meadows',chestsupdb:'rowdb',cablerow1:'row1',isopulldownpl:'pulldown',
+ pulloverm:'pullm',pulloverpl:'pullm',pulloverc:'pullc',pulloverdb:'pulldb',straightarm:'straight',sapulldown:'sapd',trimach:'trim',seatedtri:'trim',kickback:'kick',dbskull:'skulldb',ohtridb:'ohtri1',singlepd:'tri1',revpd:'trirev',
+ zottman:'curlx',ropehammer:'curlx',dragcurl:'curlx',spider:'curlx',revcurl:'revcurl',concentr:'curl1',bayesian:'curl1',frontdb:'frontr',frontplate:'frontr',frontcable:'frontc',yraise:'latcab',latonearm:'latcab',
+ cableshrug:'cshrug',calfdb:'calfdb',calfpress:'calfpr',donkey:'calf',legcurlpl:'legcurl',hipadd:'hipadd',cablekick:'kickc',sidebend:'sideb',woodchop:'chop',incpressm:'incpm',incpresspl:'incpm',dbfly:'fly',incfly:'fly'});
 Object.entries(CLSMAP).forEach(([id,c])=>{if(LIB[id])LIB[id].cls=c});
 const TIERS=[['Żelazo','#8a93a3'],['Brąz','#cf8553'],['Srebro','#c9d0dc'],['Złoto','#f4c34f'],['Platyna','#6fe3d3'],['Szmaragd','#3fd592'],['Diament','#6cbcff'],['Mistrz','#b88aff'],['Arcymistrz','#ff6fae'],['Legenda','#ff8a3d']];
 function score(cls,ratio){
@@ -706,10 +719,11 @@ function muscleG(d,fibers){
   const fl=t=>fibers.map(f=>`<path class="fl" d="${sm(f,false)}" ${t}/>`).join('');
   return one('')+fl('')+one(MIR)+fl(MIR);
 }
+const TIERV=['#7f8a9c','#e46f2b','#d4dced','#ffc40d','#22e3c9','#10d978','#2f9bff','#9d5cff','#ff2f8e','#ff6500']; // nasycone kolory rang na sylwetce
 function colFor(mode,m){
   const M=A.mus[m];
   if(mode==='ready'){const f=M.fat/100; return `hsl(${Math.round(195-f*190)} ${Math.round(56+f*8)}% ${Math.round(56-f*6)}%)`}
-  if(mode==='rank'){return M.tier?TIERS[M.tier.i][1]:'#9aa3b8'}
+  if(mode==='rank'){return M.tier?TIERV[M.tier.i]:'#4a5266'}
   if(mode==='grp'){return MC[m]}
   const v=Math.sqrt(Math.min(1,M.w7/14)); return v>0?`hsl(212 ${74-v*12}% ${84-v*68}%)`:'#9aa3b8';
 }
@@ -738,7 +752,7 @@ function bodySVG(mode){
     const both=s=>`<g>${s}</g><g ${MIR}>${s}</g>`;
     const outline=`<g class="kb o">${both(base+hand+`<rect x="107" y="56" width="26" height="36" rx="8"/>`)}</g><g class="kb f">${both(base+hand+`<rect x="107" y="56" width="26" height="36" rx="8"/>`)}</g><g class="kb sho">${both(shoe)}</g>`;
     const hd=`<g transform="translate(120 38) scale(.52 .62) translate(-120 -70)"><circle cx="70" cy="80" r="10" fill="${SK}" stroke="${OL}" stroke-width="4"/><circle cx="170" cy="80" r="10" fill="${SK}" stroke="${OL}" stroke-width="4"/><circle cx="120" cy="70" r="51" fill="${SK}" stroke="${OL}" stroke-width="4.4"/></g>`;
-    return `<svg viewBox="0 0 240 490" role="img" aria-label="${k==='front'?'Przód':'Tył'}"><defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>
+    return `<svg viewBox="0 0 240 490" role="img" aria-label="${k==='front'?'Przód':'Tył'}"><defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>
      <ellipse cx="120" cy="482" rx="76" ry="6" fill="#000" opacity=".35"/>
      <g class="chb">${outline}${parts}${hd}</g></svg>`};
   return `<div class="bodywrap">${one('front')}${one('back')}</div>`;
@@ -1062,14 +1076,15 @@ const P={
   let s=rect(30,110,40,5)+rect(104,92,5,22)+`<circle cx="108" cy="100" r="3" fill="${E}"/>`+ln([108,100],ha,E,1.5);
   s+=ln(hp,sh,G,7)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+ln([ha[0]-1,ha[1]-6],[ha[0]-1,ha[1]+6],T,3);
   return s+hd(mv(sh,13,ta+5))},
- hinge(k){const an=[74,134],kn=mv(an,28,lp(-90,-80,k)),hp=mv(kn,29,lp(-92,-112,k)),ta=lp(-88,-20,k),sh=mv(hp,36,ta),ha=mv(sh,38,90);
+ hinge(k,o={}){const an=[74,134],kb=o.sl?.3:1,kn=mv(an,28,lp(-90,-90+10*kb,k)),hp=mv(kn,29,lp(-92,-92-20*kb,k)),ta=lp(-88,-20,k),sh=mv(hp,36,ta),ha=mv(sh,38,90);
   return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,4)+ln(kn,hp,G,7)+ln(hp,sh,G,6)+ln(sh,ha,M,4)+plate(ha,11)+hd(mv(sh,13,ta+10))},
  lat(k){const L=[66,52],R=[94,52],la=lp(100,182,k),ra=lp(80,-2,k),le=mv(L,24,la),re=mv(R,24,ra),lh=mv(le,20,la-10),rh=mv(re,20,ra+10);
   let s=`<polygon points="64,52 96,52 90,94 70,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+floor;
   s+=`<circle cx="66" cy="52" r="6" fill="${G}"/><circle cx="94" cy="52" r="6" fill="${G}"/>`+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+db(lh,la+80)+db(rh,ra+100);
   return s+ln([72,94],[72,134],M,4)+ln([88,94],[88,134],M,4)+hd([80,38])},
- curl(k){const hp=[76,92],sh=[76,52],el=[78,78],ha=mv(el,22,lp(90,-62,k));
-  return floor+legsStand(hp)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="7" fill="none" stroke="${T}" stroke-width="3"/><circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="2" fill="${T}"/>`+hd([77,38])},
+ curl(k,o={}){const hp=[76,92],sh=[76,52],el=[78,78],ha=mv(el,22,lp(90,-62,k)),q=o.q||'db';
+  const w=q==='cable'?ln([96,132],ha,E,1.5)+rect(92,126,8,9)+ln([ha[0]-1,ha[1]-5],[ha[0]-1,ha[1]+5],T,3):q==='bb'?plate(ha,10):`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/><circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="2" fill="${T}"/>`;
+  return floor+legsStand(hp)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+w+hd([77,38])},
  tri(k){const hp=[62,94],ta=-72,sh=mv(hp,40,ta),el=[72,80],ha=mv(el,22,lp(-40,82,k)),kn=[64,114],an=[60,134];
   return floor+rect(118,4,5,130)+`<circle cx="118" cy="14" r="3" fill="${E}"/>`+ln([118,14],ha,E,1.5)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[an[0]+10,an[1]],M,4)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+ln([ha[0]-6,ha[1]],[ha[0]+6,ha[1]],T,3)+hd(mv(sh,13,ta+8))},
  vpress(k){const L=[70,58],R=[90,58],y=lp(56,24,k),lh=[61,y],rh=[99,y],le=ik(L,lh,18,17,-1),re=ik(R,rh,18,17,1);
@@ -1098,19 +1113,19 @@ legcurl(k){const hp=[60,96],kn=[90,96],sh=mv(hp,36,-100),sa=lp(-2,100,k),an=mv(k
 lylegcurl(k){const sh=[40,84],hp=[76,84],kn=[106,84],sa=lp(0,-120,k),an=mv(kn,28,sa),rl=mv(kn,31,sa);
   let s=floor+rect(24,88,82,6)+rect(34,94,4,40)+rect(96,94,4,40)+ln(kn,mv(kn,36,sa),E,3)+`<circle cx="${kn[0]}" cy="${kn[1]}" r="3" fill="${E}"/><circle cx="${f(rl[0])}" cy="${f(rl[1])}" r="6" fill="${T}"/>`;
   return s+ln(sh,hp,M,6)+ln(hp,kn,G,7)+ln(kn,an,M,4)+ln(sh,[50,96],M,4)+hd([27,80])},
-calf(k){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
-  return floor+rect(80,124,40,11)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+ln(sh,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+hd([sh[0],sh[1]-13])},
+calf(k,o={}){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
+  return floor+rect(80,124,40,11)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+(o.m?`<rect x="${f(sh[0]-9)}" y="${f(sh[1]-5)}" width="18" height="6" rx="3" fill="${T}"/>`+ln([sh[0]+12,sh[1]-2],[sh[0]+12,135],E,3)+ln(sh,mv(sh,14,60),M,4)+ln(mv(sh,14,60),[sh[0]+6,sh[1]-3],M,4):ln(sh,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`)+hd([sh[0],sh[1]-13])},
 crunch(k){const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,242,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],el=mv(h,13,ua+75);
   return floor+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sh,el,M,4)+ln(el,mv(h,-2,ua),M,4)+hd(h)}
 };
 return {P};
 })();
-const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpress:['bench','dbbench','smithbench','cgbench'],hrow:['rowv','roww','rowdual'],
- hinge:['deadlift','rdl','dbrdl','sldl','rackpull','trapbar','sumodl'],lat:['latdb','latcable'],curl:['curlbb','curldb','hammer','ezcurl','cablecurl','zottman','revcurl','ropehammer'],
- tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','dbohp','smithohp','seatedohp','pushpress'],
- bentrow:['bbrow','pendlay','smithrow'],legpress:['legpress'],hack:['hack','pendulum'],lunge:['lunge','walklunge','revlunge'],fly:['cablefly','pecdeck'],legext:['legext'],legcurl:['legcurl','legcurlpl'],lylegcurl:['lylegcurl'],calf:['calfst','calfdb'],crunch:['crunchbw'],
- vpull:{pulldown:30,pulldownm:30,pulldownwg:38,pulldownmwg:38,pulldownwng:34,pulldowncg:16,pulldowncug:14,revpulldown:26,pulldownng:8,isopulldownpl:30}};
-const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,g])=>ANOF[id]={p:k,o:{g}})});
+const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpress:['bench','smithbench','cgbench'],hrow:['rowv','roww','rowdual'],
+ hinge:{rdl:{},dbrdl:{},sldl:{sl:1}},lat:['latdb'],curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb'},curldb:{q:'db'},hammer:{q:'db'},zottman:{q:'db'},cablecurl:{q:'cable'},ropehammer:{q:'cable'}},
+ tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','smithohp'],
+ bentrow:['bbrow','smithrow'],legpress:['legpress'],hack:['hack'],lunge:['lunge'],fly:['cablefly'],legext:['legext'],legcurl:['legcurl'],lylegcurl:['lylegcurl'],calf:{calfst:{m:1},calfdb:{}},crunch:['crunchbw'],
+ vpull:{pulldown:{g:30},pulldownm:{g:30},pulldownwg:{g:38},pulldownmwg:{g:38},pulldownwng:{g:30},isopulldownpl:{g:30},pulldowncg:{g:15},revpulldown:{g:14},pulldowncug:{g:9},pulldownng:{g:5}}};
+const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,o])=>ANOF[id]={p:k,o})});
 const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palców.','Biodra w dół i do tyłu, plecy proste.'],pullover:['Łokcie na poduszkach, dłonie tylko trzymają uchwyt.','Ruch idzie z barków: ramiona łukiem od góry do tułowia.'],
  hpress:['Łopatki ściągnięte, stopy pewnie na podłodze.','Sztanga schodzi do dolnej części klatki, łokcie lekko przy tułowiu.'],hrow:['Klatka do przodu, plecy proste.','Ciągnij łokciami do tyłu, ściągnij łopatki na końcu.'],
  hinge:['Plecy proste, sztanga blisko nóg.','Ruch z bioder: biodra do tyłu, kolana lekko ugięte.'],lat:['Lekko ugięte łokcie.','Unoś do wysokości barków, bez bujania tułowiem.'],
@@ -1217,7 +1232,7 @@ function bodyLegend(mode){
   const hint='<div class="sub" style="margin-top:12px">Dotknij mięśnia na postaci, żeby zobaczyć szczegóły.</div>';
   if(mode==='ready')return `<div class="sub">Jak bardzo mięśnie odpoczęły po ostatnich treningach.</div><div class="lgg" style="background:linear-gradient(90deg,hsl(195 56% 56%),hsl(100 58% 50%),hsl(40 60% 48%),hsl(5 62% 46%))"></div><div class="lgs"><span>wypoczęte</span><span>zmęczone</span></div><div class="sub" style="margin-top:10px">Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2–3 dni.</div>${hint}`;
   if(mode==='vol')return `<div class="sub">Liczba serii na partię w ostatnich 7 dniach.</div><div class="lgg" style="background:linear-gradient(90deg,hsl(212 74% 84%),hsl(212 62% 16%))"></div><div class="lgs"><span>mało</span><span>dużo</span></div>${hint}`;
-  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga, liczona z najlepszych ćwiczeń.</div><div class="lgl">${TIERS.map(x=>`<div><i style="background:${x[1]}"></i>${x[0]}</div>`).join('')}<div><i style="background:#8a93a3;opacity:.35"></i>brak rangi</div></div>${hint}`;
+  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga: średnia z trzech najlepszych ćwiczeń na tę partię.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:${TIERV[i]}"></i>${x[0]}</div>`).join('')}<div><i style="background:#4a5266"></i>brak rangi</div></div>${hint}`;
   return `<div class="lgl" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(MU).map(m=>`<div><i style="background:${MC[m]}"></i>${MU[m]}</div>`).join('')}</div>${hint}`;
 }
 function rankLegend(t){
