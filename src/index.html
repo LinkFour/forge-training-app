@@ -1256,7 +1256,7 @@ function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkit
 document.addEventListener('click',unlockAudio,true);document.addEventListener('touchstart',unlockAudio,true);
 function beep(){if(S.set.snd===0||!actx)return;try{[0,.28,.56].forEach((t,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+t;o.type='sine';o.frequency.value=i===2?1046:784;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.02);g.gain.exponentialRampToValueAtTime(.001,t0+.22);o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+.25)})}catch(e){}}
 function restAlert(){beep();try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}
-  if(document.hidden&&S.set.notif&&window.Notification&&Notification.permission==='granted'){try{new Notification('Przerwa skończona',{body:timer&&timer.label?'Czas na następną serię: '+timer.label:'Czas na następną serię',tag:'forge-rest'})}catch(e){}}}
+  if(document.hidden&&S.set.notif&&window.Notification&&Notification.permission==='granted'){try{const t='Przerwa skończona',o={body:timer&&timer.label?'Czas na następną serię: '+timer.label:'Czas na następną serię',tag:'forge-rest'};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{});else new Notification(t,o)}catch(e){}}}
 /* Wake Lock: ekran nie gaśnie podczas treningu */
 let wl=null;
 async function wakeSync(){try{const want=!!S.active&&S.set.wake!==0&&!document.hidden;if(want&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!want&&wl){const w=wl;wl=null;await w.release()}}catch(e){wl=null}}
