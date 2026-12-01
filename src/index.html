@@ -1064,8 +1064,8 @@ const P={
  squat(k){const an=[78,134],ta=lp(-90,-56,k),kn=mv(an,28,lp(-92,-60,k)),hp=mv(kn,29,lp(-90,-170,k)),sh=mv(hp,36,ta),h=mv(sh,13,ta+4);
   const bar=mv(mv(sh,-4,ta),9,ta-90),el=mv(sh,18,ta+225);
   return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(h)},
- vpull(k,o={}){const g=o.g||30,L=[66,54],R=[94,54],y=lp(10,60,k),lh=[80-g,y],rh=[80+g,y],le=ik(L,lh,30,22,-1),re=ik(R,rh,30,22,1);
-  let s=`<line x1="80" y1="2" x2="80" y2="${f(y)}" stroke="${E}" stroke-width="1"/>`+rect(60,94,40,5)+rect(58,101,44,4);
+ vpull(k,o={}){const g=o.g||30,L=[66,54],R=[94,54],yt=54-Math.sqrt(2500-Math.pow(14-g,2)),y=lp(yt,60,k),lh=[80-g,y],rh=[80+g,y],t0=ik(L,[80-g,yt],30,22,-1),t1=[66-4-(g-5)*.6,82],le=[lp(t0[0],t1[0],k)-Math.sin(k*Math.PI)*g*.25,lp(t0[1],t1[1],k)],re=[160-le[0],le[1]];
+  let s=`<line x1="80" y1="0" x2="80" y2="${f(y)}" stroke="${E}" stroke-width="1"/>`+rect(60,94,40,5)+rect(58,101,44,4);
   s+=`<polygon points="64,54 96,54 88,94 72,94" fill="${G}" fill-opacity=".25" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
   return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([80-g-8,y],[80+g+8,y],T,3)+ln([72,106],[72,134],M,4)+ln([88,106],[88,134],M,4)+hd([80,40])},
  hpress(k){const sh=[58,86],hp=[100,86],kn=[124,92],an=[126,134],ha=[lp(62,64,k),lp(40,79,k)],el=[lp(60,66,k),lp(63,104,k)];
@@ -1124,7 +1124,7 @@ const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpr
  hinge:{rdl:{},dbrdl:{},sldl:{sl:1}},lat:['latdb'],curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb'},curldb:{q:'db'},hammer:{q:'db'},zottman:{q:'db'},cablecurl:{q:'cable'},ropehammer:{q:'cable'}},
  tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','smithohp'],
  bentrow:['bbrow','smithrow'],legpress:['legpress'],hack:['hack'],lunge:['lunge'],fly:['cablefly'],legext:['legext'],legcurl:['legcurl'],lylegcurl:['lylegcurl'],calf:{calfst:{m:1},calfdb:{}},crunch:['crunchbw'],
- vpull:{pulldown:{g:30},pulldownm:{g:30},pulldownwg:{g:38},pulldownmwg:{g:38},pulldownwng:{g:30},isopulldownpl:{g:30},pulldowncg:{g:15},revpulldown:{g:14},pulldowncug:{g:9},pulldownng:{g:5}}};
+ vpull:{pulldown:{g:18},pulldownm:{g:18},isopulldownpl:{g:18},pulldownwg:{g:34},pulldownmwg:{g:34},pulldownwng:{g:28},pulldowncg:{g:11},revpulldown:{g:14},pulldowncug:{g:8},pulldownng:{g:5}}};
 const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,o])=>ANOF[id]={p:k,o})});
 const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palców.','Biodra w dół i do tyłu, plecy proste.'],pullover:['Łokcie na poduszkach, dłonie tylko trzymają uchwyt.','Ruch idzie z barków: ramiona łukiem od góry do tułowia.'],
  hpress:['Łopatki ściągnięte, stopy pewnie na podłodze.','Sztanga schodzi do dolnej części klatki, łokcie lekko przy tułowiu.'],hrow:['Klatka do przodu, plecy proste.','Ciągnij łokciami do tyłu, ściągnij łopatki na końcu.'],
