@@ -6,6 +6,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [3.15.0] - 2026-12-01
 ### Dodane
+- Rodzaj serii wybierany z listy (robocza, rozgrzewkowa, drop set) i superserie: przerwa dopiero po ostatnim ćwiczeniu z pary.
+- Długość przerwy: dla pojedynczego ćwiczenia (⏱ w treningu) i domyślna w Ustawieniach.
+- Wyjaśnienie RIR po dotknięciu „RIR ⓘ”.
 - Aplikacja webowa do instalacji na iPhonie (Safari → Udostępnij → Do ekranu początkowego), działa offline.
 - Przycisk „Legenda” przy postaci i wykresach oraz „Rangi” z drabinką wszystkich rang; legendy otwierają się w okienku.
 - Przelicznik funtów na kilogramy przy każdym ćwiczeniu w treningu, z wpisaniem wyniku do serii.
