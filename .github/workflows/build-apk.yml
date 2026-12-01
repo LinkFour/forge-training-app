@@ -1,12 +1,34 @@
 name: Build APK
+# Wydanie powstaje samo, gdy do main trafi nowa wersja w package.json (brak wydania vX.Y.Z).
+# Ręcznie: Actions → Build APK → Run workflow (plik w Artifacts) albo tag v*.
 on:
   workflow_dispatch:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: ['package.json', '.github/workflows/build-apk.yml']
 permissions:
   contents: read
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then echo "release=true" >> "$GITHUB_OUTPUT"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && ! gh release view "$tag" >/dev/null 2>&1; then echo "release=true" >> "$GITHUB_OUTPUT"
+          else echo "release=false" >> "$GITHUB_OUTPUT"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
   apk:
+    needs: check
+    if: github.event_name != 'push' || needs.check.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # tylko do publikacji wydania po tagu
@@ -55,21 +77,27 @@ jobs:
             ./gradlew assembleDebug --no-daemon
           fi
       - name: Zbierz plik APK
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
         run: |
           mkdir -p out
           f=$(find android/app/build/outputs/apk -name '*.apk' | head -n1)
-          cp "$f" "out/forge-${GITHUB_REF_NAME}.apk"
+          cp "$f" "out/forge-${TAG}.apk"
       - uses: actions/upload-artifact@v7
         with:
           name: forge-apk
           path: out/*.apk
-      - name: Opublikuj wydanie (tylko tag i podpisany plik)
-        if: startsWith(github.ref, 'refs/tags/v') && env.HAS_SIGNING_KEY == 'true'
-        run: |
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" out/*.apk --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" out/*.apk --generate-notes --title "$GITHUB_REF_NAME"
-          fi
+      - name: Opublikuj wydanie (nowa wersja albo tag, tylko podpisany plik)
+        if: needs.check.outputs.release == 'true' && env.HAS_SIGNING_KEY == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          ver="${TAG#v}"
+          awk -v v="$ver" '$0 ~ "^## \\["v"\\]"{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > notes.md
+          printf '\nAndroid: pobierz plik .apk poniżej i zainstaluj na obecną wersję (dane zostają).\niPhone: https://linkfour.github.io/forge-training-app/ w Safari, Udostępnij, Do ekranu początkowego.\n' >> notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.apk --clobber
+          else
+            gh release create "$TAG" out/*.apk --target "$GITHUB_SHA" --title "Forge $ver" --notes-file notes.md --latest
+          fi

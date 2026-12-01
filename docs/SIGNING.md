@@ -41,12 +41,9 @@ Po dodaniu usuń `keystore.b64` z dysku. Plik `.keystore` zostaw wyłącznie w b
 
 ## 4. Wydanie
 
-```bash
-git tag v3.15.0
-git push origin v3.15.0
-```
+Wydanie powstaje samo. Wystarczy podbić `version` w `package.json`, dopisać sekcję tej wersji w `CHANGELOG.md` i scalić to do `main`. Workflow **Build APK** zauważy, że wydania `vX.Y.Z` jeszcze nie ma, zbuduje podpisany plik i opublikuje go w **Releases** jako najnowsze, z opisem z changeloga.
 
-Workflow **Build APK** zbuduje podpisany plik i opublikuje go w **Releases**. Numer wersji w aplikacji pochodzi z `package.json`; zwiększ go przed tagiem.
+Ręcznie nadal można: wypchnąć tag `v*` albo uruchomić **Actions → Build APK → Run workflow** (plik trafi wtedy tylko do Artifacts).
 
 ## Dobre praktyki
 

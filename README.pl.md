@@ -33,7 +33,7 @@ Aplikacja jest jednym plikiem HTML. Źródło leży w `src/`, a `scripts/build.j
 
 APK budowany jest w GitHub Actions z użyciem [Capacitor](https://capacitorjs.com/). Szczegóły podpisywania i sekretów: [docs/SIGNING.md](docs/SIGNING.md) (po polsku).
 
-1. Wejdź w **Actions → Build APK → Run workflow** (wersja debug) albo wypchnij tag `v*`, np. `v3.15.0` (podpisane wydanie).
+1. Wejdź w **Actions → Build APK → Run workflow** (wersja debug) (plik w Artifacts). Podpisane wydanie powstaje samo po podbiciu wersji w `package.json` na `main`.
 2. Pobierz plik APK z artefaktów lub z zakładki **Releases**.
 3. Zainstaluj na telefonie (Android poprosi o zgodę na instalację spoza sklepu).
 
