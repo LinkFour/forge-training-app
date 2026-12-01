@@ -746,18 +746,13 @@ function musclesInRange(from){
 /* ================= komponenty ================= */
 /* Odznaka rangi: sylwetka tarczy rośnie z tieru (Żelazo=prosta płyta … Legenda=ozdobna z koroną), skrzydła mają dwie warstwy piór, kamienie i iskry dochodzą wyżej */
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=k<0?0:255,p=Math.abs(k);r=Math.round((f-r)*p+r);g=Math.round((f-g)*p+g);b=Math.round((f-b)*p+b);return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
-const SHIELDS=[
- 'M60 8h60c8 0 14 6 14 14v44c0 26-22 42-44 50C38 108 16 92 16 66V22c0-8 6-14 14-14z',           // 0 płyta
- 'M75 6c10 4 22 6 45 6v54c0 28-24 44-45 52C54 110 30 94 30 66V12c23 0 35-2 45-6z',               // 1 
- 'M75 4l46 14v48c0 28-22 44-46 54C51 110 29 94 29 66V18z',                                       // 2 klasyczna
- 'M75 4l48 12-4 52c-2 24-22 40-44 50C53 108 33 92 31 68l-4-52z',                                 // 3
- 'M75 2l22 10 28-2-6 28 6 26c-2 26-24 42-50 52C49 110 27 94 25 66l6-26-6-28 28 2z',               // 4 z barkami
- 'M75 2l24 10 26-4-4 24 8 18-8 20c-6 22-24 34-46 44-22-10-40-22-46-44l-8-20 8-18-4-24 26 4z',      // 5
- 'M75 0l26 12 30-6-6 30 10 20-10 20c-8 22-26 36-50 46-24-10-42-24-50-46L0 56l10-20-6-30 30 6z',   // 6 
- 'M75 -2l28 12 32-8-8 32 12 22-12 22c-8 24-28 38-52 48-24-10-44-24-52-48L-2 56l12-22-8-32 32 8z',  // 7
- 'M75 -4l30 12 34-10-10 34 14 24-14 24c-8 24-30 40-54 50-24-10-46-26-54-50L-4 56l14-24L0-2l34 10z', // 8
- 'M75 -6l32 14 36-12-12 36 16 26-16 26c-8 26-32 42-56 52-24-10-48-26-56-52L-6 58l16-26-12-36 36 12z' // 9
-];
+const SHSPEC=[ // połowa tarczy (prawa strona): [góra y, [[dx,y]…], dół y]; lewa jest odbiciem, więc zawsze symetryczna
+ [8,[[44,8],[59,22],[59,66]],116],[6,[[45,12],[45,66]],118],[4,[[46,18],[46,66]],120],[4,[[48,16],[44,68]],118],
+ [2,[[22,12],[50,10],[44,38],[50,64]],118],[2,[[24,12],[50,8],[46,32],[54,50],[46,70]],118],
+ [0,[[26,12],[56,6],[50,36],[60,56],[50,76]],122],[-2,[[28,10],[60,2],[52,34],[64,56],[52,78]],122],
+ [-4,[[30,8],[64,-2],[54,32],[68,56],[54,80]],124],[-6,[[32,8],[68,-4],[56,32],[72,58],[56,84]],126]];
+const SHIELDS=SHSPEC.map(([t,P,B])=>{const f=n=>+n.toFixed(1),[dx,y]=P[P.length-1],c1=y+(B-y)*.5,c2=B-(B-y)*.18;
+ return `M75 ${t}`+P.map(([x,yy])=>`L${75+x} ${yy}`).join('')+`C${75+dx} ${f(c1)} ${f(75+dx*.4)} ${f(c2)} 75 ${B}C${f(75-dx*.4)} ${f(c2)} ${75-dx} ${f(c1)} ${75-dx} ${y}`+P.slice(0,-1).reverse().map(([x,yy])=>`L${75-x} ${yy}`).join('')+'z'});
 function crest(t,sc,big=true,pw=1){
   const c=t.c,i=t.i,id='cw'+i+(big?'b':'s'),hi=shade(c,.55),lo=shade(c,-.5),dk=shade(c,-.72),n=3+Math.ceil(i*.7);
   const nP=4+Math.floor(i/2),lay=1+(i>=3)+(i>=6);
@@ -769,7 +764,8 @@ function crest(t,sc,big=true,pw=1){
   const pips=Array.from({length:10},(_,k)=>`<path d="M${57.5+k*13} 140l4 5-4 5-4-5z" fill="${k<=i?hi:'#2a3144'}" stroke="${k<=i?dk:'#171c28'}" stroke-width="1"/>`).join('');
   const sh=SHIELDS[i];
   const crown=i>=8?`<g transform="translate(120 -2)"><path d="M-26 14l6-18 10 10 10-16 10 16 10-10 6 18z" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="-2" r="3.2" fill="#fff"/><circle cx="-20" cy="2" r="2.2" fill="${hi}"/><circle cx="20" cy="2" r="2.2" fill="${hi}"/></g>`:i>=6?`<g transform="translate(120 4)"><path d="M0-10l9 10-9 12-9-12z" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.5"/><path d="M0-6l4 6-4 7-4-7z" fill="#fff" opacity=".7"/></g>`:i>=3?`<g transform="translate(120 6)"><circle r="5.5" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.4"/><circle cx="-1.5" cy="-1.5" r="1.8" fill="#fff" opacity=".8"/></g>`:'';
-  const sparks=i>=7?`<g fill="#fff"><path class="spk" d="M26 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="spk s2" d="M214 44l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/>${i>=9?'<path class="spk s3" d="M200 8l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/><path class="spk" d="M34 84l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/>':''}</g>`:'';
+  const spk=(x,y,r,c)=>[x,240-x].map(X=>`<path class="spk ${c}" d="M${X} ${y-r}l${r*.3} ${r*.7} ${r*.7} ${r*.3}-${r*.7} ${r*.3}-${r*.3} ${r*.7}-${r*.3}-${r*.7}-${r*.7}-${r*.3} ${r*.7}-${r*.3}z"/>`).join('');
+  const sparks=i>=7?`<g fill="#fff">${spk(26,24,8,'')}${i>=9?spk(30,86,5,'s3')+spk(46,6,5,'s2'):spk(34,50,5,'s2')}</g>`:'';
   const glow=i>=5?`filter:drop-shadow(0 0 ${6+i}px ${c}${i>=8?'cc':'88'})`:'';
   const sz='';
   return `<svg class="crest ${big?'shine':'mini'}" viewBox="-10 -12 260 170" style="color:${c};${glow};${sz}"><defs>
