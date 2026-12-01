@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.17.0] - 2026-12-01
+### Dodane
+- Kolejne animacje ruchu (17 ćwiczeń): wiosłowanie sztangą w opadzie, suwnica, hack squat i pendulum, wykroki, rozpiętki na wyciągu i pec deck, prostowanie nóg, uginanie nóg siedząc i leżąc, wspięcia na palce, brzuszki. Każde z dwiema wskazówkami techniki.
+
 ## [3.16.0] - 2026-12-01
 ### Dodane
 - Animacje ruchu (patyczaki) dla ok. 50 ćwiczeń: przysiad, ściąganie drążka (z szerokością chwytu), pullover na maszynie, wyciskanie leżąc, wiosłowanie siedząc, martwy ciąg rumuński, wznosy bokiem, uginanie ramion, prostowanie na wyciągu, wyciskanie nad głowę. Pracujące mięśnie na zielono.
