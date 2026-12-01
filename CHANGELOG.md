@@ -4,6 +4,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.15.1] - 2026-12-01
+### Dodane
+- Ściąganie wąskim podchwytem (wyciąg), liczone na plecy i biceps.
+
+### Naprawione
+- Przesuwanie filtrów w wyborze ćwiczenia przesuwało całe okno razem z listą.
+
 ## [3.15.0] - 2026-12-01
 ### Dodane
 - Maszyny na talerze jako osobna kategoria sprzętu (filtr „Maszyna na talerze” obok „Maszyna ze stosem” i „Wyciąg”) z własną zasadą zapisu ciężaru.
