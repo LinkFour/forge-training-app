@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.17.1] - 2026-12-01
+### Zmienione
+- Ranga partii to teraz średnia z trzech najlepszych ćwiczeń (wagi 40, 35 i 25%) zamiast głównie jednego najlepszego, więc jedno mocne ćwiczenie nie podnosi rangi całej partii.
+
 ## [3.17.0] - 2026-12-01
 ### Dodane
 - Kolejne animacje ruchu (17 ćwiczeń): wiosłowanie sztangą w opadzie, suwnica, hack squat i pendulum, wykroki, rozpiętki na wyciągu i pec deck, prostowanie nóg, uginanie nóg siedząc i leżąc, wspięcia na palce, brzuszki. Każde z dwiema wskazówkami techniki.
