@@ -3,8 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
-### Dodane
-- Powitanie „Cześć, imię” zamiast „Twoja postać”. Imię (opcjonalne, do 20 znaków) wpiszesz na ekranie powitalnym albo w Więcej → Wygląd i timer.
+### Zmienione
+- Postęp: wybór ćwiczeń do porównania w zwijanym panelu z wyszukiwarką i listą przewijaną zamiast rzędów chipów.
 
 ## [3.13.0] - 2026-12-01
 ### Zmienione
