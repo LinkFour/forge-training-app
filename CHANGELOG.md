@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.19.0] - 2026-12-01
+### Dodane
+- Trzecia paczka animacji, każda rysowana pod konkretne ćwiczenie: martwy ciąg klasyczny (z podłogi), wyciskanie na skosie (sztanga i Smith), wyciskanie hantli nad głowę, pec deck, wiosłowanie hantlą z podporem na ławce, podciąganie (zwykły i szeroki chwyt), dipy na klatkę.
+
 ## [3.18.2] - 2026-12-01
 ### Naprawione
 - Coach i podsumowanie treningu: przy tonażu powyżej 10 t jednostka „t” spadała pod liczbę.
