@@ -1074,20 +1074,53 @@ const P={
   return floor+rect(118,4,5,130)+`<circle cx="118" cy="14" r="3" fill="${E}"/>`+ln([118,14],ha,E,1.5)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[an[0]+10,an[1]],M,4)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+ln([ha[0]-6,ha[1]],[ha[0]+6,ha[1]],T,3)+hd(mv(sh,13,ta+8))},
  vpress(k){const L=[70,58],R=[90,58],y=lp(56,24,k),lh=[61,y],rh=[99,y],le=ik(L,lh,18,17,-1),re=ik(R,rh,18,17,1);
   let s=floor+`<polygon points="67,58 93,58 88,96 72,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="58" r="5" fill="${G}"/><circle cx="90" cy="58" r="5" fill="${G}"/>`;
-  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([50,y],[110,y],T,3)+`<circle cx="50" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/><circle cx="110" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+ln([75,96],[75,134],M,4)+ln([85,96],[85,134],M,4)+hd([80,46])}
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([50,y],[110,y],T,3)+`<circle cx="50" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/><circle cx="110" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+ln([75,96],[75,134],M,4)+ln([85,96],[85,134],M,4)+hd([80,46])},
+bentrow(k){const an=[70,134],kn=mv(an,28,-80),hp=mv(kn,29,-112),ta=-18,sh=mv(hp,36,ta),bx=mv(hp,24,ta)[0],top=mv(mv(hp,24,ta),7,ta+90)[1],ha=[bx,lp(sh[1]+38,top,k)],el=ik(sh,ha,22,20,1);
+  return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,4)+ln(kn,hp,M,6)+ln(hp,sh,G,7)+ln(sh,el,G,5)+ln(el,ha,M,4)+ln([bx,sh[1]+30],[bx,top-2],E,1)+plate(ha,10)+hd(mv(sh,13,ta+12))},
+ legpress(k){const hp=[52,108],ta=-128,sh=mv(hp,36,ta),ft=[lp(86,108,k),lp(94,72,k)],kn=ik(hp,ft,30,28,-1);
+  let s=ln([30,118],[92,118],E,4)+ln(mv(hp,-6,ta),mv(hp,42,ta),E,5)+ln([84,112],[134,62],E,2)+ln([ft[0]-8,ft[1]-8],[ft[0]+8,ft[1]+8],T,4);
+  return s+ln(hp,sh,M,5)+ln(hp,kn,G,7)+ln(kn,ft,G,5)+ln(sh,mv(sh,24,60),M,4)+hd(mv(sh,13,ta))},
+hack(k){const ra=62,an=[102,126],h0=[62,70],hp=mv(h0,lp(0,30,k),ra),kn=ik(hp,an,30,30,-1),ta=ra-180,sh=mv(hp,36,ta);
+  let s=floor+ln([30,22],[100,135],E,2)+ln([38,18],[108,131],E,2)+ln(mv(hp,-4,ta),mv(hp,42,ta),T,4)+`<rect x="${f(sh[0])}" y="${f(sh[1]-4)}" width="12" height="7" rx="3" fill="${T}"/>`+`<polygon points="90,130 122,124 124,128 92,134" fill="${E}"/>`;
+  return s+ln(an,[an[0]+10,an[1]-2],M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,mv(sh,18,80),M,4)+hd(mv(sh,13,ta+6))},
+lunge(k){const hp=[70,lp(76,100,k)],fa=[100,134],ba=[38,126],fk=ik(hp,fa,30,32,-1),bk=ik(hp,ba,30,32,-1),sh=[70,hp[1]-36],ha=[73,hp[1]+2];
+  return floor+ln(fa,[fa[0]+10,fa[1]],M,4)+ln(ba,[32,134],M,4)+ln(hp,bk,G,6)+ln(bk,ba,M,4)+ln(hp,fk,G,7)+ln(fk,fa,G,5)+ln(hp,sh,M,5)+ln(sh,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+hd([71,sh[1]-13])},
+fly(k){const L=[66,54],R=[94,54],ang=lp(182,62,k),len=lp(44,32,k),lh=mv(L,len,ang),rh=mv(R,len,180-ang),le=mv(mv(L,len*.55,ang),5,ang+90),re=mv(mv(R,len*.55,180-ang),5,90-ang);
+  let s=floor+ln([10,6],[10,134],E,3)+ln([150,6],[150,134],E,3)+ln([10,14],lh,E,1.5)+ln([150,14],rh,E,1.5);
+  s+=`<polygon points="64,54 96,54 90,94 70,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><polygon points="66,56 94,56 91,72 69,72" fill="${G}"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+`<circle cx="${f(lh[0])}" cy="${f(lh[1])}" r="3" fill="${T}"/><circle cx="${f(rh[0])}" cy="${f(rh[1])}" r="3" fill="${T}"/>`+ln([72,94],[72,134],M,4)+ln([88,94],[88,134],M,4)+hd([80,40])},
+ legext(k){const hp=[60,98],kn=[90,98],sh=mv(hp,36,-98),an=mv(kn,28,lp(98,-4,k));
+  let s=rect(40,100,52,6)+rect(40,58,6,46)+rect(64,106,4,28)+floor+`<circle cx="${f(an[0]+2)}" cy="${f(an[1]-4)}" r="5" fill="${E}"/>`;
+  return s+ln(hp,sh,M,5)+ln(hp,kn,G,7)+ln(kn,an,M,4)+ln(sh,mv(sh,24,70),M,4)+hd(mv(sh,13,-96))},
+legcurl(k){const hp=[60,96],kn=[90,96],sh=mv(hp,36,-100),sa=lp(-2,100,k),an=mv(kn,28,sa),rl=mv(kn,31,sa);
+  let s=floor+rect(38,98,56,6)+rect(38,56,6,46)+rect(62,104,4,30)+rect(80,84,16,6)+ln(kn,mv(kn,36,sa),E,3)+`<circle cx="${kn[0]}" cy="${kn[1]}" r="3" fill="${E}"/><circle cx="${f(rl[0])}" cy="${f(rl[1])}" r="6" fill="${T}"/>`;
+  return s+ln(hp,sh,M,5)+ln(hp,kn,G,7)+ln(kn,an,M,4)+ln(sh,mv(sh,24,70),M,4)+hd(mv(sh,13,-98))},
+lylegcurl(k){const sh=[40,84],hp=[76,84],kn=[106,84],sa=lp(0,-120,k),an=mv(kn,28,sa),rl=mv(kn,31,sa);
+  let s=floor+rect(24,88,82,6)+rect(34,94,4,40)+rect(96,94,4,40)+ln(kn,mv(kn,36,sa),E,3)+`<circle cx="${kn[0]}" cy="${kn[1]}" r="3" fill="${E}"/><circle cx="${f(rl[0])}" cy="${f(rl[1])}" r="6" fill="${T}"/>`;
+  return s+ln(sh,hp,M,6)+ln(hp,kn,G,7)+ln(kn,an,M,4)+ln(sh,[50,96],M,4)+hd([27,80])},
+calf(k){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
+  return floor+rect(80,124,40,11)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+ln(sh,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+hd([sh[0],sh[1]-13])},
+crunch(k){const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,242,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],el=mv(h,13,ua+75);
+  return floor+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sh,el,M,4)+ln(el,mv(h,-2,ua),M,4)+hd(h)}
 };
 return {P};
 })();
 const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpress:['bench','dbbench','smithbench','cgbench'],hrow:['rowv','roww','rowdual'],
  hinge:['deadlift','rdl','dbrdl','sldl','rackpull','trapbar','sumodl'],lat:['latdb','latcable'],curl:['curlbb','curldb','hammer','ezcurl','cablecurl','zottman','revcurl','ropehammer'],
  tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','dbohp','smithohp','seatedohp','pushpress'],
+ bentrow:['bbrow','pendlay','smithrow'],legpress:['legpress'],hack:['hack','pendulum'],lunge:['lunge','walklunge','revlunge'],fly:['cablefly','pecdeck'],legext:['legext'],legcurl:['legcurl','legcurlpl'],lylegcurl:['lylegcurl'],calf:['calfst','calfdb'],crunch:['crunchbw'],
  vpull:{pulldown:30,pulldownm:30,pulldownwg:38,pulldownmwg:38,pulldownwng:34,pulldowncg:16,pulldowncug:14,revpulldown:26,pulldownng:8,isopulldownpl:30}};
 const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,g])=>ANOF[id]={p:k,o:{g}})});
 const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palców.','Biodra w dół i do tyłu, plecy proste.'],pullover:['Łokcie na poduszkach, dłonie tylko trzymają uchwyt.','Ruch idzie z barków: ramiona łukiem od góry do tułowia.'],
  hpress:['Łopatki ściągnięte, stopy pewnie na podłodze.','Sztanga schodzi do dolnej części klatki, łokcie lekko przy tułowiu.'],hrow:['Klatka do przodu, plecy proste.','Ciągnij łokciami do tyłu, ściągnij łopatki na końcu.'],
  hinge:['Plecy proste, sztanga blisko nóg.','Ruch z bioder: biodra do tyłu, kolana lekko ugięte.'],lat:['Lekko ugięte łokcie.','Unoś do wysokości barków, bez bujania tułowiem.'],
  curl:['Łokcie przy tułowiu, nie przesuwają się do przodu.','Opuszczaj powoli, do pełnego wyprostu.'],tri:['Łokcie przy bokach, ruch tylko w łokciu.','Pełny wyprost na dole.'],
- vpress:['Brzuch i pośladki napięte, bez wyginania pleców.','Sztanga idzie prosto w górę, głowa lekko do tyłu, gdy mija twarz.'],vpull:['Klatka do drążka, plecy lekko odchylone.','Ciągnij łokciami w dół, bez bujania tułowiem.']};
+ vpress:['Brzuch i pośladki napięte, bez wyginania pleców.','Sztanga idzie prosto w górę, głowa lekko do tyłu, gdy mija twarz.'],vpull:['Klatka do drążka, plecy lekko odchylone.','Ciągnij łokciami w dół, bez bujania tułowiem.'],
+ bentrow:['Plecy proste, tułów pochylony, kolana lekko ugięte.','Ciągnij sztangę do dolnej części brzucha, łokcie blisko tułowia.'],legpress:['Lędźwie przy oparciu przez cały ruch.','Nie prostuj kolan do końca na górze.'],
+ hack:['Plecy i barki przy oparciu.','Kolana idą w kierunku palców, schodź tak nisko, jak pozwala technika.'],lunge:['Tułów prosto, krok na tyle długi, żeby przednie kolano nie uciekało daleko za palce.','Tylne kolano schodzi prawie do podłogi.'],
+ fly:['Łokcie lekko ugięte przez cały ruch.','Ruch z barków, dłonie spotykają się przed klatką.'],legext:['Plecy przy oparciu, oś maszyny na wysokości kolana.','Na górze krótko zatrzymaj, opuszczaj powoli.'],
+ legcurl:['Oś maszyny na wysokości kolana, uda dociśnięte wałkiem.','Opuszczaj powoli, do prawie prostych nóg.'],lylegcurl:['Biodra dociśnięte do ławki.','Opuszczaj powoli, bez uderzania ciężarem.'],
+ calf:['Pełny zakres: pięta nisko pod krawędzią, na górze na palcach.','Kolana proste, bez sprężynowania.'],crunch:['Unosisz tylko łopatki, dolna część pleców zostaje na podłodze.','Wydech przy unoszeniu, broda lekko przy klatce.']};
 const anSvg=(id)=>{const a=ANOF[id];return a?`<svg class="anim" data-an="${id}" viewBox="0 0 160 150" role="img" aria-label="Animacja ruchu">${AN.P[a.p](.5,a.o)}</svg>`:''};
 let anRun=0;function anLoop(now){const els=document.querySelectorAll('svg[data-an]');if(!els.length){anRun=0;return}
  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,k=rm?1:(1-Math.cos((now/2600)*2*Math.PI))/2;
