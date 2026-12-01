@@ -3,6 +3,22 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Przycisk „Legenda” przy postaci i wykresach oraz „Rangi” z drabinką wszystkich rang; legendy otwierają się w okienku.
+- Przelicznik funtów na kilogramy przy każdym ćwiczeniu w treningu, z wpisaniem wyniku do serii.
+- Zamienniki ćwiczeń pod przyciskiem (karta ćwiczenia i Progresja w Coachu).
+- Historia pomiarów ciała z datami, usuwanie pojedynczego pomiaru; przy każdym wymiarze data ostatniej zmiany.
+
+### Zmienione
+- Nowe, spokojniejsze teksty w całej aplikacji i poprawna odmiana liczebników.
+- Coach: tydzień, propozycja na dziś, zwijana lista „Do poprawy”, jedna sekcja Progresja zamiast powtórzeń.
+- Więcej: przełączniki zamiast przycisków, cel jako jeden wybór, uporządkowana kopia zapasowa i import.
+- Postać: bez ruchu sylwetek, równe przyciski trybów, czytelniejsza karta rangi.
+- Przyciski narzędzi w treningu pod nazwą ćwiczenia, żeby nazwa się nie łamała.
+
+### Naprawione
+- Kalkulator talerzy mógł czytać pole z panelu wyboru ćwiczeń w Postępie (wspólny identyfikator).
+
 
 ## [3.14.0] - 2026-12-01
 ### Dodane
