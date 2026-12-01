@@ -59,7 +59,7 @@ jobs:
           mkdir -p out
           f=$(find android/app/build/outputs/apk -name '*.apk' | head -n1)
           cp "$f" "out/forge-${GITHUB_REF_NAME}.apk"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: forge-apk
           path: out/*.apk
