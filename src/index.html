@@ -848,9 +848,14 @@ function planFor(ids){
 }
 /* ================= aktywny trening ================= */
 let timer=null;
+function applyDeload(a){
+  if(a.dl)return; a.dl=1;
+  a.ex.forEach(x=>{const e=LIB[x.id];x.s.forEach(q=>{if(q.k==='n'&&q.kg)q.kg=rnd(q.kg*.9,e.inc)});const w=x.s.filter(q=>q.k==='n');if(w.length>2){const i=x.s.lastIndexOf(w[w.length-1]);x.s.splice(i,1)};x.note='Lżejszy tydzień: lżej i krócej. '+(x.note||'')});
+}
 function startWorkout(title,ids){
   const pl=planFor(ids||[]);
   S.active={t0:Date.now(),title:title||'Trening własny',ex:pl.map(p=>({id:p.id,note:p.note,s:p.sets.map(s=>({k:s.k,kg:s.kg,r:s.r,auto:s.auto,done:false}))}))};
+  if(dlActive())applyDeload(S.active);
   save(); renderTrening(); location.hash='#trening'; closeSheet();
 }
 function variantsSheet(g){
@@ -891,7 +896,7 @@ function renderTrening(){
   if(!a){
     const sg=suggest(); const best=sg.pick; const bv=VAR[best][0];
     const why=`${GNAME[best]}: ${sg.out[best].since>=90?'jeszcze nie trenowano':fmt(sg.out[best].since,0)+' dni od ostatniej pracy'}, ${fmt(sg.out[best].w7,1)} serii w 7 dni, gotowość ${Math.round(sg.out[best].ready)}%.`;
-    v.innerHTML=`<h1>Trening</h1><div class="sub" style="margin:4px 0 14px">Plan układa się z Twojej gotowości i objętości, nie z kalendarza.</div>${bkBanner()}${streakChip()}${progCard()}
+    v.innerHTML=`<h1>Trening</h1><div class="sub" style="margin:4px 0 14px">Plan układa się z Twojej gotowości i objętości, nie z kalendarza.</div>${bkBanner()}${streakChip()}${dlBanner()}${progCard()}
     <div class="card"><div class="sub">Polecany na dziś</div><div class="big" style="color:var(--ac2);margin:2px 0 6px;font-size:32px;line-height:1.05">${esc(bv.n)}</div><div style="font-size:14px">${why}</div>
     <div class="list" style="margin:12px 0">${planFor(bv.ids).map(p=>{const e=LIB[p.id],l=p.sets[p.sets.length-1];return `<div class="li" style="padding:9px 0;gap:10px"><b style="flex:1;min-width:0;font-size:14.5px;font-weight:600">${esc(e.n)}</b><span class="sub" style="white-space:nowrap">${p.sets.filter(s=>s.k==='n').length}×${l.r}${e.cv==='tm'?' s':''} · ${e.cv==='tm'?'':l.kg!=null?kgTxt(e,l.kg)+(e.cv==='bw'?'':' kg'):'dobierz'}</span></div>`}).join('')}</div>
     <button class="btn" style="width:100%" data-a="var:${best}.0">Zacznij ten trening</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="vs:${best}">Inne warianty ${GNAME2[best]}</button></div>
@@ -938,7 +943,7 @@ function finish(){
   const a=S.active; const prH=[...new Set(a.ex.filter(x=>x.s.some(q=>q.done&&q.pr)).map(x=>LIB[x.id].h))]; const ex=a.ex.map(x=>({n:LIB[x.id].h,s:x.s.filter(s=>s.done).map(s=>s.rir!=null&&s.k!=='w'?[+s.kg||0,+s.r||0,s.k,s.rir]:[+s.kg||0,+s.r||0,s.k])})).filter(x=>x.s.length);
   if(!ex.length){S.active=null;save();renderTrening();return}
   const before={tier:A.tier,lvl:A.lvl,best:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.best.e1])),mus:Object.fromEntries(Object.entries(A.mus).map(([k,v])=>[k,v.tier?v.tier.i:-1]))};
-  const d=new Date(); S.user.push({d:dstr(Date.now()),t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),w:a.title,e:ex}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){S.prog.done=(S.prog.done||0)+1;S.set.progTot=(S.set.progTot||0)+1} S.active=null; timer=null; save(); build();
+  if(a.dl)S.set.dlLast=Date.now(); const d=new Date(); S.user.push({d:dstr(Date.now()),t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),w:a.title,e:ex}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){S.prog.done=(S.prog.done||0)+1;S.set.progTot=(S.set.progTot||0)+1} S.active=null; timer=null; save(); build();
   const newPR=prH;
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
@@ -1277,7 +1282,7 @@ function progStart(){
   const st=progState();if(!st)return;
   startWorkout(st.day.n+(st.deload?' · deload':''),st.day.ids);
   const a=S.active;a.prog={id:st.P.id};
-  if(st.deload)a.ex.forEach(x=>{const e=LIB[x.id];x.s.forEach(q=>{if(q.k==='n'&&q.kg)q.kg=rnd(q.kg*.9,e.inc)});let w=x.s.filter(q=>q.k==='n');if(w.length>2){const i=x.s.lastIndexOf(w[w.length-1]);x.s.splice(i,1)};x.note='Deload: lżej i krócej. '+(x.note||'')});
+  if(st.deload)applyDeload(a);
   save();renderTrening();
 }
 /* ================= serie tygodniowe i odznaki ================= */
@@ -1418,9 +1423,37 @@ function weekSummary(){
   const weak=Object.keys(MU).filter(m=>!['forearm','lback'].includes(m)).sort((a,b)=>A.mus[a].w7-A.mus[b].w7)[0];
   return {c,p,weak}
 }
+/* auto-deload: sugestia lżejszego tygodnia na podstawie sygnałów zmęczenia */
+const DL_DAYS=7;
+function dlActive(){const d=S.set.dl;return !!(d&&d.until>Date.now())}
+function fatigue(){
+  const now=Date.now(),reasons=[];let perf=0,pts=0;
+  const recent=ALL.filter(w=>w.ts>=now-28*DAY);
+  if(recent.length<6)return {pts:0,reasons,suggest:false};
+  const drops=[];
+  Object.values(A.ex).forEach(x=>{const e=x.e;if(!e||e.cv==='bw'||e.cv==='tm')return;const q=x.sess.filter(t=>t.ts>=now-56*DAY);if(q.length<4)return;
+    const b=Math.max(...q.slice(0,-2).map(t=>t.e1)),n=Math.max(...q.slice(-2).map(t=>t.e1));if(b>0&&n<=b*.95)drops.push(e.n)});
+  if(drops.length>=2){perf=2;reasons.push('Szacowane maksimum spadło o co najmniej 5% w '+drops.length+' ćwiczeniach ('+drops.slice(0,3).join(', ')+').')}
+  else if(drops.length===1){perf=1;reasons.push('Szacowane maksimum spadło o co najmniej 5%: '+drops[0]+'.')}
+  let n=0,z=0;ALL.filter(w=>w.ts>=now-14*DAY).forEach(w=>w.e.forEach(x=>x.s.forEach(t=>{if(t[2]!=='w'&&t[3]!=null){n++;if(t[3]===0)z++}})));
+  if(n>=8&&z/n>=.5){perf+=1;reasons.push('W '+Math.round(z/n*100)+'% serii z zapisanym RIR zostało 0 powtórzeń w zapasie ('+z+' z '+n+').')}
+  const last=Math.max(S.set.dlLast||0,now-56*DAY),wk=new Set(ALL.filter(w=>w.ts>=last).map(w=>mondayKey(w.ts))).size;
+  if(wk>=6){pts=1;reasons.push('Trenujesz od '+wk+' tygodni bez lżejszego tygodnia.')}
+  pts+=perf;
+  const ps=typeof progState==='function'?progState():null;
+  const blocked=dlActive()||(S.set.dlSnooze||0)>now||(ps&&ps.deload);
+  return {pts,reasons,suggest:!blocked&&perf>=1&&pts>=2};
+}
+function dlBanner(){return dlActive()?`<div class="tip ice" style="margin-bottom:10px">Lżejszy tydzień do ${new Date(S.set.dl.until).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}: ciężary −10% i o jedną serię mniej.</div>`:''}
+function dlCard(){
+  if(dlActive()){const u=new Date(S.set.dl.until).toLocaleDateString('pl-PL',{day:'numeric',month:'long'});
+    return `<div class="card"><h3>Lżejszy tydzień trwa do ${u}</h3><div class="sub" style="margin:4px 0 10px">Nowe treningi mają ciężary −10% i o jedną serię mniej. Dobry czas na technikę i sen.</div><button class="btn ghost sm" data-a="dloff">Zakończ wcześniej</button></div>`}
+  const f=fatigue(); if(!f.suggest)return '';
+  return `<div class="card"><h3>Zalecany lżejszy tydzień</h3><div class="sub" style="margin:4px 0 6px">Kilka sygnałów zmęczenia naraz:</div>${f.reasons.map(r=>`<div style="margin:6px 0">• ${esc(r)}</div>`).join('')}<div class="sub" style="margin:8px 0 10px">Włączenie obniży ciężary o 10% i usunie jedną serię z ćwiczenia w nowych treningach przez ${DL_DAYS} dni. To podpowiedź z danych, a nie diagnoza: jeśli czujesz się dobrze, możesz ją odrzucić.</div><div class="row"><button class="btn" data-a="dlon">Włącz lżejszy tydzień</button><button class="btn ghost" data-a="dlsnz">Nie teraz</button></div></div>`;
+}
 function extrasCoach(v){
   const W=weekSummary(),pl=plateaus(),d=(a,b)=>b>0?Math.round((a/b-1)*100):null,dv=d(W.c.v,W.p.v);
-  const h=`<div class="card"><h3>Ten tydzień</h3><div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>treningów</span></div><div class="tile"><b>${W.c.s}</b><span>serii roboczych</span></div><div class="tile"><b>${fmt(W.c.v/1000,1)} t</b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
+  const h=dlCard()+`<div class="card"><h3>Ten tydzień</h3><div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>treningów</span></div><div class="tile"><b>${W.c.s}</b><span>serii roboczych</span></div><div class="tile"><b>${fmt(W.c.v/1000,1)} t</b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
    <div class="sub">Poprzedni tydzień: ${W.p.t} treningów, ${W.p.s} serii, ${fmt(W.p.v/1000,1)} t. Najmniej obciążona partia w ostatnich 7 dniach: <b style="color:var(--tx)">${MU[W.weak]}</b> (${fmt(A.mus[W.weak].w7,1)} serii).</div></div>
   ${pl.length?`${foldS('c_stag','Stagnacja ('+pl.length+')','',0)}<div class="sub" style="margin:4px 0 8px">Ostatnie 4 sesje bez poprawy szacowanego maksimum. To normalne co kilka tygodni.</div>${pl.map(p=>`<div style="margin:8px 0"><b>${esc(p.e.n)}</b><div class="sub">e1RM ${fmt(p.n)} kg, wcześniej ${fmt(p.b)} kg. Spróbuj: tydzień deload (−10%), zmiany zakresu powtórzeń o 2–3 w górę albo dołożenia serii${p.alt.length?', a czasem wariantu: '+p.alt.map(a=>esc(a.n)).join(', '):''}.</div></div>`).join('')}${foldE}`:''}`;
   const h1=v.querySelector('h1'),sub=h1&&h1.nextElementSibling;(sub||h1).insertAdjacentHTML('afterend',h)
@@ -1432,6 +1465,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   if(a==='plates'){const x=S.active&&S.active.ex[+arg];const q=x&&x.s.find(s=>s.k==='n'&&s.kg);plateSheet(q?q.kg:'')}
   else if(a==='stype'){const [i,j]=arg.split('.').map(Number),s=S.active.ex[i].s[j],o=['n','w','f','d'];s.k=o[(o.indexOf(s.k)+1)%4];save();renderTrening()}
   else if(a==='repeat')repeatLast();
+  else if(a==='dlon'){S.set.dl={from:Date.now(),until:Date.now()+DL_DAYS*DAY};S.set.dlLast=Date.now();save();route();toast('<b>Lżejszy tydzień włączony</b><br>Nowe treningi mają ciężary −10% i mniej serii.')}
+  else if(a==='dlsnz'){S.set.dlSnooze=Date.now()+7*DAY;save();route()}
+  else if(a==='dloff'){S.set.dl=null;save();route()}
   else if(a==='theme'){S.set.lt=S.set.lt?0:1;save();applyTheme();renderWiecej()}
 });
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||t.dataset.nt==null||!S.active)return;const x=S.active.ex[+t.dataset.nt];if(!x)return;S.set.notes=S.set.notes||{};if(t.value.trim())S.set.notes[x.id]=t.value;else delete S.set.notes[x.id];save()});
