@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.16.0] - 2026-12-01
+### Dodane
+- Animacje ruchu (patyczaki) dla ok. 50 ćwiczeń: przysiad, ściąganie drążka (z szerokością chwytu), pullover na maszynie, wyciskanie leżąc, wiosłowanie siedząc, martwy ciąg rumuński, wznosy bokiem, uginanie ramion, prostowanie na wyciągu, wyciskanie nad głowę. Pracujące mięśnie na zielono.
+- W treningu dotknięcie nazwy ćwiczenia (▶) otwiera okno z animacją, mięśniami i wskazówkami techniki; animacja jest też w karcie ćwiczenia w Rekordach.
+
 ## [3.15.2] - 2026-12-01
 ### Naprawione
 - Podsumowanie treningu: rekord w ćwiczeniu z masą ciała (np. rzymska ławka) pokazywał „0 kg”; teraz pokazuje najlepszą serię i poprzedni rekord.
