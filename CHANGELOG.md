@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Auto-deload: Coach sugeruje lżejszy tydzień po wykryciu kilku sygnałów zmęczenia (spadek szacowanego maksimum, RIR 0 w większości serii, wiele tygodni bez lżejszego tygodnia). Po włączeniu nowe treningi mają ciężary −10% i o jedną serię mniej przez 7 dni.
+
 ### Zmienione
 - Bardziej zwarty interfejs: zwijane sekcje w Więcej, Coach i Postęp (stan jest zapamiętywany), zwarte wiersze w Rekordach. Ekrany są od 40% do 80% krótsze.
 - Baza ćwiczeń jest już tylko w Rekordach (przycisk „Biblioteka ćwiczeń” w Więcej tam prowadzi).
