@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.18.1] - 2026-12-01
+### Naprawione
+- Animacje ściągania z wąskim chwytem (podchwyt, wąski podchwyt, uchwyt V, wąski nachwyt) psuły się na dole ruchu; łokcie schodzą teraz w dół przy tułowiu.
+- Ściąganie „chwyt na szerokość barków” ma dłonie tuż za barkami, a nie szeroki chwyt.
+
 ## [3.18.0] - 2026-12-01
 ### Dodane
 - Rangi dla ok. 60 kolejnych ćwiczeń (razem 161 z 201). Nowe normy są wyliczone z głównych bojów (np. RDL = 75% martwego ciągu, suwnica Smitha = 110% wyciskania) i oznaczone jako orientacyjne (~).
