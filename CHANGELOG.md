@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Zmienione
+- Trening: krótszy tytuł polecanego treningu, plan w jednej linii na ćwiczenie, Gotowość partii zwijana; w treningu tylko mięśnie główne, a konwencja zapisu ciężaru w małej zwijanej linii.
+- Postać: mniejsza odznaka rangi, przełącznik trybów w jednej przewijanej linii.
+- Coach: Stagnacja zwijana.
+
+### Zmienione
 - Bardziej zwarty interfejs: zwijane sekcje w Więcej, Coach i Postęp (stan jest zapamiętywany), zwarte wiersze w Rekordach. Ekrany są od 40% do 80% krótsze.
 - Baza ćwiczeń jest już tylko w Rekordach (przycisk „Biblioteka ćwiczeń” w Więcej tam prowadzi).
 - Karta „Zapis w chmurze” pokazuje się tylko tam, gdzie chmura jest dostępna.
