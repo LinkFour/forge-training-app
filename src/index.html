@@ -1137,6 +1137,10 @@ dbrow(k){const hp=[60,84],sh=[100,82],kn=[68,98],ft=[44,98],sup=[114,99],leg=[54
   let s=floor+rect(38,100,78,5)+rect(44,105,4,30)+rect(106,105,4,30);
   s+=ln(hp,leg,M,5)+ln(leg,[leg[0]+9,134],M,4)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(sh,sup,M,4)+ln(hp,sh,G,7);
   return s+ln(sh,el,G,5)+ln(el,ha,M,4)+ln([ha[0]-9,ha[1]],[ha[0]+9,ha[1]],T,3)+`<rect x="${f(ha[0]-12)}" y="${f(ha[1]-5)}" width="5" height="10" rx="1.5" fill="${T}"/><rect x="${f(ha[0]+7)}" y="${f(ha[1]-5)}" width="5" height="10" rx="1.5" fill="${T}"/>`+hd([113,78])},
+pullup(k,o={}){const g=o.g||24,dy=lp(4,-30,k),L=[67,54+dy],R=[93,54+dy],lh=[80-g,16],rh=[80+g,16],le=ik(L,lh,22,20,-1),re=ik(R,rh,22,20,1);
+  let s=rect(18,4,4,130)+rect(138,4,4,130);
+  s+=`<polygon points="${65},${f(54+dy)} ${95},${f(54+dy)} ${88},${f(94+dy)} ${72},${f(94+dy)}" fill="${G}" fill-opacity=".25" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([74,94+dy],[72,128+dy],M,4)+ln([86,94+dy],[88,128+dy],M,4)+hd([80,40+dy])+ln([20,16],[140,16],T,3)},
 dips(k){const ha=[84,84],dy=lp(0,22,k),ta=-78,sh=[82,46+dy],hp=mv(sh,36,ta+180),el=ik(sh,ha,22,20,1),kn=mv(hp,28,lp(112,122,k)),an=mv(kn,26,205);
   let s=floor+ln([56,84],[120,84],T,4)+rect(58,86,4,48)+rect(114,86,4,48);
   return s+ln(hp,sh,M,6)+ln(sh,mv(sh,14,ta+180),G,8)+ln(hp,kn,M,5)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+hd(mv(sh,13,ta+6))}
@@ -1147,6 +1151,7 @@ const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpr
  hinge:{rdl:{},dbrdl:{},sldl:{sl:1}},lat:['latdb'],curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb'},curldb:{q:'db'},hammer:{q:'db'},zottman:{q:'db'},cablecurl:{q:'cable'},ropehammer:{q:'cable'}},
  tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','smithohp'],
  bentrow:['bbrow','smithrow'],legpress:['legpress'],hack:['hack'],lunge:['lunge'],fly:['cablefly'],legext:['legext'],legcurl:['legcurl'],lylegcurl:['lylegcurl'],calf:{calfst:{m:1},calfdb:{}},crunch:['crunchbw'],
+ deadlift:['deadlift'],incpress:['inclinebb','smithinc'],dbpress:['dbohp'],pecdeck:['pecdeck'],dbrow:['dbrow'],pullup:{pullup:{g:24},widepu:{g:32}},dips:['chestdip'],
  vpull:{pulldown:{g:18},pulldownm:{g:18},isopulldownpl:{g:18},pulldownwg:{g:34},pulldownmwg:{g:34},pulldownwng:{g:28},pulldowncg:{g:11},revpulldown:{g:14},pulldowncug:{g:8},pulldownng:{g:5}}};
 const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,o])=>ANOF[id]={p:k,o})});
 const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palców.','Biodra w dół i do tyłu, plecy proste.'],pullover:['Łokcie na poduszkach, dłonie tylko trzymają uchwyt.','Ruch idzie z barków: ramiona łukiem od góry do tułowia.'],
@@ -1154,6 +1159,9 @@ const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palcó
  hinge:['Plecy proste, sztanga blisko nóg.','Ruch z bioder: biodra do tyłu, kolana lekko ugięte.'],lat:['Lekko ugięte łokcie.','Unoś do wysokości barków, bez bujania tułowiem.'],
  curl:['Łokcie przy tułowiu, nie przesuwają się do przodu.','Opuszczaj powoli, do pełnego wyprostu.'],tri:['Łokcie przy bokach, ruch tylko w łokciu.','Pełny wyprost na dole.'],
  vpress:['Brzuch i pośladki napięte, bez wyginania pleców.','Sztanga idzie prosto w górę, głowa lekko do tyłu, gdy mija twarz.'],vpull:['Klatka do drążka, plecy lekko odchylone.','Ciągnij łokciami w dół, bez bujania tułowiem.'],
+ deadlift:['Sztanga nad środkiem stopy, blisko piszczeli.','Plecy proste, wstajesz biodrami i nogami jednocześnie.'],incpress:['Ławka pod kątem ok. 30°, łopatki ściągnięte.','Sztanga schodzi do górnej części klatki.'],
+ dbpress:['Plecy przy oparciu, brzuch napięty.','Na dole łokcie lekko przed tułowiem, hantle na wysokości uszu.'],pecdeck:['Siedzisko tak, by łokcie były na wysokości barków.','Ruch z barków, bez odpychania przedramionami.'],
+ dbrow:['Plecy proste i równoległe do ławki.','Ciągnij łokciem do biodra, nie skręcaj tułowia.'],pullup:['Zaczynaj z pełnego zwisu.','Klatka do drążka, bez bujania nogami.'],dips:['Lekki pochył do przodu przenosi pracę na klatkę.','Schodź, aż ramię będzie mniej więcej poziomo.'],
  bentrow:['Plecy proste, tułów pochylony, kolana lekko ugięte.','Ciągnij sztangę do dolnej części brzucha, łokcie blisko tułowia.'],legpress:['Lędźwie przy oparciu przez cały ruch.','Nie prostuj kolan do końca na górze.'],
  hack:['Plecy i barki przy oparciu.','Kolana idą w kierunku palców, schodź tak nisko, jak pozwala technika.'],lunge:['Tułów prosto, krok na tyle długi, żeby przednie kolano nie uciekało daleko za palce.','Tylne kolano schodzi prawie do podłogi.'],
  fly:['Łokcie lekko ugięte przez cały ruch.','Ruch z barków, dłonie spotykają się przed klatką.'],legext:['Plecy przy oparciu, oś maszyny na wysokości kolana.','Na górze krótko zatrzymaj, opuszczaj powoli.'],
