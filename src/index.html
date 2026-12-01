@@ -1188,7 +1188,7 @@ function renderWiecej(){
   ${foldS('conv','Konwencja zapisu ciężaru','',0)}${Object.entries(CV).map(([k,[a,b]])=>`<div style="margin:7px 0"><b>${a}</b><div class="sub">${b}</div></div>`).join('')}<div class="tip ice">Przykład: wznosy bokiem 20 kg to 2 × 10 kg. Ta sama zasada jest w Hevy, więc historia się zgadza.</div>${foldE}
   ${foldS('look','Wygląd i timer','',1)}<div class="row" style="margin:6px 0"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="20" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div><div class="row" style="margin:6px 0"><div style="flex:1">Motyw</div><button class="btn ghost sm" data-a="theme">${S.set.lt?"Jasny":"Ciemny"}</button></div><div class="sub" style="margin-bottom:8px">Timer liczy czas od znacznika, więc blokada ekranu go nie psuje.</div>${[['snd','Dźwięk po przerwie',S.set.snd!==0],['wake','Ekran nie gaśnie w treningu',S.set.wake!==0],['notif','Powiadomienie, gdy karta w tle',!!S.set.notif]].map(([k,n,on])=>`<div class="row" style="margin:6px 0"><div style="flex:1">${n}</div><button class="btn ${on?'':'ghost'} sm" data-a="tg:${k}">${on?'Włączone':'Wyłączone'}</button></div>`).join('')}${foldE}
   ${foldS('bk','Kopia zapasowa',S.set.lastBk?'ostatnia '+new Date(S.set.lastBk).toLocaleDateString('pl-PL'):'brak kopii',0)}<div class="sub" style="margin-bottom:8px">Dane są w pamięci przeglądarki, więc wyczyszczenie jej je usunie. Pobierz plik i trzymaj go w chmurze albo prześlij sobie. ${S.set.lastBk?'Ostatnia kopia: '+new Date(S.set.lastBk).toLocaleDateString('pl-PL')+'.':'Jeszcze nie robiono kopii.'}</div>
-  <div class="row"><button class="btn sm" data-a="bkdl">Pobierz plik .json</button><label class="btn ghost sm">Wczytaj plik<input type="file" id="bkf" hidden></label><button class="btn ghost sm" data-a="snaps">Migawki</button></div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-a="csvx">Eksport CSV (Hevy)</button><button class="btn ghost sm" id="bk">Skopiuj tekst</button><button class="btn ghost sm" id="rs">Wczytaj tekst</button><button class="btn ghost sm" id="rm">Wyczyść</button></div><textarea class="bk" id="bkt" style="margin-top:8px;display:none" placeholder="Wklej tu kopię JSON"></textarea><div class="row" style="margin-top:8px"><label class="btn ghost sm">Import CSV z Hevy<input type="file" id="csv" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px"></div${foldE}`;
+  <div class="row"><button class="btn sm" data-a="bkdl">Pobierz plik .json</button><label class="btn ghost sm">Wczytaj plik<input type="file" id="bkf" hidden></label><button class="btn ghost sm" data-a="snaps">Migawki</button></div><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-a="csvx">Eksport CSV (Hevy)</button><button class="btn ghost sm" id="bk">Skopiuj tekst</button><button class="btn ghost sm" id="rs">Wczytaj tekst</button><button class="btn ghost sm" id="rm">Wyczyść</button></div><textarea class="bk" id="bkt" style="margin-top:8px;display:none" placeholder="Wklej tu kopię JSON"></textarea><div class="row" style="margin-top:8px"><label class="btn ghost sm">Import CSV z Hevy<input type="file" id="csv" hidden></label></div><div class="sub" id="bkm" style="margin-top:6px"></div><div id="imps">${impList()}</div${foldE}`;
   $('#bsave').onclick=()=>{const o={d:dstr(Date.now())};fields.forEach(([k])=>{const x=parseFloat(String($('#b_'+k).value).replace(',','.'));if(x)o[k]=x});S.body.push(o);save();build();renderWiecej()};
   $('#tolib').onclick=()=>{S._rv='lib';location.hash='rekordy';route()};
   $('#bk').onclick=async()=>{const j=JSON.stringify({user:S.user,body:S.body,set:S.set,custom:S.custom||[],del:S.del||[],tpl:S.tpl||[],ren:S.ren||{},prog:S.prog||null});$('#bkt').style.display='block';$('#bkt').value=j;try{await navigator.clipboard.writeText(j);$('#bkm').textContent='Skopiowano do schowka.'}catch(e){$('#bkt').select();$('#bkm').textContent='Zaznacz tekst i skopiuj ręcznie.'}};
@@ -1197,19 +1197,28 @@ function renderWiecej(){
   $('#nm').oninput=e=>{S.set.name=e.target.value.trim().slice(0,20);save()};
   $('#rm').onclick=()=>{if($('#rm').dataset.s){withUndo('Wyczyszczono dane',()=>{S.user=[];S.body=[];S.active=null;save();build();route()})}else{$('#rm').dataset.s=1;$('#rm').textContent='Na pewno? Kliknij jeszcze raz'}};
   $('#bkf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.user))throw 0;withUndo('Wczytano kopię',()=>applyBk(o));route()}catch(e){$('#bkm').textContent='To nie wygląda na plik kopii.'}};r.readAsText(f)};
-  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);$('#bkm').textContent='Zaimportowano treningów: '+n;build();route()}catch(e){$('#bkm').textContent='Nie udało się: '+e.message}};r.readAsText(f)};
+  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się: '+e.message}};r.readAsText(f)};
 }
 function csvRows(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
 function importCSV(t){
-  const R=csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={};
+  const R=csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={},skipK=new Set();
   R.slice(1).filter(r=>r.length>5).forEach(r=>{
     const m=r[ix('start_time')].toLowerCase().replace(',','').split(/\s+/); let d,tm=m[3]||'12:00';
     const mi=PLM.findIndex(x=>x===m[1].slice(0,3)); if(mi<0){const dt=new Date(r[ix('start_time')]);d=dstr(dt.getTime());tm=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')}else d=m[2]+'-'+String(mi+1).padStart(2,'0')+'-'+m[0].padStart(2,'0');
-    const key=d+' '+tm+' '+r[ix('title')]; if(have.has(key))return;
+    const key=d+' '+tm+' '+r[ix('title')]; if(have.has(key)){skipK.add(key);return}
     const w=W[key]||(W[key]={d,t:tm,w:r[ix('title')],e:[]}); const nm=ALIAS[r[ix('exercise_title')]]||r[ix('exercise_title')];
     let x=w.e.find(q=>q.n===nm);if(!x){x={n:nm,s:[]};w.e.push(x)} x.s.push([+r[ix('weight_kg')]||0,+r[ix('reps')]||0,({warmup:'w',failure:'f',dropset:'d'})[(r[ix('set_type')]||'normal').toLowerCase()]||'n'])});
-  const arr=Object.values(W); S.user.push(...arr); save(); return arr.length;
+  // pominięcie duplikatów: ten sam dzień, te same ćwiczenia i liczba serii, nawet gdy tytuł lub godzina się różnią
+  const fp=w=>w.d+'|'+w.e.map(x=>x.n).sort().join(',')+'|'+w.e.reduce((n,x)=>n+x.s.length,0);
+  const seen=new Set(HISTORY.concat(S.user).map(fp)); let all=Object.values(W),arr=[];
+  all.forEach(w=>{const f=fp(w);if(seen.has(f))return;seen.add(f);arr.push(w)}); impSkip=all.length-arr.length+skipK.size;
+  const id=Date.now().toString(36); arr.forEach(w=>w.imp=id);
+  S.user.push(...arr); if(arr.length){S.set.imps=(S.set.imps||[]).concat([{id,at:Date.now(),n:arr.length}])} save(); return arr.length;
 }
+let impSkip=0;
+const impMsg=n=>'Zaimportowano treningów: '+n+(impSkip?', pominięto '+impSkip+' (już były w historii)':'');
+function impList(){const L=(S.set.imps||[]).map(i=>({...i,n:S.user.filter(w=>w.imp===i.id).length})).filter(i=>i.n>0);
+  return L.length?`<div class="sub" style="margin-top:10px">Zaimportowane pliki</div>${L.map(i=>`<div class="row" style="margin:6px 0"><div style="flex:1">${new Date(i.at).toLocaleDateString('pl-PL')} · treningów: ${i.n}</div><button class="btn ghost sm" data-a="impdel:${i.id}">Usuń import</button></div>`).join('')}`:''}
 /* ================= bezpieczeństwo danych, cofnij, timer w tle ================= */
 const SNAPK='forge_snap', TIMK='forge_timer';
 function bkObj(){return {v:3,at:Date.now(),user:S.user,body:S.body,set:S.set,custom:S.custom||[],del:S.del||[],tpl:S.tpl||[],ren:S.ren||{},prog:S.prog||null}}
@@ -1591,6 +1600,7 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]'); if(!b)return; const [a,arg]=b.dataset.a.split(':'); const ac=S.active;
   if(a==='go')startWorkout(arg?GNAME2[arg]:null,[]);
   else if(a==='empty'){startWorkout(null,[]);const pb=$('[data-a="pick"]');if(pb)pb.click()}
+  else if(a==='impdel'){const L=S.user.filter(w=>w.imp===arg).length;withUndo('Usunięto import ('+L+')',()=>{S.user=S.user.filter(w=>w.imp!==arg);S.set.imps=(S.set.imps||[]).filter(i=>i.id!==arg);save();build();route()});renderWiecej()}
   else if(a==='var'){const [g,i]=arg.split('.');const vv=VAR[g][+i];startWorkout(vv.n,vv.ids)}
   else if(a==='vs')variantsSheet(arg);
   else if(a==='ck'){const [i,j]=arg.split('.').map(Number);const x=ac.ex[i],s=x.s[j],e=LIB[x.id];
@@ -1650,7 +1660,7 @@ function showOnb(){
   $('#ob_go').onclick=()=>{const kg=parseFloat(String($('#ob_kg').value).replace(',','.'));
     if(!(kg>=30&&kg<=250)){$('#ob_err').textContent='Wpisz masę ciała od 30 do 250 kg.';return}done(kg)};
   $('#ob_csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const kg=parseFloat(String($('#ob_kg').value).replace(',','.'));
-    const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);nm();S.set.ob=1;if(kg>=30&&kg<=250){S.body.push({d:dstr(Date.now()),kg});S.set.bw=kg}save();closeSheet();build();route();toast('<b>Zaimportowano treningów: '+n+'</b>')}catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
+    const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);nm();S.set.ob=1;if(kg>=30&&kg<=250){S.body.push({d:dstr(Date.now()),kg});S.set.bw=kg}save();closeSheet();build();route();toast('<b>'+impMsg(n)+'</b>')}catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
 }
 setTimeout(showOnb,700);
 
