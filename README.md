@@ -35,7 +35,7 @@ The app is a single HTML file. The source lives in `src/`, and `scripts/build.js
 
 The APK is built in GitHub Actions with [Capacitor](https://capacitorjs.com/). Signing and secrets are described in [docs/SIGNING.md](docs/SIGNING.md) (in Polish).
 
-1. Go to **Actions, Build APK, Run workflow** (debug build), or push a `v*` tag such as `v3.12.0` (signed release).
+1. Go to **Actions, Build APK, Run workflow** (debug build), or push a `v*` tag such as `v3.13.0` (signed release).
 2. Download the APK from the run artifacts or from **Releases**.
 3. Install it on your phone (Android will ask to allow installs from outside the store).
 

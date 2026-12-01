@@ -3,8 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [3.13.0] - 2026-12-01
 ### Zmienione
 - Nowy wygląd odznak rangi: symetryczne skrzydła z warstw piór, wieniec laurowy i pierścień ozdobny, które rozbudowują się z rangą.
+- Tarcze rang symetryczne (generowane z połowy i odbijane).
 - Spójna typografia: jedna skala tekstu (11/13/15 px + cztery rozmiary liczb) zamiast ok. 25 różnych; zakresy w Postępie w jednym przewijanym rzędzie; przyciski w ustawieniach o równej szerokości.
 
 ### Dodane
