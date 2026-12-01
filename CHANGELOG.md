@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.18.2] - 2026-12-01
+### Naprawione
+- Coach i podsumowanie treningu: przy tonażu powyżej 10 t jednostka „t” spadała pod liczbę.
+
 ## [3.18.1] - 2026-12-01
 ### Naprawione
 - Animacje ściągania z wąskim chwytem (podchwyt, wąski podchwyt, uchwyt V, wąski nachwyt) psuły się na dole ruchu; łokcie schodzą teraz w dół przy tułowiu.

@@ -257,6 +257,7 @@ details.cvd .conv{margin:4px 0 2px}
 .sumd{display:flex;justify-content:center;gap:6px;margin:12px 0}.sumd i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}.sumd i.on{background:var(--ac);width:18px;border-radius:99px}
 .anbox{--ag:var(--ok);--am:var(--mu);--at:var(--tx);--ae:#46506a;background:var(--s2);border-radius:16px;margin:6px 0 10px;padding:6px}.anbox svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
 .exn{background:none;border:0;padding:0;color:var(--tx);font:700 15px var(--fb);text-align:left;cursor:pointer}.anp{color:var(--ok);font-size:11px;vertical-align:2px}
+.tile b{white-space:nowrap;font-size:clamp(26px,9vw,40px)}.tile{min-width:0}.tile b small{font-size:.55em;font-weight:700;color:var(--mu)}
 .lgb{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:6px 13px;min-height:34px;font:600 13px var(--fb);cursor:pointer}
 .lgb[data-leg]::before{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mu);color:var(--mu);font:700 10px var(--fb)}
 .lgrow{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
@@ -1168,7 +1169,7 @@ function finish(){
   const pages=[];
   pages.push(`<div class="sub" style="letter-spacing:.18em">TRENING ZAPISANY</div><div class="big" style="font-size:30px;margin:6px 0 2px;line-height:1.1">${esc(a.title)}</div><div class="sub">${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</div>
    <div class="big" style="font-size:56px;color:var(--ac2);margin:14px 0 4px">+${xp} XP</div>${A.lvl>before.lvl?`<div class="pill" style="color:var(--ac)">Nowy poziom: ${A.lvl}</div>`:`<div class="sub">Poziom ${A.lvl}</div>`}
-   <div class="grid3" style="margin:16px 0 4px"><div class="tile"><b>${mins}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${fmt(vol/1000,1)} t</b><span>objętość</span></div></div>
+   <div class="grid3" style="margin:16px 0 4px"><div class="tile"><b>${mins}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${fmt(vol/1000,vol>=1e5?0:1)}<small> t</small></b><span>objętość</span></div></div>
    ${dv!=null?`<div class="sub" style="margin-top:8px">Objętość ${dv>=0?'wyższa':'niższa'} o ${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”.</div>`:''}`);
   if(prs.length||tierUp||rankups.length)pages.push(`<div class="sub" style="letter-spacing:.18em">OSIĄGNIĘCIA</div>
    ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total)}</div><div class="big" style="color:${A.tier.c};font-size:32px">${A.tier.n}</div><div class="sub">Nowa ranga postaci</div>`:''}
@@ -1319,7 +1320,7 @@ function renderCoach(){
   v.innerHTML=`<h1>Coach</h1><div class="sub" style="margin:4px 0 12px">Wskazówki na podstawie Twoich treningów.</div>
   ${dlCard()}
   <div class="card"><div class="row"><h3>Ten tydzień</h3><span class="sp"></span><span class="sub">cel: ${nT(goal)}</span></div>
-   <div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>z ${goal} treningów</span></div><div class="tile"><b>${W.c.s}</b><span>${plN(W.c.s,'seria robocza','serie robocze','serii roboczych')}</span></div><div class="tile"><b>${fmt(W.c.v/1000,1)} t</b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
+   <div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>z ${goal} treningów</span></div><div class="tile"><b>${W.c.s}</b><span>${plN(W.c.s,'seria robocza','serie robocze','serii roboczych')}</span></div><div class="tile"><b>${fmt(W.c.v/1000,W.c.v>=1e5?0:1)}<small> t</small></b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
    <div class="sub">Tydzień wcześniej: ${nT(W.p.t)}, ${nS(W.p.s)}, ${fmt(W.p.v/1000,1)} t.</div></div>
   <div class="card"><div class="sub">Propozycja na dziś</div><div class="big" style="margin:2px 0 4px">${GNAME2[sg.pick]}</div><div class="sub" style="color:var(--tx);margin-bottom:10px">${o.since>=90?'Ta grupa nie była jeszcze trenowana.':'Ostatnio '+fmt(o.since,0)+' '+plN(Math.round(o.since),'dzień','dni','dni')+' temu, gotowość '+Math.round(o.ready)+'%.'}${readyAll<45?' Ogólnie widać zmęczenie, więc lżejszy trening albo dzień wolny też będą dobrym wyborem.':''}</div><button class="btn" style="width:100%" data-a="vs:${sg.pick}">Wybierz trening</button></div>
   ${foldS('c_tips','Do poprawy',tips.length?String(tips.length):'',1)}${tips.length?tips.map(tip).join(''):'<div class="sub">Nic pilnego.</div>'}${foldE}
