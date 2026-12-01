@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Nowy wygląd odznak rangi: symetryczne skrzydła z warstw piór, wieniec laurowy i pierścień ozdobny, które rozbudowują się z rangą.
+
 ### Dodane
 - Auto-deload: Coach sugeruje lżejszy tydzień po wykryciu kilku sygnałów zmęczenia (spadek szacowanego maksimum, RIR 0 w większości serii, wiele tygodni bez lżejszego tygodnia). Po włączeniu nowe treningi mają ciężary −10% i o jedną serię mniej przez 7 dni.
 - README po angielsku (`README.md`) i polsku (`README.pl.md`).
