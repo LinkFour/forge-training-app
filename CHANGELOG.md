@@ -2,6 +2,10 @@
 
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
+## [Unreleased]
+### Naprawione
+- Wybór pliku przy imporcie CSV i JSON nie ukrywa już plików, które Android oznacza innym typem niż `.csv` / `.json` (np. eksport z Hevy).
+
 ## [3.12.0] - 2026-12-01
 ### Dodane
 - Ekran powitalny dla nowego użytkownika (masa ciała, opcjonalny import z Hevy).
