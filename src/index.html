@@ -240,6 +240,16 @@ details.cvd .conv{margin:4px 0 2px}
 .row>div:first-child+.btn.sm{min-width:96px;justify-content:center;text-align:center}
 .card>.sub:first-child+*{margin-top:2px}
 .card .sub{line-height:1.4}
+#pk{margin:6px 0 4px;border:1px solid var(--line);border-radius:14px;padding:0 12px 12px}
+#pk>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#pk>summary::-webkit-details-marker{display:none}#pk>summary .sub{margin-left:auto}
+#pk .chev{flex:none;width:8px;height:8px;margin:-3px 2px 0 0;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .15s}
+#pk[open] .chev{transform:rotate(-135deg);margin-top:3px}
+#pks{width:100%;box-sizing:border-box;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:11px 12px;font:inherit;font-size:15px;margin-bottom:6px}
+.pkl{max-height:248px;overflow-y:auto;overscroll-behavior:contain}
+.pki{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.pki[hidden]{display:none}.pki>span:nth-of-type(1){flex:1;min-width:0}.pki.on{font-weight:700}
+.pkd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--mu)}
 </style>
 </head>
 <body>
@@ -1059,8 +1069,10 @@ function renderPostep(){
   const bpts=S.body.filter(b=>b[bm]&&Date.parse(b.d)>=st0).map(b=>({x:Date.parse(b.d),y:b[bm]}));
   v.innerHTML=`<h1>Postęp</h1><div class="sub" style="margin:4px 0 10px">Wszystkie wykresy trzymają się wybranego zakresu.</div>${rangeChips()}
   <div class="card"><div class="row"><h3>Szacowany 1RM</h3><span class="sp"></span>${trend?`<span class="badge" style="background:${trend[2]}">${trend[0]} ${trend[1]}</span>`:''}</div>
-  <div class="sub" style="margin:2px 0 6px">Wybierz do 5 ćwiczeń, żeby je porównać.</div>
-  <div class="chips" id="exchips">${keys.filter((x,k)=>k<10||sel.includes(x.n)).map(x=>{const i=sel.indexOf(x.n);return `<span class="chip ${i>=0?'on':''}" data-e="${esc(x.n)}" ${i>=0?`style="background:${SER[i%SER.length]};border-color:${SER[i%SER.length]}"`:''}>${esc(x.e.n.replace(/ \(.*\)/,''))}</span>`}).join('')}<span class="chip" data-more="1">+ inne ćwiczenie</span></div>
+  <details class="pk" id="pk" ${S._pk?'open':''}><summary><b>Ćwiczenia</b><span class="sub">${sel.length} z 5</span><i class="chev"></i></summary>
+   <input type="search" id="pks" placeholder="Szukaj ćwiczenia…" autocomplete="off" value="${esc(S._pq||'')}">
+   <div class="pkl">${keys.map(x=>{const i=sel.indexOf(x.n);return `<div class="pki ${i>=0?'on':''}" data-e="${esc(x.n)}" data-s="${esc((x.e.n+' '+x.n).toLowerCase())}"><i class="pkd" style="${i>=0?`background:${SER[i%SER.length]};border-color:${SER[i%SER.length]}`:''}"></i><span>${esc(x.e.n)}</span><span class="sub">${x.sess.length}×</span></div>`}).join('')}<div class="sub pke" hidden>Nic nie pasuje.</div></div>
+   <div class="sub" style="margin-top:6px">Wybierz do 5 ćwiczeń, żeby je porównać. Pokazane są te z co najmniej 2 treningami.</div></details>
   ${lineChart(series,{xmin:lo||null,xmax:hi,goal:null})}
   ${maxOff>0?`<div style="margin:4px 0 2px"><input type="range" id="pan" min="0" max="${Math.ceil(maxOff/DAY)}" step="1" value="${Math.ceil(maxOff/DAY)-offD}" aria-label="Przesuń okno wykresu w czasie"><div class="sub" id="panl" style="display:flex;justify-content:space-between"><span>${dstr(lo)} – ${dstr(hi)}</span><span>${offD?'przesunięte o '+offD+' dni':'do dziś'}</span></div></div>`:''}
   <div class="legend" style="gap:12px;flex-wrap:wrap">${series.map(s=>`<span style="color:${s.c}">● ${esc(A.ex[s.n].e.n.replace(/ \(.*\)/,''))}${A.ex[s.n].e.cv==='bw'?' (powt.)':''}</span>`).join('')}</div>
@@ -1071,9 +1083,10 @@ function renderPostep(){
   ${foldS('p_body','Ciało','',0)}<div class="chips">${BM.map(([k,n])=>`<span class="chip ${bm===k?'on':''}" data-bm="${k}">${n}</span>`).join('')}</div>${bpts.length>1?lineChart([{c:'#4cc9f0',area:1,p:bpts}],{xmin:st0||null,xmax:now}):'<div class="sub">Dodaj co najmniej dwa pomiary (Więcej → Ciało i obwody) w tym zakresie, wtedy pojawi się wykres.</div>'}${foldE}`;
   extrasPostep(v);
   const pan=$('#pan',v);if(pan){const D=+pan.max;pan.oninput=()=>{const o=D-(+pan.value);$('#panl',v).firstElementChild.textContent=dstr(Math.max(0,st0-o*DAY))+' – '+dstr(now-o*DAY)};pan.onchange=()=>{S._off=(D-(+pan.value))*DAY;renderPostep()}}
-  const mo=$('[data-more]',v);if(mo)mo.onclick=()=>pickEx(id=>{const e=LIB[id];if(e&&A.ex[e.h]){S._exs=(S._exs||[]).filter(n=>n!==e.h).concat(e.h).slice(-5);closeSheet();renderPostep()}else{toast('<b>Brak historii</b><br>To ćwiczenie nie ma jeszcze sesji')}},e=>A.ex[e.h]&&A.ex[e.h].sess.length>=2);
+  const pk=$('#pk',v),pq=$('#pks',v),flt=()=>{const q=pq.value.trim().toLowerCase();let n=0;$$('.pki',pk).forEach(r=>{const ok=!q||r.dataset.s.includes(q);r.hidden=!ok;if(ok)n++});$('.pke',pk).hidden=n>0;S._pq=pq.value};
+  pk.addEventListener('toggle',()=>{S._pk=pk.open});pq.oninput=flt;flt();
   bindRange(renderPostep);
-  $$('#exchips .chip[data-e]').forEach(c=>c.onclick=()=>{const n=c.dataset.e;const i=S._exs.indexOf(n);if(i>=0){if(S._exs.length>1)S._exs.splice(i,1)}else{S._exs.push(n);if(S._exs.length>5)S._exs.shift()}renderPostep()});
+  $$('#pk .pki[data-e]').forEach(c=>c.onclick=()=>{const n=c.dataset.e;const i=S._exs.indexOf(n);if(i>=0){if(S._exs.length>1)S._exs.splice(i,1)}else{S._exs.push(n);if(S._exs.length>5)S._exs.shift()}renderPostep()});
   $$('[data-bm]',v).forEach(c=>c.onclick=()=>{S._bm=c.dataset.bm;renderPostep()});
 }
 function renderCoach(){
