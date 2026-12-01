@@ -224,6 +224,16 @@ details.fold>.foldb{padding:0 16px 16px}
 .rrow .rs{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px;color:var(--mu);font-size:13px}
 .rrow .rv{white-space:nowrap}.rrow .rv b{font-family:var(--fd);font-size:19px;font-weight:700;color:var(--tx)}
 .rrow .bar.thin{height:3px;margin:8px 0 0}
+
+.mdots{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+details.cvd{display:inline-block}
+details.cvd[open]{display:block;width:100%}
+details.cvd>summary{list-style:none;cursor:pointer;font-size:12.5px;color:var(--ac2);padding:3px 4px}
+details.cvd>summary::-webkit-details-marker{display:none}
+details.cvd .conv{margin:4px 0 2px}
+.rankcard .crest{max-width:250px;margin-left:auto;margin-right:auto}
+#v-postac #modes{flex-wrap:nowrap!important;overflow-x:auto!important}
+#v-postac #modes .chip{flex:none}
 </style>
 </head>
 <body>
@@ -887,12 +897,12 @@ function renderTrening(){
     const sg=suggest(); const best=sg.pick; const bv=VAR[best][0];
     const why=`${GNAME[best]}: ${sg.out[best].since>=90?'jeszcze nie trenowano':fmt(sg.out[best].since,0)+' dni od ostatniej pracy'}, ${fmt(sg.out[best].w7,1)} serii w 7 dni, gotowość ${Math.round(sg.out[best].ready)}%.`;
     v.innerHTML=`<h1>Trening</h1><div class="sub" style="margin:4px 0 14px">Plan układa się z Twojej gotowości i objętości, nie z kalendarza.</div>${bkBanner()}${streakChip()}${dlBanner()}${progCard()}
-    <div class="card"><div class="sub">Polecany na dziś</div><div class="big" style="color:var(--ac2);margin:2px 0 6px">${esc(bv.n)}</div><div style="font-size:14px">${why}</div>
-    <div class="list" style="margin:12px 0">${planFor(bv.ids).map(p=>{const e=LIB[p.id],l=p.sets[p.sets.length-1];return `<div class="li"><div style="flex:1"><b>${esc(e.n)}</b><div class="sub">${p.sets.filter(s=>s.k==='n').length} × ${l.r}${e.cv==='tm'?' s':''} · ${e.cv==='tm'?'':l.kg!=null?kgTxt(e,l.kg)+(e.cv==='bw'?'':' kg'):'dobierz ciężar'}</div></div></div>`}).join('')}</div>
+    <div class="card"><div class="sub">Polecany na dziś</div><div class="big" style="color:var(--ac2);margin:2px 0 6px;font-size:32px;line-height:1.05">${esc(bv.n)}</div><div style="font-size:14px">${why}</div>
+    <div class="list" style="margin:12px 0">${planFor(bv.ids).map(p=>{const e=LIB[p.id],l=p.sets[p.sets.length-1];return `<div class="li" style="padding:9px 0;gap:10px"><b style="flex:1;min-width:0;font-size:14.5px;font-weight:600">${esc(e.n)}</b><span class="sub" style="white-space:nowrap">${p.sets.filter(s=>s.k==='n').length}×${l.r}${e.cv==='tm'?' s':''} · ${e.cv==='tm'?'':l.kg!=null?kgTxt(e,l.kg)+(e.cv==='bw'?'':' kg'):'dobierz'}</span></div>`}).join('')}</div>
     <button class="btn" style="width:100%" data-a="var:${best}.0">Zacznij ten trening</button><button class="btn ghost" style="width:100%;margin-top:8px" data-a="vs:${best}">Inne warianty ${GNAME2[best]}</button></div>
     ${(S.tpl&&S.tpl.length)?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">Moje treningi</h3>${S.tpl.map((t,i)=>`<div class="row" style="margin:6px 0"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><div class="sub">${t.ids.map(id=>LIB[id]?LIB[id].n:'').filter(Boolean).slice(0,4).join(' · ')}${t.ids.length>4?' …':''}</div></div><button class="btn sm" data-a="tpl:${i}">Start</button><button class="btn ghost sm" data-a="tpldel:${i}" style="margin-left:6px">✕</button></div>`).join('')}</div>`:''}<div class="card" style="margin-top:12px"><div class="row"><div style="flex:1"><b>Core: dodatkowy trening</b><div class="sub">Brzuch, skośne i dolne plecy. Pięć wariantów, także 10 minut po treningu.</div></div><button class="btn sm" data-a="vs:core">Wybierz</button></div></div>
     <h3 style="margin:16px 0 8px">Wybierz sam</h3><div class="grid3">${['push','pull','legs','core','fbw'].map(g=>`<button class="btn ghost" data-a="vs:${g}">${GNAME2[g]}</button>`).join('')}<button class="btn ghost" data-a="go:">Pusty</button></div>${ALL.length?`<button class="btn ghost" style="width:100%;margin-top:8px" data-a="repeat">Powtórz ostatni: ${esc(wname(ALL[ALL.length-1]))}</button>`:''}
-    <h3 style="margin:18px 0 8px">Gotowość partii</h3><div class="card">${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Każda seria obciąża mięśnie główne (1) i pomocnicze (0,5), a zmęczenie spada wykładniczo w 2–3 dni. To szacunek, nie pomiar.</div></div>
+    ${foldS('t_ready','Gotowość partii','',0)}${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Każda seria obciąża mięśnie główne (1) i pomocnicze (0,5), a zmęczenie spada wykładniczo w 2–3 dni. To szacunek, nie pomiar.</div>${foldE}
     <h3 style="margin:18px 0 8px">Ostatnie treningi</h3><div class="list" id="hist">${histList(8)||'<div class="tip">Brak treningów.</div>'}</div><button class="btn ghost sm" style="margin-top:8px" data-a="allhist">Pokaż wszystkie</button>`;
     return;
   }
@@ -900,9 +910,8 @@ function renderTrening(){
   v.innerHTML=`<div class="row"><div><h1 data-a="ren" style="cursor:pointer">${esc(a.title)} <span style="font-size:16px;color:var(--mu)">✎</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn sm" data-a="finish">Zakończ</button></div>
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>
   ${a.ex.map((x,xi)=>{const e=LIB[x.id];const cv=CV[e.cv];
-    return `<div class="card ex"><div class="hd"><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(e.n)}</b><div class="mdots">${e.pr.map(m=>`<span class="dot p">${MU[m]}</span>`).join('')}${e.se.map(m=>`<span class="dot">${MU[m]}</span>`).join('')}</div></div>
+    return `<div class="card ex"><div class="hd"><div style="flex:1;min-width:0"><b style="font-size:16px">${esc(e.n)}</b><div class="mdots">${e.pr.map(m=>`<span class="dot p">${MU[m]}</span>`).join('')}<details class="cvd"><summary>ⓘ ${cv[0]}</summary><div class="conv">${cv[1]}</div></details></div></div>
     ${e.cv==='bb'?`<button class="btn ghost sm" data-a="plates:${xi}">Talerze</button>`:''}<button class="btn ghost sm" data-a="alt:${xi}">Zamień</button></div>
-    <div class="conv">ⓘ <span><b>${cv[0]}.</b> ${cv[1]}</span></div>
     ${x.note?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th">Seria</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ kg':'kg'}</div><div class="th" style="text-align:center">${e.cv==='tm'?'sek.':'powt.'}</div><div></div>
     ${x.s.map((s,si)=>`<div class="no ${s.k!=='n'?s.k:''}" data-a="stype:${xi}.${si}" style="cursor:pointer" title="Dotknij, aby zmienić typ serii">${s.k==='w'?'R':s.k==='f'?'F':s.k==='d'?'D':si+1-x.s.slice(0,si).filter(q=>q.k==='w').length}</div><div class="prev">${prevText(e,si)}</div>
@@ -1446,7 +1455,7 @@ function extrasCoach(v){
   const W=weekSummary(),pl=plateaus(),d=(a,b)=>b>0?Math.round((a/b-1)*100):null,dv=d(W.c.v,W.p.v);
   const h=dlCard()+`<div class="card"><h3>Ten tydzień</h3><div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>treningów</span></div><div class="tile"><b>${W.c.s}</b><span>serii roboczych</span></div><div class="tile"><b>${fmt(W.c.v/1000,1)} t</b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
    <div class="sub">Poprzedni tydzień: ${W.p.t} treningów, ${W.p.s} serii, ${fmt(W.p.v/1000,1)} t. Najmniej obciążona partia w ostatnich 7 dniach: <b style="color:var(--tx)">${MU[W.weak]}</b> (${fmt(A.mus[W.weak].w7,1)} serii).</div></div>
-  ${pl.length?`<div class="card"><h3>Stagnacja</h3><div class="sub" style="margin:4px 0 8px">Ostatnie 4 sesje bez poprawy szacowanego maksimum. To normalne co kilka tygodni.</div>${pl.map(p=>`<div style="margin:8px 0"><b>${esc(p.e.n)}</b><div class="sub">e1RM ${fmt(p.n)} kg, wcześniej ${fmt(p.b)} kg. Spróbuj: tydzień deload (−10%), zmiany zakresu powtórzeń o 2–3 w górę albo dołożenia serii${p.alt.length?', a czasem wariantu: '+p.alt.map(a=>esc(a.n)).join(', '):''}.</div></div>`).join('')}</div>`:''}`;
+  ${pl.length?`${foldS('c_stag','Stagnacja ('+pl.length+')','',0)}<div class="sub" style="margin:4px 0 8px">Ostatnie 4 sesje bez poprawy szacowanego maksimum. To normalne co kilka tygodni.</div>${pl.map(p=>`<div style="margin:8px 0"><b>${esc(p.e.n)}</b><div class="sub">e1RM ${fmt(p.n)} kg, wcześniej ${fmt(p.b)} kg. Spróbuj: tydzień deload (−10%), zmiany zakresu powtórzeń o 2–3 w górę albo dołożenia serii${p.alt.length?', a czasem wariantu: '+p.alt.map(a=>esc(a.n)).join(', '):''}.</div></div>`).join('')}${foldE}`:''}`;
   const h1=v.querySelector('h1'),sub=h1&&h1.nextElementSibling;(sub||h1).insertAdjacentHTML('afterend',h)
 }
 /* motyw */

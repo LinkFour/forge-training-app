@@ -5,8 +5,12 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [Unreleased]
 ### Dodane
 - Auto-deload: Coach sugeruje lżejszy tydzień po wykryciu kilku sygnałów zmęczenia (spadek szacowanego maksimum, RIR 0 w większości serii, wiele tygodni bez lżejszego tygodnia). Po włączeniu nowe treningi mają ciężary −10% i o jedną serię mniej przez 7 dni.
+- README po angielsku (`README.md`) i polsku (`README.pl.md`).
 
 ### Zmienione
+- Trening: krótszy tytuł polecanego treningu, plan w jednej linii na ćwiczenie, Gotowość partii zwijana; w treningu tylko mięśnie główne, a konwencja zapisu ciężaru w małej zwijanej linii.
+- Postać: mniejsza odznaka rangi, przełącznik trybów w jednej przewijanej linii.
+- Coach: Stagnacja zwijana.
 - Bardziej zwarty interfejs: zwijane sekcje w Więcej, Coach i Postęp (stan jest zapamiętywany), zwarte wiersze w Rekordach. Ekrany są od 40% do 80% krótsze.
 - Baza ćwiczeń jest już tylko w Rekordach (przycisk „Biblioteka ćwiczeń” w Więcej tam prowadzi).
 - Karta „Zapis w chmurze” pokazuje się tylko tam, gdzie chmura jest dostępna.
