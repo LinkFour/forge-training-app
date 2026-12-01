@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- README po angielsku (`README.md`) i polsku (`README.pl.md`).
+
 ### Zmienione
 - Bardziej zwarty interfejs: zwijane sekcje w Więcej, Coach i Postęp (stan jest zapamiętywany), zwarte wiersze w Rekordach. Ekrany są od 40% do 80% krótsze.
 - Baza ćwiczeń jest już tylko w Rekordach (przycisk „Biblioteka ćwiczeń” w Więcej tam prowadzi).
