@@ -3,16 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
-### Dodane
-- Maszyny na talerze jako osobna kategoria sprzętu (filtr „Maszyna na talerze” obok „Maszyna ze stosem” i „Wyciąg”) z własną zasadą zapisu ciężaru.
-- Pullover: maszyna na talerze, maszyna ze stosem, wyciąg i hantla; nowe maszyny na talerze: wyciskanie na klatkę i skos, wyciskanie nad głowę, wiosłowanie i ściąganie izolateralne, high row, uginanie nóg, przysiad z pasem.
-
-### Zmienione
-- Szacunek ciężaru dla nowego ćwiczenia bierze się tylko z ćwiczeń o tym samym ruchu.
-
 
 ## [3.15.0] - 2026-12-01
 ### Dodane
+- Maszyny na talerze jako osobna kategoria sprzętu (filtr „Maszyna na talerze” obok „Maszyna ze stosem” i „Wyciąg”) z własną zasadą zapisu ciężaru.
+- Pullover: maszyna na talerze, maszyna ze stosem, wyciąg i hantla; nowe maszyny na talerze: wyciskanie na klatkę i skos, wyciskanie nad głowę, wiosłowanie i ściąganie izolateralne, high row, uginanie nóg, przysiad z pasem.
 - Podsumowanie po treningu w kilku ekranach: czas, serie, objętość i porównanie z poprzednim razem, rekordy i awanse rang, mięśnie, ćwiczenia; zapis jako mój trening i udostępnianie.
 - APK trzyma dodatkową kopię danych w pamięci aplikacji i przywraca ją, gdyby dane WebView zniknęły; po aktualizacji pokazuje potwierdzenie.
 - Wyszukiwarka ćwiczeń z filtrami sprzętu (maszyna i wyciąg osobno) i partii, wyszukiwanie także po angielskich nazwach.
@@ -27,6 +22,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Historia pomiarów ciała z datami, usuwanie pojedynczego pomiaru; przy każdym wymiarze data ostatniej zmiany.
 
 ### Zmienione
+- Szacunek ciężaru dla nowego ćwiczenia bierze się tylko z ćwiczeń o tym samym ruchu.
 - Nowe, spokojniejsze teksty w całej aplikacji i poprawna odmiana liczebników.
 - Coach: tydzień, propozycja na dziś, zwijana lista „Do poprawy”, jedna sekcja Progresja zamiast powtórzeń.
 - Więcej: przełączniki zamiast przycisków, cel jako jeden wybór, uporządkowana kopia zapasowa i import.
