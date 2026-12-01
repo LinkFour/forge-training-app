@@ -217,6 +217,13 @@ details.fold>summary .sub+.chev{margin-left:6px}
 details.fold:not(:has(.sub))>summary .chev,details.fold>summary h3+.chev{margin-left:auto}
 details.fold[open]>summary .chev{transform:rotate(-135deg);margin-top:3px}
 details.fold>.foldb{padding:0 16px 16px}
+
+.rrow{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 14px 11px;margin:0 0 8px;cursor:pointer}
+.rrow .rt{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rrow .rt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.5px}
+.rrow .rs{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px;color:var(--mu);font-size:13px}
+.rrow .rv{white-space:nowrap}.rrow .rv b{font-family:var(--fd);font-size:19px;font-weight:700;color:var(--tx)}
+.rrow .bar.thin{height:3px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -1118,16 +1125,15 @@ function renderRekordy(){
   let body='';
   if(mode==='mine'){
     const list=Object.values(A.ex).filter(x=>x.e&&(x.best.e1>0||x.bs)&&inG(x.e)).sort((a,b)=>cmp(a.e,b.e)||(b.bs?b.bs[1]:0)-(a.bs?a.bs[1]:0));
-    body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',bsTxt=bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]);return `<div class="card" data-open="${x.e.id}" style="cursor:pointer"><div class="row"><div style="flex:1;min-width:0"><b>${esc(x.e.n)}</b><div class="sub">${x.e.pr.map(m=>MU[m]).join(', ')} · ${CV[x.e.cv][0]}</div></div>${r?badge(r,x.est):'<span class="pill" data-nonorm="1">bez normy</span>'}</div>
-     <div class="row" style="margin-top:8px;align-items:flex-end"><div><div class="big" style="font-size:34px" data-c="${bw?x.bs[1]:x.best.e1}" data-d="${bw?0:1}">0</div><div class="sub">${bw?(x.e.cv==='tm'?'sekund (rekord)':(x.e.cv==='tm'?'sekund (rekord)':'powtórzeń (rekord)')):'e1RM, kg'}</div></div><div style="margin-left:14px"><b>${bsTxt}</b><div class="sub">najlepsza seria</div></div><span class="sp"></span><div style="text-align:right"><b>${x.ratio?fmt(x.ratio,2)+'×':'–'}</b><div class="sub">${x.ratio?'masy ciała':''}</div></div></div>
-     ${r?`<div class="bar" style="margin-top:8px"><i style="width:${r.f*100}%;background:${r.c}"></i></div>`:''}</div>`}).join('')||'<div class="tip">Brak rekordów w tej kategorii.</div>';
-    body+=`<div class="card"><h3>Co znaczy „bez normy”?</h3><div class="sub" style="color:var(--tx);margin-top:6px">Ranga powstaje, gdy porównuję Twój wynik z normami innych osób (Strength Level, ExRx). Dla izolacji i wielu maszyn nie ma wspólnych norm, bo ciężar na stosie zależy od konkretnej maszyny, więc nie wymyślam rangi.</div></div>`;
+    body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',bsTxt=bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]),val=bw?x.bs[1]:fmt(x.best.e1,1),unit=bw?(x.e.cv==='tm'?'s':'powt.'):'kg e1RM';
+      return `<div class="rrow" data-open="${x.e.id}"><div class="rt"><b>${esc(x.e.n)}</b>${r?badge(r,x.est):'<span class="pill" data-nonorm="1">bez normy</span>'}</div><div class="rs"><span>${bsTxt}${x.ratio?' · '+fmt(x.ratio,2)+'× MC':''}</span><span class="rv"><b>${val}</b> ${unit}</span></div>${r?`<div class="bar thin"><i style="width:${r.f*100}%;background:${r.c}"></i></div>`:''}</div>`}).join('')||'<div class="tip">Brak rekordów w tej kategorii.</div>';
+    body+=`${foldS('nonorm','Co znaczy „bez normy”?','',0)}<div class="sub" style="color:var(--tx);margin-top:6px">Ranga powstaje, gdy porównuję Twój wynik z normami innych osób (Strength Level, ExRx). Dla izolacji i wielu maszyn nie ma wspólnych norm, bo ciężar na stosie zależy od konkretnej maszyny, więc nie wymyślam rangi.</div>${foldE}`;
   }else{
     const list=Object.values(LIB).filter(e=>inG(e)&&(!q||e.n.toLowerCase().includes(q)||e.h.toLowerCase().includes(q))).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
     body=`<input id="lq" class="inp" placeholder="Szukaj ćwiczenia…" value="${esc(S._rq||'')}" style="width:100%;margin:0 0 10px"><div class="list" id="lib">${list.map(e=>{const st=A.ex[e.h],has=e.cls&&CLS[e.cls];return `<div class="li" data-lib="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div>${st&&st.rank?badge(st.rank,st.est):has?'<span class="pill">norma</span>':'<span class="pill" style="opacity:.55">bez normy</span>'}</div>`}).join('')||'<div class="tip">Nic nie znaleziono.</div>'}</div>`;
   }
   v.innerHTML=`<h1>Rekordy</h1><div class="sub" style="margin:4px 0 10px">Ranga z e1RM względem masy ciała ${fmt(BW(),0)} kg. Ćwiczenia z masą ciała liczą się po powtórzeniach.</div>${seg}${chips}${sortRow}${body}<div class="src">Normy: wyniki użytkowników Strength Level (SL) i ExRx. Dla maszyn to wartości ze stosu, więc ranga jest orientacyjna.</div>`;
-  $$('[data-c]',v).forEach(e=>count(e,+e.dataset.c,+e.dataset.d));
+  $$('details.fold',v).forEach(d=>d.ontoggle=()=>{S.set.fo=S.set.fo||{};S.set.fo[d.dataset.k]=d.open?1:0;save()});
   $$('[data-rv]',v).forEach(b=>b.onclick=()=>{S._rv=b.dataset.rv;renderRekordy()});
   $$('#rf .chip').forEach(c=>c.onclick=()=>{S._rf=c.dataset.f;S._rm='';renderRekordy()});
   $$('#rf .chip.on,#rm .chip.on').forEach(c=>{const r=c.parentElement;r.scrollLeft=Math.max(0,c.offsetLeft-r.offsetLeft-24)});
