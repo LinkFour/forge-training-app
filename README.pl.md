@@ -39,6 +39,16 @@ APK budowany jest w GitHub Actions z użyciem [Capacitor](https://capacitorjs.co
 
 Aktualizacje podpisane tym samym kluczem instalują się na istniejącą wersję i zachowują dane.
 
+## iPhone i przeglądarka
+
+Aplikacja webowa jest pod adresem https://linkfour.github.io/forge-training-app/ i działa także bez internetu.
+
+Na iPhonie otwórz ją w Safari, dotknij **Udostępnij**, a potem **Do ekranu początkowego**. Forge uruchomi się jak zwykła aplikacja, na pełnym ekranie. Dane są zapisane tylko na tym telefonie, więc warto co jakiś czas pobrać kopię (Więcej → Kopia zapasowa i import).
+
+Ograniczenie iOS: gdy ekran jest zablokowany, powiadomienie o końcu przerwy może nie przyjść. Minutnik nadal liczy czas poprawnie po powrocie do aplikacji.
+
+Budowanie lokalnie: `npm run build:pwa` tworzy folder `site/`.
+
 ## Prywatność
 
 Forge nie zbiera danych, nie ma analityki i nie wysyła niczego na serwery. Szczegóły: [PRIVACY.md](PRIVACY.md).

@@ -41,6 +41,16 @@ The APK is built in GitHub Actions with [Capacitor](https://capacitorjs.com/). S
 
 Updates signed with the same key install over the existing version and keep your data.
 
+## iPhone and browser
+
+The web app lives at https://linkfour.github.io/forge-training-app/ and works offline.
+
+On an iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. Forge then opens full screen like a regular app. Data stays on that phone only, so download a backup from time to time (Więcej → Kopia zapasowa i import).
+
+iOS limitation: with the screen locked, the end-of-rest notification may not arrive. The timer still shows the correct time when you return to the app.
+
+Local build: `npm run build:pwa` creates the `site/` folder.
+
 ## Privacy
 
 Forge collects no data, has no analytics and sends nothing to any server. Details: [PRIVACY.md](PRIVACY.md) (in Polish).

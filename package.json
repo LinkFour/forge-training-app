@@ -4,13 +4,19 @@
   "private": true,
   "description": "Forge: dziennik treningowy z rangami siły, rekordami i podpowiedziami dla siłowni.",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/LinkFour/forge-training-app.git" },
-  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LinkFour/forge-training-app.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.js",
     "build:native": "node scripts/build.js --native",
     "test": "node test/smoke.js",
-    "assets": "capacitor-assets generate --android"
+    "assets": "capacitor-assets generate --android",
+    "build:pwa": "node scripts/build.js --pwa"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
