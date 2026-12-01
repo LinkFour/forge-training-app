@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Trening: przycisk „Pusty trening” na samej górze; od razu otwiera wybór ćwiczeń, a plan budujesz sam.
 
 ## [3.13.0] - 2026-12-01
 ### Zmienione
