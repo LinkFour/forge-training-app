@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- README po angielsku (`README.md`) i polsku (`README.pl.md`).
+
 ### Zmienione
 - Trening: krótszy tytuł polecanego treningu, plan w jednej linii na ćwiczenie, Gotowość partii zwijana; w treningu tylko mięśnie główne, a konwencja zapisu ciężaru w małej zwijanej linii.
 - Postać: mniejsza odznaka rangi, przełącznik trybów w jednej przewijanej linii.
