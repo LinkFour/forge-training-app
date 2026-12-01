@@ -760,9 +760,12 @@ const SHIELDS=[
 ];
 function crest(t,sc,big=true,pw=1){
   const c=t.c,i=t.i,id='cw'+i+(big?'b':'s'),hi=shade(c,.55),lo=shade(c,-.5),dk=shade(c,-.72),n=3+Math.ceil(i*.7);
-  const wing=(back)=>{let s='';for(let k=0;k<n;k++){const u=n>1?k/(n-1):0,th=(-30+u*70+(back?6:0))*Math.PI/180,L=(back?84:74)-u*38+i*1.2,R=[80,48+u*38],d=[-Math.cos(th),Math.sin(th)],nr=[Math.sin(th),Math.cos(th)],w=(back?9:7)+u*2;
-    const P=(a,b)=>[(R[0]+d[0]*L*a+nr[0]*w*b).toFixed(1),(R[1]+d[1]*L*a+nr[1]*w*b).toFixed(1)],T=P(1,0),c1=P(.3,1),c2=P(.78,1.15),c3=P(.72,-.5),c4=P(.3,-.4);
-    s+=`<path d="M${R[0]} ${R[1]}C${c1} ${c2} ${T}C${c3} ${c4} ${R[0]} ${R[1]}Z" fill="url(#${back?id+'wb':id+'w'})" stroke="${dk}" stroke-width="1.5" stroke-linejoin="round"/>`+(back?'':`<path d="M${R[0]} ${R[1]}Q${P(.5,.25)} ${T}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/>`)}return s};
+  const nP=4+Math.floor(i/2),lay=1+(i>=3)+(i>=6);
+  const fth=(a,L,w,fill,rib)=>`<g transform="translate(92 50) rotate(${a.toFixed(1)})"><path d="M0 0C${(L*.22).toFixed(1)} ${(-w*1.1).toFixed(1)} ${(L*.72).toFixed(1)} ${(-w).toFixed(1)} ${L.toFixed(1)} ${(-w*.05).toFixed(1)}C${(L*.74).toFixed(1)} ${(w*.45).toFixed(1)} ${(L*.24).toFixed(1)} ${(w*.55).toFixed(1)} 0 0Z" fill="${fill}" stroke="${dk}" stroke-width="1.2" stroke-linejoin="round"/>${rib?`<path d="M${(L*.08).toFixed(1)} ${(-w*.05).toFixed(1)}L${(L*.88).toFixed(1)} ${(-w*.08).toFixed(1)}" stroke="${hi}" stroke-opacity=".5" stroke-width=".9" fill="none"/>`:''}</g>`;
+  const wing=()=>{let s='';for(let l=0;l<lay;l++){const k=l===0?1:l===1?.72:.46,cnt=nP+(l?-1:0),off=l?(66/(nP-1))/2:0,fill=`url(#${id}${l===0?'wb':l===1?'w':'wc'})`;
+    for(let q=0;q<cnt;q++){const u=q/(nP-1),ang=172+off+u*66,L=(96-u*36)*k,w=(l===2?15:13)-u*2.5;s+=fth(ang,L,w,fill,l<2)}}return s};
+  const rings=i>=3?`<g fill="none" stroke="${hi}" stroke-opacity=".35"><circle cx="120" cy="66" r="${i>=6?78:70}" stroke-width="1" stroke-dasharray="2 5"/>${i>=6?`<circle cx="120" cy="66" r="68" stroke-width=".8"/>`:''}</g>`:'';
+  const lv=2+Math.ceil(i*.6),laurel=i>=1?`<g>${[0,1].map(m=>`<g transform="${m?'translate(240 0) scale(-1 1)':''}">${Array.from({length:lv},(_,q)=>{const t=(122+q*(62/Math.max(lv-1,1)))*Math.PI/180,r=66,x=120+Math.cos(t)*r,y=66+Math.sin(t)*r,rot=(t*180/Math.PI)+90;return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})"><path d="M0 0C-7 -4 -9 -13 -1 -19C6 -13 6 -4 0 0Z" fill="url(#${id}m)" stroke="${dk}" stroke-width="1"/><path d="M0 -2L-1 -16" stroke="${hi}" stroke-opacity=".5" stroke-width=".8"/></g>`}).join('')}</g>`).join('')}</g>`:'';
   const pips=Array.from({length:10},(_,k)=>`<path d="M${57.5+k*13} 140l4 5-4 5-4-5z" fill="${k<=i?hi:'#2a3144'}" stroke="${k<=i?dk:'#171c28'}" stroke-width="1"/>`).join('');
   const sh=SHIELDS[i];
   const crown=i>=8?`<g transform="translate(120 -2)"><path d="M-26 14l6-18 10 10 10-16 10 16 10-10 6 18z" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="0" cy="-2" r="3.2" fill="#fff"/><circle cx="-20" cy="2" r="2.2" fill="${hi}"/><circle cx="20" cy="2" r="2.2" fill="${hi}"/></g>`:i>=6?`<g transform="translate(120 4)"><path d="M0-10l9 10-9 12-9-12z" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.5"/><path d="M0-6l4 6-4 7-4-7z" fill="#fff" opacity=".7"/></g>`:i>=3?`<g transform="translate(120 6)"><circle r="5.5" fill="url(#${id}m)" stroke="${dk}" stroke-width="1.4"/><circle cx="-1.5" cy="-1.5" r="1.8" fill="#fff" opacity=".8"/></g>`:'';
@@ -771,10 +774,9 @@ function crest(t,sc,big=true,pw=1){
   const sz='';
   return `<svg class="crest ${big?'shine':'mini'}" viewBox="-10 -12 260 170" style="color:${c};${glow};${sz}"><defs>
    <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
-   <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
-   <linearGradient id="${id}wb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${dk}"/></linearGradient>
+   <linearGradient id="${id}wb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${dk}"/><stop offset=".6" stop-color="${lo}"/><stop offset="1" stop-color="${c}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${lo}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${hi}"/></linearGradient><linearGradient id="${id}wc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${hi}"/></linearGradient>
    <radialGradient id="${id}p" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="${shade(c,-.62)}"/><stop offset="1" stop-color="#0a0d14"/></radialGradient></defs>
-  <g>${wing(true)}${wing(false)}</g><g transform="translate(240 0) scale(-1 1)">${wing(true)}${wing(false)}</g>
+  ${rings}<g>${wing()}</g><g transform="translate(240 0) scale(-1 1)">${wing()}</g>${laurel}
   <g transform="translate(45 4)">
    <path d="${sh}" fill="url(#${id}m)" stroke="${dk}" stroke-width="3" stroke-linejoin="round" transform="translate(0 4)"/>
    <path d="${sh}" fill="url(#${id}p)" stroke="${hi}" stroke-opacity=".55" stroke-width="1.2" transform="translate(75 62) scale(.8) translate(-75 -62) translate(0 4)"/>

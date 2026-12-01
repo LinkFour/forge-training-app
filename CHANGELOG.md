@@ -4,6 +4,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Zmienione
+- Nowy wygląd odznak rangi: symetryczne skrzydła z warstw piór, wieniec laurowy i pierścień ozdobny, które rozbudowują się z rangą.
 - Spójna typografia: jedna skala tekstu (11/13/15 px + cztery rozmiary liczb) zamiast ok. 25 różnych; zakresy w Postępie w jednym przewijanym rzędzie; przyciski w ustawieniach o równej szerokości.
 
 ### Dodane
