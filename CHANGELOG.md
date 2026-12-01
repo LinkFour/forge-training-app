@@ -3,6 +3,13 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Maszyny na talerze jako osobna kategoria sprzętu (filtr „Maszyna na talerze” obok „Maszyna ze stosem” i „Wyciąg”) z własną zasadą zapisu ciężaru.
+- Pullover: maszyna na talerze, maszyna ze stosem, wyciąg i hantla; nowe maszyny na talerze: wyciskanie na klatkę i skos, wyciskanie nad głowę, wiosłowanie i ściąganie izolateralne, high row, uginanie nóg, przysiad z pasem.
+
+### Zmienione
+- Szacunek ciężaru dla nowego ćwiczenia bierze się tylko z ćwiczeń o tym samym ruchu.
+
 
 ## [3.15.0] - 2026-12-01
 ### Dodane
