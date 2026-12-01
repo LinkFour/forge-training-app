@@ -44,7 +44,7 @@ function build() {
   html = html.replace('/*FONTS*/', () => fontsCss());
   html = html.replace('/*ALIAS*/{}', () => fs.readFileSync(src('alias.json'), 'utf8').trim());
   if (native) {
-    const layer = fs.readFileSync(src('native.js'), 'utf8');
+    const layer = fs.readFileSync(src('native.js'), 'utf8').replace(/__VERSION__/g, pkg.version);
     html = html.replace(/<\/script>\s*<\/body>/, () => '</script>\n<script>' + layer + '</script>\n</body>');
   }
   if (pwa) return buildPwa(html);

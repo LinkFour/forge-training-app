@@ -19,3 +19,21 @@
   }
   setInterval(schedule,800);
 })();
+
+/* ===== kopia danych w pamięci aplikacji (Preferences): dane przetrwają aktualizację i ewentualne wyczyszczenie WebView ===== */
+(function(){
+  const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+  const P=C.Plugins&&C.Plugins.Preferences; if(!P)return;
+  const K='forge_v1', V='__VERSION__';
+  const n=j=>{try{const o=JSON.parse(j);return (o.user||[]).length+(o.body||[]).length}catch(e){return 0}};
+  // przywrócenie tylko przy faktycznej utracie: w WebView nie ma danych albo są puste, a kopia je ma
+  P.get({key:K}).then(r=>{const saved=r&&r.value,cur=localStorage.getItem(K);
+    if(saved&&n(saved)>0&&(!cur||n(cur)===0)&&sessionStorage.getItem('forge_restored')!=='1'){localStorage.setItem(K,saved);sessionStorage.setItem('forge_restored','1');location.reload();return}
+    if(cur&&!saved)P.set({key:K,value:cur});
+    try{if(S.set.ver&&S.set.ver!==V&&typeof toast==='function')toast('<b>Forge '+V+'</b><br>Aplikacja zaktualizowana, dane są na miejscu.');if(S.set.ver!==V){S.set.ver=V;save()}}catch(e){}
+  }).catch(()=>{});
+  // zapis: każda zmiana danych trafia też do kopii (z opóźnieniem, żeby nie pisać przy każdym znaku)
+  let t=0; const orig=Storage.prototype.setItem;
+  Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===K){clearTimeout(t);t=setTimeout(()=>{P.set({key:K,value:v}).catch(()=>{})},800)}};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=localStorage.getItem(K);if(v)P.set({key:K,value:v}).catch(()=>{})}});
+})();

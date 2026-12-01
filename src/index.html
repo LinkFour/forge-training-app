@@ -250,6 +250,10 @@ details.cvd .conv{margin:4px 0 2px}
 .pki[hidden]{display:none}.pki>span:nth-of-type(1){flex:1;min-width:0}.pki.on{font-weight:700}
 .pkd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--mu)}
 .pkr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:8px 0 0;padding-bottom:2px}.pkr::-webkit-scrollbar{display:none}.pkr .chip{flex:none}
+.pop .box.sumb{padding:20px 0 18px;max-height:calc(100vh - 48px);display:flex;flex-direction:column}.sumb>.btn{margin:0 20px;width:auto!important}
+.sumw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0}.sumw::-webkit-scrollbar{display:none}
+.sump{flex:none;width:100%;scroll-snap-align:start;padding:6px 20px 4px;overflow-y:auto;max-height:calc(100vh - 170px)}
+.sumd{display:flex;justify-content:center;gap:6px;margin:12px 0}.sumd i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}.sumd i.on{background:var(--ac);width:18px;border-radius:99px}
 .lgb{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:6px 13px;min-height:34px;font:600 13px var(--fb);cursor:pointer}
 .lgb[data-leg]::before{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mu);color:var(--mu);font:700 10px var(--fb)}
 .lgrow{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
@@ -1015,13 +1019,36 @@ function finish(){
   const newPR=prH;
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
-  const pop=$('#pop'); pop.innerHTML=`<div class="box"><div class="sub" style="letter-spacing:.2em">TRENING ZALICZONY</div><div class="big" style="font-size:64px;color:var(--ac2);margin:6px 0">+${sets*10+40+newPR.length*60} XP</div>
-   <div class="grid2" style="margin:14px 0"><div class="tile"><b>${sets}</b><span>serii roboczych</span></div><div class="tile"><b>${fmt(vol/1000,1)} t</b><span>objętość</span></div></div>
-   ${newPR.length?`<div class="tip">🏆 Nowy rekord osobisty: ${newPR.map(n=>esc(libOf(n).n)).join(', ')}</div>`:''}
-   ${rankups.length?`<div class="tip ice">Awans: ${rankups.map(m=>`${MU[m]} → <b style="color:${A.mus[m].tier.c}">${A.mus[m].tier.n}</b>`).join(', ')}</div>`:''}
-   ${A.lvl>before.lvl?`<div class="tip">Nowy poziom: ${A.lvl}</div>`:''}
-   <button class="btn" style="width:100%;margin-top:10px" id="ok">Super</button></div>`;
-  $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length)confetti(); setTimeout(()=>{try{showRankUps(before,rankups);checkBadges()}catch(e){console.error(e)}},350); $('#ok').onclick=()=>{pop.classList.remove('on');route()}; renderTrening();
+  const xp=sets*10+40+newPR.length*60, mins=Math.max(1,Math.round((Date.now()-a.t0)/60000)), W=S.user[S.user.length-1];
+  const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
+  const volOf=w=>w.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0);
+  const dv=prevSame&&volOf(prevSame)>0?Math.round((vol/volOf(prevSame)-1)*100):null;
+  const ms={};ex.forEach(x=>{const e=libOf(x.n);if(!e)return;const n=x.s.filter(q=>q[2]!=='w').length;e.pr.forEach(m=>ms[m]=(ms[m]||0)+n);e.se.forEach(m=>ms[m]=(ms[m]||0)+n/2)});
+  const mtop=Object.entries(ms).sort((p,q)=>q[1]-p[1]).slice(0,7), mmax=mtop.length?mtop[0][1]:1;
+  const prs=newPR.map(h=>{const st=A.ex[h],e=libOf(h),o=before.best[h]||0;return {e,st,o,n:st?st.best.e1:0}}).filter(p=>p.e);
+  const tierUp=A.tier.i>before.tier.i;
+  const pages=[];
+  pages.push(`<div class="sub" style="letter-spacing:.18em">TRENING ZAPISANY</div><div class="big" style="font-size:30px;margin:6px 0 2px;line-height:1.1">${esc(a.title)}</div><div class="sub">${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</div>
+   <div class="big" style="font-size:56px;color:var(--ac2);margin:14px 0 4px">+${xp} XP</div>${A.lvl>before.lvl?`<div class="pill" style="color:var(--ac)">Nowy poziom: ${A.lvl}</div>`:`<div class="sub">Poziom ${A.lvl}</div>`}
+   <div class="grid3" style="margin:16px 0 4px"><div class="tile"><b>${mins}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${fmt(vol/1000,1)} t</b><span>objętość</span></div></div>
+   ${dv!=null?`<div class="sub" style="margin-top:8px">Objętość ${dv>=0?'wyższa':'niższa'} o ${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”.</div>`:''}`);
+  if(prs.length||tierUp||rankups.length)pages.push(`<div class="sub" style="letter-spacing:.18em">OSIĄGNIĘCIA</div>
+   ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total)}</div><div class="big" style="color:${A.tier.c};font-size:32px">${A.tier.n}</div><div class="sub">Nowa ranga postaci</div>`:''}
+   ${prs.length?`<h3 style="margin:16px 0 6px;text-align:left">🏆 ${prs.length===1?'Nowy rekord':'Nowe rekordy'}</h3><div class="list" style="text-align:left">${prs.map(p=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(p.e.n)}</b><div class="sub">${p.st?setTxt(p.e,[p.st.best.kg,p.st.best.reps]):''}</div></div><div style="text-align:right"><b>${fmt(p.n,1)} kg</b><div class="sub" style="color:var(--ok)">${p.o>0?'+'+fmt(p.n-p.o,1)+' kg':'pierwszy'}</div></div></div>`).join('')}</div>`:''}
+   ${rankups.length?`<h3 style="margin:16px 0 6px;text-align:left">Awanse partii</h3><div class="list" style="text-align:left">${rankups.map(m=>`<div class="li"><span style="flex:1">${MU[m]}</span><span class="sub">${TIERS[Math.max(0,A.mus[m].tier.i-1)][0]} →</span><b style="color:${A.mus[m].tier.c}">${A.mus[m].tier.n}</b></div>`).join('')}</div>`:''}`);
+  pages.push(`<div class="sub" style="letter-spacing:.18em">PRACOWAŁY MIĘŚNIE</div><div style="margin-top:12px;text-align:left">${mtop.map(([m,n])=>`<div style="margin:9px 0"><div class="row"><b style="flex:1;font-weight:600">${MU[m]}</b><span class="sub">${fmt(n,n%1?1:0)} ${plN(n,'seria','serie','serii')}</span></div><div class="bar" style="margin-top:4px"><i style="width:${n/mmax*100}%;background:${MC[m]}"></i></div></div>`).join('')}</div><div class="sub" style="margin-top:8px">Pomocnicze serie liczą się w połowie.</div>`);
+  pages.push(`<div class="sub" style="letter-spacing:.18em">ĆWICZENIA</div><div class="list" style="margin-top:10px;text-align:left">${ex.map(x=>{const e=libOf(x.n),wk=x.s.filter(q=>q[2]!=='w'),bs=wk.slice().sort((p,q)=>(q[0]*(1+q[1]/30))-(p[0]*(1+p[1]/30)))[0];return `<div class="li"><div style="flex:1;min-width:0"><b>${esc(e?e.n:x.n)}</b><div class="sub">${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs&&e?' · najlepsza '+setTxt(e,bs):''}</div></div>${newPR.includes(x.n)?'<span>🏆</span>':''}</div>`}).join('')}</div>
+   <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>`);
+  const pop=$('#pop'); pop.innerHTML=`<div class="box sumb"><div class="sumw" id="sumw">${pages.map(p=>`<div class="sump">${p}</div>`).join('')}</div>
+   <div class="sumd">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" style="width:100%" id="ok">${pages.length>1?'Dalej':'Gotowe'}</button></div>`;
+  $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length)confetti(); setTimeout(()=>{try{showRankUps(before,rankups);checkBadges()}catch(e){console.error(e)}},350);
+  const w=$('#sumw'),dots=$$('.sumd i'),ok=$('#ok'),cur=()=>Math.round(w.scrollLeft/w.clientWidth);
+  w.onscroll=()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':'Gotowe'};
+  ok.onclick=()=>{const k=cur();if(k<pages.length-1)w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});else{pop.classList.remove('on');route()}};
+  $('#sumtpl').onclick=ev=>{const ids=ex.map(x=>{const e=libOf(x.n);return e&&e.id}).filter(Boolean);S.tpl=S.tpl||[];if(!S.tpl.some(t=>t.n===a.title&&t.ids.join()===ids.join()))S.tpl.push({n:a.title,ids});save();ev.target.textContent='Zapisano';ev.target.disabled=true};
+  $('#sumsh').onclick=async()=>{const t=`${a.title}, ${new Date().toLocaleDateString('pl-PL')}\n${mins} min · ${sets} ${plN(sets,'seria','serie','serii')} · ${fmt(vol/1000,1)} t\n`+ex.map(x=>{const e=libOf(x.n);const wk=x.s.filter(q=>q[2]!=='w');return '• '+(e?e.n:x.n)+': '+wk.map(q=>e?setTxt(e,q):q[0]+'×'+q[1]).join(', ')}).join('\n')+(prs.length?'\n🏆 '+prs.map(p=>p.e.n).join(', '):'')+'\n\nForge';
+    try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('<b>Skopiowano podsumowanie</b>')}catch(e){}};
+  renderTrening();
 }
 
 /* ================= widoki ================= */

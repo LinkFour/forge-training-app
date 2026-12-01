@@ -17,6 +17,7 @@ for (const flag of [[], ['--native']]) {
   const html = fs.readFileSync(out, 'utf8');
   const label = flag.length ? 'native' : 'web';
   check(`${label}: brak znaczników`, !html.includes('/*FONTS*/') && !html.includes('/*ALIAS*/{}'));
+  check(`${label}: brak znaczników konfliktu`, !/^(<{7}|>{7}) /m.test(html));
   check(`${label}: czcionki wbudowane`, html.includes("font-family:'Forge Display'") && html.includes("font-family:'Forge Text'"));
   check(`${label}: bez zewnętrznych zasobów`, !/(src|href)=["']https?:\/\//.test(html));
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
