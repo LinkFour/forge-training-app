@@ -1,0 +1,14 @@
+{
+  "appId": "pl.forge.trening",
+  "appName": "Forge Trening",
+  "webDir": "www",
+  "backgroundColor": "#13161c",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#93c4ff"
+    }
+  }
+}
