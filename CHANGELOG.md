@@ -3,6 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Bardziej zwarty interfejs: zwijane sekcje w Więcej, Coach i Postęp (stan jest zapamiętywany), zwarte wiersze w Rekordach. Ekrany są od 40% do 80% krótsze.
+- Baza ćwiczeń jest już tylko w Rekordach (przycisk „Biblioteka ćwiczeń” w Więcej tam prowadzi).
+- Karta „Zapis w chmurze” pokazuje się tylko tam, gdzie chmura jest dostępna.
+
 ### Naprawione
 - Wybór pliku przy imporcie CSV i JSON nie ukrywa już plików, które Android oznacza innym typem niż `.csv` / `.json` (np. eksport z Hevy).
 
