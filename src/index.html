@@ -1117,7 +1117,29 @@ lylegcurl(k){const sh=[40,84],hp=[76,84],kn=[106,84],sa=lp(0,-120,k),an=mv(kn,28
 calf(k,o={}){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
   return floor+rect(80,124,40,11)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+(o.m?`<rect x="${f(sh[0]-9)}" y="${f(sh[1]-5)}" width="18" height="6" rx="3" fill="${T}"/>`+ln([sh[0]+12,sh[1]-2],[sh[0]+12,135],E,3)+ln(sh,mv(sh,14,60),M,4)+ln(mv(sh,14,60),[sh[0]+6,sh[1]-3],M,4):ln(sh,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`)+hd([sh[0],sh[1]-13])},
 crunch(k){const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,242,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],el=mv(h,13,ua+75);
-  return floor+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sh,el,M,4)+ln(el,mv(h,-2,ua),M,4)+hd(h)}
+  return floor+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sh,el,M,4)+ln(el,mv(h,-2,ua),M,4)+hd(h)},
+deadlift(k){const an=[72,134],kn=mv(an,28,lp(-62,-90,k)),hp=mv(kn,29,lp(-152,-90,k)),ta=lp(-32,-88,k),sh=mv(hp,36,ta),ha=mv(sh,lp(44,40,k),90);
+  return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,5)+ln(kn,hp,G,7)+ln(hp,sh,G,7)+ln(sh,ha,M,4)+plate(ha,11)+hd(mv(sh,13,ta+8))},
+incpress(k){const hp=[100,100],ta=-145,sh=mv(hp,40,ta),bx=sh[0]+4,ha=[bx,lp(28,70,k)],el=[lp(bx-1,sh[0],k),lp(49,96,k)],kn=[122,104],an=[124,134],bk=mv(hp,6,ta-90);
+  let s=floor+ln(mv(bk,-6,ta),mv(bk,56,ta),E,6)+rect(96,104,5,30)+rect(58,96,4,38)+rect(92,102,24,5);
+  return s+ln(hp,sh,M,6)+ln(sh,mv(sh,15,ta+180),G,8)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[an[0]+9,an[1]],M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+plate(ha,10)+hd(mv(sh,13,ta))},
+dbpress(k){const L=[70,62],R=[90,62],lh=[lp(52,67,k),lp(45,22,k)],rh=[160-lh[0],lh[1]],le=[lp(52,69,k),lp(64,42,k)],re=[160-le[0],le[1]];
+  let s=floor+rect(64,28,32,72)+rect(58,100,44,5)+`<polygon points="67,62 93,62 88,100 72,100" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="62" r="5" fill="${G}"/><circle cx="90" cy="62" r="5" fill="${G}"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+db(lh,0)+db(rh,0)+ln([74,104],[70,134],M,4)+ln([86,104],[90,134],M,4)+hd([80,50])},
+pecdeck(k){const L=[68,62],R=[92,62],ex=lp(42,7,k),le=[L[0]-ex,64],re=[R[0]+ex,64],lh=[le[0],38],rh=[re[0],38],pl=[62,20],pr=[98,20];
+  let s=floor+rect(28,12,104,5)+rect(28,12,5,122)+rect(127,12,5,122)+rect(66,32,28,72)+rect(60,104,40,5);
+  s+=`<path d="M26 64 Q80 80 134 64" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=ln(pl,[le[0],34],E,3)+ln(pr,[re[0],34],E,3)+`<circle cx="62" cy="20" r="3" fill="${E}"/><circle cx="98" cy="20" r="3" fill="${E}"/>`;
+  s+=`<rect x="${f(le[0]-5)}" y="34" width="10" height="34" rx="4" fill="${E}" stroke="${T}" stroke-width="1.5"/><rect x="${f(re[0]-5)}" y="34" width="10" height="34" rx="4" fill="${E}" stroke="${T}" stroke-width="1.5"/>`;
+  s+=`<polygon points="66,62 94,62 89,102 71,102" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><polygon points="68,64 92,64 90,80 70,80" fill="${G}" fill-opacity="${f(lp(.35,1,k))}"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([74,108],[70,134],M,4)+ln([86,108],[90,134],M,4)+hd([80,50])},
+dbrow(k){const hp=[60,84],sh=[100,82],kn=[68,98],ft=[44,98],sup=[114,99],leg=[54,134],ha=[lp(90,80,k),lp(124,90,k)],el=ik(sh,ha,22,20,1);
+  let s=floor+rect(38,100,78,5)+rect(44,105,4,30)+rect(106,105,4,30);
+  s+=ln(hp,leg,M,5)+ln(leg,[leg[0]+9,134],M,4)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(sh,sup,M,4)+ln(hp,sh,G,7);
+  return s+ln(sh,el,G,5)+ln(el,ha,M,4)+ln([ha[0]-9,ha[1]],[ha[0]+9,ha[1]],T,3)+`<rect x="${f(ha[0]-12)}" y="${f(ha[1]-5)}" width="5" height="10" rx="1.5" fill="${T}"/><rect x="${f(ha[0]+7)}" y="${f(ha[1]-5)}" width="5" height="10" rx="1.5" fill="${T}"/>`+hd([113,78])},
+dips(k){const ha=[84,84],dy=lp(0,22,k),ta=-78,sh=[82,46+dy],hp=mv(sh,36,ta+180),el=ik(sh,ha,22,20,1),kn=mv(hp,28,lp(112,122,k)),an=mv(kn,26,205);
+  let s=floor+ln([56,84],[120,84],T,4)+rect(58,86,4,48)+rect(114,86,4,48);
+  return s+ln(hp,sh,M,6)+ln(sh,mv(sh,14,ta+180),G,8)+ln(hp,kn,M,5)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+hd(mv(sh,13,ta+6))}
 };
 return {P};
 })();
