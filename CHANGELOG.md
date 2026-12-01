@@ -6,6 +6,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [3.15.0] - 2026-12-01
 ### Dodane
+- Podsumowanie po treningu w kilku ekranach: czas, serie, objętość i porównanie z poprzednim razem, rekordy i awanse rang, mięśnie, ćwiczenia; zapis jako mój trening i udostępnianie.
+- APK trzyma dodatkową kopię danych w pamięci aplikacji i przywraca ją, gdyby dane WebView zniknęły; po aktualizacji pokazuje potwierdzenie.
+- Wyszukiwarka ćwiczeń z filtrami sprzętu (maszyna i wyciąg osobno) i partii, wyszukiwanie także po angielskich nazwach.
+- Warianty ściągania: szeroki nachwyt, chwyt neutralny (V), szeroki neutralny, szeroki na maszynie; podciąganie wąskim chwytem.
 - Rodzaj serii wybierany z listy (robocza, rozgrzewkowa, drop set) i superserie: przerwa dopiero po ostatnim ćwiczeniu z pary.
 - Długość przerwy: dla pojedynczego ćwiczenia (⏱ w treningu) i domyślna w Ustawieniach.
 - Wyjaśnienie RIR po dotknięciu „RIR ⓘ”.
