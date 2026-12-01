@@ -273,6 +273,7 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .lch{flex:none;width:7px;height:7px;border-right:2px solid var(--mu);border-top:2px solid var(--mu);transform:rotate(45deg)}
 #v-wiecej .list .li{padding:14px 2px}
 .ex .tools{display:flex;gap:6px;margin:8px 0 4px}.ex .tools .btn{flex:1;min-height:36px;padding:6px 8px}
+.pkr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:8px 0 0;padding-bottom:2px}.pkr::-webkit-scrollbar{display:none}.pkr .chip{flex:none}
 </style>
 </head>
 <body>
@@ -364,9 +365,9 @@ L('kickback','Odwodzenie ramienia w opadzie (hantle)','Triceps Kickback (Dumbbel
 L('tridip','Dipy na triceps','Triceps Dip','bw',['triceps'],['chest'],{p:'dip',r:[6,12],inc:2.5,t:'c'});
 L('skull','Francuskie wyciskanie (sztanga łamana)','Skullcrusher (Barbell)','bb',['triceps'],[],{p:'tri_oh',r:[8,12],inc:2.5,cls:'tri'});
 L('pullup','Podciąganie na drążku','Pull Up','bw',['lats'],['biceps','traps','forearm'],{p:'vpull',r:[5,10],inc:2.5,cls:'pullup',t:'c'});
-L('pulldown','Ściąganie drążka (wyciąg)','Lat Pulldown (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('pulldown','Ściąganie drążka, chwyt na szerokość barków (wyciąg)','Lat Pulldown (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('pulldownm','Ściąganie drążka (maszyna)','Lat Pulldown (Machine)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
-L('pulldowncg','Ściąganie wąskim uchwytem','Lat Pulldown - Close Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('pulldowncg','Ściąganie wąskim nachwytem (wyciąg)','Lat Pulldown - Close Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('rowv','Wiosłowanie siedząc, uchwyt V','Seated Cable Row - V Grip (Cable)','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('roww','Wiosłowanie siedząc, szeroki drążek','Seated Cable Row - Bar Wide Grip','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('rowdual','Wiosłowanie siedząc (podwójny uchwyt)','Seated Cable Row (Dual Grip)','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
@@ -445,6 +446,11 @@ L('neutralpu','Podciąganie neutralnym chwytem','Neutral Grip Pull Up','bw',['la
 L('widepu','Podciąganie szerokim chwytem','Wide Grip Pull Up','bw',['lats'],['biceps','traps'],{p:'vpull',r:[4,10],inc:2.5,t:'c'});
 L('assistpu','Podciąganie z asystą (maszyna)','Assisted Pull Up (Machine)','st',['lats'],['biceps','traps'],{p:'vpull',r:[6,12],inc:5,t:'c'});
 L('sapulldown','Ściąganie jednorącz (wyciąg)','Single Arm Lat Pulldown (Cable)','st',['lats'],['biceps'],{p:'vpull',r:[8,12],inc:2.5,t:'c'});
+L('pulldownwg','Ściąganie szerokim nachwytem (wyciąg)','Lat Pulldown - Wide Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('pulldownng','Ściąganie chwytem neutralnym, uchwyt V (wyciąg)','Lat Pulldown - Neutral Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('pulldownwng','Ściąganie szerokim chwytem neutralnym (wyciąg)','Lat Pulldown - Wide Neutral Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('pulldownmwg','Ściąganie szerokim chwytem (maszyna)','Lat Pulldown - Wide Grip (Machine)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
+L('closepu','Podciąganie wąskim chwytem','Close Grip Pull Up','bw',['lats'],['biceps','traps'],{p:'vpull',r:[5,10],inc:2.5,t:'c'});
 L('revpulldown','Ściąganie podchwytem (wyciąg)','Reverse Grip Lat Pulldown (Cable)','st',['lats'],['biceps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('straightarm','Ściąganie prostymi rękami (wyciąg)','Straight Arm Pulldown (Cable)','st',['lats'],[],{p:'lat_iso',r:[10,15],inc:2.5});
 L('pendlay','Wiosłowanie Pendlay','Pendlay Row (Barbell)','bb',['traps','lats'],['lback','biceps'],{p:'hrow',r:[5,8],inc:2.5,t:'c'});
@@ -971,10 +977,25 @@ function customForm(cb){
   $('#cadd').onclick=()=>{const n=$('#cn').value.trim();if(!n)return;const c={id:'c_'+Date.now(),n,h:'Własne: '+n,cv:$('#cc').value,pr:[$('#cp').value],se:$('#cs').value?[$('#cs').value]:[]};
     S.custom=(S.custom||[]).concat(c);save();L(c.id,c.n,c.h,c.cv,c.pr,c.se,{p:'x_'+c.pr[0],r:c.cv==='tm'?[30,90]:[8,12],inc:c.cv==='bb'?2.5:c.cv==='db'?2:c.cv==='bw'?2.5:5});closeSheet();cb(c.id)};
 }
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
+const EQ=[['','Wszystko'],['bb','Sztanga'],['db','Hantle'],['machine','Maszyna'],['cable','Wyciąg'],['bw','Masa ciała']];
+const eqOf=e=>e.cv==='bb'||e.cv==='db'?e.cv:e.cv==='bw'||e.cv==='tm'?'bw':/cable|wyci[aą]g/i.test(e.h+' '+e.n)?'cable':'machine';
+const MG2=[['','Wszystkie'],['chest','Klatka',['chest']],['back','Plecy',['lats','traps','lback']],['sh','Barki',['fdelt','sdelt','rdelt']],['arms','Ręce',['biceps','triceps','forearm']],['legs','Nogi',['quads','hams','glutes','calves']],['core','Brzuch',['abs','obl']]];
+function exSearch(list,q,eq,mg){const toks=norm(q).split(/\s+/).filter(Boolean),M=MG2.find(x=>x[0]===mg);
+  return list.filter(e=>(!eq||eqOf(e)===eq)&&(!mg||(M&&M[2].some(m=>e.pr.includes(m))))&&(!toks.length||(()=>{const hay=norm(e.n+' '+e.h+' '+e.pr.map(m=>MU[m]).join(' ')+' '+CV[e.cv][0]);return toks.every(t=>hay.includes(t))})()))}
 function pickEx(cb,filter){
-  sheet(`<h2>Wybierz ćwiczenie</h2><input class="search" id="q" placeholder="Szukaj: np. klatka, wznosy, hantle" autocomplete="off"><div class="list" id="pl"></div><button class="btn ghost" style="width:100%;margin-top:10px" id="cust">+ Własne ćwiczenie</button>`);
-  const draw=q=>{q=q.toLowerCase();$('#pl').innerHTML=Object.values(LIB).filter(e=>(!filter||filter(e))&&(e.n+' '+e.pr.map(m=>MU[m]).join(' ')+' '+CV[e.cv][0]).toLowerCase().includes(q)).slice(0,70).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div></div>`).join('')||'<div class="tip">Nie ma takiego ćwiczenia. Dodaj własne poniżej.</div>'};
-  draw(''); $('#q').oninput=ev=>draw(ev.target.value); $('#pl').onclick=ev=>{const li=ev.target.closest('.li');if(li){closeSheet();cb(li.dataset.id)}}; $('#cust').onclick=()=>customForm(cb);
+  const st={q:'',eq:S._peq||'',mg:S._pmg||''};
+  sheet(`<h2>Wybierz ćwiczenie</h2><input class="search" id="q" placeholder="Szukaj po polsku lub angielsku, np. pulldown" autocomplete="off">
+  <div class="chips pkr" id="peq">${EQ.map(([k,n])=>`<span class="chip ${st.eq===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div>
+  <div class="chips pkr" id="pmg">${MG2.map(([k,n])=>`<span class="chip ${st.mg===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div>
+  <div class="sub" id="pcnt" style="margin:2px 0 4px"></div><div class="list" id="pl"></div><button class="btn ghost" style="width:100%;margin-top:10px" id="cust">+ Własne ćwiczenie</button>`);
+  const used=e=>(A.ex[e.h]&&A.ex[e.h].cnt)||0;
+  const draw=()=>{const L=exSearch(Object.values(LIB).filter(e=>!filter||filter(e)),st.q,st.eq,st.mg).sort((a,b)=>used(b)-used(a)||a.n.localeCompare(b.n,'pl'));
+    $('#pcnt').textContent=L.length+' '+plN(L.length,'ćwiczenie','ćwiczenia','ćwiczeń');
+    $('#pl').innerHTML=L.slice(0,150).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${({bb:'Sztanga',db:'Hantle',machine:'Maszyna',cable:'Wyciąg',bw:'Masa ciała'})[eqOf(e)]}${used(e)?' · '+used(e)+'×':''}</div><div class="sub" style="font-size:11px;opacity:.75">${esc(e.h)}</div></div></div>`).join('')||'<div class="tip">Nic nie pasuje. Zmień filtry albo dodaj własne ćwiczenie.</div>'};
+  const chipRow=(id,key,sk)=>$$('#'+id+' .chip').forEach(c=>c.onclick=()=>{st[key]=c.dataset.k;S[sk]=st[key];$$('#'+id+' .chip').forEach(x=>x.classList.toggle('on',x===c));draw()});
+  chipRow('peq','eq','_peq');chipRow('pmg','mg','_pmg');
+  draw(); $('#q').oninput=ev=>{st.q=ev.target.value;draw()}; $('#pl').onclick=ev=>{const li=ev.target.closest('.li');if(li){closeSheet();cb(li.dataset.id)}}; $('#cust').onclick=()=>customForm(cb);
 }
 
 /* ================= zakończenie treningu ================= */
@@ -1191,8 +1212,8 @@ function renderRekordy(){
     body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',bsTxt=bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]),val=bw?x.bs[1]:fmt(x.best.e1,1),unit=bw?(x.e.cv==='tm'?'s':'powt.'):'kg e1RM';
       return `<div class="rrow" data-open="${x.e.id}"><div class="rt"><b>${esc(x.e.n)}</b>${r?badge(r,x.est):'<span class="pill" data-nonorm="1">bez rangi</span>'}</div><div class="rs"><span>${bsTxt}${x.ratio?' · '+fmt(x.ratio,2)+'× MC':''}</span><span class="rv"><b>${val}</b> ${unit}</span></div>${r?`<div class="bar thin"><i style="width:${r.f*100}%;background:${r.c}"></i></div>`:''}</div>`}).join('')||'<div class="tip">Brak rekordów w tej kategorii.</div>';
   }else{
-    const list=Object.values(LIB).filter(e=>inG(e)&&(!q||e.n.toLowerCase().includes(q)||e.h.toLowerCase().includes(q))).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
-    body=`<input id="lq" class="inp" placeholder="Szukaj ćwiczenia…" value="${esc(S._rq||'')}" style="width:100%;margin:0 0 10px"><div class="list" id="lib">${list.map(e=>{const st=A.ex[e.h],has=e.cls&&CLS[e.cls];return `<div class="li" data-lib="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div>${st&&st.rank?badge(st.rank,st.est):has?'<span class="pill">norma</span>':'<span class="pill" style="opacity:.55">bez rangi</span>'}</div>`}).join('')||'<div class="tip">Nic nie znaleziono.</div>'}</div>`;
+    const list=Object.values(LIB).filter(e=>inG(e)&&(!S._req||eqOf(e)===S._req)&&(!q||exSearch([e],q,'','').length)).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
+    body=`<input id="lq" class="inp" placeholder="Szukaj po polsku lub angielsku…" value="${esc(S._rq||'')}" style="width:100%;margin:0 0 4px"><div class="chips pkr" id="req" style="margin-bottom:10px">${EQ.map(([k,n])=>`<span class="chip ${(S._req||'')===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div><div class="list" id="lib">${list.map(e=>{const st=A.ex[e.h],has=e.cls&&CLS[e.cls];return `<div class="li" data-lib="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div>${st&&st.rank?badge(st.rank,st.est):has?'<span class="pill">norma</span>':'<span class="pill" style="opacity:.55">bez rangi</span>'}</div>`}).join('')||'<div class="tip">Nic nie znaleziono.</div>'}</div>`;
   }
   v.innerHTML=`<div class="row" style="align-items:flex-end"><h1 style="flex:1">Rekordy</h1><div style="margin-bottom:12px">${legBtn('ranks','Rangi',rankLegend(A.tier),'Rangi')}</div></div>${seg}${chips}${sortRow}${body}`;
   $$('[data-rv]',v).forEach(b=>b.onclick=()=>{S._rv=b.dataset.rv;renderRekordy()});
@@ -1201,6 +1222,7 @@ function renderRekordy(){
   $$('#rm .chip').forEach(c=>c.onclick=()=>{S._rm=c.dataset.m;renderRekordy()});
   $$('#rs2 .chip').forEach(c=>c.onclick=()=>{S._rs=c.dataset.s;renderRekordy()});
   $$('[data-open]',v).forEach(c=>c.onclick=()=>libSheet(c.dataset.open));
+  $$('#req .chip',v).forEach(c=>c.onclick=()=>{S._req=c.dataset.k;renderRekordy()});
   $$('[data-lib]',v).forEach(c=>c.onclick=()=>libSheet(c.dataset.lib));
   const lq=$('#lq',v); if(lq)lq.oninput=()=>{S._rq=lq.value;const pos=lq.selectionStart;renderRekordy();const n=$('#lq');n.focus();n.setSelectionRange(pos,pos)};
 }
