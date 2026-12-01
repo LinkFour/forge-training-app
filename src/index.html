@@ -255,6 +255,8 @@ details.cvd .conv{margin:4px 0 2px}
 .sumw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0}.sumw::-webkit-scrollbar{display:none}
 .sump{flex:none;width:100%;scroll-snap-align:start;padding:6px 20px 4px;overflow-y:auto;max-height:calc(100vh - 170px)}
 .sumd{display:flex;justify-content:center;gap:6px;margin:12px 0}.sumd i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s,width .2s}.sumd i.on{background:var(--ac);width:18px;border-radius:99px}
+.anbox{--ag:var(--ok);--am:var(--mu);--at:var(--tx);--ae:#46506a;background:var(--s2);border-radius:16px;margin:6px 0 10px;padding:6px}.anbox svg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto}
+.exn{background:none;border:0;padding:0;color:var(--tx);font:700 15px var(--fb);text-align:left;cursor:pointer}.anp{color:var(--ok);font-size:11px;vertical-align:2px}
 .lgb{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--tx);border-radius:99px;padding:6px 13px;min-height:34px;font:600 13px var(--fb);cursor:pointer}
 .lgb[data-leg]::before{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mu);color:var(--mu);font:700 10px var(--fb)}
 .lgrow{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
@@ -983,7 +985,7 @@ function renderTrening(){
   v.innerHTML=`<div class="row"><div><h1 data-a="ren" style="cursor:pointer">${esc(a.title)} <span style="font-size:15px;color:var(--mu)">✎</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn sm" data-a="finish">Zakończ</button></div>
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>
   ${a.ex.map((x,xi)=>{const e=LIB[x.id];const cv=cvOf(e);
-    return `<div class="card ex${x.ss?' ssx':''}" ${x.ss?`style="--ssc:${SSC[x.ss.charCodeAt(0)%SSC.length]}"`:''}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?' · potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(e.n)}</b><div class="mdots">${e.pr.map(m=>`<span class="dot p">${MU[m]}</span>`).join('')}<details class="cvd"><summary>ⓘ ${cv[0]}</summary><div class="conv">${cv[1]}</div></details><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">⏱ ${mmss(restBase(e))}</button></div></div>
+    return `<div class="card ex${x.ss?' ssx':''}" ${x.ss?`style="--ssc:${SSC[x.ss.charCodeAt(0)%SSC.length]}"`:''}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?' · potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><button class="exn" data-a="exinfo:${x.id}">${esc(e.n)}${ANOF[x.id]?' <span class="anp">▶</span>':''}</button><div class="mdots">${e.pr.map(m=>`<span class="dot p">${MU[m]}</span>`).join('')}<details class="cvd"><summary>ⓘ ${cv[0]}</summary><div class="conv">${cv[1]}</div></details><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">⏱ ${mmss(restBase(e))}</button></div></div>
     </div><div class="tools">${e.cv==='bb'?`<button class="btn ghost sm" data-a="plates:${xi}">Talerze</button>`:''}${e.cv!=='tm'?`<button class="btn ghost sm" data-a="lbkg:${xi}">lb → kg</button>`:''}${(x.ss||xi<a.ex.length-1)?`<button class="btn ghost sm" data-a="ss:${xi}">${x.ss?'Rozłącz':'Superseria'}</button>`:''}<button class="btn ghost sm" data-a="alt:${xi}">Zamień</button></div>
     ${x.note?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th">Seria</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ kg':'kg'}</div><div class="th" style="text-align:center">${e.cv==='tm'?'sek.':'powt.'}</div><div></div>
@@ -1025,6 +1027,76 @@ function pickEx(cb,filter){
   chipRow('peq','eq','_peq');chipRow('pmg','mg','_pmg');
   draw(); $('#q').oninput=ev=>{st.q=ev.target.value;draw()}; $('#pl').onclick=ev=>{const li=ev.target.closest('.li');if(li){closeSheet();cb(li.dataset.id)}}; $('#cust').onclick=()=>customForm(cb);
 }
+
+/* animacje ruchu: patyczaki z kośćmi o stałej długości, pozycja liczona z kątów w stawach */
+const AN=(()=>{
+const G='var(--ag,#1D9E75)',M='var(--am,#888)',T='var(--at,#111)',E='var(--ae,#bbb)';
+const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI,mv=(p,l,a)=>[p[0]+l*Math.cos(rad(a)),p[1]+l*Math.sin(rad(a))],lp=(a,b,k)=>a+(b-a)*k,f=n=>(+n).toFixed(1);
+const ln=(a,b,c,w)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const hd=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`;
+const rect=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${E}"/>`;
+const plate=(p,r=9)=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${r}" fill="none" stroke="${T}" stroke-width="3"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="2" fill="${T}"/>`;
+const db=(p,a=0)=>`<rect x="${f(p[0]-7)}" y="${f(p[1]-3)}" width="14" height="6" rx="2" fill="${T}" transform="rotate(${f(a)} ${f(p[0])} ${f(p[1])})"/>`;
+const floor=`<line x1="10" y1="135" x2="150" y2="135" stroke="${E}" stroke-width="2"/>`;
+function ik(S,H,a,b,side){const dx=H[0]-S[0],dy=H[1]-S[1],d=Math.min(Math.hypot(dx,dy),a+b-.01),base=deg(Math.atan2(dy,dx)),c=Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d)));return mv(S,a,base+side*deg(Math.acos(c)))}
+const legsStand=(hp)=>{const kn=[hp[0]+2,hp[1]+27],an=[hp[0],134];return ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[an[0]+10,an[1]],M,4)};
+const P={
+ pullover(k){const sh=[70,62],hp=[64,104],kn=[96,104],an=[98,134],ua=lp(-118,72,k),el=mv(sh,26,ua),ha=mv(el,20,ua-92),h=mv(sh,15,-95);
+  let s=`<path d="M ${mv(sh,26,-118).map(f).join(' ')} A 26 26 0 1 1 ${mv(sh,26,72).map(f).join(' ')}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+rect(44,106,34,5)+rect(50,58,6,50);
+  s+=ln(sh,mv(sh,40,ua),E,3)+`<circle cx="${sh[0]}" cy="${sh[1]}" r="4" fill="none" stroke="${E}" stroke-width="2"/>`;const pl=mv(sh,14,ua+180);s+=`<circle cx="${f(pl[0])}" cy="${f(pl[1])}" r="9" fill="none" stroke="${E}" stroke-width="3"/>`;
+  s+=ln(sh,hp,G,7)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[106,134],M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3" fill="${T}"/>`;
+  const pd=mv(sh,22,ua);s+=`<rect x="${f(pd[0]-7)}" y="${f(pd[1]-7)}" width="14" height="14" rx="4" fill="none" stroke="${T}" stroke-width="2" transform="rotate(${f(ua)} ${f(pd[0])} ${f(pd[1])})"/>`;
+  return s+ln([58,100],[72,100],T,2)+hd(h)},
+ squat(k){const an=[78,134],ta=lp(-90,-56,k),kn=mv(an,28,lp(-92,-60,k)),hp=mv(kn,29,lp(-90,-170,k)),sh=mv(hp,36,ta),h=mv(sh,13,ta+4);
+  const bar=mv(mv(sh,-4,ta),9,ta-90),el=mv(sh,18,ta+225);
+  return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(h)},
+ vpull(k,o={}){const g=o.g||30,L=[66,54],R=[94,54],y=lp(10,60,k),lh=[80-g,y],rh=[80+g,y],le=ik(L,lh,30,22,-1),re=ik(R,rh,30,22,1);
+  let s=`<line x1="80" y1="2" x2="80" y2="${f(y)}" stroke="${E}" stroke-width="1"/>`+rect(60,94,40,5)+rect(58,101,44,4);
+  s+=`<polygon points="64,54 96,54 88,94 72,94" fill="${G}" fill-opacity=".25" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([80-g-8,y],[80+g+8,y],T,3)+ln([72,106],[72,134],M,4)+ln([88,106],[88,134],M,4)+hd([80,40])},
+ hpress(k){const sh=[58,86],hp=[100,86],kn=[124,92],an=[126,134],ha=[lp(62,64,k),lp(40,79,k)],el=[lp(60,66,k),lp(63,104,k)];
+  let s=rect(30,90,92,6)+rect(46,96,4,38)+rect(104,96,4,38)+floor;
+  s+=ln(sh,[80,86],G,8)+ln([80,86],hp,M,6)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+plate(ha,10);
+  return s+hd([44,82])},
+ hrow(k){const hp=[52,108],ta=lp(-82,-96,k),sh=mv(hp,36,ta),kn=[80,96],an=[100,106],ha=k<1e-3?mv(sh,45,14):[lp(mv(sh,45,14)[0],sh[0]+16,k),lp(mv(sh,45,14)[1],sh[1]+20,k)],el=ik(sh,ha,24,22,1);
+  let s=rect(30,110,40,5)+rect(104,92,5,22)+`<circle cx="108" cy="100" r="3" fill="${E}"/>`+ln([108,100],ha,E,1.5);
+  s+=ln(hp,sh,G,7)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+ln([ha[0]-1,ha[1]-6],[ha[0]-1,ha[1]+6],T,3);
+  return s+hd(mv(sh,13,ta+5))},
+ hinge(k){const an=[74,134],kn=mv(an,28,lp(-90,-80,k)),hp=mv(kn,29,lp(-92,-112,k)),ta=lp(-88,-20,k),sh=mv(hp,36,ta),ha=mv(sh,38,90);
+  return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,4)+ln(kn,hp,G,7)+ln(hp,sh,G,6)+ln(sh,ha,M,4)+plate(ha,11)+hd(mv(sh,13,ta+10))},
+ lat(k){const L=[66,52],R=[94,52],la=lp(100,182,k),ra=lp(80,-2,k),le=mv(L,24,la),re=mv(R,24,ra),lh=mv(le,20,la-10),rh=mv(re,20,ra+10);
+  let s=`<polygon points="64,52 96,52 90,94 70,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+floor;
+  s+=`<circle cx="66" cy="52" r="6" fill="${G}"/><circle cx="94" cy="52" r="6" fill="${G}"/>`+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+db(lh,la+80)+db(rh,ra+100);
+  return s+ln([72,94],[72,134],M,4)+ln([88,94],[88,134],M,4)+hd([80,38])},
+ curl(k){const hp=[76,92],sh=[76,52],el=[78,78],ha=mv(el,22,lp(90,-62,k));
+  return floor+legsStand(hp)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="7" fill="none" stroke="${T}" stroke-width="3"/><circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="2" fill="${T}"/>`+hd([77,38])},
+ tri(k){const hp=[62,94],ta=-72,sh=mv(hp,40,ta),el=[72,80],ha=mv(el,22,lp(-40,82,k)),kn=[64,114],an=[60,134];
+  return floor+rect(118,4,5,130)+`<circle cx="118" cy="14" r="3" fill="${E}"/>`+ln([118,14],ha,E,1.5)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(an,[an[0]+10,an[1]],M,4)+ln(hp,sh,M,5)+ln(sh,el,G,6)+ln(el,ha,M,4)+ln([ha[0]-6,ha[1]],[ha[0]+6,ha[1]],T,3)+hd(mv(sh,13,ta+8))},
+ vpress(k){const L=[70,58],R=[90,58],y=lp(56,24,k),lh=[61,y],rh=[99,y],le=ik(L,lh,18,17,-1),re=ik(R,rh,18,17,1);
+  let s=floor+`<polygon points="67,58 93,58 88,96 72,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="58" r="5" fill="${G}"/><circle cx="90" cy="58" r="5" fill="${G}"/>`;
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([50,y],[110,y],T,3)+`<circle cx="50" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/><circle cx="110" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+ln([75,96],[75,134],M,4)+ln([85,96],[85,134],M,4)+hd([80,46])}
+};
+return {P};
+})();
+const ANIM={squat:['squat','smithsquat'],pullover:['pulloverpl','pulloverm'],hpress:['bench','dbbench','smithbench','cgbench'],hrow:['rowv','roww','rowdual'],
+ hinge:['deadlift','rdl','dbrdl','sldl','rackpull','trapbar','sumodl'],lat:['latdb','latcable'],curl:['curlbb','curldb','hammer','ezcurl','cablecurl','zottman','revcurl','ropehammer'],
+ tri:['pushdown','ropepd','singlepd','revpd'],vpress:['ohpbb','dbohp','smithohp','seatedohp','pushpress'],
+ vpull:{pulldown:30,pulldownm:30,pulldownwg:38,pulldownmwg:38,pulldownwng:34,pulldowncg:16,pulldowncug:14,revpulldown:26,pulldownng:8,isopulldownpl:30}};
+const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,g])=>ANOF[id]={p:k,o:{g}})});
+const ANTIP={squat:['Stopy na szerokość barków, kolana idą w kierunku palców.','Biodra w dół i do tyłu, plecy proste.'],pullover:['Łokcie na poduszkach, dłonie tylko trzymają uchwyt.','Ruch idzie z barków: ramiona łukiem od góry do tułowia.'],
+ hpress:['Łopatki ściągnięte, stopy pewnie na podłodze.','Sztanga schodzi do dolnej części klatki, łokcie lekko przy tułowiu.'],hrow:['Klatka do przodu, plecy proste.','Ciągnij łokciami do tyłu, ściągnij łopatki na końcu.'],
+ hinge:['Plecy proste, sztanga blisko nóg.','Ruch z bioder: biodra do tyłu, kolana lekko ugięte.'],lat:['Lekko ugięte łokcie.','Unoś do wysokości barków, bez bujania tułowiem.'],
+ curl:['Łokcie przy tułowiu, nie przesuwają się do przodu.','Opuszczaj powoli, do pełnego wyprostu.'],tri:['Łokcie przy bokach, ruch tylko w łokciu.','Pełny wyprost na dole.'],
+ vpress:['Brzuch i pośladki napięte, bez wyginania pleców.','Sztanga idzie prosto w górę, głowa lekko do tyłu, gdy mija twarz.'],vpull:['Klatka do drążka, plecy lekko odchylone.','Ciągnij łokciami w dół, bez bujania tułowiem.']};
+const anSvg=(id)=>{const a=ANOF[id];return a?`<svg class="anim" data-an="${id}" viewBox="0 0 160 150" role="img" aria-label="Animacja ruchu">${AN.P[a.p](.5,a.o)}</svg>`:''};
+let anRun=0;function anLoop(now){const els=document.querySelectorAll('svg[data-an]');if(!els.length){anRun=0;return}
+ const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,k=rm?1:(1-Math.cos((now/2600)*2*Math.PI))/2;
+ els.forEach(el=>{const a=ANOF[el.dataset.an];if(a)el.innerHTML=AN.P[a.p](k,a.o)});requestAnimationFrame(anLoop)}
+function anStart(){if(!anRun){anRun=1;requestAnimationFrame(anLoop)}}
+function exInfo(id){const e=LIB[id];if(!e)return;const a=ANOF[id];
+ sheet(`<h2 style="margin-bottom:2px">${esc(e.n)}</h2><div class="sub" style="margin-bottom:8px">${e.pr.map(m=>MU[m]).join(', ')}${e.se.length?' · pomocniczo: '+e.se.map(m=>MU[m]).join(', '):''}</div>
+ ${a?`<div class="anbox">${anSvg(id)}</div><div class="sub" style="text-align:center;margin:-4px 0 10px">Na zielono pracujące mięśnie</div>${(ANTIP[a.p]||[]).map(t=>`<div class="bmh" style="font-size:15px"><span style="color:var(--tx)">${t}</span></div>`).join('')}`:'<div class="tip">Animacja tego ćwiczenia pojawi się w kolejnej wersji.</div>'}
+ <div class="conv" style="margin-top:10px">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div><button class="btn ghost" style="width:100%;margin-top:12px" data-lib1="${id}">Rekordy i historia</button>`);anStart()}
 
 /* ================= zakończenie treningu ================= */
 function finish(){
@@ -1235,12 +1307,12 @@ function libSheet(id){
   const srcN=cl?(cl[5]==='SL'?'Strength Level (wyniki użytkowników)':cl[5]==='ex'?'ExRx i FitnessVolt':'orientacyjnie, dane mniej wiarygodne'):'';
   sheet(`<div class="row"><h2 style="margin:0;flex:1">${esc(e.n)}</h2>${st&&st.rank?badge(st.rank,st.est):cl?'<span class="pill">norma jest</span>':'<span class="pill">bez rangi</span>'}</div>
   <div class="sub" style="margin:4px 0 8px">${e.pr.map(m=>MU[m]).join(', ')}${e.se.length?' · pomocniczo: '+e.se.map(m=>MU[m]).join(', '):''}</div>
-  <div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>
+  ${ANOF[e.id]?`<div class="anbox">${anSvg(e.id)}</div>`:''}<div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>
   <div class="grid3" style="margin:12px 0"><div class="tile"><b>${mine?esc(mine.split(' (')[0]):'–'}</b><span>${mine?'Twój rekord':'jeszcze nie robiłeś'}</span></div><div class="tile"><b>${st&&st.cnt?st.cnt:0}</b><span>sesji</span></div><div class="tile"><b>${st&&st.score!=null?fmt(st.score,1):'–'}</b><span>wynik / 10</span></div></div>
   ${rows?`<h3>Progi rang dla ${fmt(BW(),0)} kg masy ciała</h3><div class="sub" style="margin-bottom:6px">Źródło: ${srcN}. Przeliczone na Twoją masę ciała.</div><table class="ladder">${rows.map(r=>`<tr class="${st&&st.rank&&st.rank.i===r.i?'cur':''}"><td><i style="background:${TIERS[r.i][1]}"></i>${TIERS[r.i][0]}</td><td>${r.t}</td><td class="sub">${r.x}</td></tr>`).join('')}</table>`:`<div class="tip">${why}</div>`}
   ${st&&Object.keys(st.rp).length?`<h3 style="margin-top:12px">Rekordy według powtórzeń</h3><table>${[1,3,5,8,10].map(k=>st.rp[k]?`<tr><td>${k}+ powt.</td><td>${setTxt(e,[st.rp[k].kg,st.rp[k].reps])}</td><td class="sub">${dpl(st.rp[k].ts)}</td></tr>`:'').join('')}</table>`:''}
   ${st&&st.sess&&st.sess.length?`<h3 style="margin-top:14px">Historia</h3>${st.sess.length>=2?lineChart([{c:'var(--ac)',area:1,p:st.sess.map(s=>({x:s.ts,y:e.cv==='bw'||e.cv==='tm'?Math.max(...s.sets.map(q=>q[1])):+s.e1.toFixed(1)})).filter(p=>p.y>0)}],{h:150}):''}<div class="sub" style="margin:2px 0 4px">${e.cv==='bw'||e.cv==='tm'?'Najlepsza seria w sesji':'Szacowany 1RM w czasie'}. Dotknij wykresu, aby zobaczyć wartość.</div><div class="list">${st.sess.slice(-6).reverse().map(s=>`<div class="li" style="cursor:default;gap:10px"><div class="sub" style="width:62px">${dpl(s.ts)}</div><div style="flex:1;font-size:13px">${s.sets.map(q=>setTxt(e,q)).join(', ')}</div></div>`).join('')}</div>`:''}
-  ${alts.length?`<button class="btn ghost" style="width:100%;margin-top:14px" data-alts="${e.id}" data-back="1">Zamienniki (${alts.length})</button>`:''}`);
+  ${alts.length?`<button class="btn ghost" style="width:100%;margin-top:14px" data-alts="${e.id}" data-back="1">Zamienniki (${alts.length})</button>`:''}`);anStart();
 }
 function altsSheet(id,back){const e=LIB[id];if(!e)return;const al=e.alt.map(i=>LIB[i]).filter(Boolean).slice(0,10);sheet(`<h2>Zamienniki</h2><div class="sub" style="margin-bottom:8px">Ćwiczenia podobne do: ${esc(e.n)}. Przydadzą się, gdy sprzęt jest zajęty albo chcesz zmienić bodziec.</div><div class="list">${al.map(x=>`<div class="li" data-lib1="${x.id}"><div style="flex:1"><b>${esc(x.n)}</b><div class="sub">${x.pr.map(m=>MU[m]).join(', ')}</div></div></div>`).join('')}</div>${back?`<button class="btn ghost" style="width:100%;margin-top:12px" data-lib1="${id}">Wróć</button>`:''}`)}
 document.addEventListener('click',ev=>{const a=ev.target.closest('[data-alts]');if(a){altsSheet(a.dataset.alts,a.dataset.back);return}const l=ev.target.closest('[data-lib1]');if(l)libSheet(l.dataset.lib1)});
@@ -1744,6 +1816,7 @@ document.addEventListener('click',ev=>{
   else if(a==='rest'){const e=LIB[ac.ex[+arg].id],cur=(S.set.rest||{})[e.id]||0,opts=[30,45,60,90,120,150,180,240,300];
     sheet(`<h2>Przerwa</h2><div class="sub" style="margin-bottom:10px">${esc(e.n)}. Ustawienie zostaje dla tego ćwiczenia w kolejnych treningach.</div><div class="grid3">${opts.map(t=>`<button class="btn ${cur===t?'':'ghost'}" data-rs="${t}">${mmss(t)}</button>`).join('')}</div><button class="btn ${cur?'ghost':''}" style="width:100%;margin-top:10px" data-rs="0">Domyślna (${mmss(S.set.restDef||(e.t==='l'?180:e.t==='c'?120:75))})</button><div class="sub" style="margin-top:10px">Rozgrzewka ma zawsze 1:00, a drop set 0:45. Domyślną przerwę dla wszystkich ćwiczeń zmienisz w Więcej → Ustawienia.</div>`);
     $$('#sheet [data-rs]').forEach(b=>b.onclick=()=>{S.set.rest=S.set.rest||{};const t=+b.dataset.rs;if(t)S.set.rest[e.id]=t;else delete S.set.rest[e.id];save();closeSheet();renderTrening()})}
+  else if(a==='exinfo'){exInfo(arg)}
   else if(a==='rirhelp'){sheet(`<h2>RIR, czyli zapas powtórzeń</h2><div class="sub" style="color:var(--tx);line-height:1.5">RIR (ang. reps in reserve) to liczba powtórzeń, które dałbyś jeszcze radę zrobić po zakończeniu serii.</div><div class="lgl" style="margin:14px 0"><div><b style="width:28px">0</b><span>nie dałbyś rady zrobić kolejnego powtórzenia (seria do upadku)</span></div><div><b style="width:28px">1</b><span>zostało jedno powtórzenie</span></div><div><b style="width:28px">2</b><span>zostały dwa powtórzenia</span></div><div><b style="width:28px">3</b><span>trzy w zapasie, seria umiarkowana</span></div><div><b style="width:28px">4+</b><span>dużo zapasu, seria lekka</span></div></div><div class="sub">Dla wzrostu mięśni dobrze kończyć serie robocze z 0–2 powtórzeniami zapasu. Coach korzysta z RIR, żeby wychwycić zmęczenie. Wpisywanie jest opcjonalne.</div>`)}
   else if(a==='ck'){const [i,j]=arg.split('.').map(Number);const x=ac.ex[i],s=x.s[j],e=LIB[x.id];
     if(!s.done){if(e.cv!=='tm'&&e.cv!=='bw'&&!(+s.kg>0)){const inp=$(`[data-i="${i}.${j}.kg"]`);inp&&inp.focus();return}
