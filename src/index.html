@@ -337,7 +337,7 @@ const grpOf=m=>Object.keys(GRP).find(g=>GRP[g].includes(m));
 /* ================= biblioteka ćwiczeń =================
  L(id, nazwa PL, nazwa kanoniczna (jak w historii Hevy), sprzęt/konwencja, mięśnie główne, pomocnicze, {p:wzorzec, r:[min,max powt.], inc:skok kg, cls:drabinka rang, t:stała regeneracji}) */
 const LIB={}, BYH={};
-function L(id,n,h,cv,pr,se,o={}){const e={id,n,h,cv,pr,se,p:o.p||id,r:o.r||[8,12],inc:o.inc||2.5,cls:o.cls||null,t:o.t||'i',
+function L(id,n,h,cv,pr,se,o={}){const e={id,n,h,cv,pr,se,eq:o.eq||null,cvi:o.cvi||null,p:o.p||id,r:o.r||[8,12],inc:o.inc||2.5,cls:o.cls||null,t:o.t||'i',
   get alt(){const a=Object.values(LIB).filter(q=>q.id!==id&&q.p===this.p);const b=Object.values(LIB).filter(q=>q.id!==id&&q.p!==this.p&&q.pr[0]===this.pr[0]&&q.cv!=='tm').slice(0,6);return a.concat(b).map(q=>q.id)}};LIB[id]=e;BYH[h]=e}
 // konwencje: bb=sztanga (łącznie), db=hantle (suma obu rąk), st=maszyna/wyciąg (stos), bw=masa ciała (+dociążenie), tm=czas
 L('bench','Wyciskanie sztangą leżąc','Bench Press (Barbell)','bb',['chest'],['triceps','fdelt'],{p:'hpress',r:[3,8],inc:2.5,cls:'bench',t:'c'});
@@ -345,7 +345,7 @@ L('declinebb','Wyciskanie sztangą ławka ujemna','Decline Bench Press (Barbell)
 L('inclinebb','Wyciskanie sztangą skos','Incline Bench Press (Barbell)','bb',['chest','fdelt'],['triceps'],{p:'hpress',r:[5,10],inc:2.5,cls:'incline',t:'c'});
 L('dbbench','Wyciskanie hantli leżąc','Bench Press (Dumbbell)','db',['chest'],['triceps','fdelt'],{p:'hpress',r:[6,10],inc:2,cls:'pressm',t:'c'});
 L('chestpress','Wyciskanie na klatkę (maszyna)','Chest Press (Machine)','st',['chest'],['triceps','fdelt'],{p:'hpress',r:[8,12],inc:5,cls:'pressm',t:'c'});
-L('isochest','Wyciskanie izolateralne (maszyna)','Iso-Lateral Chest Press (Machine)','st',['chest'],['triceps','fdelt'],{p:'hpress',r:[8,12],inc:5,cls:'pressm',t:'c'});
+L('isochest','Wyciskanie izolateralne (maszyna)','Iso-Lateral Chest Press (Machine)','st',['chest'],['triceps','fdelt'],{eq:'plate',p:'hpress',r:[8,12],inc:5,cls:'pressm',t:'c'});
 L('hexpress','Hex press (hantle)','Hex Press (Dumbbell)','db',['chest'],['triceps'],{p:'hpress',r:[8,12],inc:2,cls:'pressm'});
 L('squeeze','Squeeze press (hantle)','Squeeze Press (Dumbbell)','db',['chest'],['triceps'],{p:'hpress',r:[8,12],inc:2,cls:'pressm'});
 L('chestdip','Dipy na klatkę','Chest Dip','bw',['chest'],['triceps','fdelt'],{p:'dip',r:[6,12],inc:2.5,t:'c'});
@@ -379,7 +379,7 @@ L('rowv','Wiosłowanie siedząc, uchwyt V','Seated Cable Row - V Grip (Cable)','
 L('roww','Wiosłowanie siedząc, szeroki drążek','Seated Cable Row - Bar Wide Grip','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('rowdual','Wiosłowanie siedząc (podwójny uchwyt)','Seated Cable Row (Dual Grip)','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('rowmach','Wiosłowanie (maszyna)','Seated Row (Machine)','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
-L('tbar','Wiosłowanie T-bar','T Bar Row','bb',['traps','lats'],['biceps','lback','rdelt'],{p:'hrow',r:[6,10],inc:2.5,cls:'row',t:'c'});
+L('tbar','Wiosłowanie T-bar','T Bar Row','bb',['traps','lats'],['biceps','lback','rdelt'],{eq:'plate',p:'hrow',r:[6,10],inc:2.5,cls:'row',t:'c'});
 L('invrow','Wiosłowanie w podwieszeniu','Inverted Row','bw',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,15],inc:2.5});
 L('incrow','Wiosłowanie na ławce skośnej (hantle)','Incline Row (Dumbbell)','db',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:2,cls:'row'});
 L('bbrow','Wiosłowanie sztangą w opadzie','Bent Over Row (Barbell)','bb',['lats','traps'],['biceps','lback','rdelt'],{p:'hrow',r:[5,10],inc:2.5,cls:'row',t:'c'});
@@ -395,10 +395,10 @@ L('preacherbb','Modlitewnik (sztanga)','Preacher Curl (Barbell)','bb',['biceps']
 L('preacherm','Modlitewnik (maszyna)','Preacher Curl (Machine)','st',['biceps'],[],{p:'curl',r:[8,12],inc:5,cls:'curl'});
 L('inccurl','Uginanie na ławce skośnej (hantle)','Incline Curl (Dumbbell)','db',['biceps'],[],{p:'curl',r:[8,12],inc:2,cls:'curl'});
 L('behindcable','Uginanie za plecami (wyciąg)','Behind the Back Curl (Cable)','st',['biceps'],[],{p:'curl',r:[10,15],inc:2.5,cls:'curl'});
-L('legpress','Wyciskanie na suwnicy','Leg Press (Machine)','st',['quads'],['glutes','hams'],{p:'squat',r:[8,12],inc:10,cls:'legpress',t:'l'});
+L('legpress','Wyciskanie na suwnicy','Leg Press (Machine)','st',['quads'],['glutes','hams'],{eq:'plate',p:'squat',r:[8,12],inc:10,cls:'legpress',t:'l'});
 L('legpressh','Suwnica pozioma','Leg Press Horizontal (Machine)','st',['quads'],['glutes','hams'],{p:'squat',r:[8,12],inc:10,cls:'legpressh',t:'l'});
 L('squat','Przysiad ze sztangą','Squat (Barbell)','bb',['quads','glutes'],['hams','lback'],{p:'squat',r:[4,8],inc:2.5,cls:'squat',t:'l'});
-L('hack','Hack squat (maszyna)','Hack Squat (Machine)','st',['quads'],['glutes'],{p:'squat',r:[6,10],inc:10,cls:'legpress',t:'l'});
+L('hack','Hack squat (maszyna)','Hack Squat (Machine)','st',['quads'],['glutes'],{eq:'plate',p:'squat',r:[6,10],inc:10,cls:'legpress',t:'l'});
 L('splitsq','Przysiad bułgarski (hantle)','Bulgarian Split Squat (Dumbbell)','db',['quads','glutes'],['hams'],{p:'squat',r:[8,12],inc:2,t:'l'});
 L('legext','Prostowanie nóg (maszyna)','Leg Extension (Machine)','st',['quads'],[],{p:'legext',r:[10,15],inc:5,cls:'legext'});
 L('legcurl','Uginanie nóg siedząc (maszyna)','Seated Leg Curl (Machine)','st',['hams'],[],{p:'legcurl',r:[8,12],inc:5,cls:'legcurl'});
@@ -417,8 +417,8 @@ L('plank','Deska','Plank','tm',['abs'],['lback'],{p:'plank',r:[30,90],inc:5});
 // --- rozszerzona baza ---
 L('dbincline','Wyciskanie hantli na skosie','Incline Bench Press (Dumbbell)','db',['chest','fdelt'],['triceps'],{p:'hpress',r:[6,10],inc:2,cls:'pressm',t:'c'});
 L('dbdecline','Wyciskanie hantli ławka ujemna','Decline Bench Press (Dumbbell)','db',['chest'],['triceps'],{p:'hpress',r:[8,12],inc:2,t:'c'});
-L('smithbench','Wyciskanie leżąc (suwnica Smitha)','Bench Press (Smith Machine)','bb',['chest'],['triceps','fdelt'],{p:'hpress',r:[6,10],inc:2.5,t:'c'});
-L('smithinc','Wyciskanie na skosie (suwnica Smitha)','Incline Bench Press (Smith Machine)','bb',['chest','fdelt'],['triceps'],{p:'hpress',r:[6,10],inc:2.5,t:'c'});
+L('smithbench','Wyciskanie leżąc (suwnica Smitha)','Bench Press (Smith Machine)','bb',['chest'],['triceps','fdelt'],{eq:'plate',p:'hpress',r:[6,10],inc:2.5,t:'c'});
+L('smithinc','Wyciskanie na skosie (suwnica Smitha)','Incline Bench Press (Smith Machine)','bb',['chest','fdelt'],['triceps'],{eq:'plate',p:'hpress',r:[6,10],inc:2.5,t:'c'});
 L('cgbench','Wyciskanie wąskim chwytem','Close Grip Bench Press (Barbell)','bb',['triceps','chest'],['fdelt'],{p:'hpress',r:[5,10],inc:2.5,t:'c'});
 L('floorpress','Floor press (sztanga)','Floor Press (Barbell)','bb',['chest','triceps'],[],{p:'hpress',r:[5,10],inc:2.5,t:'c'});
 L('incpressm','Wyciskanie skos (maszyna)','Incline Chest Press (Machine)','st',['chest','fdelt'],['triceps'],{p:'hpress',r:[8,12],inc:5,t:'c'});
@@ -431,7 +431,7 @@ L('assistdip','Dipy z asystą (maszyna)','Assisted Dip (Machine)','st',['chest',
 L('dbfly','Rozpiętki z hantlami','Chest Fly (Dumbbell)','db',['chest'],[],{p:'fly',r:[10,15],inc:2});
 L('incfly','Rozpiętki z hantlami na skosie','Incline Chest Fly (Dumbbell)','db',['chest','fdelt'],[],{p:'fly',r:[10,15],inc:2});
 L('arnold','Arnold press (hantle)','Arnold Press (Dumbbell)','db',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[8,12],inc:2,t:'c'});
-L('smithohp','OHP w suwnicy Smitha','Overhead Press (Smith Machine)','bb',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[6,10],inc:2.5,t:'c'});
+L('smithohp','OHP w suwnicy Smitha','Overhead Press (Smith Machine)','bb',['fdelt','sdelt'],['triceps'],{eq:'plate',p:'vpress',r:[6,10],inc:2.5,t:'c'});
 L('seatedohp','OHP sztanga siedząc','Seated Overhead Press (Barbell)','bb',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[5,10],inc:2.5,cls:'ohp',t:'c'});
 L('pushpress','Push press','Push Press','bb',['fdelt','sdelt'],['triceps','quads'],{p:'vpress',r:[3,6],inc:2.5,t:'c'});
 L('uprightrow','Podciąganie sztangi wzdłuż tułowia','Upright Row (Barbell)','bb',['sdelt','traps'],['biceps'],{p:'upright',r:[8,12],inc:2.5});
@@ -458,13 +458,25 @@ L('pulldownng','Ściąganie chwytem neutralnym, uchwyt V (wyciąg)','Lat Pulldow
 L('pulldownwng','Ściąganie szerokim chwytem neutralnym (wyciąg)','Lat Pulldown - Wide Neutral Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('pulldownmwg','Ściąganie szerokim chwytem (maszyna)','Lat Pulldown - Wide Grip (Machine)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('closepu','Podciąganie wąskim chwytem','Close Grip Pull Up','bw',['lats'],['biceps','traps'],{p:'vpull',r:[5,10],inc:2.5,t:'c'});
+L('pulloverpl','Pullover (maszyna na talerze)','Pullover (Plate Loaded)','st',['lats'],['chest','triceps'],{p:'pullover',r:[8,12],inc:5,eq:'plate',t:'i'});
+L('pulloverm','Pullover (maszyna ze stosem)','Pullover (Machine)','st',['lats'],['chest','triceps'],{p:'pullover',r:[8,12],inc:5});
+L('pulloverc','Pullover na wyciągu, leżąc','Pullover (Cable)','st',['lats'],['chest','triceps'],{p:'pullover',r:[10,15],inc:2.5});
+L('pulloverdb','Pullover (hantla)','Pullover (Dumbbell)','st',['lats','chest'],['triceps'],{p:'pullover',r:[8,12],inc:2,eq:'db',cvi:['Hantla','Wpisuj ciężar jednej hantli trzymanej oburącz.']});
+L('chestpresspl','Wyciskanie na klatkę (maszyna na talerze)','Chest Press (Plate Loaded)','st',['chest'],['triceps','fdelt'],{p:'hpress',r:[8,12],inc:5,cls:'pressm',eq:'plate',t:'c'});
+L('incpresspl','Wyciskanie skos (maszyna na talerze)','Incline Chest Press (Plate Loaded)','st',['chest','fdelt'],['triceps'],{p:'hpress',r:[8,12],inc:5,eq:'plate',t:'c'});
+L('shpresspl','Wyciskanie nad głowę (maszyna na talerze)','Shoulder Press (Plate Loaded)','st',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[8,12],inc:5,eq:'plate',t:'c'});
+L('isorowpl','Wiosłowanie izolateralne (maszyna na talerze)','Iso-Lateral Row (Plate Loaded)','st',['traps','lats'],['biceps','rdelt'],{p:'hrow',r:[8,12],inc:5,cls:'row',eq:'plate',t:'c'});
+L('isopulldownpl','Ściąganie izolateralne (maszyna na talerze)','Iso-Lateral Pulldown (Plate Loaded)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,eq:'plate',t:'c'});
+L('highrowpl','High row (maszyna na talerze)','High Row (Plate Loaded)','st',['lats','traps'],['rdelt','biceps'],{p:'hrow',r:[8,12],inc:5,eq:'plate',t:'c'});
+L('beltsquat','Przysiad z pasem (maszyna)','Belt Squat (Machine)','st',['quads','glutes'],['hams'],{p:'squat',r:[8,12],inc:5,eq:'plate',t:'l'});
+L('legcurlpl','Uginanie nóg (maszyna na talerze)','Leg Curl (Plate Loaded)','st',['hams'],[],{p:'legcurl',r:[8,12],inc:5,eq:'plate'});
 L('revpulldown','Ściąganie podchwytem (wyciąg)','Reverse Grip Lat Pulldown (Cable)','st',['lats'],['biceps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('straightarm','Ściąganie prostymi rękami (wyciąg)','Straight Arm Pulldown (Cable)','st',['lats'],[],{p:'lat_iso',r:[10,15],inc:2.5});
 L('pendlay','Wiosłowanie Pendlay','Pendlay Row (Barbell)','bb',['traps','lats'],['lback','biceps'],{p:'hrow',r:[5,8],inc:2.5,t:'c'});
 L('chestsuprow','Wiosłowanie z podparciem klatki (maszyna)','Chest Supported Row (Machine)','st',['traps','lats'],['rdelt','biceps'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('chestsupdb','Wiosłowanie z podparciem klatki (hantle)','Chest Supported Dumbbell Row','db',['traps','lats'],['rdelt','biceps'],{p:'hrow',r:[8,12],inc:2,t:'c'});
 L('meadows','Wiosłowanie Meadowsa','Meadows Row','bb',['lats','traps'],['biceps'],{p:'hrow',r:[8,12],inc:2.5});
-L('smithrow','Wiosłowanie w suwnicy Smitha','Bent Over Row (Smith Machine)','bb',['lats','traps'],['biceps','lback'],{p:'hrow',r:[6,10],inc:2.5,t:'c'});
+L('smithrow','Wiosłowanie w suwnicy Smitha','Bent Over Row (Smith Machine)','bb',['lats','traps'],['biceps','lback'],{eq:'plate',p:'hrow',r:[6,10],inc:2.5,t:'c'});
 L('highrow','High row (maszyna)','High Row (Machine)','st',['lats','traps'],['rdelt','biceps'],{p:'hrow',r:[8,12],inc:5,t:'c'});
 L('lowrowm','Low row (maszyna)','Low Row (Machine)','st',['traps','lats'],['biceps'],{p:'hrow',r:[8,12],inc:5,cls:'row',t:'c'});
 L('cablerow1','Wiosłowanie jednorącz (wyciąg)','Single Arm Cable Row','st',['lats','traps'],['biceps'],{p:'hrow',r:[8,12],inc:2.5});
@@ -490,9 +502,9 @@ L('wristcurl','Uginanie nadgarstków','Wrist Curl (Barbell)','bb',['forearm'],[]
 L('revwrist','Prostowanie nadgarstków','Reverse Wrist Curl (Barbell)','bb',['forearm'],[],{p:'wrist',r:[12,20],inc:2.5});
 L('farmer','Spacer farmera','Farmers Walk','db',['forearm','traps'],['abs'],{p:'carry',r:[20,60],inc:2});
 L('frontsquat','Przysiad przedni','Front Squat (Barbell)','bb',['quads'],['glutes','abs'],{p:'squat',r:[4,8],inc:2.5,t:'l'});
-L('smithsquat','Przysiad w suwnicy Smitha','Squat (Smith Machine)','bb',['quads','glutes'],['hams'],{p:'squat',r:[6,10],inc:2.5,t:'l'});
+L('smithsquat','Przysiad w suwnicy Smitha','Squat (Smith Machine)','bb',['quads','glutes'],['hams'],{eq:'plate',p:'squat',r:[6,10],inc:2.5,t:'l'});
 L('goblet','Przysiad goblet','Goblet Squat','db',['quads','glutes'],['abs'],{p:'squat',r:[8,15],inc:2,t:'l'});
-L('pendulum','Pendulum squat (maszyna)','Pendulum Squat (Machine)','st',['quads'],['glutes'],{p:'squat',r:[6,12],inc:5,t:'l'});
+L('pendulum','Pendulum squat (maszyna)','Pendulum Squat (Machine)','st',['quads'],['glutes'],{eq:'plate',p:'squat',r:[6,12],inc:5,t:'l'});
 L('lunge','Wykroki z hantlami','Lunge (Dumbbell)','db',['quads','glutes'],['hams'],{p:'squat',r:[8,12],inc:2,t:'l'});
 L('walklunge','Wykroki chodzone','Walking Lunge (Dumbbell)','db',['quads','glutes'],['hams'],{p:'squat',r:[10,20],inc:2,t:'l'});
 L('revlunge','Wykroki w tył','Reverse Lunge (Dumbbell)','db',['glutes','quads'],['hams'],{p:'squat',r:[8,12],inc:2,t:'l'});
@@ -503,7 +515,7 @@ L('glutebridge','Mostek biodrowy','Glute Bridge','bw',['glutes'],['hams'],{p:'gl
 L('cablekick','Odwodzenie nogi w tył (wyciąg)','Cable Glute Kickback','st',['glutes'],['hams'],{p:'glute',r:[10,15],inc:1.25});
 L('hipadd','Przywodzenie nóg (maszyna)','Hip Adduction (Machine)','st',['glutes'],[],{p:'glute',r:[10,15],inc:2.5});
 L('calfdb','Wspięcia na palce z hantlem','Standing Calf Raise (Dumbbell)','db',['calves'],[],{p:'calf',r:[10,20],inc:2});
-L('calfpress','Wspięcia na suwnicy','Calf Press (Leg Press)','st',['calves'],[],{p:'calf',r:[10,20],inc:10});
+L('calfpress','Wspięcia na suwnicy','Calf Press (Leg Press)','st',['calves'],[],{eq:'plate',p:'calf',r:[10,20],inc:10});
 L('donkey','Wspięcia w skłonie (donkey)','Donkey Calf Raise','st',['calves'],[],{p:'calf',r:[10,20],inc:5});
 L('hanglr','Unoszenie nóg w zwisie','Hanging Leg Raise','bw',['abs'],['forearm'],{p:'legraise',r:[6,15],inc:2.5});
 L('t2b','Toes to bar','Toes to Bar','bw',['abs'],['lats','forearm'],{p:'legraise',r:[4,12],inc:2.5});
@@ -551,6 +563,8 @@ const CV={
  st:['Maszyna lub wyciąg','Wpisuj ciężar ze stosu. Jeśli jest w funtach, użyj przelicznika lb → kg przy ćwiczeniu.'],
  bw:['Masa ciała','Wpisuj tylko dodatkowe obciążenie. 0 oznacza samą masę ciała.'],
  tm:['Czas','W polu „powt.” wpisz sekundy.']};
+const PLATE_CV=['Maszyna na talerze','Wpisuj sumę talerzy założonych na maszynę, bez ciężaru samej maszyny.'];
+const cvOf=e=>e.cvi||(e.eq==='plate'&&e.cv==='st'?PLATE_CV:CV[e.cv]);
 const libOf=n=>BYH[n]||BYH[ALIAS[n]]||(n&&n.length>1?guessEx(n):null);
 
 /* ================= rangi =================
@@ -867,7 +881,7 @@ const VAR={
       {n:'FBW szybki',d:'Pięć ćwiczeń złożonych',ids:['chestpress','pulldown','legpress','shpress','rowv']}]};
 const GNAME2={push:'Push',pull:'Pull',legs:'Nogi',core:'Core',fbw:'FBW'};
 function altBest(e){ // najlepsza referencja z historii dla ćwiczenia bez własnej historii
-  const c=[...e.alt.map(id=>LIB[id]),...Object.values(LIB).filter(o=>o.id!==e.id&&o.pr[0]===e.pr[0])].map(o=>({o,st:A.ex[o.h]})).filter(x=>x.st&&x.st.best.e1>0&&x.o.cv!=='bw'&&x.o.cv!=='tm');
+  const c=[...e.alt.map(id=>LIB[id]),...Object.values(LIB).filter(o=>o.id!==e.id&&o.pr[0]===e.pr[0])].map(o=>({o,st:A.ex[o.h]})).filter(x=>x.st&&x.st.best.e1>0&&x.o.cv!=='bw'&&x.o.cv!=='tm'&&x.o.p===e.p&&!e.cvi&&!x.o.cvi);
   return c.sort((a,b)=>(b.o.p===e.p)-(a.o.p===e.p)||(b.o.cv===e.cv)-(a.o.cv===e.cv)||b.st.best.e1-a.st.best.e1)[0]||null;
 }
 function suggestFor(e){ // zwraca {w,t,note}
@@ -885,8 +899,8 @@ function suggestFor(e){ // zwraca {w,t,note}
   }
   if(e.cv==='bw')return {w:0,t:e.r[0],note:'Nowe ćwiczenie. Na start bez dodatkowego obciążenia.'};
   const ref=altBest(e);
-  if(ref){const f=ref.o.cv===e.cv?1:(ref.o.cv==='bb'&&e.cv==='db')?.9:(ref.o.cv==='db'&&e.cv==='bb')?1.1:.85;
-    return {w:rnd(ref.st.best.e1*f/(1+(e.r[0]+2)/30),e.inc),t:e.r[0]+2,note:`Szacunek z ćwiczenia „${ref.o.n}” (e1RM ${fmt(ref.st.best.e1)} kg). Pierwszą serię zrób lżej.`}}
+  if(ref){const f=(eqOf(ref.o)!==eqOf(e)&&ref.o.cv===e.cv?.85:1)*(ref.o.cv===e.cv?1:(ref.o.cv==='bb'&&e.cv==='db')?.9:(ref.o.cv==='db'&&e.cv==='bb')?1.1:.85);
+    return {w:rnd(ref.st.best.e1*f/(1+(e.r[0]+2)/30),e.inc),t:e.r[0]+2,note:`Szacunek z ćwiczenia „${ref.o.n}” (e1RM ${fmt(ref.st.best.e1)} kg). Pierwszą serię zrób lżej, bo maszyny różnią się oporem.`}}
   if(e.cls&&CLS[e.cls]&&CLS[e.cls][5]!=='est'){return {w:rnd(CLS[e.cls][1]*BW()/(1+(e.r[0]+2)/30),e.inc),t:e.r[0]+2,note:'Szacunek dla początkującego przy Twojej masie ciała. Po pierwszej serii możesz go poprawić.'}}
   return {w:null,t:e.r[0],note:'Nowe ćwiczenie. Zacznij lekko, z 2–3 powtórzeniami zapasu.'};
 }
@@ -966,7 +980,7 @@ function renderTrening(){
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
   v.innerHTML=`<div class="row"><div><h1 data-a="ren" style="cursor:pointer">${esc(a.title)} <span style="font-size:15px;color:var(--mu)">✎</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn sm" data-a="finish">Zakończ</button></div>
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>
-  ${a.ex.map((x,xi)=>{const e=LIB[x.id];const cv=CV[e.cv];
+  ${a.ex.map((x,xi)=>{const e=LIB[x.id];const cv=cvOf(e);
     return `<div class="card ex${x.ss?' ssx':''}" ${x.ss?`style="--ssc:${SSC[x.ss.charCodeAt(0)%SSC.length]}"`:''}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?' · potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><b style="font-size:15px">${esc(e.n)}</b><div class="mdots">${e.pr.map(m=>`<span class="dot p">${MU[m]}</span>`).join('')}<details class="cvd"><summary>ⓘ ${cv[0]}</summary><div class="conv">${cv[1]}</div></details><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">⏱ ${mmss(restBase(e))}</button></div></div>
     </div><div class="tools">${e.cv==='bb'?`<button class="btn ghost sm" data-a="plates:${xi}">Talerze</button>`:''}${e.cv!=='tm'?`<button class="btn ghost sm" data-a="lbkg:${xi}">lb → kg</button>`:''}${(x.ss||xi<a.ex.length-1)?`<button class="btn ghost sm" data-a="ss:${xi}">${x.ss?'Rozłącz':'Superseria'}</button>`:''}<button class="btn ghost sm" data-a="alt:${xi}">Zamień</button></div>
     ${x.note?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
@@ -990,8 +1004,8 @@ function customForm(cb){
     S.custom=(S.custom||[]).concat(c);save();L(c.id,c.n,c.h,c.cv,c.pr,c.se,{p:'x_'+c.pr[0],r:c.cv==='tm'?[30,90]:[8,12],inc:c.cv==='bb'?2.5:c.cv==='db'?2:c.cv==='bw'?2.5:5});closeSheet();cb(c.id)};
 }
 const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
-const EQ=[['','Wszystko'],['bb','Sztanga'],['db','Hantle'],['machine','Maszyna'],['cable','Wyciąg'],['bw','Masa ciała']];
-const eqOf=e=>e.cv==='bb'||e.cv==='db'?e.cv:e.cv==='bw'||e.cv==='tm'?'bw':/cable|wyci[aą]g/i.test(e.h+' '+e.n)?'cable':'machine';
+const EQ=[['','Wszystko'],['plate','Maszyna na talerze'],['machine','Maszyna ze stosem'],['cable','Wyciąg'],['bb','Sztanga'],['db','Hantle'],['bw','Masa ciała']];
+const eqOf=e=>e.eq?e.eq:e.cv==='bb'||e.cv==='db'?e.cv:e.cv==='bw'||e.cv==='tm'?'bw':/cable|wyci[aą]g/i.test(e.h+' '+e.n)?'cable':'machine';
 const MG2=[['','Wszystkie'],['chest','Klatka',['chest']],['back','Plecy',['lats','traps','lback']],['sh','Barki',['fdelt','sdelt','rdelt']],['arms','Ręce',['biceps','triceps','forearm']],['legs','Nogi',['quads','hams','glutes','calves']],['core','Brzuch',['abs','obl']]];
 function exSearch(list,q,eq,mg){const toks=norm(q).split(/\s+/).filter(Boolean),M=MG2.find(x=>x[0]===mg);
   return list.filter(e=>(!eq||eqOf(e)===eq)&&(!mg||(M&&M[2].some(m=>e.pr.includes(m))))&&(!toks.length||(()=>{const hay=norm(e.n+' '+e.h+' '+e.pr.map(m=>MU[m]).join(' ')+' '+CV[e.cv][0]);return toks.every(t=>hay.includes(t))})()))}
@@ -1004,7 +1018,7 @@ function pickEx(cb,filter){
   const used=e=>(A.ex[e.h]&&A.ex[e.h].cnt)||0;
   const draw=()=>{const L=exSearch(Object.values(LIB).filter(e=>!filter||filter(e)),st.q,st.eq,st.mg).sort((a,b)=>used(b)-used(a)||a.n.localeCompare(b.n,'pl'));
     $('#pcnt').textContent=L.length+' '+plN(L.length,'ćwiczenie','ćwiczenia','ćwiczeń');
-    $('#pl').innerHTML=L.slice(0,150).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${({bb:'Sztanga',db:'Hantle',machine:'Maszyna',cable:'Wyciąg',bw:'Masa ciała'})[eqOf(e)]}${used(e)?' · '+used(e)+'×':''}</div><div class="sub" style="font-size:11px;opacity:.75">${esc(e.h)}</div></div></div>`).join('')||'<div class="tip">Nic nie pasuje. Zmień filtry albo dodaj własne ćwiczenie.</div>'};
+    $('#pl').innerHTML=L.slice(0,150).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${({bb:'Sztanga',db:'Hantle',plate:'Maszyna na talerze',machine:'Maszyna ze stosem',cable:'Wyciąg',bw:'Masa ciała'})[eqOf(e)]}${used(e)?' · '+used(e)+'×':''}</div><div class="sub" style="font-size:11px;opacity:.75">${esc(e.h)}</div></div></div>`).join('')||'<div class="tip">Nic nie pasuje. Zmień filtry albo dodaj własne ćwiczenie.</div>'};
   const chipRow=(id,key,sk)=>$$('#'+id+' .chip').forEach(c=>c.onclick=()=>{st[key]=c.dataset.k;S[sk]=st[key];$$('#'+id+' .chip').forEach(x=>x.classList.toggle('on',x===c));draw()});
   chipRow('peq','eq','_peq');chipRow('pmg','mg','_pmg');
   draw(); $('#q').oninput=ev=>{st.q=ev.target.value;draw()}; $('#pl').onclick=ev=>{const li=ev.target.closest('.li');if(li){closeSheet();cb(li.dataset.id)}}; $('#cust').onclick=()=>customForm(cb);
@@ -1217,7 +1231,7 @@ function libSheet(id){
   const srcN=cl?(cl[5]==='SL'?'Strength Level (wyniki użytkowników)':cl[5]==='ex'?'ExRx i FitnessVolt':'orientacyjnie, dane mniej wiarygodne'):'';
   sheet(`<div class="row"><h2 style="margin:0;flex:1">${esc(e.n)}</h2>${st&&st.rank?badge(st.rank,st.est):cl?'<span class="pill">norma jest</span>':'<span class="pill">bez rangi</span>'}</div>
   <div class="sub" style="margin:4px 0 8px">${e.pr.map(m=>MU[m]).join(', ')}${e.se.length?' · pomocniczo: '+e.se.map(m=>MU[m]).join(', '):''}</div>
-  <div class="conv">ⓘ <span><b>${CV[e.cv][0]}.</b> ${CV[e.cv][1]}</span></div>
+  <div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>
   <div class="grid3" style="margin:12px 0"><div class="tile"><b>${mine?esc(mine.split(' (')[0]):'–'}</b><span>${mine?'Twój rekord':'jeszcze nie robiłeś'}</span></div><div class="tile"><b>${st&&st.cnt?st.cnt:0}</b><span>sesji</span></div><div class="tile"><b>${st&&st.score!=null?fmt(st.score,1):'–'}</b><span>wynik / 10</span></div></div>
   ${rows?`<h3>Progi rang dla ${fmt(BW(),0)} kg masy ciała</h3><div class="sub" style="margin-bottom:6px">Źródło: ${srcN}. Przeliczone na Twoją masę ciała.</div><table class="ladder">${rows.map(r=>`<tr class="${st&&st.rank&&st.rank.i===r.i?'cur':''}"><td><i style="background:${TIERS[r.i][1]}"></i>${TIERS[r.i][0]}</td><td>${r.t}</td><td class="sub">${r.x}</td></tr>`).join('')}</table>`:`<div class="tip">${why}</div>`}
   ${st&&Object.keys(st.rp).length?`<h3 style="margin-top:12px">Rekordy według powtórzeń</h3><table>${[1,3,5,8,10].map(k=>st.rp[k]?`<tr><td>${k}+ powt.</td><td>${setTxt(e,[st.rp[k].kg,st.rp[k].reps])}</td><td class="sub">${dpl(st.rp[k].ts)}</td></tr>`:'').join('')}</table>`:''}
