@@ -1,0 +1,29 @@
+# zależności i artefakty budowania
+node_modules/
+dist/
+www/
+android/
+*.apk
+*.aab
+
+# sekrety i klucze podpisu: nigdy do repozytorium
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+local.properties
+keystore.properties
+
+# dane użytkownika (kopie zapasowe, eksporty, zdjęcia)
+forge-*.json
+forge-*.csv
+history.json
+*.bak
+
+# systemowe i edytorów
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
