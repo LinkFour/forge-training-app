@@ -42,8 +42,8 @@ Po dodaniu usuń `keystore.b64` z dysku. Plik `.keystore` zostaw wyłącznie w b
 ## 4. Wydanie
 
 ```bash
-git tag v3.13.0
-git push origin v3.13.0
+git tag v3.14.0
+git push origin v3.14.0
 ```
 
 Workflow **Build APK** zbuduje podpisany plik i opublikuje go w **Releases**. Numer wersji w aplikacji pochodzi z `package.json`; zwiększ go przed tagiem.
