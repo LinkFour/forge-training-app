@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.15.2] - 2026-12-01
+### Naprawione
+- Podsumowanie treningu: rekord w ćwiczeniu z masą ciała (np. rzymska ławka) pokazywał „0 kg”; teraz pokazuje najlepszą serię i poprzedni rekord.
+- Prostowanie ramion na wyciągu „nachwytem” to w rzeczywistości podchwyt (reverse grip); poprawiona nazwa.
+
+### Zmienione
+- Przejrzane i ujednolicone nazwy ok. 60 ćwiczeń (np. „Wypychanie nóg na suwnicy”, „Wyciskanie żołnierskie”, „Uginanie ramion …”, sprzęt w nawiasie). Historia się nie zmienia, bo ćwiczenia są łączone po nazwach angielskich.
+
 ## [3.15.1] - 2026-12-01
 ### Dodane
 - Ściąganie wąskim podchwytem (wyciąg), liczone na plecy i biceps.
