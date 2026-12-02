@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.22.0] - 2026-12-02
+### Zmienione
+- Animacje po przeglądzie: stojaki przy przysiadzie i wyciskaniu, prowadnica przy wersjach na suwnicy Smitha, maszyny na talerze i ze stosem przy pulloverze i ściąganiu, dopracowane suwnice (wypychanie nóg, hack squat), stosy ciężarków i tor ruchu przy maszynach na nogi i bramownicy.
+- Rozróżnione chwyty: wiosłowanie siedząc (uchwyt V, szeroki drążek, dwa uchwyty), podciąganie i ściąganie (szeroko, wąsko, podchwyt, chwyt neutralny, uchwyt V), lina z kulkami, wersja jednorącz, młotki.
+- Hantle narysowane jak hantle, poprawione wznosy bokiem.
+### Dodane
+- Animacje podciągania wąskim chwytem, podchwytem i chwytem neutralnym.
+
 ## [3.21.0] - 2026-12-02
 ### Dodane
 - Piąta paczka animacji: rozpiętki z dolnych wyciągów, skręty rosyjskie, prostowanie ramion na maszynie, odwrotne rozpiętki na maszynie (widok z góry), dipy na triceps, rzymska ławka 45° i hip thrust.
