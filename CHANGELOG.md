@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.20.0] - 2026-12-02
+### Dodane
+- Czwarta paczka animacji z widocznymi maszynami i stosem ciężarków, który unosi się w trakcie ruchu: wyciskanie na klatkę i nad głowę na maszynie, brzuszki na maszynie, wiosłowanie T-bar, wiosłowanie na maszynie, wznosy bokiem na maszynie, modlitewnik na maszynie.
+
 ## [3.19.0] - 2026-12-01
 ### Dodane
 - Trzecia paczka animacji, każda rysowana pod konkretne ćwiczenie: martwy ciąg klasyczny (z podłogi), wyciskanie na skosie (sztanga i Smith), wyciskanie hantli nad głowę, pec deck, wiosłowanie hantlą z podporem na ławce, podciąganie (zwykły i szeroki chwyt), dipy na klatkę.
