@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.21.0] - 2026-12-02
+### Dodane
+- Piąta paczka animacji: rozpiętki z dolnych wyciągów, skręty rosyjskie, prostowanie ramion na maszynie, odwrotne rozpiętki na maszynie (widok z góry), dipy na triceps, rzymska ławka 45° i hip thrust.
+
 ## [3.20.0] - 2026-12-02
 ### Dodane
 - Czwarta paczka animacji z widocznymi maszynami i stosem ciężarków, który unosi się w trakcie ruchu: wyciskanie na klatkę i nad głowę na maszynie, brzuszki na maszynie, wiosłowanie T-bar, wiosłowanie na maszynie, wznosy bokiem na maszynie, modlitewnik na maszynie.
