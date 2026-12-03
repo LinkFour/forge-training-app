@@ -1,9 +1,46 @@
-# Prywatność
+# Prywatność w Forge
 
-- Forge **nie zbiera** żadnych danych, nie ma analityki, reklam ani kont.
-- Treningi, pomiary ciała i ustawienia są zapisywane **lokalnie** w pamięci aplikacji na urządzeniu. Zdjęcia sylwetki także zostają lokalnie.
-- Aplikacja nie łączy się z internetem: czcionki i dane są wbudowane.
+Ostatnia aktualizacja: grudzień 2026.
+
+Forge działa w pełni bez konta. Bez logowania wszystkie dane zostają wyłącznie na Twoim telefonie. Nie ma reklam, analityki ani śledzenia.
+
+## Bez konta
+- Treningi, pomiary ciała, ustawienia i zdjęcia sylwetki są zapisane **tylko w pamięci aplikacji** na Twoim urządzeniu.
 - Kopie zapasowe i eksporty (JSON, CSV) tworzysz sam i sam decydujesz, gdzie je zapisać.
 - Odinstalowanie aplikacji usuwa jej dane z urządzenia, jeśli wcześniej nie zrobisz kopii.
 
+## Z kontem (opcjonalnie)
+Konto służy tylko do tego, żeby treningi były na każdym telefonie, na którym się zalogujesz, i nie zginęły przy zmianie sprzętu. Zapisujemy:
+- adres e-mail i hasło (hasło przechowuje Supabase w postaci zaszyfrowanej, nikt go nie widzi),
+- dane z aplikacji: treningi, serie, pomiary ciała, ustawienia, własne ćwiczenia i plany.
+
+Zdjęcia sylwetki **nie** są wysyłane, zostają na telefonie.
+
+## Znajomi i rankingi (opcjonalnie)
+Zakładka Znajomi wymaga konta i jest dobrowolna. Po dołączeniu zapisujemy nick i losowy kod do zapraszania. Statystyki wysyłamy tylko, jeśli zgodzisz się je pokazywać:
+- ranga ogólna i rangi partii, poziom,
+- rangi i szacowany 1RM w ćwiczeniach z rangą,
+- średnia liczba treningów w tygodniu.
+
+Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego można dodać tylko jego kodem i musi on przyjąć zaproszenie. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
+
+Nick jest unikalny. Żeby rankingi były uczciwe, baza sama sprawdza statystyki: odrzuca dane w złym formacie lub poza realnym zakresem, a nagłe, nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach.
+
+## Kiedy aplikacja łączy się z internetem
+- **Konto i znajomi:** tylko po zalogowaniu, z serwerem Supabase (region UE, Frankfurt).
+- **Sprawdzanie aktualizacji (Android):** przy uruchomieniu aplikacja pobiera mały plik `update.json` z GitHub Pages. Nie wysyła przy tym żadnych Twoich danych.
+- **Wersja na iPhone'a i przeglądarkę:** strona jest pobierana z GitHub Pages, potem działa także bez internetu.
+
+Czcionki, animacje i normy rang są wbudowane w aplikację. Nie korzystamy z zewnętrznych usług analitycznych ani reklamowych.
+
+## Gdzie są dane i kto ma do nich dostęp
+W bazie Supabase w regionie Unii Europejskiej (Frankfurt). Dostęp do danych ma tylko właściciel konta, pilnują tego reguły bezpieczeństwa w samej bazie (Row Level Security). Nie sprzedajemy, nie udostępniamy i nie analizujemy danych w celach reklamowych.
+
+## Usunięcie konta
+W aplikacji: **Więcej → Konto → Usuń konto i dane z chmury**. Konto, profil w Znajomych, znajomości i wszystkie dane w chmurze są kasowane od razu i bezpowrotnie. Dane na telefonie zostają, dopóki sam ich nie usuniesz.
+
+## Powiadomienia
 Zgoda na powiadomienia służy wyłącznie sygnałowi końca przerwy między seriami.
+
+## Kontakt
+Przez zgłoszenie (Issue) w repozytorium: https://github.com/LinkFour/forge-training-app/issues
