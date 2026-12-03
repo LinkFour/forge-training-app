@@ -1,0 +1,10 @@
+{
+  "v": "4.1.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.1.0/forge-v4.1.0.apk",
+  "notes": [
+    "Znajomi i rankingi: zapraszaj kodem i porównujcie rangi (za zgodą)",
+    "Nowy pasek: Rekordy i Coach są teraz w zakładce Postęp",
+    "Postać: kalendarz i licznik treningów w tym tygodniu",
+    "Aplikacja sama podpowie, gdy wyjdzie ważna aktualizacja"
+  ]
+}

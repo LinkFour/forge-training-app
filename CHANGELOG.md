@@ -4,6 +4,17 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-03
+### Dodane
+- Edycja zapisanych treningów: ciężary, powtórzenia, serie, ćwiczenia, data i godzina.
+- Powiadomienie o ważnej aktualizacji przy uruchomieniu aplikacji na Androidzie (Pobierz / Później / Pomiń tę wersję). Aplikacja pyta tylko o wydania oznaczone w update.json, nie o każdą drobną poprawkę (docs/RELEASING.md).
+- Postać: karta „Ten tydzień” z licznikiem treningów względem celu, serią tygodni i kalendarzem.
+### Zmienione
+- Trening: na górze „Nowy trening” i „Powtórz ostatni”, zaraz pod nimi historia. Propozycja na dziś jest zwinięta i nie narzuca się.
+- Liczniki treningów, rekordów i serii roboczych przeniesione do Postępu (zamiast kalendarza, który jest teraz na Postaci).
+### Usunięte
+- Tryb „Kolory” na modelu postaci i sekcja „Do poprawy” na Postaci (podpowiedzi są w Coachu).
+
 ## [4.0.0] - 2026-12-03
 ### Dodane
 - Zakładka Znajomi: zaproszenia 6-znakowym kodem, przyjmowanie i odrzucanie zaproszeń, ranking w ćwiczeniach, ranga ogólna i regularność, porównanie partii mięśni ze znajomym.

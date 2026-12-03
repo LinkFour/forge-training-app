@@ -16,6 +16,8 @@ Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i k
 - **Postęp:** wykresy z przewijaniem, kalendarz, serie, odznaki, zdjęcia sylwetki.
 - **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach i porównanie rang. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii. Unikalne nicki, a baza pilnuje uczciwości: sprawdza dane i wstrzymuje nierealne skoki wyników.
 - **Konto (opcjonalne):** synchronizacja między telefonami.
+- **Historia:** edycja zapisanych treningów (serie, ćwiczenia, data).
+- **Aktualizacje:** aplikacja na Androidzie podpowiada tylko ważne aktualizacje (zasady w [docs/RELEASING.md](docs/RELEASING.md)).
 - **Dane:** import z Hevy (CSV), eksport do CSV, kopia zapasowa JSON, cofanie usunięć.
 
 Zasady liczenia: ciężar hantli to suma obu rąk; ćwiczenia z masą ciała są liczone jako ×masa ciała (z dociążeniem) i nie wchodzą do e1RM.
