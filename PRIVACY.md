@@ -39,6 +39,9 @@ W bazie Supabase w regionie Unii Europejskiej (Frankfurt). Dostęp do danych ma 
 ## Usunięcie konta
 W aplikacji: **Więcej → Konto → Usuń konto i dane z chmury**. Konto, profil w Znajomych, znajomości i wszystkie dane w chmurze są kasowane od razu i bezpowrotnie. Dane na telefonie zostają, dopóki sam ich nie usuniesz.
 
+## Zgłaszanie problemów
+Aplikacja zapamiętuje w telefonie treść ostatnich 5 błędów (komunikat i miejsce w kodzie, bez danych treningowych). Trafiają one do zgłoszenia tylko wtedy, gdy sam je wyślesz przez **Więcej → Zgłoś problem**, i przed wysłaniem widzisz dokładnie, co zostanie dołączone.
+
 ## Powiadomienia
 Zgoda na powiadomienia służy wyłącznie sygnałowi końca przerwy między seriami.
 

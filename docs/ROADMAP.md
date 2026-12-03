@@ -10,7 +10,7 @@
 - [x] Ranga partii jako punkty doświadczenia z premią za różnorodność, wskazówka przy partii opartej na jednym ruchu.
 - [x] Jedna skala pisma, tekstura ładowania i pasków postępu, połysk rang, numer wersji w Więcej.
 - [x] Testy w przeglądarce na GitHubie przy każdym PR.
-- [ ] Przycisk „Zgłoś problem” w Więcej (wersja i ostatni błąd, bez zewnętrznych usług).
+- [x] Przycisk „Zgłoś problem” w Więcej (wersja i ostatni błąd, bez zewnętrznych usług).
 - [ ] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
 - [ ] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
 

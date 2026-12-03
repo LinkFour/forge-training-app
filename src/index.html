@@ -315,6 +315,8 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 @keyframes glint{0%,62%{background-position:100% 0}88%,100%{background-position:0 0}}
 .badge{position:relative;overflow:hidden}.badge::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%) 0 0/250% 100% no-repeat;animation:glint 6s ease-in-out infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.glint,.badge::after{animation:none}.badge::after{display:none}}
+.rppre{white-space:pre-wrap;font:var(--t2)/1.4 ui-monospace,monospace;color:var(--mu);background:var(--s2);border-radius:10px;padding:10px;margin:8px 0 6px;max-height:180px;overflow:auto}
+.appv .lnk{font-size:inherit;color:var(--mu);text-decoration:underline;padding:0}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:var(--t3)}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
@@ -345,6 +347,11 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 <div class="pop" id="pop"></div>
 
 <script>
+/* Dziennik błędów: ostatnie 5 błędów tylko w pamięci telefonu, do dobrowolnego zgłoszenia (Więcej → Zgłoś problem). */
+const ERRK='forge_err';
+function logErr(msg,src,line){try{const L=JSON.parse(localStorage.getItem(ERRK)||'[]');const d=new Date(),p=n=>String(n).padStart(2,'0');L.push({t:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes()),m:String(msg||'').slice(0,200),w:(String(src||'').split('/').pop()||'')+(line?':'+line:''),h:location.hash});localStorage.setItem(ERRK,JSON.stringify(L.slice(-5)))}catch(e){}}
+window.addEventListener('error',e=>logErr(e.message,e.filename,e.lineno));
+window.addEventListener('unhandledrejection',e=>logErr('Promise: '+((e.reason&&e.reason.message)||e.reason)));
 const HISTORY=/*HISTORY*/[];
 const ALIAS=/*ALIAS*/{};
 /* ================= helpers ================= */
@@ -1891,6 +1898,26 @@ const foldS=(k,t,sub,def)=>{const o=(S.set.fo||{})[k];const open=o===undefined?d
 const foldE='</div></details>';
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.fold')){S.set.fo=S.set.fo||{};if(S.set.fo[d.dataset.k]!==(d.open?1:0)){S.set.fo[d.dataset.k]=d.open?1:0;save()}}},true);
 const APPV='/*APPV*/dev';
+/* ================= zgłoś problem ================= */
+function repInfo(){const ua=navigator.userAgent,C=window.Capacitor,nat=!!(C&&C.isNativePlatform&&C.isNativePlatform());
+  const os=(ua.match(/Android [\d.]+/)||ua.match(/(iPhone|iPad); CPU (iPhone )?OS [\d_]+/)||[''])[0].replace(/_/g,'.').replace('CPU iPhone OS','iOS').replace('CPU OS','iOS');
+  const dev=(ua.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||(ua.match(/iPhone|iPad/)||[''])[0];
+  const mode=nat?'aplikacja Android':matchMedia('(display-mode: standalone)').matches||navigator.standalone?'aplikacja z ekranu początkowego':'przeglądarka';
+  let errs=[];try{errs=JSON.parse(localStorage.getItem(ERRK)||'[]')}catch(e){}
+  return {nat,txt:`Wersja Forge: ${APPV}\nUrządzenie: ${[dev,os].filter(Boolean).join(', ')||'nieznane'} (${mode})\nEkran: ${screen.width}×${screen.height}\nKonto: ${typeof sbS!=='undefined'&&sbS?'tak':'nie'}\nOstatnie błędy:${errs.length?'\n'+errs.map(e=>`- ${e.t} ${e.w} ${e.h}: ${e.m}`).join('\n'):' brak'}`}}
+function reportSheet(){const I=repInfo();
+  sheet(`<h2>Zgłoś problem</h2><div class="sub" style="margin-bottom:10px">Opisz, co się stało i co robiłeś chwilę wcześniej. Nic nie wyśle się samo.</div>
+  <textarea class="inp" id="rp_t" rows="4" maxlength="1500" placeholder="np. Po zapisaniu treningu nie widzę go w historii" style="width:100%;resize:vertical"></textarea>
+  <details class="cvd" style="margin:8px 0 12px"><summary>Co zostanie dołączone</summary><pre class="rppre">${esc(I.txt)}</pre><div class="sub">Bez Twoich treningów, pomiarów i adresu e-mail.</div></details>
+  <button class="btn" style="width:100%" id="rp_gh">Wyślij na GitHubie</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" id="rp_cp">Skopiuj zgłoszenie</button>
+  <div class="sub" style="margin-top:8px">Bez konta na GitHubie skopiuj zgłoszenie i wyślij je autorowi aplikacji w dowolny sposób.</div>`);
+  const body=()=>{const t=($('#rp_t').value||'').trim();return {t,b:`**Co się stało**\n${t||'(brak opisu)'}\n\n**Informacje z aplikacji**\n\`\`\`\n${I.txt}\n\`\`\``}};
+  $('#rp_gh').onclick=()=>{const {t,b}=body();const u='https://github.com/LinkFour/forge-training-app/issues/new?labels=bug&title='+encodeURIComponent('Błąd: '+(t.split('\n')[0].slice(0,60)||'zgłoszenie z aplikacji'))+'&body='+encodeURIComponent(b.slice(0,6000));
+    if(I.nat)location.href=u;else window.open(u,'_blank','noopener')};
+  $('#rp_cp').onclick=async()=>{const {b}=body();try{await navigator.clipboard.writeText(b);toast('<b>Skopiowano zgłoszenie</b>')}catch(e){$('#rp_t').value=b;$('#rp_t').select();toast('Zaznaczyłem tekst, skopiuj go ręcznie.')}};
+}
+
 function renderWiecej(){
   const v=$('#v-wiecej');
   const fields=[['kg','Masa ciała','kg'],['arm','Ramię','cm'],['chest','Klatka','cm'],['waist','Talia','cm'],['thigh','Udo','cm'],['calf','Łydka','cm'],['sh','Barki','cm']];
@@ -1926,7 +1953,7 @@ function renderWiecej(){
    <details class="ctip" style="margin-top:8px;border-top:1px solid var(--line)"><summary><span>Zaawansowane</span><i class="chev"></i></summary><div class="ctb" style="padding-left:0">
     <div class="row" style="flex-wrap:wrap"><button class="btn ghost sm" id="bk">Kopiuj jako tekst</button><button class="btn ghost sm" id="rs">Wklej z tekstu</button></div>
     <textarea class="bk" id="bkt" style="margin-top:8px;display:none" placeholder="Wklej tu kopię"></textarea>
-    <button class="btn ghost" id="rm" style="width:100%;margin-top:12px;color:var(--bad)">Usuń wszystkie dane</button></div></details>${foldE}<div class="appv">wersja ${APPV}</div>`;
+    <button class="btn ghost" id="rm" style="width:100%;margin-top:12px;color:var(--bad)">Usuń wszystkie dane</button></div></details>${foldE}<div class="appv">wersja ${APPV} · <button class="lnk" data-a="report">Zgłoś problem</button></div>`;
   $('#bsave').onclick=()=>{const o={d:dstr(Date.now())};let n=0;fields.forEach(([k])=>{const x=parseFloat(String($('#b_'+k).value).replace(',','.'));const l=lastOf(k);if(x>0&&(!l||l[k]!==x)){o[k]=x;n++}});if(!n){toast('<b>Bez zmian</b><br>Wpisz nową wartość, żeby zapisać pomiar.');return}S.body.push(o);if(o.kg)S.set.bw=o.kg;save();build();renderWiecej();toast('<b>Pomiar zapisany</b>')};
   $('#tolib').onclick=()=>{S._rv='lib';location.hash='rekordy';route()};
   $('#bk').onclick=async()=>{const j=JSON.stringify({user:S.user,body:S.body,set:S.set,custom:S.custom||[],del:S.del||[],tpl:S.tpl||[],ren:S.ren||{},prog:S.prog||null});$('#bkt').style.display='block';$('#bkt').value=j;try{await navigator.clipboard.writeText(j);$('#bkm').textContent='Skopiowano do schowka.'}catch(e){$('#bkt').select();$('#bkm').textContent='Zaznacz tekst i skopiuj go ręcznie.'}};
@@ -2520,6 +2547,7 @@ document.addEventListener('click',ev=>{
   const li=ev.target.closest('[data-wk]'); if(li){workoutSheet(li.dataset.wk);return}
   const b=ev.target.closest('[data-a]'); if(!b)return; const [a,arg]=b.dataset.a.split(':'); const ac=S.active;
   if(a==='go')startWorkout(arg?GNAME2[arg]:null,[]);
+  else if(a==='report'){reportSheet()}
   else if(a==='empty'){startWorkout(null,[]);const pb=$('[data-a="pick"]');if(pb)pb.click()}
   else if(a==='impdel'){const L=S.user.filter(w=>w.imp===arg).length;withUndo('Usunięto import ('+L+')',()=>{S.user=S.user.filter(w=>w.imp!==arg);S.set.imps=(S.set.imps||[]).filter(i=>i.id!==arg);save();build();route()});renderWiecej()}
   else if(a==='var'){const [g,i]=arg.split('.');const vv=VAR[g][+i];startWorkout(vv.n,vv.ids)}

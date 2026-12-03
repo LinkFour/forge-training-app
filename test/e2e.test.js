@@ -32,7 +32,7 @@ test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zak
     await page.waitForTimeout(150);
     assert.ok(await page.evaluate((h) => document.getElementById('v-' + h).innerHTML.length > 50, h), `pusta zakładka ${h}`);
   }
-  assert.match(await page.evaluate(() => document.querySelector('.appv').textContent), /^wersja \d+\.\d+\.\d+$/);
+  assert.match(await page.evaluate(() => document.querySelector('.appv').textContent), /^wersja \d+\.\d+\.\d+ · Zgłoś problem$/);
   assert.deepEqual(errors, []);
 });
 
@@ -90,4 +90,21 @@ test('zajęty nick pokazuje zrozumiały komunikat', async () => {
   await b.page.fill('#fr_nick', 'KUBA');
   await b.page.click('[data-fr="join"][data-k="0"]');
   await b.page.waitForFunction(() => /zajęty/.test(document.getElementById('fr_err').textContent));
+});
+
+test('zgłoś problem: dołącza wersję i ostatni błąd, otwiera gotowe zgłoszenie', async () => {
+  const { page } = await openApp(browser);
+  await page.evaluate(() => { setTimeout(() => { throw new Error('test-blad-123'); }); });
+  await page.waitForTimeout(100);
+  await page.evaluate(() => { window.__open = []; window.open = (u) => { window.__open.push(u); }; location.hash = '#wiecej'; });
+  await page.click('.appv [data-a="report"]');
+  await page.fill('#rp_t', 'Nie zapisuje się trening');
+  const pre = await page.textContent('.rppre');
+  assert.match(pre, /Wersja Forge: \d+\.\d+\.\d+/);
+  assert.match(pre, /test-blad-123/);
+  await page.click('#rp_gh');
+  const url = decodeURIComponent((await page.evaluate(() => window.__open[0])) || '');
+  assert.ok(url.startsWith('https://github.com/LinkFour/forge-training-app/issues/new?'));
+  assert.match(url, /Nie zapisuje się trening/);
+  assert.match(url, /test-blad-123/);
 });
