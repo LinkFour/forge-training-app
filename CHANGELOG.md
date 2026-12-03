@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.24.0] - 2026-12-03
+### Dodane
+- 37 nowych animacji (151 animowanych ćwiczeń): wyciskanie nad głowę siedząc, push press, wznosy na wyciągu (oburącz, jednorącz, Y), Arnold z boku, odwrotne rozpiętki na wyciągu i w opadzie, high row i low row, wiosłowanie z podparciem klatki, ściąganie prostymi rękami, pullover z hantlą i na wyciągu, wiosłowanie odwrotne i na ławce skośnej, wyciskanie na skosie na maszynie, ławka ujemna, dipy i podciąganie z asystą, wykroki chodzone i w tył, wejścia na skrzynię, mostek biodrowy, wspięcia na suwnicy, suwnica pozioma, martwy ciąg sumo, swing kettlebell, sit-up, brzuszki na wyciągu.
+- Animacje z sekwencją ruchu: wykroki chodzone idą do przodu, wykroki w tył zmieniają nogi, wejścia na skrzynię pokazują wejście i zejście.
+
 ## [3.23.0] - 2026-12-03
 ### Dodane
 - 38 nowych animacji (114 animowanych ćwiczeń): przysiad przedni i goblet, wyciskanie hantli płasko i na skosie, floor press, good morning, wiosłowanie Pendlaya, rack pull, trap bar, maszyny na talerze (wyciskanie na klatkę, w tym izolateralne, wyciskanie nad głowę, wiosłowanie), modlitewnik ze sztangą, szrugsy, wznosy przodem, podciąganie wzdłuż tułowia, kickback, wyciskanie francuskie, pompki, przysiad bułgarski, unoszenie nóg i kolan, wspięcia siedząc, face pull, prostowanie nad głową, odwodzenie i przywodzenie nóg, deska.
