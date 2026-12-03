@@ -18,7 +18,8 @@
     "assets": "capacitor-assets generate --android",
     "build:pwa": "node scripts/build.js --pwa",
     "test:browser": "node --test test/calc.test.js test/e2e.test.js",
-    "test:all": "npm test && npm run test:browser"
+    "test:all": "npm test && npm run test:browser",
+    "test:db": "bash test/db/run.sh"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",

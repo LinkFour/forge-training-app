@@ -6,7 +6,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Dodane
 - Rangi dla wszystkich 201 ćwiczeń (wcześniej 161): brzuch i core z masą ciała, deski na czas, maszyny z asystą (liczy się masa ciała minus asysta), spacer farmera, swing, pallof i inne.
 - Numer wersji i „Zgłoś problem” na dole zakładki Więcej: gotowe zgłoszenie z wersją, telefonem i ostatnimi błędami (zapisywanymi tylko w telefonie), wysyłane na GitHubie albo kopiowane. Nic nie wysyła się samo.
-- Testy w przeglądarce na GitHubie przy każdym PR: obliczenia rang, przeklikanie aplikacji, konto i znajomi na atrapie serwera, budowanie wszystkich wersji (docs/TESTING.md).
+- Testy w przeglądarce na GitHubie przy każdym PR: obliczenia rang, przeklikanie aplikacji, konto i znajomi na atrapie serwera, budowanie wszystkich wersji, oraz testy bazy na czystym PostgreSQL: każda próba obejścia zabezpieczeń i anti-cheatu (docs/TESTING.md).
 ### Zmienione
 - Powitanie w 3 krokach: masa ciała i nick (z odnośnikiem do konta), cel tygodniowy, pierwszy trening (plan na dziś, pusty trening albo import z Hevy lub kopii). „Pomiń” na każdym kroku.
 - Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).

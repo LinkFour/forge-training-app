@@ -12,7 +12,7 @@
 - [x] Testy w przeglądarce na GitHubie przy każdym PR.
 - [x] Przycisk „Zgłoś problem” w Więcej (wersja i ostatni błąd, bez zewnętrznych usług).
 - [x] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
-- [ ] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
+- [x] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
 
 ## Później
 - Aplikacja w Sklepie Google Play (aktualizacje bez pobierania APK).
