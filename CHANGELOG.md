@@ -3,6 +3,13 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Rangi dla wszystkich 201 ćwiczeń (wcześniej 161): brzuch i core z masą ciała, deski na czas, maszyny z asystą (liczy się masa ciała minus asysta), spacer farmera, swing, pallof i inne.
+- Numer wersji na dole zakładki Więcej.
+### Zmienione
+- Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).
+- Ranga partii: liczy się głównie najlepsze ćwiczenie, a słabsze dodatki obniżają wynik najwyżej o pół rangi (wcześniej różnorodność potrafiła obniżać rangę).
+- Ranga całej postaci: 10 głównych partii liczy się zawsze, więc trenowanie tylko jednej partii nie daje wysokiej rangi.
 
 ## [4.1.0] - 2026-12-03
 ### Dodane

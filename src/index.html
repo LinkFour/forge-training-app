@@ -614,6 +614,36 @@ Object.assign(CLSMAP,{rdl:'rdl',sldl:'rdl',dbrdl:'dbrdl',smithbench:'smithbench'
  pulloverm:'pullm',pulloverpl:'pullm',pulloverc:'pullc',pulloverdb:'pulldb',straightarm:'straight',sapulldown:'sapd',trimach:'trim',seatedtri:'trim',kickback:'kick',dbskull:'skulldb',ohtridb:'ohtri1',singlepd:'tri1',revpd:'trirev',
  zottman:'curlx',ropehammer:'curlx',dragcurl:'curlx',spider:'curlx',revcurl:'revcurl',concentr:'curl1',bayesian:'curl1',frontdb:'frontr',frontplate:'frontr',frontcable:'frontc',yraise:'latcab',latonearm:'latcab',
  cableshrug:'cshrug',calfdb:'calfdb',calfpress:'calfpr',donkey:'calf',legcurlpl:'legcurl',hipadd:'hipadd',cablekick:'kickc',sidebend:'sideb',woodchop:'chop',incpressm:'incpm',incpresspl:'incpm',dbfly:'fly',incfly:'fly'});
+/* ===== Balans rang 4.2: progi z tabel Strength Level (mężczyźni, cała społeczność, ~80 kg masy ciała).
+ K: kg sztangi/maszyny ÷ 80. D: kg JEDNEJ hantli ÷ 40 (w Forge wpisujemy sumę obu rąk). RP: powtórzenia z masą ciała. T: sekundy. */
+{const K=(...a)=>a.map(x=>+(x/80).toFixed(3)),D=(...a)=>a.map(x=>+(x/40).toFixed(3)),RP=(...a)=>a.map(x=>+(1+x/30).toFixed(3));
+ Object.assign(CLS,{bench:[...K(49,70,96,127,160),'SL'],squat:[...K(65,94,130,173,219),'SL'],dead:[...K(80,113,154,202,253),'SL'],ohp:[...K(30,45,64,87,112),'SL'],
+  incline:[...K(43,63,86,114,144),'SL'],row:[...K(41,61,86,115,147),'SL'],
+  dbbench:[...D(16,27,41,59,78),'SL'],pressm:[...K(33,57,88,126,169),'SL'],dbohp:[...D(13,21,32,45,60),'SL'],ohpm:[...K(25,45,75,111,153),'SL'],
+  hack:[...K(56,98,154,224,302),'SL'],goblet:[...K(13,26,42,63,87),'SL'],splitx:[...D(10,18,30,44,60),'SL'],goodm:[...K(24,50,87,134,189),'SL'],
+  rdl:[...K(55,84,120,164,214),'SL'],dbrdl:[...D(12,24,41,61,85),'SL'],cgbench:[...K(47,68,93,123,155),'SL'],jmpress:[...K(24,42,66,96,130),'SL'],
+  tbar:[...K(35,57,85,119,156),'SL'],dbrow:[...D(17,27,42,59,78),'SL'],dbcurl:[...D(6,13,23,36,51),'SL'],hammer:[...D(9,15,23,32,43),'SL'],ezcurl:[...K(20,32,47,65,84),'SL'],
+  preacher:[...K(17,29,45,63,84),'SL'],skull:[...K(15,27,43,63,86),'SL'],ohtric:[...K(12,27,49,78,111),'SL'],ohtri1:[...K(5,12,23,38,55),'SL'],pecdeck:[...K(34,57,87,124,166),'SL'],
+  lungex:[...D(11,20,32,46,62),'est'],stepx:[...D(10,18,29,42,57),'est'],
+  // nowe rangi: ćwiczenia z masą ciała (powtórzenia, dodatkowy ciężar podnosi wynik)
+  trisusp:[...RP(5,10,15,22,30),'est'],abfloor:[...RP(10,16,22,28,30),'est'],abhard:[...RP(1,3,5,8,12),'est'],abmid:[...RP(3,8,12,18,25),'est'],abeasy:[...RP(6,10,16,22,30),'est'],
+  kneer:[...RP(5,10,15,22,30),'est'],abload:[1.333,1.6,1.9,2.2,2.6,'est'],benchdip:[1.267,1.5,1.733,2,2.4,'est'],gbridge:[1.333,1.667,2,2.3,2.8,'est'],
+  // czas (sekundy, bez przeliczania na masę ciała)
+  plank:[30,60,120,180,300,'est'],hollow:[15,30,60,90,120,'est'],sideplank:[20,45,75,120,180,'est'],copen:[10,20,40,60,90,'est'],lsit:[5,10,20,30,45,'est'],
+  // ciężary
+  svend:[.05,.1,.15,.22,.3,'est'],revhyp:[.3,.6,1,1.4,1.8,'est'],farmer:[.7,1.1,1.6,2.2,2.9,'est'],pallof:[.1,.2,.3,.45,.6,'est'],kbswing:[.2,.35,.5,.7,.9,'est'],
+  suitcase:[.25,.4,.6,.8,1,'est'],rotary:[.25,.45,.7,1,1.35,'est'],landtw:[.1,.2,.3,.45,.6,'est']});
+ Object.assign(CLS,{dbinc:DER('dbbench',.9),hexp:DER('dbbench',.55),arnold:DER('dbohp',.85),pendul:DER('hack',.9),dbrow2:DER('dbrow',.85),dbcurl2:DER('dbcurl',.85),
+  zott:DER('dbcurl',.9),spid:DER('dbcurl',.8),landm:DER('ohp',.9),dbdecl:DER('dbbench',1.05),revwr:DER('wrist',.6),cabcr:DER('abs',.8),closepu:DER('pullup',1.02)});
+ Object.assign(CLSMAP,{dbbench:'dbbench',dbincline:'dbinc',hexpress:'hexp',squeeze:'hexp',dbdecline:'dbdecl',chestpress:'pressm',isochest:'pressm',chestpresspl:'pressm',
+  dbohp:'dbohp',arnold:'arnold',shpress:'ohpm',shpresspl:'ohpm',hack:'hack',pendulum:'pendul',goblet:'goblet',splitsq:'splitx',goodmorning:'goodm',rdl:'rdl',sldl:'rdl',dbrdl:'dbrdl',
+  cgbench:'cgbench',jmpress:'jmpress',tbar:'tbar',dbrow:'dbrow',incrow:'dbrow2',chestsupdb:'dbrow2',curldb:'dbcurl',inccurl:'dbcurl2',hammer:'hammer',ezcurl:'ezcurl',
+  zottman:'zott',spider:'spid',preacherbb:'preacher',preacherm:'preacher',skull:'skull',ohtri:'ohtric',ohtridb:'ohtri1',pecdeck:'pecdeck',
+  trisusp:'trisusp',declinecr:'abload',russian:'abload',kneeraise:'kneer',lykneeraise:'abeasy',benchdip:'benchdip',closepu:'closepu',sissy:'abmid',nordic:'abhard',
+  glutebridge:'gbridge',abwheel:'abmid',situp:'abfloor',crunchbw:'abfloor',bicycle:'abfloor',deadbug:'abeasy',hangobl:'abmid',vup:'kneer',revcrunch:'abfloor',dragon:'abhard',birddog:'abeasy',
+  plank:'plank',hollow:'hollow',sideplank:'sideplank',copenhagen:'copen',lsit:'lsit',landmine:'landm',svend:'svend',reversehyper:'revhyp',revwrist:'revwr',farmer:'farmer',
+  pallof:'pallof',kbswing:'kbswing',suitcase:'suitcase',rotary:'rotary',landtwist:'landtw',cablecrunchkn:'cabcr',assistdip:'dips',assistpu:'pullup'});
+ ['assistdip','assistpu'].forEach(id=>{if(LIB[id])LIB[id].asst=1});}
 Object.entries(CLSMAP).forEach(([id,c])=>{if(LIB[id])LIB[id].cls=c});
 const TIERS=[['Żelazo','#8a93a3'],['Brąz','#cf8553'],['Srebro','#c9d0dc'],['Złoto','#f4c34f'],['Platyna','#6fe3d3'],['Szmaragd','#3fd592'],['Diament','#6cbcff'],['Mistrz','#b88aff'],['Arcymistrz','#ff6fae'],['Legenda','#ff8a3d']];
 function score(cls,ratio){
@@ -647,6 +677,7 @@ function build(){
           if(r>sbest){sbest=r;sset=s}
           if(e&&(e.cv==='bw'||e.cv==='tm')){const v=e.cv==='tm'?s[1]:(BW()+s[0])*(1+s[1]/30); if(v>st.bsv){st.bsv=v;st.bs=[s[0],s[1],w.ts]}
             if(e.cv==='bw'){const q=(BW()+s[0])*(1+Math.min(s[1],30)/30)/BW(); if(q>st.mr)st.mr=q}}
+          if(e&&e.asst&&s[1]>0){const q=Math.max(0,BW()-s[0])*(1+Math.min(s[1],30)/30)/BW(); if(q>(st.mr||0))st.mr=q}
           [1,3,5,8,10].forEach(k=>{if(s[1]>=k&&(!(st.rp[k])||s[0]>st.rp[k].kg))st.rp[k]={kg:s[0],reps:s[1],ts:w.ts}});
           if(r>st.best.e1){st.best={e1:r,kg:s[0],reps:s[1],ts:w.ts}}
         }
@@ -670,14 +701,17 @@ function build(){
   Object.values(ex).forEach(st=>{
     const e=st.e; st.rank=null;
     if(e&&e.cls&&CLS[e.cls]){
-      if(e.cv==='bw'){if(st.mr>0){st.score=score(e.cls,1+(st.mr-1)*Math.pow(BW()/80,.33));st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
+      if(e.cv==='tm'){if(st.bsv>0){st.score=score(e.cls,st.bsv);st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
+      else if(e.cv==='bw'||e.asst){if(st.mr>0){st.score=score(e.cls,1+(st.mr-1)*Math.pow(BW()/80,.33));st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(st.best.e1>0){const ratio=st.best.e1/BW(); st.score=score(e.cls,ratio*Math.pow(BW()/80,.33)); st.ratio=ratio; st.rank=tierOf(st.score); st.est=CLS[e.cls][5]}}
     if(e&&st.score!=null&&st.est==='est'&&st.score>5.99){st.score=5.99;st.rank=tierOf(5.99)}
     if(e&&st.score!=null)e.pr.forEach(m=>(st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc).push(st.score));
   });
-  Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc:(mus[m].sce||[])).sort((a,b)=>b-a); mus[m].score=s.length?(()=>{const w=[.4,.35,.25].slice(0,s.length),t=w.reduce((a,b)=>a+b,0);return w.reduce((a,x,i)=>a+x*s[i],0)/t})():null; mus[m].tier=s.length?tierOf(mus[m].score):null;
+  Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc:(mus[m].sce||[])).sort((a,b)=>b-a); mus[m].score=s.length?(()=>{const b=s[0];return .6*b+.25*Math.max(s[1]??-9,b-1)+.15*Math.max(s[2]??-9,b-1.5)})():null; /* najlepsze ćwiczenie liczy się najbardziej; słabsze dodatki obniżają najwyżej o pół rangi, więc różnorodność nie karze */ mus[m].tier=s.length?tierOf(mus[m].score):null;
     mus[m].fat=Math.min(100,mus[m].F/7*100); mus[m].ready=100-mus[m].fat});
-  const sc=Object.values(mus).map(x=>x.score).filter(x=>x!=null), tot=sc.reduce((a,b)=>a+b,0)/Math.max(1,sc.length);
+  // ranga całej postaci: średnia z ocenionych partii, ale główne partie liczą się zawsze (brak = 0), żeby trenowanie jednej partii nie dawało wysokiej rangi
+  const sc=Object.values(mus).map(x=>x.score).filter(x=>x!=null), CORE=['chest','sdelt','lats','traps','biceps','triceps','quads','hams','glutes','abs'];
+  const totL=sc.concat(CORE.filter(m=>mus[m].score==null).map(()=>0)), tot=sc.length?totL.reduce((a,b)=>a+b,0)/totL.length:0;
   const lvl=Math.floor(Math.sqrt(xp/120))+1, xl=120*(lvl-1)**2, xn=120*lvl**2;
   A={gs,ex,mus,xp,prs,nr:sc.length,total:tot,tier:tierOf(tot),lvl,xpf:(xp-xl)/(xn-xl),xn};
 }
