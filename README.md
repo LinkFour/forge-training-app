@@ -16,7 +16,7 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 - **Coach** (under Progress): tips based on volume, frequency and plateaus, plus a weekly plan.
 - **Programs:** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, editable.
 - **Progress:** scrollable charts, calendar, streaks, badges, progress photos.
-- **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history.
+- **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history. Nicknames are unique, and the database validates stats and holds back implausible jumps (anti-cheat).
 - **Account (optional):** sync between phones.
 - **Data:** Hevy CSV import, CSV export, JSON backup, undo for deletions.
 

@@ -14,7 +14,7 @@ Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i k
 - **Coach** (w zakładce Postęp): podpowiedzi z objętości, częstotliwości i plateau, plan na tydzień.
 - **Programy:** gotowe cykle (FBW 3×, PPL 3×, Góra/Dół 4×) z progresją i tygodniem deload, edytowalne.
 - **Postęp:** wykresy z przewijaniem, kalendarz, serie, odznaki, zdjęcia sylwetki.
-- **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach i porównanie rang. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii.
+- **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach i porównanie rang. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii. Unikalne nicki, a baza pilnuje uczciwości: sprawdza dane i wstrzymuje nierealne skoki wyników.
 - **Konto (opcjonalne):** synchronizacja między telefonami.
 - **Dane:** import z Hevy (CSV), eksport do CSV, kopia zapasowa JSON, cofanie usunięć.
 
