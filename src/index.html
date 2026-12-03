@@ -299,13 +299,21 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .wkn{font-size:14px;color:var(--mu)}.wkn b{font:800 26px var(--fd,var(--fb));color:var(--tx)}
 .ewx{border-top:1px solid var(--line);padding:12px 0 10px}.ews{display:grid;grid-template-columns:24px 1fr 34px 1fr 40px 32px;gap:6px;align-items:center;margin-bottom:6px}.ews .inp{padding:8px 10px;min-width:0;text-align:center}.ewn{color:var(--mu);font-weight:700;text-align:center}.ewn.w{color:var(--ac2)}
 .appv{text-align:center;color:var(--mu);font-size:12px;opacity:.7;margin:18px 0 6px}
-.mhint{font-size:13px;line-height:1.45;color:var(--mu);border-left:2px solid var(--ac);padding:2px 0 2px 10px;margin:-4px 0 14px}
+.mhint{font-size:13px;line-height:1.45;color:var(--mu);background:var(--s2);border-radius:12px;padding:10px 12px;margin:0 0 16px}.mhint b{display:block;color:var(--tx);font-size:12px;margin-bottom:2px}
+.knurl{background-color:var(--s1);background-image:repeating-linear-gradient(45deg,#ffffff0a 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#ffffff0a 0 1px,transparent 1px 7px),linear-gradient(100deg,transparent 30%,#ffffff12 50%,transparent 70%);background-size:auto,auto,300% 100%;animation:knurl 1.6s linear infinite}
+@keyframes knurl{from{background-position:0 0,0 0,100% 0}to{background-position:0 0,0 0,-200% 0}}
+.skel{border-radius:12px;height:18px;margin:10px 0}.skel.h{height:56px}.skel.w6{width:60%}
+#boot{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .35s}#boot.off{opacity:0;pointer-events:none}
+#boot b{font:800 44px var(--fd);letter-spacing:.04em;color:var(--tx)}#boot i{display:block;width:120px;height:8px;border-radius:99px}
+@media (prefers-reduced-motion:reduce){.knurl{animation:none}}
+html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#0000000d 0 1px,transparent 1px 7px),linear-gradient(100deg,transparent 30%,#ffffff 50%,transparent 70%)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 26px var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:13px}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
 </style>
 </head>
 <body>
+<div id="boot" class="knurl" aria-hidden="true"><b>FORGE</b><i class="knurl" style="background-color:var(--s2)"></i></div>
 <div id="app">
   <main>
     <section class="view" id="v-postac"></section>
@@ -1680,7 +1688,7 @@ function coachTips(c=cstats()){
   if(legsSh<.22)t.push(['bad','Nogi: ' + c.gs.legs + ' serii w 28 dni (' + Math.round(legsSh*100) + '% objętości)','Warto dodać osobny dzień nóg, np. suwnica, uginanie, prostowanie i łydki. Duże mięśnie nóg zwykle potrzebują więcej serii, a łatwo je odkładać. Dwa treningi partii w tygodniu dają zwykle lepszy efekt niż jeden ('+SRC.freq+').']);
   const low=Object.keys(MU).filter(m=>!['forearm','lback','abs','obl'].includes(m)&&c.per[m]<8);
   if(low.length)t.push(['','Mało serii: '+low.map(m=>MU[m].toLowerCase()).join(', '),'Mniej niż 8 serii w tygodniu (średnia z 4 tygodni, pomocnicze liczą się w połowie). Dla wzrostu mięśni zwykle zaleca się 10 lub więcej ('+SRC.vol+'). Najlepiej dokładać po 2–3 serie.']);
-  {const H=Object.keys(MU).map(musHint).filter(Boolean).sort((a,b)=>(A.mus[b.m].best-A.mus[b.m].score)-(A.mus[a.m].best-A.mus[a.m].score));if(H.length)t.push(['','Dorzuć drugie ćwiczenie',H[0].txt+(H.length>1?' Tak samo: '+H.slice(1,3).map(h=>MUNA[h.m]).join(', ')+'.':'')])}
+  {const H=Object.keys(MU).map(musHint).filter(Boolean).sort((a,b)=>(A.mus[b.m].best-A.mus[b.m].score)-(A.mus[a.m].best-A.mus[a.m].score));if(H.length)t.push(['','Więcej różnych ćwiczeń','Część partii opierasz na jednym ćwiczeniu ('+H.slice(0,3).map(h=>MUNA[h.m]).join(', ')+'). Ranga partii rośnie, gdy robisz na nią kilka różnych ruchów.'])}
   const hi=Object.keys(MU).filter(m=>c.per[m]>22); if(hi.length)t.push(['ice','Dużo serii: '+hi.map(m=>MU[m].toLowerCase()).join(', '),'Ponad 22 serie w tygodniu. To sporo, więc warto zadbać o sen i odpoczynek.']);
   const lowf=Object.keys(MU).filter(m=>!['forearm','lback','abs','obl','calves'].includes(m)&&c.per[m]>=6&&c.freq[m]<1.5);
   if(lowf.length)t.push(['','Rzadko trenowane: '+lowf.map(m=>MU[m].toLowerCase()).join(', '),'Te partie trenujesz rzadziej niż 1,5 raza w tygodniu. Te same serie rozłożone na dwa dni dają zwykle lepszy efekt ('+SRC.freq+').']);
@@ -1730,15 +1738,15 @@ function musHint(m){const M=A.mus[m];if(!M||M.mv!==1||M.best==null||M.best-M.sco
   const done=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&x.score!=null).sort((a,b)=>b.score-a.score)[0];if(!done)return null;
   const alt=Object.values(LIB).filter(e=>e.pr.includes(m)&&e.cls&&CLS[e.cls]&&e.p!==done.e.p&&!e.id.startsWith('c_')).sort((a,b)=>(CLS[a.cls][5]==='SL'?0:1)-(CLS[b.cls][5]==='SL'?0:1)).filter((e,i,L)=>L.findIndex(x=>x.p===e.p)===i).slice(0,2);
   if(!alt.length)return null;const lc=t=>{t=t.replace(/\s*\(.*?\)/g,'');return t.charAt(0).toLowerCase()+t.slice(1)};
-  return {m,txt:`Na ${MUNA[m]} robisz na razie tylko ${lc(done.e.n)}. Dorzuć coś innego, np. ${alt.map(e=>lc(e.n)).join(' albo ')}, a ranga partii pójdzie w górę.`}}
+  return {m,txt:'Ranga partii rośnie, gdy robisz na nią kilka różnych ćwiczeń, a nie tylko jedno.'}}
 function muscleSheet(m){
   const M=A.mus[m]; const ex=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&(x.best.e1>0||x.bs)).sort((a,b)=>(b.score||0)-(a.score||0)||b.best.e1-a.best.e1).slice(0,6);
   const sug=Object.values(LIB).filter(e=>e.pr.includes(m)).slice(0,6);
   sheet(`<div class="row"><h2 style="margin:0">${MU[m]}</h2><span class="sp"></span>${M.tier?badge(M.tier,M.estOnly?'est':''):'<span class="pill">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'bez rangi':'brak danych')+'</span>'}</div>
   <div class="grid3" style="margin:12px 0"><div class="tile"><b>${Math.round(M.ready)}%</b><span>gotowość</span></div><div class="tile"><b>${fmt(M.w7,1)}</b><span>serii / 7 dni</span></div><div class="tile"><b>${M.last?fmt((Date.now()-M.last)/DAY,0)+' d':'–'}</b><span>od ostatniej pracy</span></div></div>
-  ${M.tier?`<div class="bar" style="margin-bottom:4px"><i style="width:${M.tier.f*100}%;background:${M.tier.c}"></i></div><div class="sub" style="margin-bottom:12px">Ranga ${fmt(M.score,1)} / 10. Każde ćwiczenie na tę partię dokłada punkty, a różne ruchy liczą się osobno, więc im więcej różnych ćwiczeń na dobrym poziomie, tym wyższa ranga.</div>${(h=>h?`<div class="mhint">${esc(h.txt)}</div>`:'')(musHint(m))}`:'<div class="sub" style="margin-bottom:12px">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'Ćwiczenia na tę partię nie mają norm, więc nie ma rangi. Liczą się serie i gotowość.':'Jeszcze nie trenowałeś tej partii, więc nie ma z czego policzyć rangi.')+'</div>'}
+  ${M.tier?`<div class="bar" style="margin-bottom:4px"><i style="width:${M.tier.f*100}%;background:${M.tier.c}"></i></div><div class="sub" style="margin-bottom:14px">Ranga ${fmt(M.score,1)} / 10</div>${musHint(m)?`<div class="mhint"><b>Wskazówka</b>${esc(musHint(m).txt)}</div>`:''}`:'<div class="sub" style="margin-bottom:12px">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'Ćwiczenia na tę partię nie mają norm, więc nie ma rangi. Liczą się serie i gotowość.':'Jeszcze nie trenowałeś tej partii, więc nie ma z czego policzyć rangi.')+'</div>'}
   ${ex.length?`<h3>Najlepsze ćwiczenia</h3><table>${ex.map(x=>`<tr><td>${esc(x.e.n)}</td><td>${x.best.e1>0?fmt(x.best.e1)+' kg e1RM':setTxt(x.e,x.bs)}</td><td>${x.rank?badge(x.rank,x.est):'<span class=sub>bez rangi</span>'}</td></tr>`).join('')}</table>`:'<div class="tip">Ta partia nie była jeszcze trenowana.</div>'}
-  <h3 style="margin-top:12px">Ćwiczenia w bazie</h3><div class="sub">${sug.map(e=>esc(e.n)).join(' · ')}</div>`);
+  <details class="cvd" style="margin-top:12px"><summary>Ćwiczenia na tę partię (${Object.values(LIB).filter(e=>e.pr.includes(m)).length})</summary><div class="sub" style="margin-top:6px">${Object.values(LIB).filter(e=>e.pr.includes(m)).map(e=>esc(e.n)).join(' · ')}</div></details>`);
 }
 function rangeChips(){return `<div class="chips" id="rng">${RNG.map(([k,n])=>`<span class="chip ${(S._rng||'3m')===k?'on':''}" data-r="${k}">${n}</span>`).join('')}</div>`}
 function bindRange(fn){$$('#rng .chip').forEach(c=>c.onclick=()=>{S._rng=c.dataset.r;S._off=0;fn()})}
@@ -2412,7 +2420,7 @@ function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
 function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(!sbOn()||window.claude){v.innerHTML=H+'<div class="card"><div class="sub">Znajomi i rankingi działają w aplikacji Forge z kontem.</div></div>';return}
   if(!sbS){v.innerHTML=H+frIntro()+`<div class="card"><h3>Potrzebne konto</h3><div class="sub" style="margin:4px 0 10px">Znajomi działają na koncie Forge. Konto przy okazji zabezpiecza Twoje treningi w chmurze.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;return}
-  if(FR.me===undefined){v.innerHTML=H+(FR.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać znajomych (${esc(FR.err)}).</div><button class="btn" data-fr="reload">Spróbuj ponownie</button></div>`:'<div class="card"><div class="sub">Wczytuję znajomych…</div></div>');if(!FR.err)frLoad();return}
+  if(FR.me===undefined){v.innerHTML=H+(FR.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać znajomych (${esc(FR.err)}).</div><button class="btn" data-fr="reload">Spróbuj ponownie</button></div>`:'<div class="card" aria-busy="true" aria-label="Wczytuję znajomych"><div class="skel knurl h"></div><div class="skel knurl"></div><div class="skel knurl w6"></div></div>');if(!FR.err)frLoad();return}
   if(FR.me===null){const nm=(S.set.name||'').trim().slice(0,24);
     v.innerHTML=H+frIntro()+frConsent()+`<div class="card"><h3>Twój nick</h3><div class="sub" style="margin:2px 0 8px">Tak zobaczą Cię znajomi. Zmienisz go później.</div><input class="inp" id="fr_nick" maxlength="24" autocomplete="nickname" placeholder="np. Kuba z siłki" value="${esc(nm)}" style="width:100%">
      <div class="sub" id="fr_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div>
@@ -2557,6 +2565,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 build(); try{checkBadges()}catch(e){} if(S.active&&!location.hash)location.hash='#trening'; route();
+requestAnimationFrame(()=>{const b=document.getElementById('boot');if(b){b.classList.add('off');setTimeout(()=>b.remove(),400)}});
 /* ================= Ekran powitalny dla nowego użytkownika ================= */
 function showOnb(){
   if(S.set.ob||S.user.length||HISTORY.length||S.active)return;
