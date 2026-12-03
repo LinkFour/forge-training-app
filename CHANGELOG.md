@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.25.0] - 2026-12-03
+### Dodane
+- Ostatnie 50 animacji: wszystkie 201 ćwiczeń ma teraz animację. Między innymi hex i JM press, svend press, rozpiętki z hantlami, landmine, wiosłowanie Meadowsa, ćwiczenia jednorącz na wyciągu, belt squat, pendulum, reverse hyper, warianty uginania (skos, spider, koncentryczne, bayesian, drag), nadgarstki, spacer farmera, sissy, nordic, donkey, toes to bar, wałek, drwal, Pallof, rowerek, dead bug, hollow, deski boczne, V-up, dragon flag, bird dog, L-sit.
+
 ## [3.24.0] - 2026-12-03
 ### Dodane
 - 37 nowych animacji (151 animowanych ćwiczeń): wyciskanie nad głowę siedząc, push press, wznosy na wyciągu (oburącz, jednorącz, Y), Arnold z boku, odwrotne rozpiętki na wyciągu i w opadzie, high row i low row, wiosłowanie z podparciem klatki, ściąganie prostymi rękami, pullover z hantlą i na wyciągu, wiosłowanie odwrotne i na ławce skośnej, wyciskanie na skosie na maszynie, ławka ujemna, dipy i podciąganie z asystą, wykroki chodzone i w tył, wejścia na skrzynię, mostek biodrowy, wspięcia na suwnicy, suwnica pozioma, martwy ciąg sumo, swing kettlebell, sit-up, brzuszki na wyciągu.
