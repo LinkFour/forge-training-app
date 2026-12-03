@@ -5,7 +5,7 @@
 - **4.0:** konta i synchronizacja (Supabase, UE), zakładka Znajomi z rankingami za wzajemną zgodą, nowy pasek nawigacji, unikalne nicki i anti-cheat w bazie.
 - **4.1:** edycja zapisanych treningów, powiadomienia o ważnych aktualizacjach na Androidzie, karta „Ten tydzień” na Postaci, historia na górze zakładki Trening.
 
-## W przygotowaniu: 4.2
+## Gotowe w 4.2
 - [x] Rangi dla wszystkich ćwiczeń i balans progów według Strength Level.
 - [x] Ranga partii jako punkty doświadczenia z premią za różnorodność, wskazówka przy partii opartej na jednym ruchu.
 - [x] Jedna skala pisma, tekstura ładowania i pasków postępu, połysk rang, numer wersji w Więcej.

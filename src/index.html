@@ -2515,6 +2515,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
   if(a==='copy'||a==='sharecode'){const c=FR.me.code,txt='Dodaj mnie w Forge, mój kod: '+c+'\n'+location.origin+location.pathname;
     if(a==='sharecode'&&navigator.share){try{await navigator.share({text:txt})}catch(e){}return}
     try{await navigator.clipboard.writeText(a==='copy'?c:txt);toast('<b>Skopiowano</b>')}catch(e){toast('Twój kod: <b>'+esc(c)+'</b>')}return}
+  if(a==='share'&&k==='0'&&FR.me&&FR.me.share&&!b.dataset.ok){sheet(`<h2>Wyłączyć porównania?</h2><div class="mhint" style="margin-top:6px"><b>Co się stanie</b>Twoje statystyki zostaną od razu usunięte z serwera i znikniesz z rankingów znajomych. Ty też przestaniesz widzieć ich rangi. Znajomi zostaną na liście, a porównania włączysz ponownie w każdej chwili.</div><button class="btn" style="width:100%" data-fr="share" data-k="0" data-ok="1">Wyłącz i usuń statystyki</button><button class="btn ghost" style="width:100%;margin-top:8px" data-fr="set">Anuluj</button>`);return}
   if(a==='del'&&!twoTap('frdel'+k,b,'Na pewno? Dotknij jeszcze raz'))return;
   b.disabled=true;
   try{

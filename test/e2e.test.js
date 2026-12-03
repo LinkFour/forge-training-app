@@ -70,6 +70,9 @@ test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączen
   // wyłączenie zgody kasuje statystyki
   await a.page.click('[data-fr="set"]');
   await a.page.click('#sheet [data-fr="share"][data-k="0"]');
+  assert.match(await a.page.textContent('#sheet'), /usunięte z serwera/);
+  assert.ok(mock.prof.u1.stats, 'przed potwierdzeniem nic się nie usuwa');
+  await a.page.click('#sheet [data-fr="share"][data-ok="1"]');
   await a.page.waitForFunction(() => FR.me && !FR.me.share);
   assert.equal(mock.prof.u1.stats, null);
   assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
