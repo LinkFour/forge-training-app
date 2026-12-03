@@ -2168,7 +2168,7 @@ async function cloudInit(){
   }catch(e){cloudSet('Błąd chmury: '+((e&&(e.code||e.message))||e),'bad')}
 }
 /* ================= konto Forge (Supabase) ================= */
-const SB={url:'',key:''};
+const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim'};
 const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
 const sbOn=()=>!!(SB.url&&SB.key);
 function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}

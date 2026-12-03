@@ -4,6 +4,12 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.26.0] - 2026-12-03
+### Dodane
+- Konta (opcjonalne): rejestracja i logowanie e-mailem, synchronizacja treningów, pomiarów i ustawień między telefonami (Supabase, serwery w UE). Dane z kilku telefonów są łączone, a nie nadpisywane.
+- Reset hasła, wylogowanie oraz usunięcie konta razem z danymi w chmurze.
+- Polityka prywatności w docs/PRIVACY.md.
+
 ## [3.25.0] - 2026-12-03
 ### Dodane
 - Ostatnie 50 animacji: wszystkie 201 ćwiczeń ma teraz animację. Między innymi hex i JM press, svend press, rozpiętki z hantlami, landmine, wiosłowanie Meadowsa, ćwiczenia jednorącz na wyciągu, belt squat, pendulum, reverse hyper, warianty uginania (skos, spider, koncentryczne, bayesian, drag), nadgarstki, spacer farmera, sissy, nordic, donkey, toes to bar, wałek, drwal, Pallof, rowerek, dead bug, hollow, deski boczne, V-up, dragon flag, bird dog, L-sit.
