@@ -1,24 +1,20 @@
 # Plan rozwoju Forge
 
-## Teraz (3.x)
-- Animacje dla wszystkich ćwiczeń, które da się sensownie pokazać. Każdy wariant wykonywany inaczej ma własną animację, a nie kopię innej.
-- Optymalizacja i porządki w kodzie bez zmiany zachowania aplikacji.
+## Gotowe
+- **3.x:** animacje wszystkich 201 ćwiczeń, optymalizacja, wersja na iPhone'a (PWA).
+- **4.0:** konta i synchronizacja (Supabase, UE), zakładka Znajomi z rankingami za wzajemną zgodą, nowy pasek nawigacji, unikalne nicki i anti-cheat w bazie.
+- **4.1:** edycja zapisanych treningów, powiadomienia o ważnych aktualizacjach na Androidzie, karta „Ten tydzień” na Postaci, historia na górze zakładki Trening.
 
-## Wersja 4.0: konta, synchronizacja i rankingi
-W trakcie: etap 1 (konta i synchronizacja) jest napisany i przetestowany na atrapie serwera, czeka na podpięcie projektu Supabase.
+## Gotowe w 4.2
+- [x] Rangi dla wszystkich ćwiczeń i balans progów według Strength Level.
+- [x] Ranga partii jako punkty doświadczenia z premią za różnorodność, wskazówka przy partii opartej na jednym ruchu.
+- [x] Jedna skala pisma, tekstura ładowania i pasków postępu, połysk rang, numer wersji w Więcej.
+- [x] Testy w przeglądarce na GitHubie przy każdym PR.
+- [x] Przycisk „Zgłoś problem” w Więcej (wersja i ostatni błąd, bez zewnętrznych usług).
+- [x] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
+- [x] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
 
-### Etap 1: konto i synchronizacja
-- Logowanie mailem albo przez Google. Konto jest opcjonalne, aplikacja dalej działa w pełni bez niego.
-- Synchronizacja danych między telefonami (Android i iPhone).
-- Backend: Supabase, darmowy plan. Do aplikacji trafia tylko publiczny klucz anon, a dostęp do danych pilnują reguły RLS. Żadnych tajnych kluczy w repozytorium.
-- Rozwiązywanie konfliktów, gdy ten sam trening zmieni się na dwóch urządzeniach.
-- RODO: polityka prywatności i przycisk „Usuń konto” razem z danymi.
-
-### Etap 2: znajomi i rankingi (gotowe w 4.0.0)
-- Dodawanie znajomych kodem i porównywanie rang, tylko za wzajemną zgodą.
-- Ranking w ćwiczeniach, ranga ogólna i regularność.
-- Nowy pasek: Postać, Trening, Postęp (Wykresy, Rekordy, Coach), Znajomi, Więcej.
-- Ochrona przed nierealnymi wynikami (weryfikacja skoków e1RM).
-
-### Do zrobienia przez właściciela repo
-- Założyć projekt na Supabase i podać adres projektu oraz klucz anon.
+## Później
+- Aplikacja w Sklepie Google Play (aktualizacje bez pobierania APK).
+- Cotygodniowa kopia zapasowa bazy.
+- Logowanie przez Google.

@@ -9,13 +9,13 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 ## Features
 
 - **Workout:** sets, weight, reps, RIR, set types (warm-up, failure, drop set), a rest timer with notifications, a plate calculator, repeat-last-workout.
-- **Ranks:** 10 tiers (Iron to Legend) calculated from estimated 1RM relative to body weight, for each muscle group separately.
+- **Ranks:** 10 tiers (Iron to Legend) for all 200+ exercises, calculated from estimated 1RM relative to body weight (Strength Level norms). Muscle ranks work like experience points: every exercise adds points, and different movements at a good level raise them the most.
 - **Navigation:** five tabs: Body, Workout, Progress (with Charts, Records and Coach sub-tabs), Friends, More.
 - **Records** (under Progress): a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history.
-- **Body:** a muscle model showing readiness, weekly volume and ranks.
+- **Body:** a muscle model showing readiness, weekly volume and ranks, plus a "this week" card with your goal and a calendar.
 - **Coach** (under Progress): tips based on volume, frequency and plateaus, plus a weekly plan.
 - **Programs:** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, editable.
-- **Progress:** scrollable charts, calendar, streaks, badges, progress photos.
+- **Progress:** workout and record counters, scrollable charts, streaks, badges, progress photos.
 - **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history. Nicknames are unique, and the database validates stats and holds back implausible jumps (anti-cheat).
 - **Account (optional):** sync between phones.
 - **History:** edit saved workouts (sets, exercises, date).
@@ -31,7 +31,8 @@ Node.js 20 or newer is required.
 ```bash
 npm ci
 npm run build      # dist/index.html: one self-contained file, open it in a browser
-npm test           # smoke test: build, script syntax, no secrets or personal data
+npm test           # quick test: builds every version, script syntax, no secrets or personal data
+npm run test:browser  # browser tests: ranks, click-through, account and friends (docs/TESTING.md)
 ```
 
 The app is a single HTML file. The source lives in `src/`, and `scripts/build.js` inlines the fonts and helper data.
@@ -50,7 +51,7 @@ Updates signed with the same key install over the existing version and keep your
 
 The web app lives at https://linkfour.github.io/forge-training-app/ and works offline.
 
-On an iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. Forge then opens full screen like a regular app. Data stays on that phone only, so download a backup from time to time (Więcej → Kopia zapasowa i import).
+On an iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. Forge then opens full screen like a regular app. Without an account, data stays on that phone only, so create an account or download a backup from time to time (Więcej → Kopia zapasowa i import).
 
 iOS limitation: with the screen locked, the end-of-rest notification may not arrive. The timer still shows the correct time when you return to the app.
 

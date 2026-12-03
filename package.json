@@ -1,6 +1,6 @@
 {
   "name": "forge-training-app",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "private": true,
   "description": "Forge: dziennik treningowy z rangami siły, rekordami i podpowiedziami dla siłowni.",
   "license": "MIT",
@@ -16,7 +16,10 @@
     "build:native": "node scripts/build.js --native",
     "test": "node test/smoke.js",
     "assets": "capacitor-assets generate --android",
-    "build:pwa": "node scripts/build.js --pwa"
+    "build:pwa": "node scripts/build.js --pwa",
+    "test:browser": "node --test test/calc.test.js test/e2e.test.js",
+    "test:all": "npm test && npm run test:browser",
+    "test:db": "bash test/db/run.sh"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -26,6 +29,7 @@
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/cli": "^6.2.0",
+    "playwright": "^1.65.2"
   }
 }

@@ -16,3 +16,33 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+  browser:
+    # testy w przeglądarce: obliczenia rang, przeklikanie aplikacji, konto i znajomi na atrapie serwera
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+  database:
+    # testy bezpieczeństwa i anti-cheatu bazy na czystym PostgreSQL (supabase/*.sql)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash test/db/run.sh
