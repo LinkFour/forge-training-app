@@ -1,0 +1,125 @@
+/* Testy obliczeń: e1RM, drabinki rang, ranga partii (XP), ranga całej postaci, import, edycja. */
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { launch, openApp, seed, workout } = require('./helpers');
+
+let browser, app;
+before(async () => { browser = await launch(); app = await openApp(browser); });
+after(async () => { assert.deepEqual(app.errors, [], 'błędy w konsoli strony'); await browser.close(); });
+
+test('e1RM liczy się wzorem Epleya, masa ciała nie wchodzi do e1RM', async () => {
+  const r = await app.page.evaluate(() => [e1rm(100, 1), e1rm(100, 10), e1rm(0, 5), e1rm(20, 10, { cv: 'bw' })]);
+  assert.ok(Math.abs(r[0] - 100) < 4, 'pojedyncze powtórzenie ≈ ciężar');
+  assert.ok(Math.abs(r[1] - 133.3) < 3, '100 × 10 ≈ 133 kg');
+  assert.equal(r[2], 0); assert.equal(r[3], 0);
+});
+
+test('każde ćwiczenie ma poprawną drabinkę rang (5 rosnących progów + źródło)', async () => {
+  const bad = await app.page.evaluate(() => Object.values(LIB).filter((e) => {
+    const a = e.cls && CLS[e.cls];
+    if (!a || a.length !== 6 || !['SL', 'ex', 'est'].includes(a[5])) return true;
+    for (let i = 0; i < 5; i++) if (!(a[i] > 0) || (i && a[i] <= a[i - 1])) return true;
+    return false;
+  }).map((e) => e.id));
+  assert.deepEqual(bad, []);
+});
+
+test('progi drabinki dają kolejne rangi, a wynik rośnie razem z ciężarem', async () => {
+  const r = await app.page.evaluate(() => {
+    const a = CLS.bench, at = a.slice(0, 5).map((x) => score('bench', x));
+    let mono = true, prev = -1;
+    for (let x = 0.1; x < 3; x += 0.05) { const s = score('bench', x); if (s < prev) mono = false; prev = s; }
+    return { at, mono, top: score('bench', 9), zero: score('bench', 0), tiers: [tierOf(0).n, tierOf(4.5).n, tierOf(9.99).n, tierOf(10).n] };
+  });
+  assert.deepEqual(r.at.map((x) => Math.round(x)), [1, 3, 5, 7, 9]);
+  assert.ok(r.mono); assert.equal(r.top, 10); assert.equal(r.zero, 0);
+  assert.deepEqual(r.tiers, ['Żelazo', 'Platyna', 'Legenda', 'Legenda']);
+});
+
+/* ranga partii jako XP */
+const musScore = (page, m) => page.evaluate((m) => A.mus[m].score, m);
+const exScore = (page, id) => page.evaluate((id) => Object.values(A.ex).find((x) => x.e && x.e.id === id).score, id);
+
+test('jedno ćwiczenie: partia o rangę niżej niż ćwiczenie', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-01', [['legcurl', [[60, 8]]]])]);
+  const ex = await exScore(page, 'legcurl'), m = await musScore(page, 'hams');
+  assert.ok(Math.abs(m - (ex - 1)) < 0.01, `partia ${m}, ćwiczenie ${ex}`);
+});
+
+test('różnorodność nigdy nie obniża rangi partii, a różne ruchy ją podnoszą', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-01', [['bench', [[100, 5]]]])]);
+  const one = await musScore(page, 'chest');
+  await seed(page, [await workout(page, '2026-11-01', [['bench', [[100, 5]]], ['dbfly', [[10, 10]]]])]);
+  const weakAdded = await musScore(page, 'chest');
+  await seed(page, [await workout(page, '2026-11-01', [['bench', [[100, 5]]], ['dbbench', [[80, 6]]], ['pecdeck', [[100, 8]]], ['chestdip', [[20, 8]]]])]);
+  const four = await musScore(page, 'chest');
+  assert.ok(weakAdded >= one, `słabe ćwiczenie obniżyło rangę: ${one} → ${weakAdded}`);
+  assert.ok(four > one + 0.4, `4 różne ruchy powinny wyraźnie podnieść rangę: ${one} → ${four}`);
+});
+
+test('warianty tego samego ruchu liczą się raz', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-01', [['pulldown', [[70, 8]]]])]);
+  const one = await musScore(page, 'lats');
+  await seed(page, [await workout(page, '2026-11-01', [['pulldown', [[70, 8]]], ['pulldownwg', [[70, 8]]], ['pulldowncg', [[70, 8]]]])]);
+  assert.ok(Math.abs((await musScore(page, 'lats')) - one) < 0.01);
+});
+
+test('ranga całej postaci: nietrenowane główne partie liczą się jako 0', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-01', [['bench', [[120, 5]]]])]);
+  const r = await page.evaluate(() => ({ tot: A.total, chest: A.mus.chest.score }));
+  assert.ok(r.tot < r.chest / 5, `sama klatka nie może dawać wysokiej rangi: ${r.tot}`);
+});
+
+test('ćwiczenia na czas i maszyny z asystą mają rangi', async () => {
+  const { page } = app;
+  await seed(page, [{ d: '2026-11-01', t: '18:00', w: 'T', e: await page.evaluate(() => [
+    { n: LIB.plank.h, s: [[0, 120, 'n']] }, { n: LIB.assistpu.h, s: [[20, 8, 'n']] }, { n: LIB.assistpu.h, s: [[60, 8, 'n']] }]) }]);
+  const r = await page.evaluate(() => {
+    const g = (id) => Object.values(A.ex).find((x) => x.e && x.e.id === id);
+    return { plank: g('plank').score, assist: g('assistpu').score };
+  });
+  assert.ok(Math.abs(r.plank - 5) < 0.01, 'deska 2 min = próg średniozaawansowany');
+  assert.ok(r.assist > 0, 'asysta 20 kg przy 80 kg masy ciała ma rangę');
+});
+
+test('statystyki dla znajomych mają kształt akceptowany przez bazę', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-01', [['bench', [[100, 5]]], ['squat', [[140, 5]]], ['plank', [[0, 90]]]])]);
+  const st = await page.evaluate(() => frStats());
+  assert.deepEqual(Object.keys(st).sort(), ['ex', 'lvl', 'mus', 'nr', 't', 'v', 'wk']);
+  for (const [k, v] of Object.entries(st.ex)) {
+    assert.match(k, /^[a-z][a-z0-9_]{0,39}$/);
+    assert.deepEqual(Object.keys(v).sort(), ['e1', 'r', 's']);
+    assert.ok(v.s >= 0 && v.s <= 10 && v.e1 >= 0 && v.e1 <= 600);
+  }
+  assert.ok(st.t >= 0 && st.t <= 10 && st.wk >= 0 && st.wk <= 14);
+});
+
+test('import CSV z Hevy dodaje treningi i nie dubluje przy ponownym imporcie', async () => {
+  const { page } = app;
+  await seed(page, []);
+  const csv = ['"title","start_time","end_time","description","exercise_title","superset_id","exercise_notes","set_index","set_type","weight_kg","reps","distance_km","duration_seconds","rpe"',
+    '"Push","3 Nov 2026, 18:00","3 Nov 2026, 19:00","","Bench Press (Barbell)","","","0","normal","80","8","","",""',
+    '"Push","3 Nov 2026, 18:00","3 Nov 2026, 19:00","","Bench Press (Barbell)","","","1","normal","80","7","","",""',
+    '"Pull","5 Nov 2026, 18:00","5 Nov 2026, 19:00","","Lat Pulldown (Cable)","","","0","normal","60","10","","",""'].join('\n');
+  const n1 = await page.evaluate((c) => { const n = importCSV(c); build(); return n; }, csv);
+  const n2 = await page.evaluate((c) => { const n = importCSV(c); build(); return n; }, csv);
+  assert.equal(n1, 2); assert.equal(n2, 0);
+  assert.equal(await page.evaluate(() => ALL.length), 2);
+});
+
+test('edycja zapisanego treningu zmienia serie i da się ją cofnąć', async () => {
+  const { page } = app;
+  await seed(page, [await workout(page, '2026-11-02', [['bench', [[80, 8], [80, 8]]]])]);
+  await page.evaluate(() => editWorkout(wkey(ALL[0])));
+  await page.fill('[data-ewv="0.0.0"]', '85');
+  await page.click('[data-ew="dels"][data-i="0.1"]');
+  await page.click('[data-ew="save"]');
+  assert.deepEqual(await page.evaluate(() => ALL[0].e[0].s.map((s) => s[0])), [85]);
+  await page.evaluate(() => undoFn());
+  assert.deepEqual(await page.evaluate(() => ALL[0].e[0].s.map((s) => s[0])), [80, 80]);
+});

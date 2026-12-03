@@ -1,0 +1,93 @@
+/* Przeklikanie aplikacji jak użytkownik: trening, historia, zakładki, konto i znajomi (na atrapie serwera). */
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { launch, openApp } = require('./helpers');
+const { createMock } = require('./mock-supabase');
+
+let browser;
+before(async () => { browser = await launch(); });
+after(async () => { await browser.close(); });
+
+test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zakładki bez błędów', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.click('[data-a="empty"]');
+  await page.fill('#q', 'wyciskanie sztangą leżąc');
+  await page.click('#pl .li[data-id="bench"]');
+  await page.fill('[data-i="0.0.kg"]', '60');
+  await page.fill('[data-i="0.0.r"]', '10');
+  await page.click('[data-a="ck:0.0"]');
+  await page.click('[data-a="finish"]');
+  for (let i = 0; i < 8 && await page.isVisible('#pop #ok'); i++) { await page.click('#pop #ok'); await page.waitForTimeout(250); }
+  await page.evaluate(() => { try { closeSheet(); } catch (e) {} location.hash = '#trening'; });
+  await page.waitForSelector('#hist [data-wk]');
+  assert.equal(await page.evaluate(() => ALL.length), 1);
+  await page.click('#hist [data-wk]');
+  await page.click('[data-ew="open"]');
+  await page.fill('[data-ewv="0.0.1"]', '12');
+  await page.click('[data-ew="save"]');
+  assert.equal(await page.evaluate(() => ALL[0].e[0].s[0][1]), 12);
+  for (const h of ['postac', 'postep', 'rekordy', 'coach', 'znajomi', 'wiecej']) {
+    await page.evaluate((h) => { location.hash = '#' + h; }, h);
+    await page.waitForTimeout(150);
+    assert.ok(await page.evaluate((h) => document.getElementById('v-' + h).innerHTML.length > 50, h), `pusta zakładka ${h}`);
+  }
+  assert.match(await page.evaluate(() => document.querySelector('.appv').textContent), /^wersja \d+\.\d+\.\d+$/);
+  assert.deepEqual(errors, []);
+});
+
+async function signup(page, email, nick, share) {
+  await page.evaluate(() => { location.hash = '#znajomi'; });
+  await page.click('#v-znajomi [data-a="acclogin"]');
+  await page.fill('#acc_em', email); await page.fill('#acc_pw', 'sekret123');
+  await page.click('[data-a="accup"]');
+  await page.waitForFunction(() => sbS && sbS.id);
+  await page.evaluate(() => { try { closeSheet(); } catch (e) {} location.hash = '#postac'; location.hash = '#znajomi'; });
+  await page.waitForSelector('#fr_nick');
+  await page.fill('#fr_nick', nick);
+  await page.click(`[data-fr="join"][data-k="${share ? 1 : 0}"]`);
+  await page.waitForSelector('[data-fr="addsheet"]');
+}
+
+test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączenie zgody', async () => {
+  const mock = createMock();
+  const a = await openApp(browser, { mock: mock.handler });
+  const b = await openApp(browser, { mock: mock.handler });
+  await a.page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; S.user = [{ d: '2026-11-01', t: '18:00', w: 'T', e: [{ n: LIB.bench.h, s: [[100, 5, 'n']] }] }]; save(); build(); });
+  await b.page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; S.user = [{ d: '2026-11-01', t: '18:00', w: 'T', e: [{ n: LIB.bench.h, s: [[80, 5, 'n']] }] }]; save(); build(); });
+  await signup(a.page, 'a@test.pl', 'Kuba', true);
+  await signup(b.page, 'b@test.pl', 'Ania', true);
+  const codeA = mock.prof.u1.code;
+  await b.page.click('[data-fr="addsheet"]');
+  await b.page.fill('#fr_code', codeA.toLowerCase());
+  await b.page.click('[data-fr="add"]');
+  await a.page.evaluate(() => { FR.t = 0; frLoad(); });
+  await a.page.click('[data-fr="yes"]');
+  await a.page.waitForSelector('.frr.me');
+  const rows = await a.page.$$eval('.frr .frn', (els) => els.map((e) => e.textContent));
+  assert.equal(rows.length, 2);
+  assert.match(rows[0], /Kuba/, 'mocniejszy wyżej w rankingu');
+  // wyłączenie zgody kasuje statystyki
+  await a.page.click('[data-fr="set"]');
+  await a.page.click('#sheet [data-fr="share"][data-k="0"]');
+  await a.page.waitForFunction(() => FR.me && !FR.me.share);
+  assert.equal(mock.prof.u1.stats, null);
+  assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});
+
+test('zajęty nick pokazuje zrozumiały komunikat', async () => {
+  const mock = createMock();
+  const a = await openApp(browser, { mock: mock.handler });
+  const b = await openApp(browser, { mock: mock.handler });
+  await signup(a.page, 'a@test.pl', 'Kuba', false);
+  await b.page.evaluate(() => { location.hash = '#znajomi'; });
+  await b.page.click('#v-znajomi [data-a="acclogin"]');
+  await b.page.fill('#acc_em', 'b@test.pl'); await b.page.fill('#acc_pw', 'sekret123');
+  await b.page.click('[data-a="accup"]');
+  await b.page.waitForFunction(() => sbS && sbS.id);
+  await b.page.evaluate(() => { try { closeSheet(); } catch (e) {} location.hash = '#postac'; location.hash = '#znajomi'; });
+  await b.page.waitForSelector('#fr_nick');
+  await b.page.fill('#fr_nick', 'KUBA');
+  await b.page.click('[data-fr="join"][data-k="0"]');
+  await b.page.waitForFunction(() => /zajęty/.test(document.getElementById('fr_err').textContent));
+});

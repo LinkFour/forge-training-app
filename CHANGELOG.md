@@ -6,6 +6,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Dodane
 - Rangi dla wszystkich 201 ćwiczeń (wcześniej 161): brzuch i core z masą ciała, deski na czas, maszyny z asystą (liczy się masa ciała minus asysta), spacer farmera, swing, pallof i inne.
 - Numer wersji na dole zakładki Więcej.
+- Testy w przeglądarce na GitHubie przy każdym PR: obliczenia rang, przeklikanie aplikacji, konto i znajomi na atrapie serwera, budowanie wszystkich wersji (docs/TESTING.md).
 ### Zmienione
 - Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).
 - Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty (2× więcej za każdą rangę wyżej), kolejne z malejącą wagą. Różnorodność zawsze pomaga, warianty tego samego ruchu liczą się raz. Jedno ćwiczenie daje partię o rangę niżej, 10 różnych na tym samym poziomie około 1,3 rangi wyżej.
