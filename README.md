@@ -18,6 +18,8 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 - **Progress:** scrollable charts, calendar, streaks, badges, progress photos.
 - **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history. Nicknames are unique, and the database validates stats and holds back implausible jumps (anti-cheat).
 - **Account (optional):** sync between phones.
+- **History:** edit saved workouts (sets, exercises, date).
+- **Updates:** the Android app prompts only for important releases (see [docs/RELEASING.md](docs/RELEASING.md), in Polish).
 - **Data:** Hevy CSV import, CSV export, JSON backup, undo for deletions.
 
 Conventions: dumbbell weight is the **total of both hands**. Bodyweight exercises are shown as a multiple of body weight (plus added load) and are excluded from e1RM.

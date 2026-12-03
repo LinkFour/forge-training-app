@@ -37,3 +37,28 @@
   Storage.prototype.setItem=function(k,v){orig.call(this,k,v);if(this===localStorage&&k===K){clearTimeout(t);t=setTimeout(()=>{P.set({key:K,value:v}).catch(()=>{})},800)}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){const v=localStorage.getItem(K);if(v)P.set({key:K,value:v}).catch(()=>{})}});
 })();
+
+/* ===== aktualizacje APK: pytamy tylko o wydania oznaczone w update.json (nie o każdą drobną wersję) ===== */
+(function(){
+  const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+  const V='__VERSION__', URL='https://linkfour.github.io/forge-training-app/update.json';
+  const num=v=>String(v||'0').split('.').map(x=>parseInt(x,10)||0);
+  const newer=(a,b)=>{const x=num(a),y=num(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function show(u){
+    const must=u.min&&newer(u.min,V), apk=/^https:\/\/github\.com\/LinkFour\/forge-training-app\/releases\//.test(u.apk||'')?u.apk:'https://github.com/LinkFour/forge-training-app/releases/latest';
+    sheet(`<h2>Nowa wersja ${esc2(u.v)}</h2><div class="sub" style="margin-bottom:10px">Masz ${esc2(V)}. ${must?'Ta aktualizacja jest wymagana, żeby konto i Znajomi działały poprawnie.':'Twoje dane zostaną na miejscu.'}</div>
+      ${(u.notes||[]).length?`<div class="list" style="margin-bottom:14px">${u.notes.slice(0,6).map(n=>`<div class="li" style="padding:8px 2px">${esc2(n)}</div>`).join('')}</div>`:''}
+      <button class="btn" style="width:100%" id="upd_go">Pobierz aktualizację</button>
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" id="upd_later">Później</button>${must?'':'<button class="btn ghost" style="flex:1" id="upd_skip">Pomiń tę wersję</button>'}</div>
+      <div class="sub" style="margin-top:10px">Pobierze się plik APK. Otwórz go i zainstaluj na obecną aplikację.</div>`);
+    document.getElementById('upd_go').onclick=()=>{location.href=apk};
+    document.getElementById('upd_later').onclick=()=>closeSheet();
+    const sk=document.getElementById('upd_skip');if(sk)sk.onclick=()=>{try{S.set.updSkip=u.v;save()}catch(e){}closeSheet()};
+  }
+  setTimeout(()=>{fetch(URL,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(u=>{
+    if(!u||!u.v||!newer(u.v,V))return;
+    if(!(u.min&&newer(u.min,V))&&S.set.updSkip===u.v)return;
+    if(document.querySelector('#sheet.on'))return;
+    show(u)}).catch(()=>{})},2500);
+})();

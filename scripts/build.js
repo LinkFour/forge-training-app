@@ -83,6 +83,9 @@ function buildPwa(html) {
   };
   fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
   fs.writeFileSync(path.join(dir, 'sw.js'), fs.readFileSync(src('sw.js'), 'utf8').replace('__VERSION__', pkg.version));
+  // update.json: zmieniany ręcznie tylko przy wydaniach, o których aplikacja ma powiadomić (patrz docs/RELEASING.md)
+  const upd = JSON.parse(fs.readFileSync(path.join(root, 'update.json'), 'utf8'));
+  fs.writeFileSync(path.join(dir, 'update.json'), JSON.stringify(upd));
   console.log(`site/ gotowe (${Math.round(html.length / 1024)} KB, wersja ${pkg.version})`);
 }
 
