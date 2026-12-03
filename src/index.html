@@ -319,6 +319,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .appv .lnk{font-size:inherit;color:var(--mu);text-decoration:underline;padding:0}
 .obdots{display:flex;align-items:center;gap:6px;margin:-2px 0 10px}.obdots i{width:22px;height:4px;border-radius:9px;background:var(--line)}.obdots i.on{background:var(--ac)}.obdots .lnk{margin-left:auto;color:var(--mu);font-size:var(--t3)}
 .obacc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:var(--t3);color:var(--mu);line-height:1.45}.obacc .lnk{font-size:inherit}
+.obw{min-height:min(470px,72vh);display:flex;flex-direction:column}.obend{margin-top:auto;padding-top:14px}
 .obopts{display:grid;gap:8px}.obo{display:block;width:100%;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--tx);font:inherit}.obo b{display:block;font-size:var(--t4)}.obo span{display:block;color:var(--mu);font-size:var(--t3);margin-top:2px}.obo:active{border-color:var(--ac)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
@@ -2613,30 +2614,30 @@ function showOnb(){
   const fin=()=>{S.set.ob=1;const kg=parseFloat(String(O.kg).replace(',','.'));if(kg>=30&&kg<=250){S.body.push({d:dstr(Date.now()),kg});S.set.bw=kg}S.set.name=String(O.nm||'').trim().slice(0,20);save();build()};
   const skip=()=>{$('#ob_skip').onclick=()=>{fin();closeSheet();route()}};
   function s1(){
-    sheet(`${dots(0)}<h2>Witaj w Forge</h2><div class="sub" style="margin-bottom:14px">Zapisuj treningi, a Forge pokaże rangi, rekordy i wskazówki. Rangi liczymy względem masy ciała, dlatego o nią pytamy.</div>
+    sheet(`<div class="obw">${dots(0)}<h2>Witaj w Forge</h2><div class="sub" style="margin-bottom:14px">Zapisuj treningi, a Forge pokaże rangi, rekordy i wskazówki. Rangi liczymy względem masy ciała, dlatego o nią pytamy.</div>
     <div class="grid2"><label class="sub">Masa ciała (kg)<input id="ob_kg" class="inp" inputmode="decimal" placeholder="np. 75" value="${esc(O.kg)}" style="width:100%;margin-top:4px"></label>
     <label class="sub">Nick<input id="ob_nm" class="inp" maxlength="20" autocomplete="nickname" placeholder="np. Kuba" value="${esc(O.nm)}" style="width:100%;margin-top:4px"></label></div>
     <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin:4px 0"></div>
-    <button class="btn" id="ob_go" style="width:100%">Dalej</button>
-    <div class="obacc">Masz już konto albo chcesz mieć treningi na każdym telefonie? <button class="lnk" id="ob_acc">Zaloguj się lub załóż konto</button></div>`);
+    <div class="obend"><button class="btn" id="ob_go" style="width:100%">Dalej</button>
+    <div class="obacc">Masz już konto albo chcesz mieć treningi na każdym telefonie? <button class="lnk" id="ob_acc">Zaloguj się lub załóż konto</button></div></div></div>`);
     skip();const rd=()=>{O.kg=$('#ob_kg').value;O.nm=$('#ob_nm').value};
     $('#ob_go').onclick=()=>{rd();const kg=parseFloat(String(O.kg).replace(',','.'));if(!(kg>=30&&kg<=250)){$('#ob_err').textContent='Wpisz masę ciała od 30 do 250 kg.';return}s2()};
     $('#ob_acc').onclick=()=>{rd();fin();accSheet('in')};
   }
   function s2(){const g=S.set.goal||3;
-    sheet(`${dots(1)}<h2>Ile treningów w tygodniu?</h2><div class="sub" style="margin-bottom:14px">Na tej podstawie Forge liczy cel tygodnia i serię. Zmienisz to w każdej chwili w Więcej.</div>
+    sheet(`<div class="obw">${dots(1)}<h2>Ile treningów w tygodniu?</h2><div class="sub" style="margin-bottom:14px">Na tej podstawie Forge liczy cel tygodnia i serię. Zmienisz to w każdej chwili w Więcej.</div>
     <div class="seg" id="ob_goal">${[2,3,4,5].map(n=>`<button class="${n===g?'on':''}" data-n="${n}">${n} w tyg.</button>`).join('')}</div>
-    <button class="btn" id="ob_go" style="width:100%;margin-top:16px">Dalej</button><button class="lnk" id="ob_back" style="display:block;margin:12px auto 0">Wstecz</button>`);
+    <div class="obend"><button class="btn" id="ob_go" style="width:100%">Dalej</button><button class="lnk" id="ob_back" style="display:block;margin:12px auto 0">Wstecz</button></div></div>`);
     skip();$$('#ob_goal button').forEach(b=>b.onclick=()=>{S.set.goal=+b.dataset.n;$$('#ob_goal button').forEach(x=>x.classList.toggle('on',x===b))});
     $('#ob_go').onclick=()=>{S.set.goal=S.set.goal||3;s3()};$('#ob_back').onclick=s1;
   }
   function s3(){const sg=suggest(),bv=VAR[sg.pick][0];
-    sheet(`${dots(2)}<h2>Pierwszy trening</h2><div class="sub" style="margin-bottom:14px">Jak chcesz zacząć?</div>
+    sheet(`<div class="obw">${dots(2)}<h2>Pierwszy trening</h2><div class="sub" style="margin-bottom:14px">Jak chcesz zacząć?</div>
     <div class="obopts"><button class="obo" id="ob_plan"><b>Rozpocznij plan na dziś</b><span>${esc(bv.n)}: gotowe ćwiczenia i ciężary do dobrania</span></button>
     <button class="obo" id="ob_empty"><b>Pusty trening</b><span>Sam wybierasz ćwiczenia</span></button>
     <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
     <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
-    <button class="lnk" id="ob_later" style="display:block;margin:4px auto 0">Pomiń, rozejrzę się sam</button>`);
+    <div class="obend"><button class="lnk" id="ob_later" style="display:block;margin:4px auto 0">Pomiń, rozejrzę się sam</button></div></div>`);
     skip();$('#ob_later').onclick=$('#ob_skip').onclick;
     $('#ob_plan').onclick=()=>{fin();closeSheet();startWorkout(bv.n,bv.ids);location.hash='#trening';route()};
     $('#ob_empty').onclick=()=>{fin();closeSheet();location.hash='#trening';startWorkout(null,[]);route();const pb=$('[data-a="pick"]');if(pb)pb.click()};
