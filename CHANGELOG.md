@@ -8,7 +8,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Numer wersji na dole zakładki Więcej.
 ### Zmienione
 - Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).
-- Ranga partii: liczy się głównie najlepsze ćwiczenie, a słabsze dodatki obniżają wynik najwyżej o pół rangi (wcześniej różnorodność potrafiła obniżać rangę).
+- Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty (2× więcej za każdą rangę wyżej), kolejne z malejącą wagą. Różnorodność zawsze pomaga, warianty tego samego ruchu liczą się raz. Jedno ćwiczenie daje partię o rangę niżej, 10 różnych na tym samym poziomie około 1,3 rangi wyżej.
+- Nienachalna podpowiedź przy partii (i jedna w Coachu), gdy cała ranga partii opiera się na jednym ruchu.
 - Ranga całej postaci: 10 głównych partii liczy się zawsze, więc trenowanie tylko jednej partii nie daje wysokiej rangi.
 
 ## [4.1.0] - 2026-12-03

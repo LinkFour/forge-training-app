@@ -299,6 +299,7 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .wkn{font-size:14px;color:var(--mu)}.wkn b{font:800 26px var(--fd,var(--fb));color:var(--tx)}
 .ewx{border-top:1px solid var(--line);padding:12px 0 10px}.ews{display:grid;grid-template-columns:24px 1fr 34px 1fr 40px 32px;gap:6px;align-items:center;margin-bottom:6px}.ews .inp{padding:8px 10px;min-width:0;text-align:center}.ewn{color:var(--mu);font-weight:700;text-align:center}.ewn.w{color:var(--ac2)}
 .appv{text-align:center;color:var(--mu);font-size:12px;opacity:.7;margin:18px 0 6px}
+.mhint{font-size:13px;line-height:1.45;color:var(--mu);border-left:2px solid var(--ac);padding:2px 0 2px 10px;margin:-4px 0 14px}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 26px var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:13px}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
@@ -705,9 +706,9 @@ function build(){
       else if(e.cv==='bw'||e.asst){if(st.mr>0){st.score=score(e.cls,1+(st.mr-1)*Math.pow(BW()/80,.33));st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(st.best.e1>0){const ratio=st.best.e1/BW(); st.score=score(e.cls,ratio*Math.pow(BW()/80,.33)); st.ratio=ratio; st.rank=tierOf(st.score); st.est=CLS[e.cls][5]}}
     if(e&&st.score!=null&&st.est==='est'&&st.score>5.99){st.score=5.99;st.rank=tierOf(5.99)}
-    if(e&&st.score!=null)e.pr.forEach(m=>(st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc).push(st.score));
+    if(e&&st.score!=null)e.pr.forEach(m=>{const L=st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc,o=L.find(x=>x.p===e.p);if(o)o.s=Math.max(o.s,st.score);else L.push({p:e.p,s:st.score})});
   });
-  Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc:(mus[m].sce||[])).sort((a,b)=>b-a); mus[m].score=s.length?(()=>{const b=s[0];return .6*b+.25*Math.max(s[1]??-9,b-1)+.15*Math.max(s[2]??-9,b-1.5)})():null; /* najlepsze ćwiczenie liczy się najbardziej; słabsze dodatki obniżają najwyżej o pół rangi, więc różnorodność nie karze */ mus[m].tier=s.length?tierOf(mus[m].score):null;
+  Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc.concat(mus[m].sce||[]):(mus[m].sce||[])).map(x=>x.s).sort((a,b)=>b-a); mus[m].mv=s.length; mus[m].best=s.length?s[0]:null; mus[m].score=s.length?Math.min(10,Math.max(0,Math.log2(s.reduce((t,x,i)=>t+Math.pow(2,x)/Math.sqrt(i+1),0)/2))):null; /* XP partii: każde ćwiczenie (inny ruch) dokłada punkty 2^ranga, kolejne z malejącą wagą 1/√n. Jedno ćwiczenie = ranga −1, 4 równe ≈ ranga +0,5, 10 równych ≈ +1,3 */ mus[m].tier=s.length?tierOf(mus[m].score):null;
     mus[m].fat=Math.min(100,mus[m].F/7*100); mus[m].ready=100-mus[m].fat});
   // ranga całej postaci: średnia z ocenionych partii, ale główne partie liczą się zawsze (brak = 0), żeby trenowanie jednej partii nie dawało wysokiej rangi
   const sc=Object.values(mus).map(x=>x.score).filter(x=>x!=null), CORE=['chest','sdelt','lats','traps','biceps','triceps','quads','hams','glutes','abs'];
@@ -1679,6 +1680,7 @@ function coachTips(c=cstats()){
   if(legsSh<.22)t.push(['bad','Nogi: ' + c.gs.legs + ' serii w 28 dni (' + Math.round(legsSh*100) + '% objętości)','Warto dodać osobny dzień nóg, np. suwnica, uginanie, prostowanie i łydki. Duże mięśnie nóg zwykle potrzebują więcej serii, a łatwo je odkładać. Dwa treningi partii w tygodniu dają zwykle lepszy efekt niż jeden ('+SRC.freq+').']);
   const low=Object.keys(MU).filter(m=>!['forearm','lback','abs','obl'].includes(m)&&c.per[m]<8);
   if(low.length)t.push(['','Mało serii: '+low.map(m=>MU[m].toLowerCase()).join(', '),'Mniej niż 8 serii w tygodniu (średnia z 4 tygodni, pomocnicze liczą się w połowie). Dla wzrostu mięśni zwykle zaleca się 10 lub więcej ('+SRC.vol+'). Najlepiej dokładać po 2–3 serie.']);
+  {const H=Object.keys(MU).map(musHint).filter(Boolean).sort((a,b)=>(A.mus[b.m].best-A.mus[b.m].score)-(A.mus[a.m].best-A.mus[a.m].score));if(H.length)t.push(['','Dorzuć drugie ćwiczenie',H[0].txt+(H.length>1?' Tak samo: '+H.slice(1,3).map(h=>MUNA[h.m]).join(', ')+'.':'')])}
   const hi=Object.keys(MU).filter(m=>c.per[m]>22); if(hi.length)t.push(['ice','Dużo serii: '+hi.map(m=>MU[m].toLowerCase()).join(', '),'Ponad 22 serie w tygodniu. To sporo, więc warto zadbać o sen i odpoczynek.']);
   const lowf=Object.keys(MU).filter(m=>!['forearm','lback','abs','obl','calves'].includes(m)&&c.per[m]>=6&&c.freq[m]<1.5);
   if(lowf.length)t.push(['','Rzadko trenowane: '+lowf.map(m=>MU[m].toLowerCase()).join(', '),'Te partie trenujesz rzadziej niż 1,5 raza w tygodniu. Te same serie rozłożone na dwa dni dają zwykle lepszy efekt ('+SRC.freq+').']);
@@ -1693,11 +1695,11 @@ function bodyLegend(mode){
   const hint='<div class="sub" style="margin-top:12px">Dotknij mięśnia na postaci, żeby zobaczyć szczegóły.</div>';
   if(mode==='ready')return `<div class="sub">Jak bardzo mięśnie odpoczęły po ostatnich treningach.</div><div class="lgg" style="background:linear-gradient(90deg,hsl(195 56% 56%),hsl(100 58% 50%),hsl(40 60% 48%),hsl(5 62% 46%))"></div><div class="lgs"><span>wypoczęte</span><span>zmęczone</span></div><div class="sub" style="margin-top:10px">Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2–3 dni.</div>${hint}`;
   if(mode==='vol')return `<div class="sub">Liczba serii na partię w ostatnich 7 dniach.</div><div class="lgg" style="background:linear-gradient(90deg,hsl(212 74% 84%),hsl(212 62% 16%))"></div><div class="lgs"><span>mało</span><span>dużo</span></div>${hint}`;
-  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga: średnia z trzech najlepszych ćwiczeń na tę partię.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:${TIERV[i]}"></i>${x[0]}</div>`).join('')}<div><i style="background:#4a5266"></i>brak rangi</div></div>${hint}`;
+  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga. Rośnie z każdym różnym ćwiczeniem na tę partię zrobionym na dobrym poziomie.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:${TIERV[i]}"></i>${x[0]}</div>`).join('')}<div><i style="background:#4a5266"></i>brak rangi</div></div>${hint}`;
   return `<div class="lgl" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(MU).map(m=>`<div><i style="background:${MC[m]}"></i>${MU[m]}</div>`).join('')}</div>${hint}`;
 }
 function rankLegend(t){
-  return `<div class="sub" style="margin-bottom:6px">Ranga postaci to średnia z rang partii mięśni (0–10). Ranga partii to średnia z trzech najlepszych ćwiczeń na nią (wagi 40, 35 i 25%), więc jedno mocne ćwiczenie nie wystarczy. Wyniki są porównywane z normami innych osób, w stosunku do masy ciała.</div>
+  return `<div class="sub" style="margin-bottom:6px">Ranga postaci to średnia z rang partii mięśni (0–10), a 10 głównych partii liczy się zawsze, także te nietrenowane. Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty, im wyższa jego ranga, tym więcej. Warianty jednego ruchu liczą się raz, więc najwięcej dają różne ćwiczenia. Jedno mocne ćwiczenie to partia o rangę niżej, a kilka różnych na dobrym poziomie może dać rangę wyżej. Wyniki są porównywane z normami innych osób, w stosunku do masy ciała.</div>
   <div class="rkl">${TIERS.map((x,i)=>`<div class="${i===t.i?'cur':''}">${crest({n:x[0],c:x[1],i},i+.5,false)}<div style="flex:1"><b style="color:${x[1]}">${x[0]}</b><div class="sub">${i}–${i+1} / 10${i===t.i?' · Twoja ranga':''}</div></div></div>`).join('')}</div>
   <div class="sub" style="margin-top:6px">Rangę ma ${A.nr} z ${Object.keys(MU).length} partii. Pozostałe nie mają jeszcze ćwiczeń z normą.</div>
   <h3 style="margin-top:14px">Ćwiczenia bez rangi</h3><div class="sub">Dla wielu maszyn i ćwiczeń izolowanych nie ma wspólnych norm, bo ciężar zależy od konkretnej maszyny. Takie ćwiczenia nie mają rangi, ale ich postęp widać w rekordach i na wykresach.</div>
@@ -1722,12 +1724,19 @@ function renderPostac(mode=S._mode||'ready'){
   $$('.m',v).forEach(g=>g.onclick=()=>muscleSheet(g.dataset.m));$$('[data-mc]',v).forEach(b=>b.onclick=()=>muscleSheet(b.dataset.mc));
 }
 
+/* podpowiedź, gdy partia stoi na jednym ruchu (ranga partii wyraźnie niższa niż najlepsze ćwiczenie) */
+const MUNA={chest:'klatkę',fdelt:'przód barków',sdelt:'boki barków',rdelt:'tył barków',biceps:'biceps',triceps:'triceps',forearm:'przedramiona',lats:'plecy',traps:'środek pleców i kaptury',lback:'dolne plecy',abs:'brzuch',obl:'skośne brzucha',quads:'czworogłowe',hams:'dwugłowe uda',glutes:'pośladki',calves:'łydki'};
+function musHint(m){const M=A.mus[m];if(!M||M.mv!==1||M.best==null||M.best-M.score<.5)return null;
+  const done=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&x.score!=null).sort((a,b)=>b.score-a.score)[0];if(!done)return null;
+  const alt=Object.values(LIB).filter(e=>e.pr.includes(m)&&e.cls&&CLS[e.cls]&&e.p!==done.e.p&&!e.id.startsWith('c_')).sort((a,b)=>(CLS[a.cls][5]==='SL'?0:1)-(CLS[b.cls][5]==='SL'?0:1)).filter((e,i,L)=>L.findIndex(x=>x.p===e.p)===i).slice(0,2);
+  if(!alt.length)return null;const lc=t=>{t=t.replace(/\s*\(.*?\)/g,'');return t.charAt(0).toLowerCase()+t.slice(1)};
+  return {m,txt:`Na ${MUNA[m]} robisz na razie tylko ${lc(done.e.n)}. Dorzuć coś innego, np. ${alt.map(e=>lc(e.n)).join(' albo ')}, a ranga partii pójdzie w górę.`}}
 function muscleSheet(m){
   const M=A.mus[m]; const ex=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&(x.best.e1>0||x.bs)).sort((a,b)=>(b.score||0)-(a.score||0)||b.best.e1-a.best.e1).slice(0,6);
   const sug=Object.values(LIB).filter(e=>e.pr.includes(m)).slice(0,6);
   sheet(`<div class="row"><h2 style="margin:0">${MU[m]}</h2><span class="sp"></span>${M.tier?badge(M.tier,M.estOnly?'est':''):'<span class="pill">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'bez rangi':'brak danych')+'</span>'}</div>
   <div class="grid3" style="margin:12px 0"><div class="tile"><b>${Math.round(M.ready)}%</b><span>gotowość</span></div><div class="tile"><b>${fmt(M.w7,1)}</b><span>serii / 7 dni</span></div><div class="tile"><b>${M.last?fmt((Date.now()-M.last)/DAY,0)+' d':'–'}</b><span>od ostatniej pracy</span></div></div>
-  ${M.tier?`<div class="bar" style="margin-bottom:4px"><i style="width:${M.tier.f*100}%;background:${M.tier.c}"></i></div><div class="sub" style="margin-bottom:12px">Ranga ${fmt(M.score,1)} / 10: średnia z trzech najlepszych ćwiczeń na tę partię (wagi 40, 35 i 25%).</div>`:'<div class="sub" style="margin-bottom:12px">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'Ćwiczenia na tę partię nie mają norm, więc nie ma rangi. Liczą się serie i gotowość.':'Jeszcze nie trenowałeś tej partii, więc nie ma z czego policzyć rangi.')+'</div>'}
+  ${M.tier?`<div class="bar" style="margin-bottom:4px"><i style="width:${M.tier.f*100}%;background:${M.tier.c}"></i></div><div class="sub" style="margin-bottom:12px">Ranga ${fmt(M.score,1)} / 10. Każde ćwiczenie na tę partię dokłada punkty, a różne ruchy liczą się osobno, więc im więcej różnych ćwiczeń na dobrym poziomie, tym wyższa ranga.</div>${(h=>h?`<div class="mhint">${esc(h.txt)}</div>`:'')(musHint(m))}`:'<div class="sub" style="margin-bottom:12px">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'Ćwiczenia na tę partię nie mają norm, więc nie ma rangi. Liczą się serie i gotowość.':'Jeszcze nie trenowałeś tej partii, więc nie ma z czego policzyć rangi.')+'</div>'}
   ${ex.length?`<h3>Najlepsze ćwiczenia</h3><table>${ex.map(x=>`<tr><td>${esc(x.e.n)}</td><td>${x.best.e1>0?fmt(x.best.e1)+' kg e1RM':setTxt(x.e,x.bs)}</td><td>${x.rank?badge(x.rank,x.est):'<span class=sub>bez rangi</span>'}</td></tr>`).join('')}</table>`:'<div class="tip">Ta partia nie była jeszcze trenowana.</div>'}
   <h3 style="margin-top:12px">Ćwiczenia w bazie</h3><div class="sub">${sug.map(e=>esc(e.n)).join(' · ')}</div>`);
 }
