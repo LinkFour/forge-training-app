@@ -317,6 +317,9 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 @media (prefers-reduced-motion:reduce){.glint,.badge::after{animation:none}.badge::after{display:none}}
 .rppre{white-space:pre-wrap;font:var(--t2)/1.4 ui-monospace,monospace;color:var(--mu);background:var(--s2);border-radius:10px;padding:10px;margin:8px 0 6px;max-height:180px;overflow:auto}
 .appv .lnk{font-size:inherit;color:var(--mu);text-decoration:underline;padding:0}
+.obdots{display:flex;align-items:center;gap:6px;margin:-2px 0 10px}.obdots i{width:22px;height:4px;border-radius:9px;background:var(--line)}.obdots i.on{background:var(--ac)}.obdots .lnk{margin-left:auto;color:var(--mu);font-size:var(--t3)}
+.obacc{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:var(--t3);color:var(--mu);line-height:1.45}.obacc .lnk{font-size:inherit}
+.obopts{display:grid;gap:8px}.obo{display:block;width:100%;text-align:left;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--tx);font:inherit}.obo b{display:block;font-size:var(--t4)}.obo span{display:block;color:var(--mu);font-size:var(--t3);margin-top:2px}.obo:active{border-color:var(--ac)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:var(--t3)}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
@@ -2605,21 +2608,44 @@ requestAnimationFrame(()=>{const b=document.getElementById('boot');if(b){b.class
 /* ================= Ekran powitalny dla nowego użytkownika ================= */
 function showOnb(){
   if(S.set.ob||S.user.length||HISTORY.length||S.active)return;
-  sheet(`<h2>Witaj w Forge</h2><div class="sub" style="margin-bottom:14px">Zapisuj treningi, a Forge pokaże rangi, rekordy i wskazówki. Na początek podaj masę ciała, bo rangi są liczone w stosunku do niej.</div>
-  <label class="sub" for="ob_kg">Masa ciała (kg)</label>
-  <input id="ob_kg" class="inp" inputmode="decimal" placeholder="np. 75" style="width:100%;margin:4px 0 6px">
-  <label class="sub" for="ob_nm">Imię (opcjonalnie)</label>
-  <input id="ob_nm" class="inp" maxlength="20" autocomplete="given-name" placeholder="np. Kuba" style="width:100%;margin:4px 0 6px">
-  <div class="sub" id="ob_err" style="color:var(--bad,#ff8a8a);min-height:18px"></div>
-  <button class="btn" id="ob_go" style="width:100%;margin:6px 0 10px">Zaczynam</button>
-  <label class="btn ghost" style="width:100%;display:block;text-align:center;cursor:pointer">Mam eksport z Hevy (CSV)<input type="file" id="ob_csv" hidden></label>
-  <div class="sub" style="margin-top:8px">Import z Hevy możesz zrobić też później w zakładce Więcej. Wszystkie dane zostają na Twoim urządzeniu.</div>`);
-  const nm=()=>{S.set.name=String($('#ob_nm').value||'').trim().slice(0,20)};
-  const done=kg=>{nm();const d=dstr(Date.now());S.body.push({d,kg});S.set.bw=kg;S.set.ob=1;save();closeSheet();build();route()};
-  $('#ob_go').onclick=()=>{const kg=parseFloat(String($('#ob_kg').value).replace(',','.'));
-    if(!(kg>=30&&kg<=250)){$('#ob_err').textContent='Wpisz masę ciała od 30 do 250 kg.';return}done(kg)};
-  $('#ob_csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const kg=parseFloat(String($('#ob_kg').value).replace(',','.'));
-    const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);nm();S.set.ob=1;if(kg>=30&&kg<=250){S.body.push({d:dstr(Date.now()),kg});S.set.bw=kg}save();closeSheet();build();route();toast('<b>'+impMsg(n)+'</b>')}catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
+  const O={kg:'',nm:S.set.name||''};
+  const dots=i=>`<div class="obdots">${[0,1,2].map(j=>`<i class="${j===i?'on':''}"></i>`).join('')}<button class="lnk" id="ob_skip">Pomiń</button></div>`;
+  const fin=()=>{S.set.ob=1;const kg=parseFloat(String(O.kg).replace(',','.'));if(kg>=30&&kg<=250){S.body.push({d:dstr(Date.now()),kg});S.set.bw=kg}S.set.name=String(O.nm||'').trim().slice(0,20);save();build()};
+  const skip=()=>{$('#ob_skip').onclick=()=>{fin();closeSheet();route()}};
+  function s1(){
+    sheet(`${dots(0)}<h2>Witaj w Forge</h2><div class="sub" style="margin-bottom:14px">Zapisuj treningi, a Forge pokaże rangi, rekordy i wskazówki. Rangi liczymy względem masy ciała, dlatego o nią pytamy.</div>
+    <div class="grid2"><label class="sub">Masa ciała (kg)<input id="ob_kg" class="inp" inputmode="decimal" placeholder="np. 75" value="${esc(O.kg)}" style="width:100%;margin-top:4px"></label>
+    <label class="sub">Nick<input id="ob_nm" class="inp" maxlength="20" autocomplete="nickname" placeholder="np. Kuba" value="${esc(O.nm)}" style="width:100%;margin-top:4px"></label></div>
+    <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin:4px 0"></div>
+    <button class="btn" id="ob_go" style="width:100%">Dalej</button>
+    <div class="obacc">Masz już konto albo chcesz mieć treningi na każdym telefonie? <button class="lnk" id="ob_acc">Zaloguj się lub załóż konto</button></div>`);
+    skip();const rd=()=>{O.kg=$('#ob_kg').value;O.nm=$('#ob_nm').value};
+    $('#ob_go').onclick=()=>{rd();const kg=parseFloat(String(O.kg).replace(',','.'));if(!(kg>=30&&kg<=250)){$('#ob_err').textContent='Wpisz masę ciała od 30 do 250 kg.';return}s2()};
+    $('#ob_acc').onclick=()=>{rd();fin();accSheet('in')};
+  }
+  function s2(){const g=S.set.goal||3;
+    sheet(`${dots(1)}<h2>Ile treningów w tygodniu?</h2><div class="sub" style="margin-bottom:14px">Na tej podstawie Forge liczy cel tygodnia i serię. Zmienisz to w każdej chwili w Więcej.</div>
+    <div class="seg" id="ob_goal">${[2,3,4,5].map(n=>`<button class="${n===g?'on':''}" data-n="${n}">${n} w tyg.</button>`).join('')}</div>
+    <button class="btn" id="ob_go" style="width:100%;margin-top:16px">Dalej</button><button class="lnk" id="ob_back" style="display:block;margin:12px auto 0">Wstecz</button>`);
+    skip();$$('#ob_goal button').forEach(b=>b.onclick=()=>{S.set.goal=+b.dataset.n;$$('#ob_goal button').forEach(x=>x.classList.toggle('on',x===b))});
+    $('#ob_go').onclick=()=>{S.set.goal=S.set.goal||3;s3()};$('#ob_back').onclick=s1;
+  }
+  function s3(){const sg=suggest(),bv=VAR[sg.pick][0];
+    sheet(`${dots(2)}<h2>Pierwszy trening</h2><div class="sub" style="margin-bottom:14px">Jak chcesz zacząć?</div>
+    <div class="obopts"><button class="obo" id="ob_plan"><b>Rozpocznij plan na dziś</b><span>${esc(bv.n)}: gotowe ćwiczenia i ciężary do dobrania</span></button>
+    <button class="obo" id="ob_empty"><b>Pusty trening</b><span>Sam wybierasz ćwiczenia</span></button>
+    <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
+    <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
+    <button class="lnk" id="ob_later" style="display:block;margin:4px auto 0">Pomiń, rozejrzę się sam</button>`);
+    skip();$('#ob_later').onclick=$('#ob_skip').onclick;
+    $('#ob_plan').onclick=()=>{fin();closeSheet();startWorkout(bv.n,bv.ids);location.hash='#trening';route()};
+    $('#ob_empty').onclick=()=>{fin();closeSheet();location.hash='#trening';startWorkout(null,[]);route();const pb=$('[data-a="pick"]');if(pb)pb.click()};
+    $('#ob_file').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
+        const t=String(r.result);if(/^\s*\{/.test(t)){const o=JSON.parse(t);if(!Array.isArray(o.user))throw 0;fin();applyBk(o);S.set.ob=1;save();build();closeSheet();route();toast('<b>Wczytano kopię zapasową</b>');return}
+        fin();const n=importCSV(t);save();build();closeSheet();route();toast('<b>'+impMsg(n)+'</b>')}
+      catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Wybierz eksport CSV z Hevy albo kopię zapasową Forge (JSON).'}};r.readAsText(f)};
+  }
+  s1();
 }
 setTimeout(showOnb,700);
 

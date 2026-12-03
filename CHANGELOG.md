@@ -8,6 +8,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Numer wersji i „Zgłoś problem” na dole zakładki Więcej: gotowe zgłoszenie z wersją, telefonem i ostatnimi błędami (zapisywanymi tylko w telefonie), wysyłane na GitHubie albo kopiowane. Nic nie wysyła się samo.
 - Testy w przeglądarce na GitHubie przy każdym PR: obliczenia rang, przeklikanie aplikacji, konto i znajomi na atrapie serwera, budowanie wszystkich wersji (docs/TESTING.md).
 ### Zmienione
+- Powitanie w 3 krokach: masa ciała i nick (z odnośnikiem do konta), cel tygodniowy, pierwszy trening (plan na dziś, pusty trening albo import z Hevy lub kopii). „Pomiń” na każdym kroku.
 - Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).
 - Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty (2× więcej za każdą rangę wyżej), kolejne z malejącą wagą. Różnorodność zawsze pomaga, warianty tego samego ruchu liczą się raz. Jedno ćwiczenie daje partię o rangę niżej, 10 różnych na tym samym poziomie około 1,3 rangi wyżej.
 - Krótka, ogólna wskazówka przy partii (i jedna w Coachu), gdy cała ranga partii opiera się na jednym ruchu.

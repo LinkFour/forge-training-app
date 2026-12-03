@@ -108,3 +108,29 @@ test('zgłoś problem: dołącza wersję i ostatni błąd, otwiera gotowe zgłos
   assert.match(url, /Nie zapisuje się trening/);
   assert.match(url, /test-blad-123/);
 });
+
+test('powitanie: masa ciała, nick, cel tygodniowy i start pustego treningu', async () => {
+  const { page, errors } = await openApp(browser, { welcome: true });
+  await page.waitForSelector('#ob_kg');
+  await page.click('#ob_go');
+  assert.match(await page.textContent('#ob_err'), /30 do 250/);
+  await page.fill('#ob_kg', '82,5'); await page.fill('#ob_nm', 'Kuba');
+  await page.click('#ob_go');
+  await page.click('#ob_goal button[data-n="4"]');
+  await page.click('#ob_go');
+  await page.click('#ob_empty');
+  await page.waitForSelector('#pl');
+  const r = await page.evaluate(() => ({ bw: BW(), name: S.set.name, goal: S.set.goal, ob: S.set.ob, active: !!S.active }));
+  assert.deepEqual(r, { bw: 82.5, name: 'Kuba', goal: 4, ob: 1, active: true });
+  assert.deepEqual(errors, []);
+});
+
+test('powitanie: „Pomiń” zamyka i nie wraca', async () => {
+  const { page } = await openApp(browser, { welcome: true });
+  await page.waitForSelector('#ob_skip');
+  await page.click('#ob_skip');
+  assert.equal(await page.evaluate(() => S.set.ob), 1);
+  await page.reload();
+  await page.waitForTimeout(1000);
+  assert.equal(await page.evaluate(() => document.querySelector('#sheet').classList.contains('on')), false);
+});
