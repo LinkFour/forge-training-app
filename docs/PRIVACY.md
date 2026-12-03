@@ -1,0 +1,21 @@
+# Prywatność w Forge
+
+Forge działa w pełni bez konta. Bez logowania wszystkie dane zostają wyłącznie na Twoim telefonie.
+
+## Co zapisujemy, gdy założysz konto
+- Adres e-mail i hasło (hasło jest przechowywane w postaci zaszyfrowanej przez Supabase, nikt go nie widzi).
+- Dane z aplikacji: treningi, serie, pomiary ciała, ustawienia, własne ćwiczenia i plany.
+
+Zdjęcia sylwetki **nie** są wysyłane, zostają na telefonie.
+
+## Gdzie są dane
+W bazie Supabase w regionie Unii Europejskiej (Frankfurt). Dostęp do danych ma tylko właściciel konta, pilnują tego reguły bezpieczeństwa w bazie (Row Level Security).
+
+## Po co
+Tylko po to, żeby Twoje treningi były na każdym telefonie, na którym się zalogujesz, i nie zginęły przy zmianie sprzętu. Nie sprzedajemy, nie udostępniamy i nie analizujemy danych w celach reklamowych.
+
+## Usunięcie konta
+W aplikacji: **Więcej → Konto → Usuń konto i dane z chmury**. Konto i wszystkie dane w chmurze są kasowane od razu i bezpowrotnie. Dane na telefonie zostają, dopóki sam ich nie usuniesz.
+
+## Kontakt
+Przez zgłoszenie (Issue) w repozytorium: https://github.com/LinkFour/forge-training-app/issues
