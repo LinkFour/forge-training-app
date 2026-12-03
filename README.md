@@ -10,11 +10,14 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 
 - **Workout:** sets, weight, reps, RIR, set types (warm-up, failure, drop set), a rest timer with notifications, a plate calculator, repeat-last-workout.
 - **Ranks:** 10 tiers (Iron to Legend) calculated from estimated 1RM relative to body weight, for each muscle group separately.
-- **Records:** a library of 180+ exercises, sorting by rank, filters by group and muscle, per-exercise history.
+- **Navigation:** five tabs: Body, Workout, Progress (with Charts, Records and Coach sub-tabs), Friends, More.
+- **Records** (under Progress): a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history.
 - **Body:** a muscle model showing readiness, weekly volume and ranks.
-- **Coach:** tips based on volume, frequency and plateaus, plus a weekly plan.
+- **Coach** (under Progress): tips based on volume, frequency and plateaus, plus a weekly plan.
 - **Programs:** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, editable.
 - **Progress:** scrollable charts, calendar, streaks, badges, progress photos.
+- **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history.
+- **Account (optional):** sync between phones.
 - **Data:** Hevy CSV import, CSV export, JSON backup, undo for deletions.
 
 Conventions: dumbbell weight is the **total of both hands**. Bodyweight exercises are shown as a multiple of body weight (plus added load) and are excluded from e1RM.
