@@ -298,6 +298,7 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .frsum{font-size:14px;margin:0 0 10px;text-align:center}
 .wkn{font-size:14px;color:var(--mu)}.wkn b{font:800 26px var(--fd,var(--fb));color:var(--tx)}
 .ewx{border-top:1px solid var(--line);padding:12px 0 10px}.ews{display:grid;grid-template-columns:24px 1fr 34px 1fr 40px 32px;gap:6px;align-items:center;margin-bottom:6px}.ews .inp{padding:8px 10px;min-width:0;text-align:center}.ewn{color:var(--mu);font-weight:700;text-align:center}.ewn.w{color:var(--ac2)}
+.appv{text-align:center;color:var(--mu);font-size:12px;opacity:.7;margin:18px 0 6px}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 26px var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:13px}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
@@ -1830,6 +1831,7 @@ function renderRekordy(){
 const foldS=(k,t,sub,def)=>{const o=(S.set.fo||{})[k];const open=o===undefined?def:o;return `<details class="card fold" data-k="${k}"${open?' open':''}><summary><h3>${t}</h3>${sub?`<span class="sub">${sub}</span>`:''}<i class="chev"></i></summary><div class="foldb">`};
 const foldE='</div></details>';
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.matches&&d.matches('details.fold')){S.set.fo=S.set.fo||{};if(S.set.fo[d.dataset.k]!==(d.open?1:0)){S.set.fo[d.dataset.k]=d.open?1:0;save()}}},true);
+const APPV='/*APPV*/dev';
 function renderWiecej(){
   const v=$('#v-wiecej');
   const fields=[['kg','Masa ciała','kg'],['arm','Ramię','cm'],['chest','Klatka','cm'],['waist','Talia','cm'],['thigh','Udo','cm'],['calf','Łydka','cm'],['sh','Barki','cm']];
@@ -1865,7 +1867,7 @@ function renderWiecej(){
    <details class="ctip" style="margin-top:8px;border-top:1px solid var(--line)"><summary><span>Zaawansowane</span><i class="chev"></i></summary><div class="ctb" style="padding-left:0">
     <div class="row" style="flex-wrap:wrap"><button class="btn ghost sm" id="bk">Kopiuj jako tekst</button><button class="btn ghost sm" id="rs">Wklej z tekstu</button></div>
     <textarea class="bk" id="bkt" style="margin-top:8px;display:none" placeholder="Wklej tu kopię"></textarea>
-    <button class="btn ghost" id="rm" style="width:100%;margin-top:12px;color:var(--bad)">Usuń wszystkie dane</button></div></details>${foldE}`;
+    <button class="btn ghost" id="rm" style="width:100%;margin-top:12px;color:var(--bad)">Usuń wszystkie dane</button></div></details>${foldE}<div class="appv">wersja ${APPV}</div>`;
   $('#bsave').onclick=()=>{const o={d:dstr(Date.now())};let n=0;fields.forEach(([k])=>{const x=parseFloat(String($('#b_'+k).value).replace(',','.'));const l=lastOf(k);if(x>0&&(!l||l[k]!==x)){o[k]=x;n++}});if(!n){toast('<b>Bez zmian</b><br>Wpisz nową wartość, żeby zapisać pomiar.');return}S.body.push(o);if(o.kg)S.set.bw=o.kg;save();build();renderWiecej();toast('<b>Pomiar zapisany</b>')};
   $('#tolib').onclick=()=>{S._rv='lib';location.hash='rekordy';route()};
   $('#bk').onclick=async()=>{const j=JSON.stringify({user:S.user,body:S.body,set:S.set,custom:S.custom||[],del:S.del||[],tpl:S.tpl||[],ren:S.ren||{},prog:S.prog||null});$('#bkt').style.display='block';$('#bkt').value=j;try{await navigator.clipboard.writeText(j);$('#bkm').textContent='Skopiowano do schowka.'}catch(e){$('#bkt').select();$('#bkm').textContent='Zaznacz tekst i skopiuj go ręcznie.'}};
