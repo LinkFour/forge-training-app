@@ -2,7 +2,7 @@
 
 **English** · [Polski](README.pl.md)
 
-A mobile-first gym tracker that turns your sets into strength ranks, personal records and concrete coaching tips. It works without an account and without internet, and your data stays on your device.
+A mobile-first gym tracker that turns your sets into strength ranks, personal records and concrete coaching tips. It works without an account and without internet, and your data stays on your device. An optional account adds sync between phones and leaderboards with friends.
 
 > The app interface is in Polish. Translations are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
@@ -58,7 +58,7 @@ Local build: `npm run build:pwa` creates the `site/` folder.
 
 ## Privacy
 
-Forge collects no data, has no analytics and sends nothing to any server. Details: [PRIVACY.md](PRIVACY.md) (in Polish).
+Forge has no ads and no analytics. Without an account nothing leaves your phone. With an account, data is stored in the EU and only you can access it; friends see ranks only, and only with mutual consent. Details: [PRIVACY.md](PRIVACY.md) (in Polish).
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · **Polski**
 
-Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i konkretne podpowiedzi. Działa bez konta i bez internetu, a dane zostają na Twoim urządzeniu.
+Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i konkretne podpowiedzi. Działa bez konta i bez internetu, a dane zostają na Twoim urządzeniu. Konto jest opcjonalne: daje synchronizację między telefonami i rankingi ze znajomymi.
 
 ## Co potrafi
 
@@ -56,7 +56,7 @@ Budowanie lokalnie: `npm run build:pwa` tworzy folder `site/`.
 
 ## Prywatność
 
-Forge nie zbiera danych, nie ma analityki i nie wysyła niczego na serwery. Szczegóły: [PRIVACY.md](PRIVACY.md).
+Forge nie ma reklam ani analityki. Bez konta nic nie opuszcza telefonu. Z kontem dane są w bazie w UE i widzi je tylko właściciel, a znajomi widzą wyłącznie rangi, i to tylko za wzajemną zgodą. Szczegóły: [PRIVACY.md](PRIVACY.md).
 
 ## Współpraca
 
