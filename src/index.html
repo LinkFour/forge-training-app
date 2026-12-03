@@ -2154,21 +2154,73 @@ function cloudSet(st,tone){CL.status=st;CL.tone=tone||'mu';const el=document.get
 const hhmm=ts=>new Date(ts).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
 async function cloudInit(){
   try{
-    if(!window.claude||!claude.use){cloudSet('Tylko lokalnie (ta wersja nie ma chmury)','mu');return}
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    if(!db||!user){cloudSet('Tylko lokalnie (zaloguj się w Claude, aby włączyć chmurę)','mu');return}
-    CL.id=await user.id();if(!CL.id){cloudSet('Tylko lokalnie (brak konta)','mu');return}
-    CL.db=db;CL.base='data/users/'+CL.id;
-    await cloudPull(false);CL.ok=true;
-    if(CL.dirty||(!CL.hadCloud&&hasData()))await cloudPush();
+    if(window.claude&&claude.use){
+      const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+      if(!db||!user){cloudSet('Tylko lokalnie (zaloguj się w Claude, aby włączyć chmurę)','mu');return}
+      CL.id=await user.id();if(!CL.id){cloudSet('Tylko lokalnie (brak konta)','mu');return}
+      CL.db=db;CL.base='data/users/'+CL.id;
+      await cloudPull(false);CL.ok=true;
+      if(CL.dirty||(!CL.hadCloud&&hasData()))await cloudPush();return}
+    if(!sbOn()){cloudSet('Tylko na tym telefonie','mu');return}
+    await sbHash();
+    if(!sbS){cloudSet('Nie zalogowano. Dane są tylko na tym telefonie.','mu');return}
+    await sbStart(false);
   }catch(e){cloudSet('Błąd chmury: '+((e&&(e.code||e.message))||e),'bad')}
 }
+/* ================= konto Forge (Supabase) ================= */
+const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim'};
+const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
+const sbOn=()=>!!(SB.url&&SB.key);
+function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
+function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
+async function sbAuth(path,body,tok,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})})}catch(e){throw {code:'Brak połączenia z internetem.'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:sbErr(j)};return j}
+function sbSess(j){return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),id:j.user&&j.user.id,email:j.user&&j.user.email}}
+async function sbToken(){if(!sbS)throw {code:'Nie zalogowano.'};if(Date.now()>sbS.exp-60000){const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbS.rt});const n=sbSess(j);sbSave(Object.assign({},sbS,{at:n.at,rt:n.rt,exp:n.exp}))}return sbS.at}
+async function sbRest(method,q,body,extra){const t=await sbToken();let r;try{r=await fetch(SB.url+'/rest/v1/'+q,{method,headers:Object.assign({apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},extra||{}),body:body?JSON.stringify(body):undefined})}catch(e){throw {code:'brak internetu'}}
+  if(r.status===401&&sbS){sbS.exp=0;sbSave(sbS)}if(!r.ok){const j=await r.json().catch(()=>({}));throw {code:sbErr(j)+' ('+r.status+')'}}const tx=await r.text();return tx?JSON.parse(tx):null}
+const sbDb={doc:p=>({
+  get:async()=>{const a=await sbRest('GET','docs?select=data&path=eq.'+encodeURIComponent(p));return a&&a.length?{exists:true,data:()=>a[0].data}:{exists:false,data:()=>null}},
+  set:async d=>sbRest('POST','docs?on_conflict=user_id,path',{path:p,data:d},{Prefer:'resolution=merge-duplicates,return=minimal'}),
+  delete:async()=>sbRest('DELETE','docs?path=eq.'+encodeURIComponent(p))})};
+async function sbStart(first){CL.db=sbDb;CL.id=sbS.id;CL.base='forge';cloudSet('Łączę z kontem…','mu');
+  try{await cloudPull(false,first);CL.ok=true;if(CL.dirty||(!CL.hadCloud&&hasData()))await cloudPush();else cloudSet('Zsynchronizowano · '+hhmm(Date.now()),'ok')}
+  catch(e){cloudSet('Nie udało się zsynchronizować ('+((e&&e.code)||e)+'). Dane są bezpieczne na telefonie.','bad')}}
+async function sbHash(){const h=location.hash;if(!/access_token=/.test(h))return;const p=new URLSearchParams(h.slice(1)),at=p.get('access_token'),rt=p.get('refresh_token'),ty=p.get('type');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  try{const u=await sbAuth('user',null,at,'GET');sbSave({at,rt,exp:Date.now()+(+p.get('expires_in')||3600)*1000,id:u.id,email:u.email});if(ty==='recovery')setTimeout(()=>accSheet('newpw'),300);else toast('<b>E-mail potwierdzony</b><br>Jesteś zalogowany.')}catch(e){toast('<b>Link wygasł</b><br>Zaloguj się jeszcze raz.')}}
+function accSheet(mode){const m=mode||'in';
+  if(m==='newpw'){sheet(`<h2>Nowe hasło</h2><div class="sub" style="margin-bottom:10px">Wpisz nowe hasło do konta ${esc(sbS?sbS.email:'')}.</div><input class="search" id="acc_pw" type="password" autocomplete="new-password" placeholder="Nowe hasło (min. 6 znaków)"><div class="sub" id="acc_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div><button class="btn" style="width:100%" data-a="accnewpw">Zapisz hasło</button>`);return}
+  sheet(`<h2>Konto Forge</h2><div class="sub" style="margin-bottom:12px">Konto nie jest wymagane. Z kontem Twoje treningi są na każdym telefonie, na którym się zalogujesz, i nie znikną po zmianie telefonu.</div>
+   <input class="search" id="acc_em" type="email" autocomplete="email" inputmode="email" placeholder="E-mail" style="margin-bottom:8px"><input class="search" id="acc_pw" type="password" autocomplete="current-password" placeholder="Hasło (min. 6 znaków)">
+   <div class="sub" id="acc_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div>
+   <div class="row" style="gap:8px"><button class="btn" style="flex:1" data-a="accin">Zaloguj się</button><button class="btn ghost" style="flex:1" data-a="accup">Załóż konto</button></div>
+   <button class="lnk" style="margin-top:10px" data-a="accreset">Nie pamiętam hasła</button>
+   <div class="sub" style="margin-top:12px">Zapisujemy tylko e-mail i dane z aplikacji (treningi, pomiary, ustawienia). Zdjęcia zostają na telefonie. Konto możesz w każdej chwili usunąć razem z danymi.</div>`)}
+function accMsg(t,ok){const e=document.getElementById('acc_err');if(e){e.textContent=t;e.style.color=ok?'var(--ok)':'var(--bad)'}}
+function cloudCard(){
+  if(window.claude)return `<div class="card"><h3>Zapis w chmurze</h3><div class="sub" style="margin:4px 0 10px">Dane trafiają też na Twoje konto, więc przetrwają wyczyszczenie przeglądarki, zmianę telefonu i nowe wersje aplikacji. Zdjęcia sylwetki zostają tylko lokalnie.</div><div class="row" style="gap:8px;margin-bottom:10px"><i class="cdot" data-t="${CL.tone}"></i><span id="cl-st" data-t="${CL.tone}" style="flex:1;font-weight:600">${esc(CL.status)}</span></div><div class="row"><button class="btn sm" data-a="cloudnow">Zapisz teraz</button><button class="btn ghost sm" data-a="cloudpull">Wczytaj z chmury</button></div></div>`;
+  if(!sbOn())return '';
+  if(!sbS)return `<div class="card"><h3>Konto</h3><div class="sub" style="margin:4px 0 10px">Zaloguj się, żeby mieć treningi na każdym telefonie i nie stracić ich przy zmianie sprzętu.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;
+  return `<div class="card"><h3>Konto</h3><div class="sub" style="margin:2px 0 10px">${esc(sbS.email||'')}</div><div class="row" style="gap:8px;margin-bottom:10px"><i class="cdot" data-t="${CL.tone}"></i><span id="cl-st" data-t="${CL.tone}" style="flex:1;font-weight:600">${esc(CL.status)}</span></div><div class="row" style="gap:8px"><button class="btn sm" data-a="cloudnow">Synchronizuj teraz</button><button class="btn ghost sm" data-a="acclogout">Wyloguj</button></div><button class="lnk" style="margin-top:10px;color:var(--bad)" data-a="accdel">Usuń konto i dane z chmury</button></div>`}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(!/^acc/.test(a))return;
+  const em=()=>((document.getElementById('acc_em')||{}).value||'').trim(),pw=()=>(document.getElementById('acc_pw')||{}).value||'';
+  const busy=v=>{b.disabled=v};
+  try{
+    if(a==='acclogin')accSheet('in');
+    else if(a==='accin'){busy(1);accMsg('Loguję…',1);const j=await sbAuth('token?grant_type=password',{email:em(),password:pw()});sbSave(sbSess(j));closeSheet();toast('<b>Zalogowano</b><br>Łączę dane z kontem…');await sbStart(true);route()}
+    else if(a==='accup'){busy(1);accMsg('Zakładam konto…',1);const j=await sbAuth('signup',{email:em(),password:pw()});if(j.access_token){sbSave(sbSess(j));closeSheet();toast('<b>Konto założone</b><br>Wysyłam dane na konto…');await sbStart(true);route()}else accMsg('Sprawdź skrzynkę i kliknij link w wiadomości. Potem zaloguj się tutaj.',1)}
+    else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
+    else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
+    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
+    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+  }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
+});
+window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
 async function cloudMeta(){const s=await CL.db.doc(CL.base+'/meta').get();return s.exists?s.data():null}
-async function cloudPull(force){
+async function cloudPull(force,mergeAll){
   const m=await cloudMeta();CL.hadCloud=!!m;
   if(!m){cloudSet(hasData()?'Chmura jest pusta, wysyłam dane':'Chmura jest pusta','mu');return false}
   const localTs=S.set.upd||0;
-  const take=force||(!hasData())||(m.ts>localTs+1500&&!CL.dirty&&!S.active);
+  const take=force||mergeAll||(!hasData())||(m.ts>localTs+1500&&!CL.dirty&&!S.active);
   if(!take){cloudSet('Zapisane w chmurze'+(CL.last?' · '+hhmm(CL.last):''),'ok');return false}
   let txt='';for(let i=0;i<m.n;i++){const p=await CL.db.doc(CL.base+'/p'+i).get();if(!p.exists)throw {code:'brak części '+i};txt+=p.data().t}
   const o=JSON.parse(txt);
@@ -2212,7 +2264,6 @@ async function cloudPush(manual){
 function cloudDirty(){if(!CL.booted)return;CL.dirty=true;if(!CL.db)return;clearTimeout(CL.t);CL.t=setTimeout(()=>{if(CL.dirty)cloudPush()},3500)}
 window.addEventListener('pagehide',()=>{if(CL.ok&&CL.dirty)cloudPush()});
 document.addEventListener('visibilitychange',()=>{if(!CL.db)return;if(document.visibilityState==='visible'&&CL.ok&&!CL.dirty&&!CL.busy)cloudPull(false).catch(()=>{});else if(document.visibilityState==='hidden'&&CL.ok&&CL.dirty){clearTimeout(CL.t);cloudPush()}});
-function cloudCard(){if(!window.claude)return '';return `<div class="card"><h3>Zapis w chmurze</h3><div class="sub" style="margin:4px 0 10px">Dane trafiają też na Twoje konto, więc przetrwają wyczyszczenie przeglądarki, zmianę telefonu i nowe wersje aplikacji. Zdjęcia sylwetki zostają tylko lokalnie.</div><div class="row" style="gap:8px;margin-bottom:10px"><i class="cdot" data-t="${CL.tone}"></i><span id="cl-st" data-t="${CL.tone}" style="flex:1;font-weight:600">${esc(CL.status)}</span></div><div class="row"><button class="btn sm" data-a="cloudnow">Zapisz teraz</button><button class="btn ghost sm" data-a="cloudpull">Wczytaj z chmury</button></div></div>`}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='cloudnow'){if(!CL.db){toast('<b>Chmura niedostępna</b><br>'+esc(CL.status));return}S.set.upd=Date.now();save();cloudPush(true)}
   else if(a==='cloudpull'){if(!CL.db){toast('<b>Chmura niedostępna</b><br>'+esc(CL.status));return}if(twoTap('cloudpull',b,'Nadpisać dane tutaj? Dotknij jeszcze raz')){withUndo('Wczytano z chmury',()=>{cloudPull(true).catch(e=>cloudSet('Błąd: '+((e&&(e.code||e.message))||e),'bad'))})}}

@@ -5,7 +5,7 @@
 - Optymalizacja i porządki w kodzie bez zmiany zachowania aplikacji.
 
 ## Wersja 4.0: konta, synchronizacja i rankingi
-Zaplanowane, jeszcze nie zaczęte.
+W trakcie: etap 1 (konta i synchronizacja) jest napisany i przetestowany na atrapie serwera, czeka na podpięcie projektu Supabase.
 
 ### Etap 1: konto i synchronizacja
 - Logowanie mailem albo przez Google. Konto jest opcjonalne, aplikacja dalej działa w pełni bez niego.
