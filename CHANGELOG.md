@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [3.23.0] - 2026-12-03
+### Dodane
+- 38 nowych animacji (114 animowanych ćwiczeń): przysiad przedni i goblet, wyciskanie hantli płasko i na skosie, floor press, good morning, wiosłowanie Pendlaya, rack pull, trap bar, maszyny na talerze (wyciskanie na klatkę, w tym izolateralne, wyciskanie nad głowę, wiosłowanie), modlitewnik ze sztangą, szrugsy, wznosy przodem, podciąganie wzdłuż tułowia, kickback, wyciskanie francuskie, pompki, przysiad bułgarski, unoszenie nóg i kolan, wspięcia siedząc, face pull, prostowanie nad głową, odwodzenie i przywodzenie nóg, deska.
+### Zmienione
+- Animacja w oknie ćwiczenia odświeża się 30 razy na sekundę i nie przerysowuje się przy włączonym ograniczeniu ruchu.
+- Licznik przerwy i pole imienia rzadziej zapisują dane.
+- Plan wersji 4.0 (konta, synchronizacja, rankingi) w docs/ROADMAP.md.
+
 ## [3.22.0] - 2026-12-02
 ### Zmienione
 - Animacje po przeglądzie: stojaki przy przysiadzie i wyciskaniu, prowadnica przy wersjach na suwnicy Smitha, maszyny na talerze i ze stosem przy pulloverze i ściąganiu, dopracowane suwnice (wypychanie nóg, hack squat), stosy ciężarków i tor ruchu przy maszynach na nogi i bramownicy.
