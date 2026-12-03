@@ -4,6 +4,18 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-03
+### Dodane
+- Zakładka Znajomi: zaproszenia 6-znakowym kodem, przyjmowanie i odrzucanie zaproszeń, ranking w ćwiczeniach, ranga ogólna i regularność, porównanie partii mięśni ze znajomym.
+- Ekran zgody przy pierwszym wejściu. Statystyki widać tylko przy wzajemnej zgodzie, którą można wyłączyć w każdej chwili. Masa ciała, pomiary, zdjęcia i historia nigdy nie są pokazywane.
+- supabase/friends.sql z tabelami profili i znajomości oraz regułami dostępu.
+- Unikalne nicki (bez względu na wielkość liter).
+- Ochrona i anti-cheat po stronie bazy: tylko zapytania z parametrami, sprawdzanie kształtu i zakresów statystyk, kod znajomego nadawany przez bazę, limit prób dodania znajomego, limit częstotliwości zmian oraz wstrzymywanie nierealnych skoków wyników.
+### Zmienione
+- Nowy pasek na dole: Postać, Trening, Postęp, Znajomi, Więcej. Rekordy i Coach są teraz podzakładkami Postępu.
+- Prosty widok Znajomych: ranking z przełącznikiem Ranga / Treningi / Ćwiczenia, dodawanie, lista i ustawienia schowane w osobnych oknach. Porównanie pokazuje 4 grupy mięśni, a szczegóły po rozwinięciu.
+- Zaktualizowane opisy w README i polityce prywatności.
+
 ## [3.26.0] - 2026-12-03
 ### Dodane
 - Konta (opcjonalne): rejestracja i logowanie e-mailem, synchronizacja treningów, pomiarów i ustawień między telefonami (Supabase, serwery w UE). Dane z kilku telefonów są łączone, a nie nadpisywane.

@@ -8,11 +8,14 @@ Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i k
 
 - **Trening:** serie, ciężary, powtórzenia, RIR, typy serii (rozgrzewka, do upadku, dropset), timer przerw z powiadomieniem, kalkulator talerzy, powtórzenie ostatniego treningu.
 - **Rangi:** 10 poziomów (od Żelaza do Legendy) liczonych z szacowanego 1RM względem masy ciała, osobno dla każdej partii mięśniowej.
-- **Rekordy:** biblioteka ponad 180 ćwiczeń, sortowanie po randze, filtry po grupach i partiach, historia ćwiczenia.
+- **Nawigacja:** pięć zakładek: Postać, Trening, Postęp (z podzakładkami Wykresy, Rekordy i Coach), Znajomi, Więcej.
+- **Rekordy** (w zakładce Postęp): biblioteka ponad 200 ćwiczeń z animacjami, sortowanie po randze, filtry po grupach i partiach, historia ćwiczenia.
 - **Postać:** model ciała z gotowością partii, objętością i rangami.
-- **Coach:** podpowiedzi z objętości, częstotliwości i plateau, plan na tydzień.
+- **Coach** (w zakładce Postęp): podpowiedzi z objętości, częstotliwości i plateau, plan na tydzień.
 - **Programy:** gotowe cykle (FBW 3×, PPL 3×, Góra/Dół 4×) z progresją i tygodniem deload, edytowalne.
 - **Postęp:** wykresy z przewijaniem, kalendarz, serie, odznaki, zdjęcia sylwetki.
+- **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach i porównanie rang. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii. Unikalne nicki, a baza pilnuje uczciwości: sprawdza dane i wstrzymuje nierealne skoki wyników.
+- **Konto (opcjonalne):** synchronizacja między telefonami.
 - **Dane:** import z Hevy (CSV), eksport do CSV, kopia zapasowa JSON, cofanie usunięć.
 
 Zasady liczenia: ciężar hantli to suma obu rąk; ćwiczenia z masą ciała są liczone jako ×masa ciała (z dociążeniem) i nie wchodzą do e1RM.

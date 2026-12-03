@@ -8,6 +8,16 @@ Forge działa w pełni bez konta. Bez logowania wszystkie dane zostają wyłącz
 
 Zdjęcia sylwetki **nie** są wysyłane, zostają na telefonie.
 
+## Znajomi i rankingi
+Zakładka Znajomi jest dobrowolna. Po dołączeniu zapisujemy nick i losowy kod do zapraszania. Statystyki wysyłamy tylko, jeśli zgodzisz się je pokazywać:
+- ranga ogólna i rangi partii, poziom,
+- rangi i szacowany 1RM w ćwiczeniach rankingowych,
+- średnia liczba treningów w tygodniu.
+
+Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego można dodać tylko jego kodem i musi on przyjąć zaproszenie. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
+
+Nick jest unikalny. Żeby rankingi były uczciwe, baza sama sprawdza statystyki: odrzuca dane w złym formacie lub poza realnym zakresem, a nagłe, nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach.
+
 ## Gdzie są dane
 W bazie Supabase w regionie Unii Europejskiej (Frankfurt). Dostęp do danych ma tylko właściciel konta, pilnują tego reguły bezpieczeństwa w bazie (Row Level Security).
 

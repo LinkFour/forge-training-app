@@ -285,6 +285,20 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .rirq{background:none;border:0;color:var(--mu);font:700 12px var(--fb);padding:0 4px;cursor:pointer;white-space:nowrap}
 .card.ex.ssx{border-left:4px solid var(--ssc)}.ssl{font:700 12px var(--fb);color:var(--ssc);margin:-2px 0 6px;letter-spacing:.02em}
 .rstb{background:none;border:0;color:var(--mu);font:600 12px var(--fb);padding:2px 4px;cursor:pointer;white-space:nowrap}
+.subnav{margin:0 0 14px}
+.frhero h2{margin:0 0 6px}.frl{display:grid;gap:10px;margin-top:14px}.frl div{border-left:3px solid var(--ac);padding:2px 0 2px 10px}.frl b{display:block;font-size:14px}.frl span{color:var(--mu);font-size:13px}
+.frok,.frno{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.45}.frok{background:#3fd5921a;border:1px solid #3fd59244}.frno{background:#ff6b6b14;border:1px solid #ff6b6b40}.frrules{margin-top:10px;line-height:1.45}
+.frchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:2px -2px 6px;scrollbar-width:none}.frchips::-webkit-scrollbar{display:none}
+.frr{gap:10px;cursor:pointer}.frr.me{background:#ffffff0a;border-radius:10px}.frp{width:22px;text-align:center;color:var(--mu)}.frp.p0{color:#f4c34f}.frp.p1{color:#c9d0dc}.frp.p2{color:#cf8553}.frn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.frn small{color:var(--mu);font-weight:400}
+.frt{font:700 11px var(--fb);color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 8px;white-space:nowrap}.frv{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.frgear{background:none;border:0;color:var(--mu);padding:8px;margin:0 -8px 8px 0;cursor:pointer}.frgear svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.frpick{display:flex;align-items:center;width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:11px 13px;font:600 14px var(--fb);margin-bottom:8px;cursor:pointer;text-align:left}.frpick span{flex:1}
+.frempty b{display:block;margin-bottom:4px}
+.frvs{display:flex;align-items:center;gap:10px;margin:4px 0 12px}.frvs>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--s2);border-radius:14px;padding:12px 6px}.frvs>b{color:var(--mu)}.frvs small{color:var(--mu);font-size:12px}.frvs .frt{font-size:13px;padding:3px 10px}
+.frsum{font-size:14px;margin:0 0 10px;text-align:center}
+.frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 26px var(--fb);letter-spacing:.16em}
+.frinc{border-color:var(--ac)}.frinc .li{gap:8px}
+.frcmp{width:100%;border-collapse:collapse;font-size:13px}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
 </style>
 </head>
 <body>
@@ -295,14 +309,14 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
     <section class="view" id="v-coach"></section>
     <section class="view" id="v-postep"></section>
     <section class="view" id="v-rekordy"></section>
+    <section class="view" id="v-znajomi"></section>
     <section class="view" id="v-wiecej"></section>
   </main>
   <nav id="nav">
     <a href="#postac" data-v="postac"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M6 10.5c2 1 4 1.2 6 1.2s4-.2 6-1.2M12 11.7V16m0 0-3.2 5M12 16l3.2 5"/></svg>Postać</a>
     <a href="#trening" data-v="trening"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>Trening</a>
-    <a href="#coach" data-v="coach"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.2 5.6.5-4.2 3.7 1.3 5.5L12 15 7.1 17.9l1.3-5.5L4.2 8.7l5.6-.5z"/><path d="M5 21h14"/></svg>Coach</a>
     <a href="#postep" data-v="postep"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 3 3 6-8"/></svg>Postęp</a>
-    <a href="#rekordy" data-v="rekordy"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg>Rekordy</a>
+    <a href="#znajomi" data-v="znajomi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="8.6" r="2.5"/><path d="M16.2 14.1c2.8.3 4.8 2.6 4.8 5.9"/></svg>Znajomi</a>
     <a href="#wiecej" data-v="wiecej"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Więcej</a>
   </nav>
 </div>
@@ -2172,7 +2186,7 @@ const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtB
 const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
 const sbOn=()=>!!(SB.url&&SB.key);
 function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
-function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
+function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/profiles_nick_uq/.test(m))return 'Ten nick jest już zajęty. Wybierz inny.';if(/profiles_nick_ok/.test(m))return 'Nick może mieć 2–24 znaki: litery, cyfry, spację, _ . -';if(/too_fast/.test(m))return 'Za szybko. Spróbuj za chwilę.';if(/stats_invalid/.test(m))return 'Serwer odrzucił statystyki.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
 async function sbAuth(path,body,tok,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})})}catch(e){throw {code:'Brak połączenia z internetem.'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:sbErr(j)};return j}
 function sbSess(j){return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),id:j.user&&j.user.id,email:j.user&&j.user.email}}
 async function sbToken(){if(!sbS)throw {code:'Nie zalogowano.'};if(Date.now()>sbS.exp-60000){const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbS.rt});const n=sbSess(j);sbSave(Object.assign({},sbS,{at:n.at,rt:n.rt,exp:n.exp}))}return sbS.at}
@@ -2183,7 +2197,7 @@ const sbDb={doc:p=>({
   set:async d=>sbRest('POST','docs?on_conflict=user_id,path',{path:p,data:d},{Prefer:'resolution=merge-duplicates,return=minimal'}),
   delete:async()=>sbRest('DELETE','docs?path=eq.'+encodeURIComponent(p))})};
 async function sbStart(first){CL.db=sbDb;CL.id=sbS.id;CL.base='forge';cloudSet('Łączę z kontem…','mu');
-  try{await cloudPull(false,first);CL.ok=true;if(CL.dirty||(!CL.hadCloud&&hasData()))await cloudPush();else cloudSet('Zsynchronizowano · '+hhmm(Date.now()),'ok')}
+  try{await cloudPull(false,first);CL.ok=true;if(CL.dirty||(!CL.hadCloud&&hasData()))await cloudPush();else cloudSet('Zsynchronizowano · '+hhmm(Date.now()),'ok');frMe()}
   catch(e){cloudSet('Nie udało się zsynchronizować ('+((e&&e.code)||e)+'). Dane są bezpieczne na telefonie.','bad')}}
 async function sbHash(){const h=location.hash;if(!/access_token=/.test(h))return;const p=new URLSearchParams(h.slice(1)),at=p.get('access_token'),rt=p.get('refresh_token'),ty=p.get('type');try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   try{const u=await sbAuth('user',null,at,'GET');sbSave({at,rt,exp:Date.now()+(+p.get('expires_in')||3600)*1000,id:u.id,email:u.email});if(ty==='recovery')setTimeout(()=>accSheet('newpw'),300);else toast('<b>E-mail potwierdzony</b><br>Jesteś zalogowany.')}catch(e){toast('<b>Link wygasł</b><br>Zaloguj się jeszcze raz.')}}
@@ -2206,12 +2220,12 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
   const busy=v=>{b.disabled=v};
   try{
     if(a==='acclogin')accSheet('in');
-    else if(a==='accin'){busy(1);accMsg('Loguję…',1);const j=await sbAuth('token?grant_type=password',{email:em(),password:pw()});sbSave(sbSess(j));closeSheet();toast('<b>Zalogowano</b><br>Łączę dane z kontem…');await sbStart(true);route()}
+    else if(a==='accin'){busy(1);accMsg('Loguję…',1);const j=await sbAuth('token?grant_type=password',{email:em(),password:pw()});sbSave(sbSess(j));closeSheet();frReset();toast('<b>Zalogowano</b><br>Łączę dane z kontem…');await sbStart(true);route()}
     else if(a==='accup'){busy(1);accMsg('Zakładam konto…',1);const j=await sbAuth('signup',{email:em(),password:pw()});if(j.access_token){sbSave(sbSess(j));closeSheet();toast('<b>Konto założone</b><br>Wysyłam dane na konto…');await sbStart(true);route()}else accMsg('Sprawdź skrzynkę i kliknij link w wiadomości. Potem zaloguj się tutaj.',1)}
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
-    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
-    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
+    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
   }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
 });
 window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
@@ -2256,7 +2270,7 @@ async function cloudPush(manual){
     const ts=S.set.upd||Date.now();
     await CL.db.doc(CL.base+'/meta').set({ts,n:parts.length,v:3,at:Date.now()});
     if(old&&old.n>parts.length)for(let i=parts.length;i<old.n;i++)await CL.db.doc(CL.base+'/p'+i).delete();
-    CL.last=Date.now();CL.ok=true;cloudSet('Zapisane w chmurze · '+hhmm(CL.last),'ok');
+    CL.last=Date.now();CL.ok=true;cloudSet('Zapisane w chmurze · '+hhmm(CL.last),'ok');if(typeof frPush==='function')frPush();
     if(manual)toast('<b>Zapisano w chmurze</b>')
   }catch(e){const c=(e&&(e.code||e.message))||String(e);cloudSet('Nie udało się zapisać w chmurze ('+c+'). Dane są bezpieczne lokalnie.','bad');CL.dirty=true}
   finally{CL.busy=false}
@@ -2268,6 +2282,131 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   if(a==='cloudnow'){if(!CL.db){toast('<b>Chmura niedostępna</b><br>'+esc(CL.status));return}S.set.upd=Date.now();save();cloudPush(true)}
   else if(a==='cloudpull'){if(!CL.db){toast('<b>Chmura niedostępna</b><br>'+esc(CL.status));return}if(twoTap('cloudpull',b,'Nadpisać dane tutaj? Dotknij jeszcze raz')){withUndo('Wczytano z chmury',()=>{cloudPull(true).catch(e=>cloudSet('Błąd: '+((e&&(e.code||e.message))||e),'bad'))})}}
 });
+/* ================= Znajomi i rankingi (4.0) ================= */
+const FR={me:undefined,list:null,busy:0,err:'',rk:'all',t:0};let frLastSt='';
+function frReset(){FR.me=undefined;FR.list=null;FR.err='';FR.t=0;frLastSt=''}
+const FRMSG={notfound:'Nie ma nikogo z takim kodem. Sprawdź, czy dobrze przepisałeś.',self:'To Twój własny kod.',already:'Już jesteście znajomymi.',pending:'Zaproszenie już czeka na akceptację.',limit:'Za dużo zaproszeń naraz. Poczekaj, aż ktoś odpowie.',slow:'Za dużo prób w ciągu godziny. Spróbuj później.',noprofile:'Najpierw dołącz do Znajomych.',auth:'Zaloguj się ponownie.'};
+function frStats(){
+  const ex={};Object.values(A.ex||{}).forEach(st=>{if(!st.e||st.score==null)return;const id=st.e.id,c=ex[id];
+    if(!c||st.score>c.s)ex[id]={s:+st.score.toFixed(2),e1:st.best.e1?Math.round(st.best.e1*2)/2:0,r:st.e.cv==='bw'?st.mr:0}});
+  const top=Object.entries(ex).sort((a,b)=>b[1].s-a[1].s).slice(0,40);
+  const mus={};Object.keys(A.mus||{}).forEach(m=>{if(A.mus[m].score!=null)mus[m]=+A.mus[m].score.toFixed(2)});
+  const now=Date.now(),wk=ALL.filter(w=>now-w.ts<28*DAY).length/4;
+  return {v:1,nr:A.nr||0,t:+(A.total||0).toFixed(2),lvl:A.lvl||1,mus,ex:Object.fromEntries(top),wk:+wk.toFixed(1)};
+}
+async function frMe(){if(!sbS||window.claude)return;try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;if(FR.me)frPush()}catch(e){}}
+async function frPush(force){if(!sbS||!FR.me||!FR.me.share)return;const st=JSON.stringify(frStats());if(!force&&st===frLastSt)return;frLastSt=st;
+  try{await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{stats:JSON.parse(st)},{Prefer:'return=minimal'})}catch(e){frLastSt=''}}
+async function frLoad(){if(FR.busy)return;FR.busy=1;FR.err='';
+  try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;FR.list=FR.me?(await sbRest('POST','rpc/fr_list',{}))||[]:null;if(FR.me)frPush()}
+  catch(e){FR.err=(e&&e.code)||String(e)}
+  FR.busy=0;FR.t=Date.now();if(location.hash==='#znajomi')renderZnajomi()}
+const frTier=s=>tierOf(Math.max(0,s||0));
+const frBadge=t=>`<span class="frt" style="--c:${t.c}">${t.n}</span>`;
+function frEntries(){const L=[];if(FR.me&&FR.me.share)L.push({me:1,nick:FR.me.nick,st:frStats()});
+  (FR.list||[]).forEach(f=>{if(f.status==='accepted'&&f.stats)L.push({id:f.user_id,nick:f.nick,st:f.stats})});return L}
+const frMax=(L,id)=>Math.max(...L.map(x=>x.st.ex&&x.st.ex[id]?x.st.ex[id].s:0));
+const frLib=id=>Object.prototype.hasOwnProperty.call(LIB,id)?LIB[id]:null;
+const frNickOk=n=>/^[\p{L}\p{N}_ .-]{2,24}$/u.test(n)&&n.trim()===n;
+const frExList=L=>{const cnt={};L.forEach(x=>Object.keys(x.st.ex||{}).forEach(id=>{if(frLib(id))cnt[id]=(cnt[id]||0)+1}));
+  return Object.keys(cnt).filter(id=>cnt[id]>1).sort((a,b)=>cnt[b]-cnt[a]||frMax(L,b)-frMax(L,a))};
+const frWk=x=>String(x).replace('.',',');
+function frRanking(){const L=frEntries();if(L.length<2)return '';
+  const exs=frExList(L);let k=FR.rk;if(k==='ex'||(k!=='all'&&k!=='wk'&&!exs.includes(k)))k=FR.rk=(k==='all'||k==='wk')?k:(exs[0]||'all');
+  const mode=k==='all'||k==='wk'?k:'ex';
+  const rows=L.map(x=>{const st=x.st;
+    if(k==='all')return st.nr?{x,v:st.t,val:frBadge(frTier(st.t))}:null;
+    if(k==='wk')return {x,v:st.wk,val:`<span class="frv">${frWk(st.wk)}</span>`};
+    const e=st.ex&&st.ex[k];if(!e)return null;const t=frTier(e.s);return {x,v:e.s,val:`<span class="frv" style="color:${t.c}">${e.e1?fmt(e.e1)+' kg':e.r?e.r+' powt.':''}</span>`}}).filter(Boolean).sort((a,b)=>b.v-a.v);
+  return `<div class="card"><div class="seg" style="margin-bottom:12px">${[['all','Ranga'],['wk','Treningi'],...(exs.length?[['ex','Ćwiczenia']]:[])].map(([id,n])=>`<button class="${id===mode?'on':''}" data-fr="rk" data-k="${id}">${n}</button>`).join('')}</div>
+   ${mode==='ex'?(exs.length?`<button class="frpick" data-fr="pickex"><span>${esc(frLib(k)?LIB[k].n:'')}</span><i class="lch"></i></button>`:''):''}
+   ${mode==='ex'&&!exs.length?'<div class="sub">Nie macie jeszcze wspólnych ćwiczeń z rangą.</div>':`<div class="list">${rows.map((r,i)=>`<div class="li frr${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><b class="frp${i<3?' p'+i:''}">${i+1}</b><span class="frn">${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</span>${r.val}</div>`).join('')}</div>`}
+   <div class="sub" style="margin-top:8px">${mode==='wk'?'Treningi w tygodniu, średnia z ostatnich 4 tygodni.':mode==='all'?'Dotknij znajomego, żeby się porównać.':'Kolejność według rangi (z masą ciała), obok szacowany 1RM.'}</div></div>`}
+function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2><div class="sub">Zaproś ludzi, z którymi trenujesz. Porównujcie rangi, ścigajcie się w rankingach ćwiczeń i pilnujcie się nawzajem. Trudniej odpuścić trening, kiedy kumpel właśnie wbił nowy rekord.</div>
+  <div class="frl"><div><b>Ranking w ćwiczeniach</b><span>przysiad, wyciskanie, martwy ciąg i każde inne, które robicie oboje</span></div><div><b>Rangi obok siebie</b><span>ogólna i dla każdej partii mięśni</span></div><div><b>Regularność</b><span>kto ile trenuje w tygodniu</span></div></div></div>`}
+function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
+  <div class="frok"><b>Tylko jeśli się zgodzisz:</b> nick, ranga ogólna i rangi partii, rangi i szacowany 1RM w ćwiczeniach rankingowych, średnia liczba treningów w tygodniu, poziom.</div>
+  <div class="frno"><b>Nigdy:</b> e-mail, masa ciała, pomiary, zdjęcia, notatki ani historia treningów.</div>
+  <div class="sub frrules">Znajomego dodajesz tylko jego kodem i on musi przyjąć zaproszenie. Obcy Cię nie znajdą.<br><br>Porównania działają w obie strony. Widzisz statystyki osób, które też udostępniają, i tylko wtedy, gdy sam udostępniasz.<br><br>Zgodę wyłączysz jednym przyciskiem. Twoje statystyki od razu znikają z serwera.<br><br>Nick jest unikalny. Nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach, więc oszukiwanie się nie opłaca.</div></div>`}
+function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
+  if(!sbOn()||window.claude){v.innerHTML=H+'<div class="card"><div class="sub">Znajomi i rankingi działają w aplikacji Forge z kontem.</div></div>';return}
+  if(!sbS){v.innerHTML=H+frIntro()+`<div class="card"><h3>Potrzebne konto</h3><div class="sub" style="margin:4px 0 10px">Znajomi działają na koncie Forge. Konto przy okazji zabezpiecza Twoje treningi w chmurze.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;return}
+  if(FR.me===undefined){v.innerHTML=H+(FR.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać znajomych (${esc(FR.err)}).</div><button class="btn" data-fr="reload">Spróbuj ponownie</button></div>`:'<div class="card"><div class="sub">Wczytuję znajomych…</div></div>');if(!FR.err)frLoad();return}
+  if(FR.me===null){const nm=(S.set.name||'').trim().slice(0,24);
+    v.innerHTML=H+frIntro()+frConsent()+`<div class="card"><h3>Twój nick</h3><div class="sub" style="margin:2px 0 8px">Tak zobaczą Cię znajomi. Zmienisz go później.</div><input class="inp" id="fr_nick" maxlength="24" autocomplete="nickname" placeholder="np. Kuba z siłki" value="${esc(nm)}" style="width:100%">
+     <div class="sub" id="fr_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div>
+     <button class="btn" style="width:100%" data-fr="join" data-k="1">Dołączam i pokazuję statystyki</button>
+     <button class="btn ghost" style="width:100%;margin-top:8px" data-fr="join" data-k="0">Dołączam bez porównań</button>
+     <div class="sub" style="margin-top:10px">Pierwszy przycisk to zgoda na pokazywanie statystyk z listy wyżej Twoim znajomym. Możesz ją wycofać w każdej chwili.</div></div>`;return}
+  if(Date.now()-FR.t>60000)frLoad();
+  const L=FR.list||[],inc=L.filter(f=>f.status==='pending'&&f.incoming),acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
+  const me=FR.me,rk=me.share?frRanking():'';
+  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1><button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`+
+   inc.map(f=>`<div class="card frinc"><div class="sub" style="margin-bottom:10px"><b style="color:var(--tx)">${esc(f.nick)}</b> zaprasza Cię do znajomych.</div><div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-fr="yes" data-k="${f.user_id}">Przyjmij</button><button class="btn ghost sm" style="flex:1" data-fr="no" data-k="${f.user_id}">Odrzuć</button></div></div>`).join('')+
+   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
+     rk||`<div class="card frempty"><b>${acc.length?'Czekamy na znajomych':'Zacznij od zaproszenia'}</b><div class="sub">${acc.length?'Ranking pojawi się, gdy któryś znajomy włączy porównania.':'Wyślij swój kod komuś, z kim trenujesz. Ranking pojawi się, gdy przyjmie zaproszenie.'}</div></div>`)+
+   `<div class="row" style="gap:8px"><button class="btn" style="flex:1" data-fr="addsheet">Dodaj znajomego</button><button class="btn ghost" style="flex:1" data-fr="list">Lista (${acc.length+out.length})</button></div>`;
+}
+function frAddSheet(){sheet(`<h2>Dodaj znajomego</h2><div class="sub" style="margin-bottom:12px">Wymieńcie się kodami. Wystarczy, że jedna osoba wpisze kod drugiej, a ta przyjmie zaproszenie.</div>
+  <div class="frcode"><div><div class="sub">Twój kod</div><b>${esc(FR.me.code)}</b></div><button class="btn ghost sm" data-fr="copy">Kopiuj</button><button class="btn sm" data-fr="sharecode">Wyślij</button></div>
+  <div class="row" style="gap:8px;margin-top:16px"><input class="inp" id="fr_code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Kod znajomego" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em"><button class="btn" data-fr="add">Dodaj</button></div>
+  <div class="sub" id="fr_err" style="min-height:18px;margin-top:6px"></div>`)}
+function frListSheet(){const L=FR.list||[],acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
+  sheet(`<h2>Twoi znajomi</h2>${acc.length||out.length?`<div class="list">${acc.map(f=>`<div class="li frr" data-fr="cmp" data-k="${f.user_id}"><span class="frn">${esc(f.nick)}</span>${f.stats&&f.stats.nr?frBadge(frTier(f.stats.t)):`<span class="sub">${f.share?'bez rangi':'nie udostępnia'}</span>`}<i class="lch"></i></div>`).join('')}${out.map(f=>`<div class="li"><span class="frn">${esc(f.nick)}</span><span class="sub">czeka</span><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join('')}</div>`:'<div class="sub">Na razie pusto.</div>'}`)}
+function frSetSheet(){const me=FR.me;sheet(`<h2>Ustawienia Znajomych</h2><div class="sub" style="margin-bottom:4px">Nick</div><div class="row" style="gap:8px"><input class="inp" id="fr_nick" maxlength="24" value="${esc(me.nick)}" style="flex:1;min-width:0"><button class="btn ghost sm" data-fr="nick">Zapisz</button></div>
+  <div class="sub" style="margin:16px 0 4px">Pokazuj moje statystyki znajomym</div><div class="seg"><button class="${me.share?'on':''}" data-fr="share" data-k="1">Tak</button><button class="${me.share?'':'on'}" data-fr="share" data-k="0">Nie</button></div>
+  <details class="cvd" style="margin-top:8px"><summary>Co dokładnie widzą znajomi?</summary>${frConsent().replace('<div class="card"><h3>Co widzą znajomi</h3>','<div>')}</details>`)}
+function frPickEx(){const L=frEntries(),exs=frExList(L);sheet(`<h2>Wybierz ćwiczenie</h2><div class="list">${exs.map(id=>`<div class="li frr" data-fr="rkex" data-k="${esc(id)}"><span class="frn" style="font-weight:${id===FR.rk?800:500}">${esc(LIB[id].n)}</span><span class="sub">${L.filter(x=>x.st.ex&&x.st.ex[id]).length} os.</span></div>`).join('')}</div>`)}
+const FRG={push:'Pchanie (klatka, barki, triceps)',pull:'Ciągnięcie (plecy, biceps)',legs:'Nogi',core:'Brzuch i dolne plecy'};
+function frCmp(id){const f=(FR.list||[]).find(x=>x.user_id===id);if(!f)return;const o=f.stats,m=FR.me.share?frStats():null;let body='';
+  if(!o||!m)body=`<div class="sub" style="margin:6px 0 12px">${!FR.me.share?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć statystyki.':f.share?'Ten znajomy nie ma jeszcze rang.':'Ten znajomy nie udostępnia statystyk.'}</div>`;
+  else{const cell=s=>s==null?'<td class="sub">–</td>':`<td>${frBadge(frTier(s))}</td>`;
+    const avg=(st,g)=>{const v=GRP[g].map(k=>st.mus[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+    let win=0,lose=0;Object.keys(MU).forEach(k=>{if(m.mus[k]!=null&&o.mus[k]!=null){if(m.mus[k]>o.mus[k]+.05)win++;else if(o.mus[k]>m.mus[k]+.05)lose++}});
+    const ex=Object.keys(o.ex||{}).filter(k=>m.ex[k]&&frLib(k)).sort((a,b)=>Math.max(o.ex[b].s,m.ex[b].s)-Math.max(o.ex[a].s,m.ex[a].s));
+    const kg=e=>e.e1?fmt(e.e1)+' kg':e.r?e.r+' powt.':'';
+    const exRow=k=>`<tr><td>${esc(LIB[k].n)}</td><td${m.ex[k].s>o.ex[k].s?' class="w"':''}>${kg(m.ex[k])}</td><td${o.ex[k].s>m.ex[k].s?' class="w"':''}>${kg(o.ex[k])}</td></tr>`;
+    const hd=`<tr><th></th><th>Ty</th><th>${esc(f.nick)}</th></tr>`;
+    body=`<div class="frvs"><div><span class="sub">Ty</span>${m.nr?frBadge(frTier(m.t)):'<span class="sub">–</span>'}<small>${frWk(m.wk)} tren./tydz.</small></div><b>vs</b><div><span class="sub">${esc(f.nick)}</span>${o.nr?frBadge(frTier(o.t)):'<span class="sub">–</span>'}<small>${frWk(o.wk)} tren./tydz.</small></div></div>
+     ${win+lose?`<div class="frsum">Jesteś lepszy w <b>${win}</b> ${win===1?'partii':'partiach'}, ${esc(f.nick)} w <b>${lose}</b>.</div>`:''}
+     <table class="frcmp">${hd}${Object.keys(GRP).map(g=>`<tr><td>${FRG[g]}</td>${cell(avg(m,g))}${cell(avg(o,g))}</tr>`).join('')}</table>
+     <details class="cvd" style="margin-top:6px"><summary>Wszystkie partie</summary><table class="frcmp">${Object.keys(MU).filter(k=>m.mus[k]!=null||o.mus[k]!=null).map(k=>`<tr><td>${MU[k]}</td>${cell(m.mus[k])}${cell(o.mus[k])}</tr>`).join('')}</table></details>
+     ${ex.length?`<h3 style="margin:16px 0 4px">Wspólne ćwiczenia</h3><table class="frcmp">${hd}${ex.slice(0,4).map(exRow).join('')}</table>${ex.length>4?`<details class="cvd" style="margin-top:6px"><summary>Pokaż wszystkie (${ex.length})</summary><table class="frcmp">${ex.slice(4).map(exRow).join('')}</table></details>`:''}`:''}`}
+  sheet(`<h2>${esc(f.nick)}</h2>${body}<button class="lnk" style="display:block;margin-top:22px;color:var(--mu)" data-fr="del" data-k="${f.user_id}">Usuń ze znajomych</button>`)}
+function frErr(t,ok){const e=document.getElementById('fr_err');if(e){e.textContent=t;e.style.color=ok?'var(--ok)':'var(--bad)'}}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr]');if(!b)return;const a=b.dataset.fr,k=b.dataset.k;
+  if(a==='rk'){FR.rk=k==='ex'?(FR.lastEx||'ex'):k;renderZnajomi();return}
+  if(a==='rkex'){FR.rk=FR.lastEx=k;closeSheet();renderZnajomi();return}
+  if(a==='pickex'){frPickEx();return}
+  if(a==='addsheet'){frAddSheet();return}
+  if(a==='list'){frListSheet();return}
+  if(a==='set'){frSetSheet();return}
+  if(a==='cmp'){frCmp(k);return}
+  if(a==='info'){sheet('<h2>Prywatność w Znajomych</h2>'+frConsent().replace('<div class="card">','<div>'));return}
+  if(a==='reload'){FR.err='';renderZnajomi();return}
+  if(a==='copy'||a==='sharecode'){const c=FR.me.code,txt='Dodaj mnie w Forge, mój kod: '+c+'\n'+location.origin+location.pathname;
+    if(a==='sharecode'&&navigator.share){try{await navigator.share({text:txt})}catch(e){}return}
+    try{await navigator.clipboard.writeText(a==='copy'?c:txt);toast('<b>Skopiowano</b>')}catch(e){toast('Twój kod: <b>'+esc(c)+'</b>')}return}
+  if(a==='del'&&!twoTap('frdel'+k,b,'Na pewno? Dotknij jeszcze raz'))return;
+  b.disabled=true;
+  try{
+    if(a==='join'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){frErr('Nick może mieć 2–24 znaki: litery, cyfry, spację, _ . -');return}const sh=k==='1';
+      const r=await sbRest('POST','profiles',{nick:n,share:sh,stats:sh?frStats():null},{Prefer:'return=representation'});FR.me=r[0];FR.list=[];FR.t=Date.now();frLastSt=sh?JSON.stringify(frStats()):'';
+      toast(sh?'<b>Witaj w Znajomych!</b><br>Wyślij swój kod komuś, z kim trenujesz.':'<b>Dołączyłeś</b><br>Porównania włączysz w każdej chwili.');renderZnajomi()}
+    else if(a==='add'){const c=($('#fr_code').value||'').trim().toUpperCase();if(c.length!==6){frErr('Kod ma 6 znaków.');return}
+      const r=await sbRest('POST','rpc/fr_request',{p_code:c});if(r==='sent'||r==='accepted'){closeSheet();toast(r==='sent'?'<b>Zaproszenie wysłane</b><br>Pojawi się na liście, gdy znajomy je przyjmie.':'<b>Jesteście znajomymi!</b>');FR.t=0;await frLoad()}else frErr(FRMSG[r]||r)}
+    else if(a==='yes'||a==='no'){await sbRest('POST','rpc/fr_answer',{p_other:k,p_ok:a==='yes'});if(a==='yes')toast('<b>Nowy znajomy!</b>');FR.t=0;await frLoad()}
+    else if(a==='del'){await sbRest('POST','rpc/fr_remove',{p_other:k});closeSheet();FR.t=0;await frLoad()}
+    else if(a==='share'){const sh=k==='1';if(sh===FR.me.share)return;await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{share:sh,stats:sh?frStats():null},{Prefer:'return=minimal'});FR.me.share=sh;frLastSt=sh?JSON.stringify(frStats()):'';
+      closeSheet();toast(sh?'<b>Porównania włączone</b>':'<b>Porównania wyłączone</b><br>Twoje statystyki zostały usunięte z serwera.');FR.t=0;await frLoad()}
+    else if(a==='nick'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){toast('Nick może mieć 2–24 znaki: litery, cyfry, spację, _ . -');return}await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{nick:n},{Prefer:'return=minimal'});FR.me.nick=n;closeSheet();toast('<b>Zapisano nick</b>');renderZnajomi()}
+  }catch(e){const m=(e&&e.code)||String(e);if(document.getElementById('fr_err'))frErr('Nie udało się: '+m);else toast('<b>Nie udało się</b><br>'+esc(m))}
+  finally{b.disabled=false}
+});
+/* Postęp: podzakładki Wykresy / Rekordy / Coach w jednej karcie paska */
+function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;v.insertAdjacentHTML('afterbegin',`<div class="seg subnav">${[['postep','Wykresy'],['rekordy','Rekordy'],['coach','Coach']].map(([k,n])=>`<button data-sub="${k}" class="${k===id?'on':''}">${n}</button>`).join('')}</div>`)}
+{const w=(f,id)=>function(){const r=f.apply(this,arguments);subnav(id);return r};renderPostep=w(renderPostep,'postep');renderRekordy=w(renderRekordy,'rekordy');renderCoach=w(renderCoach,'coach')}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sub]');if(b&&location.hash!=='#'+b.dataset.sub)location.hash='#'+b.dataset.sub});
 cloudInit();
 /* ================= akcje i routing ================= */
 let confirmKey=null,confirmT=null,toastT=null;
@@ -2330,10 +2469,10 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.dataset.i;if(!i||!S.active)return;const [xi,si,k]=i.split('.');const s=S.active.ex[+xi].s[+si];const val=ev.target.value.replace(',','.');s[k]=val===''?null:parseFloat(val);if(k==='kg')s.auto=0;save();
   if(k==='kg'){const h=document.getElementById('h'+xi+'_'+si);if(h)h.textContent=s.kg?'= '+fmt(s.kg/2)+' kg na rękę':''}});
 function route(){
-  const ids=['postac','trening','coach','postep','rekordy','wiecej'];
+  const ids=['postac','trening','coach','postep','rekordy','znajomi','wiecej'];
   const v=(location.hash||'#postac').slice(1); const id=ids.includes(v)?v:'postac';
-  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===id));
-  ({postac:()=>renderPostac(),trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
+  ({postac:()=>renderPostac(),trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 build(); try{checkBadges()}catch(e){} if(S.active&&!location.hash)location.hash='#trening'; route();

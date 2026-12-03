@@ -1,0 +1,217 @@
+-- Forge 4.0: znajomi i rankingi.
+-- Wklej całość w Supabase → SQL Editor → New query → Run (po schema.sql). Można uruchamiać wielokrotnie.
+--
+-- Zasady prywatności zapisane w bazie:
+--  * profil (nick, kod, statystyki) czyta i zmienia tylko jego właściciel,
+--  * znajomych dodaje się wyłącznie kodem, druga osoba musi zaakceptować,
+--  * statystyki znajomego widać tylko, gdy obie strony mają włączone udostępnianie,
+--  * usunięcie konta usuwa profil i wszystkie znajomości (on delete cascade),
+--  * zapytania idą wyłącznie przez parametry (PostgREST i funkcje bez dynamicznego SQL), więc wstrzyknięcie SQL nie jest możliwe,
+--  * baza sama sprawdza nick i kształt statystyk oraz przycina nierealne skoki wyników (anti-cheat niżej).
+
+-- Kod do zapraszania: 6 znaków bez mylących liter i cyfr (0/O, 1/I).
+create or replace function public.fr_code() returns text language plpgsql volatile set search_path = '' as $$
+declare a text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; c text := ''; i int;
+begin
+  for i in 1..6 loop c := c || substr(a, 1 + floor(random() * length(a))::int, 1); end loop;
+  return c;
+end $$;
+
+-- Kontrola kształtu statystyk: tylko znane pola, liczby w realnych zakresach. Wszystko inne baza odrzuca.
+create or replace function public.fr_valid(s jsonb) returns boolean language plpgsql immutable set search_path = '' as $$
+declare k text; v jsonb; n int;
+begin
+  if jsonb_typeof(s) <> 'object' then return false; end if;
+  if exists (select 1 from jsonb_object_keys(s) x where x not in ('v','nr','t','lvl','mus','ex','wk')) then return false; end if;
+  if jsonb_typeof(s->'t') <> 'number' or (s->>'t')::numeric not between 0 and 10 then return false; end if;
+  if jsonb_typeof(s->'nr') <> 'number' or (s->>'nr')::numeric not between 0 and 30 then return false; end if;
+  if jsonb_typeof(s->'lvl') <> 'number' or (s->>'lvl')::numeric not between 1 and 500 then return false; end if;
+  if jsonb_typeof(s->'wk') <> 'number' or (s->>'wk')::numeric not between 0 and 14 then return false; end if;
+  if jsonb_typeof(s->'mus') <> 'object' or jsonb_typeof(s->'ex') <> 'object' then return false; end if;
+  select count(*) into n from jsonb_object_keys(s->'mus'); if n > 30 then return false; end if;
+  for k, v in select * from jsonb_each(s->'mus') loop
+    if k !~ '^[a-z]{2,12}$' or jsonb_typeof(v) <> 'number' or v::text::numeric not between 0 and 10 then return false; end if;
+  end loop;
+  select count(*) into n from jsonb_object_keys(s->'ex'); if n > 40 then return false; end if;
+  for k, v in select * from jsonb_each(s->'ex') loop
+    if k !~ '^[a-z][a-z0-9_]{0,39}$' or jsonb_typeof(v) <> 'object' then return false; end if;
+    if exists (select 1 from jsonb_object_keys(v) x where x not in ('s','e1','r')) then return false; end if;
+    if jsonb_typeof(v->'s') <> 'number' or (v->>'s')::numeric not between 0 and 10 then return false; end if;
+    if jsonb_typeof(v->'e1') <> 'number' or (v->>'e1')::numeric not between 0 and 600 then return false; end if;
+    if jsonb_typeof(v->'r') <> 'number' or (v->>'r')::numeric not between 0 and 300 then return false; end if;
+  end loop;
+  return true;
+end $$;
+
+create table if not exists public.profiles (
+  user_id    uuid        primary key default auth.uid() references auth.users (id) on delete cascade,
+  nick       text        not null,
+  code       text        not null unique default public.fr_code(),
+  share      boolean     not null default false,
+  stats      jsonb,
+  updated_at timestamptz not null default now()
+);
+
+-- Nick: 2–24 znaki, litery (także polskie), cyfry, spacja, _ . -, bez spacji na końcach. Unikalny bez względu na wielkość liter.
+alter table public.profiles drop constraint if exists profiles_nick_ok;
+alter table public.profiles add constraint profiles_nick_ok check (nick = btrim(nick) and nick ~ '^[[:alnum:]_ .-]{2,24}$');
+create unique index if not exists profiles_nick_uq on public.profiles (lower(nick));
+alter table public.profiles drop constraint if exists profiles_stats_ok;
+alter table public.profiles add constraint profiles_stats_ok check (stats is null or (octet_length(stats::text) < 20000 and public.fr_valid(stats)));
+
+alter table public.profiles enable row level security;
+drop policy if exists "profiles_own" on public.profiles;
+create policy "profiles_own" on public.profiles for all to authenticated
+  using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+revoke all on public.profiles from anon, authenticated;
+grant select, delete on public.profiles to authenticated;
+-- kod nadaje baza, użytkownik nie może go zmienić ani podszyć się pod cudzy
+grant insert (nick, share, stats), update (nick, share, stats) on public.profiles to authenticated;
+
+-- Anti-cheat: punkt odniesienia dla każdego wyniku, niedostępny dla użytkownika.
+-- Wynik może urosnąć o 1 rangę od razu i o kolejne 0,3 rangi na każdy dzień od ostatniego wzrostu.
+-- Nagły skok (np. z Brązu na Legendę w jeden dzień) nie trafia do rankingu, dopóki nie minie tyle dni, ile wymaga ten próg.
+-- Nowe ćwiczenie może mieć najwyżej rangę ogólną + 2. Pierwsze wysłanie statystyk ustala punkt odniesienia.
+create table if not exists public.fr_guard (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  base    jsonb not null default '{}'::jsonb
+);
+alter table public.fr_guard enable row level security;
+revoke all on public.fr_guard from anon, authenticated;
+
+create or replace function public.profiles_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare b jsonb; first boolean; k text; v jsonb; s numeric; p jsonb; lim numeric; t0 numeric; nowe numeric := extract(epoch from now());
+  allow constant numeric := 1.0; perday constant numeric := 0.3;
+begin
+  if tg_op = 'UPDATE' then
+    new.code := old.code; new.user_id := old.user_id;
+    if old.updated_at > now() - interval '3 seconds' then raise exception 'too_fast' using errcode = 'P0001'; end if;
+  end if;
+  new.updated_at := now();
+  if not new.share then new.stats := null; end if;  -- bez zgody nie trzymamy statystyk
+  if new.stats is null then return new; end if;
+  if not public.fr_valid(new.stats) then raise exception 'stats_invalid' using errcode = 'P0001'; end if;
+
+  select g.base into b from public.fr_guard g where g.user_id = new.user_id;
+  first := b is null; b := coalesce(b, '{}'::jsonb);
+  -- ranga ogólna: przycinana do dozwolonego wzrostu
+  s := (new.stats->>'t')::numeric; p := b->'t';
+  if not first and p is not null then
+    lim := (p->>0)::numeric + allow + perday * (nowe - (p->>1)::numeric) / 86400;
+    if s > lim then s := round(lim, 2); new.stats := jsonb_set(new.stats, '{t}', to_jsonb(s)); end if;
+  end if;
+  if p is null or s > (p->>0)::numeric then b := jsonb_set(b, '{t}', jsonb_build_array(s, nowe)); end if;
+  t0 := s;
+  -- partie i ćwiczenia: podejrzane wpisy są pomijane, dopóki nie minie wymagany czas
+  for k, v in select * from jsonb_each(new.stats->'mus') loop
+    s := v::text::numeric; p := b->('m:' || k);
+    lim := case when first then 10 when p is null then t0 + 2 else (p->>0)::numeric + allow + perday * (nowe - (p->>1)::numeric) / 86400 end;
+    if s > lim then new.stats := new.stats #- array['mus', k];
+    elsif p is null or s > (p->>0)::numeric then b := jsonb_set(b, array['m:' || k], jsonb_build_array(s, nowe)); end if;
+  end loop;
+  for k, v in select * from jsonb_each(new.stats->'ex') loop
+    s := (v->>'s')::numeric; p := b->('e:' || k);
+    lim := case when first then 10 when p is null then t0 + 2 else (p->>0)::numeric + allow + perday * (nowe - (p->>1)::numeric) / 86400 end;
+    if s > lim then new.stats := new.stats #- array['ex', k];
+    elsif p is null or s > (p->>0)::numeric then b := jsonb_set(b, array['e:' || k], jsonb_build_array(s, nowe)); end if;
+  end loop;
+  insert into public.fr_guard (user_id, base) values (new.user_id, b)
+    on conflict (user_id) do update set base = excluded.base;
+  return new;
+end $$;
+drop trigger if exists profiles_touch on public.profiles;
+drop function if exists public.profiles_touch();
+drop trigger if exists profiles_guard on public.profiles;
+create trigger profiles_guard before insert or update on public.profiles for each row execute function public.profiles_guard();
+
+-- Dziennik prób dodania znajomego (ochrona przed zgadywaniem kodów).
+create table if not exists public.fr_log (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+create index if not exists fr_log_idx on public.fr_log (user_id, at);
+alter table public.fr_log enable row level security;
+revoke all on public.fr_log from anon, authenticated;
+
+-- Znajomości: jedna para = jeden wiersz (a < b). Dostęp tylko przez funkcje poniżej.
+create table if not exists public.friendships (
+  a          uuid        not null references auth.users (id) on delete cascade,
+  b          uuid        not null references auth.users (id) on delete cascade,
+  requester  uuid        not null,
+  status     text        not null default 'pending' check (status in ('pending', 'accepted')),
+  created_at timestamptz not null default now(),
+  primary key (a, b),
+  check (a < b),
+  check (requester in (a, b))
+);
+alter table public.friendships enable row level security;
+revoke all on public.friendships from anon, authenticated;
+
+-- Zaproszenie kodem. Jeśli druga osoba już zaprosiła nas, znajomość od razu jest zaakceptowana.
+create or replace function public.fr_request(p_code text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); other uuid; r public.friendships;
+begin
+  if me is null then return 'auth'; end if;
+  if not exists (select 1 from public.profiles where user_id = me) then return 'noprofile'; end if;
+  if p_code is null or char_length(p_code) > 12 then return 'notfound'; end if;
+  delete from public.fr_log where user_id = me and at < now() - interval '1 day';
+  if (select count(*) from public.fr_log where user_id = me and at > now() - interval '1 hour') >= 20 then return 'slow'; end if;
+  insert into public.fr_log (user_id) values (me);
+  select user_id into other from public.profiles where code = upper(btrim(p_code));
+  if other is null then return 'notfound'; end if;
+  if other = me then return 'self'; end if;
+  select * into r from public.friendships where a = least(me, other) and b = greatest(me, other);
+  if found then
+    if r.status = 'accepted' then return 'already'; end if;
+    if r.requester = me then return 'pending'; end if;
+    update public.friendships set status = 'accepted' where a = r.a and b = r.b;
+    return 'accepted';
+  end if;
+  if (select count(*) from public.friendships where requester = me and status = 'pending') >= 30 then return 'limit'; end if;
+  if (select count(*) from public.friendships where me in (a, b)) >= 200 then return 'limit'; end if;
+  insert into public.friendships (a, b, requester) values (least(me, other), greatest(me, other), me);
+  return 'sent';
+end $$;
+
+-- Odpowiedź na zaproszenie: p_ok = true akceptuje, false odrzuca.
+create or replace function public.fr_answer(p_other uuid, p_ok boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if p_ok then
+    update public.friendships set status = 'accepted'
+     where a = least(me, p_other) and b = greatest(me, p_other) and requester = p_other and status = 'pending';
+  else
+    delete from public.friendships
+     where a = least(me, p_other) and b = greatest(me, p_other) and requester = p_other and status = 'pending';
+  end if;
+end $$;
+
+-- Usunięcie znajomego albo anulowanie wysłanego zaproszenia.
+create or replace function public.fr_remove(p_other uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.friendships where a = least(auth.uid(), p_other) and b = greatest(auth.uid(), p_other);
+$$;
+
+-- Lista znajomych i zaproszeń. Statystyki tylko przy wzajemnej zgodzie.
+create or replace function public.fr_list()
+returns table (user_id uuid, nick text, status text, incoming boolean, share boolean, stats jsonb, updated_at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  with me as (select p.user_id, p.share from public.profiles p where p.user_id = auth.uid())
+  select o.user_id, o.nick, f.status, (f.requester <> auth.uid()),
+         (f.status = 'accepted' and o.share),
+         case when f.status = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end,
+         case when f.status = 'accepted' and o.share and coalesce((select share from me), false) then o.updated_at end
+  from public.friendships f
+  join public.profiles o on o.user_id = case when f.a = auth.uid() then f.b else f.a end
+  where auth.uid() in (f.a, f.b);
+$$;
+
+revoke all on function public.fr_code(), public.fr_valid(jsonb), public.profiles_guard() from public, anon;
+grant execute on function public.fr_valid(jsonb) to authenticated;
+revoke all on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list() from public, anon;
+grant execute on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list() to authenticated;
+grant execute on function public.fr_code() to authenticated;

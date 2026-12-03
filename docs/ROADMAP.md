@@ -14,9 +14,10 @@ W trakcie: etap 1 (konta i synchronizacja) jest napisany i przetestowany na atra
 - Rozwiązywanie konfliktów, gdy ten sam trening zmieni się na dwóch urządzeniach.
 - RODO: polityka prywatności i przycisk „Usuń konto” razem z danymi.
 
-### Etap 2: znajomi i rankingi
-- Dodawanie znajomych i porównywanie rang.
-- Tabela wyników dla partii mięśni i ćwiczeń.
+### Etap 2: znajomi i rankingi (gotowe w 4.0.0)
+- Dodawanie znajomych kodem i porównywanie rang, tylko za wzajemną zgodą.
+- Ranking w ćwiczeniach, ranga ogólna i regularność.
+- Nowy pasek: Postać, Trening, Postęp (Wykresy, Rekordy, Coach), Znajomi, Więcej.
 - Ochrona przed nierealnymi wynikami (weryfikacja skoków e1RM).
 
 ### Do zrobienia przez właściciela repo
