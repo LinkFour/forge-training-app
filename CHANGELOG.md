@@ -10,7 +10,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Balans rang: progi ponad 30 ćwiczeń przeliczone z tabel Strength Level zamiast szacunków (m.in. hantle osobno od sztangi, hack squat osobno od suwnicy, maszyny, uginania, wiosłowania, RDL, OHP, martwy ciąg).
 - Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty (2× więcej za każdą rangę wyżej), kolejne z malejącą wagą. Różnorodność zawsze pomaga, warianty tego samego ruchu liczą się raz. Jedno ćwiczenie daje partię o rangę niżej, 10 różnych na tym samym poziomie około 1,3 rangi wyżej.
 - Krótka, ogólna wskazówka przy partii (i jedna w Coachu), gdy cała ranga partii opiera się na jednym ruchu.
-- Ekran ładowania i szkielety wczytywania z teksturą radełkowania gryfu.
+- Ekran ładowania i szkielety wczytywania z teksturą radełkowania gryfu; ta sama faktura na paskach postępu.
+- Nazwa rangi mieni się co kilka sekund w swoim kolorze, z delikatną poświatą; odznaki rang mają lekki połysk.
+- Jedna skala pisma (10 stopni, dwie rodziny) w całej aplikacji.
 - Karta partii: krótszy opis rangi, lista ćwiczeń z bazy schowana pod rozwinięciem.
 - Ranga całej postaci: 10 głównych partii liczy się zawsze, więc trenowanie tylko jednej partii nie daje wysokiej rangi.
 
