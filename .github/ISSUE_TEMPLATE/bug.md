@@ -10,6 +10,6 @@ labels: bug
 **Kroki, żeby to powtórzyć**
 1.
 
-**Urządzenie i wersja** (np. Pixel 8, Android 15, Forge 3.12.0)
+**Urządzenie i wersja** (np. Pixel 8, Android 15, Forge 4.2.0; wersję Forge znajdziesz na dole zakładki Więcej)
 
 **Zrzut ekranu** (jeśli pomaga; bez danych osobistych)
