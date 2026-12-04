@@ -14,6 +14,17 @@
 - [x] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
 - [x] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
 
+## W przygotowaniu: 4.3
+- [x] Android: przerwa na ekranie blokady (odliczanie, +15 s, Pomiń, alarm). Do sprawdzenia na telefonie.
+- [x] Podpowiedź „Dziś: 80 kg × 6” przy ćwiczeniu, dotknięcie wpisuje do serii.
+- [x] Rozpiska talerzy pod serią (sztanga i maszyny na talerze).
+- [x] Poprawki animacji maszyn (ściąganie, wyciskanie, prostowanie siedząc, pec deck, brzuszki, wiosłowanie, stos przy wyciągu).
+- [ ] Aktywność znajomych: treningi publikują się po zakończeniu (od 4.3, bez wstecz), widoczność Znajomi (domyślnie) albo Tylko ja, serduszka, opis i zdjęcie do treningu. Bez postów publicznych i bez komentarzy.
+- [ ] Potem: przegląd animacji partiami.
+
+## Do zapamiętania
+- Przy najbliższej aktualizacji na Androidzie: (do doprecyzowania z autorem).
+
 ## Później
 - Aplikacja w Sklepie Google Play (aktualizacje bez pobierania APK).
 - Cotygodniowa kopia zapasowa bazy.
