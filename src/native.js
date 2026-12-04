@@ -10,6 +10,23 @@
         try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted'){toast('<b>Włącz dokładne alarmy</b><br>Bez tego powiadomienie o końcu przerwy może się spóźnić.');await LN.changeExactNotificationSetting()}}catch(e){}}
       return true}catch(e){return false}
   }
+  const RT=C.Plugins&&C.Plugins.RestTimer;
+  if(RT){
+    // minutnik na ekranie blokady: odliczanie, +15 s i Pomiń działają bez otwierania aplikacji
+    let sent=0,skipSeen=0;
+    setInterval(async()=>{
+      if(!timer){if(sent){sent=0;try{await RT.stop()}catch(e){}}return}
+      // koniec przerwy: przy otwartej aplikacji alarm gra w aplikacji, przy schowanej zostaje powiadomienie systemowe
+      if(timer.done||timer.end<=Date.now()+500){if(sent&&!document.hidden&&timer.end<=Date.now()){sent=0;setTimeout(()=>{RT.stop().catch(()=>{})},1500)}return}
+      if(sent===timer.end)return;sent=timer.end;if(!(await ensure()))return;
+      try{await RT.start({end:timer.end,label:timer.label||''})}catch(e){}
+    },800);
+    // po powrocie do aplikacji przejmij zmiany z ekranu blokady
+    document.addEventListener('visibilitychange',async()=>{if(document.hidden||!timer)return;try{const r=await RT.get();
+      if(r.skipped&&r.skipped>skipSeen&&r.skipped>timer.end-timer.total*1000){skipSeen=r.skipped;timer=null;sent=0;tick();return}
+      if(r.end>0&&Math.abs(r.end-timer.end)>900){const d=Math.round((r.end-timer.end)/1000);timer.end=r.end;timer.total+=d;sent=r.end;tick()}}catch(e){}});
+    return;
+  }
   async function schedule(){
     if(!timer||timer.done||timer.end<=Date.now()+500){if(sched){sched=0;try{await LN.cancel({notifications:[{id:ID}]})}catch(e){}}return}
     if(sched===timer.end)return; sched=timer.end;

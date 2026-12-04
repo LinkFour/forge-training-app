@@ -1,7 +1,8 @@
 /* Atrapa Supabase (logowanie, dokumenty, profile, znajomi) do testów przeglądarkowych.
    Odtwarza zasady z supabase/friends.sql w uproszczeniu; prawdziwą bazę sprawdzają testy SQL. */
 function createMock() {
-  const users = {}, tok = {}, docs = {}, prof = {}, fs = {};
+  const users = {}, tok = {}, docs = {}, prof = {}, fs = {}, posts = [], likes = {}, comments = [];
+  let pid = 0, cid = 0;
   let n = 0;
   const code = () => Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[01OI]/g, 'X');
   const pair = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
@@ -10,7 +11,8 @@ function createMock() {
     return { user_id: o, nick: op.nick, status: f.status, incoming: f.req !== me, share: f.status === 'accepted' && op.share, stats: vis ? op.stats : null };
   });
   async function handler(route, req) {
-    const u = req.url(), m = req.method(), body = req.postData() ? JSON.parse(req.postData()) : null;
+    const u = req.url(), m = req.method();
+    let body = null; try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch (e) {}
     const ok = (d, status = 200) => route.fulfill({ status, contentType: 'application/json', body: d == null ? '' : JSON.stringify(d), headers: { 'access-control-allow-origin': '*' } });
     if (u.includes('/auth/v1/signup')) {
       const id = 'u' + ++n; users[body.email] = id; tok['T' + id] = id;
@@ -39,6 +41,26 @@ function createMock() {
       if (m === 'PATCH') { Object.assign(prof[me], body); if (!prof[me].share) prof[me].stats = null; return ok(null, 204); }
     }
     if (u.includes('/rpc/fr_list')) return ok(list(me));
+    const friends = (a, b) => a === b || (fs[pair(a, b)] && fs[pair(a, b)].status === 'accepted');
+    const canSee = (p) => p.user_id === me || (p.vis === 'friends' && friends(me, p.user_id));
+    const reacts = (id) => Object.values(likes[id] || {}).reduce((o, k) => ((o[k] = (o[k] || 0) + 1), o), {});
+    if (u.includes('/rest/v1/posts')) {
+      const id = +((u.match(/id=eq\.(\d+)/) || [])[1] || 0), p = posts.find((x) => x.id === id && x.user_id === me);
+      if (m === 'POST') { const np = { id: ++pid, user_id: me, vis: 'friends', note: null, ...body }; posts.push(np); return ok([np], 201); }
+      if (m === 'PATCH') { if (p) for (const k of ['vis', 'note']) if (k in body) p[k] = body[k]; return ok(null, 204); }
+      if (m === 'DELETE') { const i = posts.indexOf(p); if (i >= 0) posts.splice(i, 1); return ok(null, 204); }
+    }
+    if (u.includes('/rpc/feed_list')) return ok(posts.filter((p) => canSee(p) && (!body.p_user || p.user_id === body.p_user) && (!body.p_before || p.at < body.p_before))
+      .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, body.p_limit || 20)
+      .map((p) => ({ ...p, nick: prof[p.user_id].nick, likes: Object.keys(likes[p.id] || {}).length, reacts: reacts(p.id), my_react: (likes[p.id] || {})[me] || null, mine: p.user_id === me, comments: comments.filter((c) => c.post_id === p.id).length })));
+    if (u.includes('/rpc/feed_like')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
+      likes[p.id] = likes[p.id] || {}; if (body.p_kind) likes[p.id][me] = body.p_kind; else delete likes[p.id][me]; return ok(reacts(p.id)); }
+    if (u.includes('/rpc/feed_comments')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok([]);
+      return ok(comments.filter((c) => c.post_id === p.id).map((c) => ({ ...c, nick: prof[c.user_id].nick, mine: c.user_id === me || p.user_id === me }))); }
+    if (u.includes('/rpc/feed_comment')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
+      comments.push({ id: ++cid, post_id: p.id, user_id: me, body: body.p_body.trim(), at: new Date().toISOString() }); return ok(cid); }
+    if (u.includes('/rpc/feed_uncomment')) { const i = comments.findIndex((c) => c.id === body.p_id); if (i >= 0) comments.splice(i, 1); return ok(null, 204); }
+
     if (u.includes('/rpc/fr_request')) {
       const o = Object.keys(prof).find((k) => prof[k].code === body.p_code);
       if (!o) return ok('notfound'); if (o === me) return ok('self');
@@ -50,6 +72,6 @@ function createMock() {
     if (u.includes('/rpc/fr_remove')) { delete fs[pair(me, body.p_other)]; return ok(null, 204); }
     return route.fulfill({ status: 404, body: '' });
   }
-  return { handler, prof, fs };
+  return { handler, prof, fs, posts, likes, comments };
 }
 module.exports = { createMock };

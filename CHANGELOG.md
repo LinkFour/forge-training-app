@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.3.0] - 2026-12-04
+### Dodane
+- Znajomi → Aktywność: nowe treningi publikują się po zakończeniu (domyślnie u znajomych, można „Tylko ja”), z czasem, seriami, objętością, najlepszymi seriami i rekordami. Reakcje (dotknięcie: serce, przytrzymanie: serce, ogień albo biceps), komentarze i opis do treningu, profil znajomego z jego treningami. Bez postów publicznych i bez zdjęć.
+- supabase/feed.sql: posty, reakcje i komentarze z regułami dostępu i limitami, z testami bazy.
+- Trening: przy każdym ćwiczeniu podpowiedź „Dziś: 82,5 kg × 8” z ostatnim wynikiem, dotknięcie wpisuje ją do serii.
+- Rozpiska talerzy na stronę pod serią dla sztangi i maszyn na talerze (np. „= 20 + 10 + 2,5 na stronę”).
+- Android: przerwa między seriami na ekranie blokady. Odliczanie w powiadomieniu, przyciski „+15 s” i „Pomiń” działają bez odblokowywania telefonu, na koniec alarm.
+
 ## [4.2.0] - 2026-12-03
 ### Dodane
 - Rangi dla wszystkich 201 ćwiczeń (wcześniej 161): brzuch i core z masą ciała, deski na czas, maszyny z asystą (liczy się masa ciała minus asysta), spacer farmera, swing, pallof i inne.

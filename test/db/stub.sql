@@ -11,7 +11,8 @@ grant execute on function auth.uid() to anon, authenticated;
 grant usage on schema public to anon, authenticated;
 insert into auth.users values
   ('00000000-0000-0000-0000-00000000000a', 'a@test'), ('00000000-0000-0000-0000-00000000000b', 'b@test'),
-  ('00000000-0000-0000-0000-00000000000c', 'c@test'), ('00000000-0000-0000-0000-00000000000d', 'd@test')
+  ('00000000-0000-0000-0000-00000000000c', 'c@test'), ('00000000-0000-0000-0000-00000000000d', 'd@test'),
+  ('00000000-0000-0000-0000-00000000000e', 'e@test'), ('00000000-0000-0000-0000-00000000000f', 'f@test'), ('00000000-0000-0000-0000-000000000010', 'g@test')
 on conflict do nothing;
 
 -- narzędzia testowe

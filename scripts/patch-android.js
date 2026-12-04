@@ -51,3 +51,32 @@ for (const p of ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'VIBRATE', 'WAKE_
 }
 fs.writeFileSync(manifestPath, manifest);
 console.log(`Android: uprawnienia i wersja ustawione (${pkg.version}, kod ${code})`);
+
+// 4) własny kod natywny: minutnik przerwy na ekranie blokady (native/android/*.java)
+const javaDir = path.join(androidDir, 'app', 'src', 'main', 'java', 'pl', 'forge', 'trening');
+const srcDir = path.join(root, 'native', 'android');
+for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.java'))) fs.copyFileSync(path.join(srcDir, f), path.join(javaDir, f));
+const mainPath = path.join(javaDir, 'MainActivity.java');
+let main = fs.readFileSync(mainPath, 'utf8');
+if (!main.includes('RestTimerPlugin')) {
+  main = `package pl.forge.trening;
+
+import android.os.Bundle;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(RestTimerPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}
+`;
+  fs.writeFileSync(mainPath, main);
+}
+manifest = fs.readFileSync(manifestPath, 'utf8');
+if (!manifest.includes('.RestReceiver')) {
+  manifest = manifest.replace('</application>', '        <receiver android:name=".RestReceiver" android:exported="false" />\n    </application>');
+  fs.writeFileSync(manifestPath, manifest);
+}
+console.log('Android: minutnik przerwy (RestTimer) dodany');
