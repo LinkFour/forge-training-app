@@ -123,3 +123,15 @@ test('edycja zapisanego treningu zmienia serie i da się ją cofnąć', async ()
   await page.evaluate(() => undoFn());
   assert.deepEqual(await page.evaluate(() => ALL[0].e[0].s.map((s) => s[0])), [80, 80]);
 });
+
+test('wyszukiwanie po synonimach i slangu', async () => {
+  const r = await app.page.evaluate(() => Object.fromEntries(['motylek', 'klata', 'rdl', 'allahy', 'bułgary', 'ohp', 'face pull', 'łydki'].map((q) => [q, exSearch(Object.values(LIB), q, '', '').map((e) => e.id)])));
+  assert.ok(r.motylek.includes('butterfly')); assert.ok(r.klata.includes('bench')); assert.ok(r.rdl.includes('rdl'));
+  assert.ok(r.allahy.includes('cablecrunch')); assert.ok(r['bułgary'].includes('splitsq')); assert.ok(r.ohp.includes('ohpbb'));
+  assert.ok(r['face pull'].includes('facepull')); assert.ok(r['łydki'].includes('calfst'));
+});
+
+test('nazwy z Hevy trafiają do właściwych ćwiczeń', async () => {
+  const r = await app.page.evaluate(() => ['Hack Squat', 'Chest Fly (Machine)', 'Sumo Deadlift', 'Bulgarian Split Squat', 'Triceps Pressdown', 'Hip Thrust (Machine)'].map((n) => (BYH[n] || BYH[ALIAS[n]] || {}).id));
+  assert.deepEqual(r, ['hack', 'butterfly', 'sumodl', 'splitsq', 'pushdown', 'hipthrust']);
+});

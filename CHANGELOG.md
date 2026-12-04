@@ -3,6 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
+### Dodane
+- Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 1000 haseł.
+- Import z Hevy rozpoznaje 305 z 428 ćwiczeń Hevy (wcześniej 125). Reszta to głównie cardio, bój olimpijski, gumy i kalistenika.
 
 ## [4.3.1] - 2026-12-04
 ### Dodane
