@@ -16,6 +16,7 @@ test('e1RM liczy się wzorem Epleya, masa ciała nie wchodzi do e1RM', async () 
 
 test('każde ćwiczenie ma poprawną drabinkę rang (5 rosnących progów + źródło)', async () => {
   const bad = await app.page.evaluate(() => Object.values(LIB).filter((e) => {
+    if (e.nr) return false; // cardio i szyja: bez rang, z założenia
     const a = e.cls && CLS[e.cls];
     if (!a || a.length !== 6 || !['SL', 'ex', 'est'].includes(a[5])) return true;
     for (let i = 0; i < 5; i++) if (!(a[i] > 0) || (i && a[i] <= a[i - 1])) return true;
@@ -139,4 +140,10 @@ test('wyszukiwanie po synonimach i slangu', async () => {
 test('nazwy z Hevy trafiają do właściwych ćwiczeń', async () => {
   const r = await app.page.evaluate(() => ['Hack Squat', 'Chest Fly (Machine)', 'Sumo Deadlift', 'Bulgarian Split Squat', 'Triceps Pressdown', 'Hip Thrust (Machine)', 'Rear Kick (Machine)', 'Sumo Squat (Kettlebell)'].map((n) => (BYH[n] || BYH[ALIAS[n]] || {}).id));
   assert.deepEqual(r, ['hack', 'butterfly', 'sumodl', 'splitsq', 'pushdown', 'hipthrustm', 'glutekickm', 'sumosqdb']);
+});
+
+test('cardio: czas w minutach, bez rangi i bez wpływu na partie', async () => {
+  const r = await app.page.evaluate(() => { const e = LIB.treadmill; return { u: e.u, cls: e.cls, nr: e.nr, txt: setTxt(e, [0, 30]), n: Object.values(LIB).filter((x) => x.nr).length }; });
+  assert.equal(r.u, 'min'); assert.equal(r.cls, null); assert.equal(r.txt, '30 min');
+  assert.equal(r.n, 8, 'tylko cardio i szyja są bez rang');
 });

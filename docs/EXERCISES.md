@@ -18,3 +18,10 @@ Nazwy z Hevy z synonimów trafiają też do `src/alias.json`, dzięki czemu impo
 1. `L('id','Nazwa według zasady','Nazwa w Hevy', …)` w `src/index.html`.
 2. Wpis w `src/syn.json` (co najmniej 3 synonimy).
 3. Ranga (`CLSMAP`) i animacja (`ANIM`). Test `calc.test.js` sprawdza, że każde ćwiczenie ma poprawną drabinkę rang.
+
+## Bez rang (wyjątki)
+Rangę ma prawie każde ćwiczenie. Wyjątki oznaczamy `nr:1` i opisem w `mt`:
+- cardio (bieżnia, rower, orbitrek, wioślarz, schody, skakanka): wpis czasu w minutach (`u:'min'`), bez wpływu na partie,
+- szyja: nie ma jej wśród partii, bo zmiana listy partii wymaga zmian w bazie (statystyki znajomych).
+
+Animacje złożonych ruchów (thruster, zarzut, burpees, TGU) składa się z klatek kluczowych: `KF(klatki, t)` i `FIG(poza)`.
