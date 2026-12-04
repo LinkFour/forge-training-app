@@ -406,6 +406,7 @@ L('hexpress','Hex press (hantle, ściśnięte)','Hex Press (Dumbbell)','db',['ch
 L('squeeze','Squeeze press (hantle)','Squeeze Press (Dumbbell)','db',['chest'],['triceps'],{p:'hpress',r:[8,12],inc:2,cls:'pressm'});
 L('chestdip','Dipy na klatkę','Chest Dip','bw',['chest'],['triceps','fdelt'],{p:'dip',r:[6,12],inc:2.5,t:'c'});
 L('pecdeck','Rozpiętki na maszynie (pec deck)','Pec Deck (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
+L('butterfly','Rozpiętki na maszynie (butterfly)','Chest Fly (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
 L('cablefly','Rozpiętki na wyciągu (bramownica)','Cable Fly Crossovers','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'fly'});
 L('lowfly','Rozpiętki na wyciągu od dołu','Low Cable Fly Crossovers','st',['chest'],['fdelt'],{p:'fly',r:[10,15],inc:2.5,cls:'fly'});
 L('shpress','Wyciskanie nad głowę (maszyna)','Seated Shoulder Press (Machine)','st',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[8,12],inc:5,t:'c'});
@@ -1207,6 +1208,16 @@ const P={
   if(o.bs){const hh=[104,90],ch=[hp[0]+2,134],py=lp(108,124,k);return s+rect(40,130,62,5)+rect(104,60,4,75)+rect(104,88,10,4)+ln(mv(hp,-7,0),mv(hp,7,0),T,4)+ln(hp,ch,T,1.5)+ln([hp[0]+2,138],[146,138],E,3)+ln([146,138],[128,py],E,3)+`<circle cx="146" cy="138" r="3" fill="${E}"/>`+plate([128,py],9)+ln(sh,mv(sh,18,lp(30,10,k)),M,4)+ln(mv(sh,18,lp(30,10,k)),hh,M,4)+hd(h)+lab('pas na biodrach, łańcuch do dźwigni')}
   let bar=mv(mv(sh,-4,ta),9,ta-90);if(o.sm)bar=[71,bar[1]];const el=mv(sh,18,ta+225);
   return s+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(h)+lab(o.sm?'suwnica Smitha':'')},
+ butterflyA(k){const hp=[60,102],sh=[63,64],th=lp(-24,84,k)*Math.PI/180,dx=44*Math.sin(th),hn=[sh[0]+dx,68],el=[sh[0]+dx*.5,70],fh=[sh[0]+dx*.88-3,66],fe=[sh[0]+dx*.44-2,68],pv=[63,16];
+  const hd2=(x,c,o)=>`<rect x="${f(x-2.5)}" y="56" width="5" height="22" rx="2.5" fill="${c}" opacity="${o}"/>`;
+  let s=floor+stack(14,50,14,k)+rect(34,10,64,4)+rect(34,10,4,125)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="3" fill="${E}"/>`+rect(40,104,40,5)+rect(56,109,4,26)+rect(42,56,5,48);
+  s+=`<path d="M${sh[0]-14} 82 L${sh[0]+46} 82" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=ln(pv,[fh[0],56],E,2)+hd2(fh[0],E,.55)+ln(sh,fe,M,4)+ln(fe,fh,M,3);
+  const near=ln(pv,[hn[0],56],E,3)+hd2(hn[0],T,1);
+  if(dx<0)s+=near;
+  s+=ln(hp,sh,M,6)+`<ellipse cx="${sh[0]+4}" cy="72" rx="5" ry="7" fill="${G}" fill-opacity="${f(lp(.4,1,k))}"/>`+ln(hp,[88,102],M,4)+ln([88,102],[90,134],M,4)+hd([65,51]);
+  if(dx>=0)s+=near;
+  return s+ln(sh,el,G,5)+ln(el,hn,M,4)+lab('proste ręce, uchwyty przed siebie',146)},
  vpullM(k,o){const L=[66,54],R=[94,54],g=o.g||18,lh=[lp(80-g-10,80-g-2,k),lp(24,64,k)],rh=[160-lh[0],lh[1]],le=ikp(L,lh,30,24,(A,B)=>A[0]<B[0]),re=[160-le[0],le[1]],pl=[40,16],pr=[120,16];
   let s=rect(20,8,120,4)+rect(20,8,4,127)+rect(136,8,4,127)+`<circle cx="40" cy="16" r="3" fill="${E}"/><circle cx="120" cy="16" r="3" fill="${E}"/>`+ln(pl,lh,E,4)+ln(pr,rh,E,4);
   if(o.m==='p'){const a=deg(Math.atan2(lh[1]-pl[1],lh[0]-pl[0])),hl=mv(pl,-12,a),hr=[160-hl[0],hl[1]];s+=ln(pl,hl,E,3)+ln(pr,hr,E,3)+plate(hl,7)+plate(hr,7)}else s+=stack(26,70,12,k,6);
@@ -1326,7 +1337,7 @@ calf(k,o={}){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),to
 dbpress(k){const L=[70,62],R=[90,62],lh=[lp(52,67,k),lp(45,22,k)],rh=[160-lh[0],lh[1]],le=[lp(52,69,k),lp(64,42,k)],re=[160-le[0],le[1]];
   let s=floor+rect(64,28,32,72)+rect(58,100,44,5)+`<polygon points="67,62 93,62 88,100 72,100" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="62" r="5" fill="${G}"/><circle cx="90" cy="62" r="5" fill="${G}"/>`;
   return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+db(lh,0)+db(rh,0)+ln([74,104],[70,134],M,4)+ln([86,104],[90,134],M,4)+hd([80,50])},
-pecdeck(k){const hp=[60,102],sh=[63,64],th=lp(-28,84,k)*Math.PI/180,dx=28*Math.sin(th),el=[sh[0]+dx,67],fe=[sh[0]+dx*.9-3,65],pv=[63,16];
+pecdeck(k,o={}){if(o.b)return P.butterflyA(k);const hp=[60,102],sh=[63,64],th=lp(-28,84,k)*Math.PI/180,dx=28*Math.sin(th),el=[sh[0]+dx,67],fe=[sh[0]+dx*.9-3,65],pv=[63,16];
   const pad=(x,c,o)=>`<rect x="${f(x-3.5)}" y="38" width="7" height="30" rx="3" fill="${c}" opacity="${o}"/>`;
   let s=floor+stack(14,50,14,k)+rect(34,10,64,4)+rect(34,10,4,125)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="3" fill="${E}"/>`+rect(40,104,40,5)+rect(56,109,4,26)+rect(42,56,5,48);
   s+=`<path d="M${sh[0]-12} 74 L${sh[0]+30} 74" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
@@ -1630,7 +1641,7 @@ const ANIM={squat:{squat:{r:1},smithsquat:{sm:1},frontsquat:{fr:1},goblet:{gb:1}
  hinge:{rdl:{},dbrdl:{d:1},sldl:{sl:1},goodmorning:{gm:1}},lat:{latdb:{},latcable:{c:1},latonearm:{c:1,one:1},yraise:{c:1,y:1}},curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb'},curldb:{q:'db'},hammer:{q:'hm'},zottman:{q:'db'},cablecurl:{q:'cable'},ropehammer:{q:'rope'}},
  tri:{pushdown:{},ropepd:{r:1},singlepd:{s:1},revpd:{p:1}},vpress:{ohpbb:{},smithohp:{sm:1},seatedohp:{seat:1},pushpress:{pp:1}},
  bentrow:{bbrow:{},smithrow:{sm:1},pendlay:{pd:1}},legpress:{legpress:{},calfpress:{cf:1}},hack:{hack:{},pendulum:{pd:1}},lunge:{lunge:{},walklunge:{wl:1},revlunge:{rv:1}},fly:['cablefly'],legext:['legext'],legcurl:['legcurl'],lylegcurl:{lylegcurl:{},legcurlpl:{pl:1}},calf:{calfst:{m:1},calfdb:{}},crunch:{crunchbw:{},situp:{su:1}},
- deadlift:{deadlift:{},rackpull:{rp:1},trapbar:{tb:1}},incpress:{inclinebb:{},smithinc:{sm:1},dbincline:{db:1}},dbpress:['dbohp'],pecdeck:['pecdeck'],dbrow:['dbrow'],pullup:{pullup:{g:20},widepu:{g:36},closepu:{g:9},chinup:{g:14,t:'p'},neutralpu:{g:12,t:'m'},assistpu:{g:20,as:1}},dips:['chestdip'],
+ deadlift:{deadlift:{},rackpull:{rp:1},trapbar:{tb:1}},incpress:{inclinebb:{},smithinc:{sm:1},dbincline:{db:1}},dbpress:['dbohp'],pecdeck:{pecdeck:{},butterfly:{b:1}},dbrow:['dbrow'],pullup:{pullup:{g:20},widepu:{g:36},closepu:{g:9},chinup:{g:14,t:'p'},neutralpu:{g:12,t:'m'},assistpu:{g:20,as:1}},dips:['chestdip'],
  chestpress:{chestpress:{},chestpresspl:{pl:1},isochest:{pl:1,iso:1},incpressm:{inc:1},incpresspl:{inc:1,pl:1}},decpress:{declinebb:{},dbdecline:{db:1}},arnold:['arnold'],rdfly:['rdfly'],straightarm:['straightarm'],lypullover:{pulloverdb:{},pulloverc:{c:1}},benchdip:['benchdip'],invrow:['invrow'],incrow:{incrow:{},chestsupdb:{}},stepup:['stepup'],sumodl:['sumodl'],kbswing:['kbswing'],cablecrunch:{cablecrunch:{},cablecrunchkn:{ob:1}},legpressh:['legpressh'],svend:['svend'],seatdip:['seatedtri'],trisusp:['trisusp'],lyfly:{dbfly:{},incfly:{inc:1}},landmine:['landmine'],meadows:['meadows'],sapull:['sapulldown'],revhyper:['reversehyper'],curl2:{inccurl:{m:'inc'},spider:{m:'spider'},concentr:{m:'conc'},bayesian:{m:'bay'},behindcable:{m:'bay',bh:1},dragcurl:{m:'drag'}},wrist:{wristcurl:{},revwrist:{rv:1}},carry:{farmer:{},suitcase:{one:1}},sissy:['sissy'],nordic:['nordic'],cablekick:['cablekick'],donkey:['donkey'],abwheel:['abwheel'],sidebend:['sidebend'],woodchop:['woodchop'],pallof:['pallof'],lyabs:{vup:{v:1},hollow:{hl:1},bicycle:{bc:1},deadbug:{db:1},revcrunch:{rc:1},lykneeraise:{kr:1},declinecr:{dc:1},dragon:{dr:1},sideplank:{sp:1},copenhagen:{cp:1}},rotary:['rotary'],landtwist:['landtwist'],birddog:['birddog'],lsit:['lsit'],shpress:{shpress:{},shpresspl:{pl:1}},crunchm:['crunchm'],tbar:['tbar'],rowmach:{rowmach:{},isorowpl:{pl:1,iso:1},chestsuprow:{},highrow:{hi:1},highrowpl:{hi:1,pl:1},lowrowm:{lo:1}},latmach:['latmach'],preacherm:{preacherm:{},preacherbb:{bb:1}},lowfly:['lowfly'],russian:['russian'],trimach:['trimach'],rdmach:{rdmach:{},rdcable:{c:1,one:1},rdcable2:{c:1}},tridip:{tridip:{},assistdip:{as:1}},backext:['backext'],hipthrust:{hipthrust:{},glutebridge:{fl:1}},
  vpull:{pulldown:{g:18},pulldownm:{g:18,m:'s'},isopulldownpl:{g:18,m:'p'},pulldownwg:{g:34},pulldownmwg:{g:34,m:'s'},pulldownwng:{g:28,t:'m'},pulldowncg:{g:11},revpulldown:{g:14,t:'p'},pulldowncug:{g:8,t:'p'},pulldownng:{g:5,t:'m',v:1}}};
 const ANOF={};Object.entries(ANIM).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(id=>ANOF[id]={p:k});else Object.entries(v).forEach(([id,o])=>ANOF[id]={p:k,o})});

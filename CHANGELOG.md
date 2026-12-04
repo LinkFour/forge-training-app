@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.3.1] - 2026-12-04
+### Dodane
+- Ćwiczenie „Rozpiętki na maszynie (butterfly)”: uchwyty i proste ręce, z animacją i rangą (progi jak dla maszyny do rozpiętek). Import z Hevy: „Chest Fly (Machine)”.
+
 ## [4.3.0] - 2026-12-04
 ### Dodane
 - Znajomi → Aktywność: nowe treningi publikują się po zakończeniu (domyślnie u znajomych, można „Tylko ja”), z czasem, seriami, objętością, najlepszymi seriami i rekordami. Reakcje (dotknięcie: serce, przytrzymanie: serce, ogień albo biceps), komentarze i opis do treningu, profil znajomego z jego treningami. Bez postów publicznych i bez zdjęć.
