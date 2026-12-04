@@ -4,6 +4,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Zmienione
+- Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
 - Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 750 haseł.

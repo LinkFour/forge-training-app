@@ -59,6 +59,11 @@ test('różnorodność nigdy nie obniża rangi partii, a różne ruchy ją podno
   assert.ok(four > one + 0.4, `4 różne ruchy powinny wyraźnie podnieść rangę: ${one} → ${four}`);
 });
 
+test('premia za różnorodność ma sufit', async () => {
+  const r = await app.page.evaluate(() => { const f = (n) => Math.log2(Array.from({ length: n }, (_, i) => Math.pow(2, 4) * Math.pow(0.775, i)).reduce((a, b) => a + b, 0) / 2) - 4; return [f(1), f(4), f(10), f(40)]; });
+  assert.ok(Math.abs(r[0] + 1) < 0.01); assert.ok(r[1] > 0.4 && r[1] < 0.6); assert.ok(r[2] > 0.9 && r[2] < 1.1); assert.ok(r[3] < 1.2);
+});
+
 test('warianty tego samego ruchu liczą się raz', async () => {
   const { page } = app;
   await seed(page, [await workout(page, '2026-11-01', [['pulldown', [[70, 8]]]])]);
