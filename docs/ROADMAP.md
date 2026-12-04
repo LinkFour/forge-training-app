@@ -23,7 +23,7 @@
 - [ ] Potem: przegląd animacji partiami.
 
 ## Do zapamiętania
-- Przy najbliższej aktualizacji na Androidzie: (do doprecyzowania z autorem).
+- Przy wejściu do Sklepu Google Play: moderacja (zgłoś post, komentarz i osobę, blokowanie) i dopiero wtedy posty publiczne. Do tego czasu tylko prywatna tablica (Tylko ja) i Znajomi.
 
 ## Później
 - Aplikacja w Sklepie Google Play (aktualizacje bez pobierania APK).

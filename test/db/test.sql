@@ -127,4 +127,3 @@ select t.fails('select * from docs', 'permission denied', 'anon nie czyta trenin
 select t.fails('select fr_list()', 'permission denied', 'anon nie wywoła funkcji znajomych');
 select t.fails($q$select fr_request('AAAAAA')$q$, 'permission denied', 'anon nie zaprasza');
 reset role;
-\warn 'WSZYSTKIE TESTY BAZY PRZESZŁY'
