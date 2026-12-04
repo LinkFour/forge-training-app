@@ -8,6 +8,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
 - Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 750 haseł.
+- Post przed publikacją: na ostatniej stronie podsumowania tytuł, opis i „Kto widzi” (Znajomi, Tylko ja, Nie publikuj). Nic nie publikuje się bez „Opublikuj”.
+- Edycja treningu w historii zmienia też jego post (tytuł i serie), a usunięcie treningu usuwa post. Nazwę treningu da się zmienić w edycji. W edycji posta można zmienić tytuł.
+- supabase/feed.sql: post można edytować razem z danymi treningu (ta sama walidacja). Trzeba ponownie uruchomić feed.sql.
 - Import z Hevy rozpoznaje 305 z 428 ćwiczeń Hevy (wcześniej 125). Reszta to głównie cardio, bój olimpijski, gumy i kalistenika.
 
 ## [4.3.1] - 2026-12-04

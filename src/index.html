@@ -1083,13 +1083,13 @@ function workoutSheet(k){
 let EW=null;
 function editWorkout(k){const w=ALL.find(x=>wkey(x)===k);if(!w)return;EW={k,w:{d:w.d,t:w.t||'',w:w.w,e:JSON.parse(JSON.stringify(w.e))}};ewRender()}
 function ewRender(){const w=EW.w;
-  sheet(`<h2 style="margin-bottom:8px">Edytuj trening</h2><div class="grid2" style="margin-bottom:6px"><label class="sub">Data<input class="inp" type="date" id="ew_d" value="${esc(w.d)}" style="width:100%"></label><label class="sub">Godzina<input class="inp" type="time" id="ew_t" value="${esc(w.t)}" style="width:100%"></label></div>
+  sheet(`<h2 style="margin-bottom:8px">Edytuj trening</h2><label class="sub" style="display:block;margin-bottom:6px">Nazwa<input class="inp" id="ew_w" maxlength="60" value="${esc(w.w||'')}" style="width:100%"></label><div class="grid2" style="margin-bottom:6px"><label class="sub">Data<input class="inp" type="date" id="ew_d" value="${esc(w.d)}" style="width:100%"></label><label class="sub">Godzina<input class="inp" type="time" id="ew_t" value="${esc(w.t)}" style="width:100%"></label></div>
   ${w.e.map((x,xi)=>{const e=libOf(x.n),tm=e&&e.cv==='tm';let no=0;return `<div class="ewx"><div class="row" style="margin-bottom:6px"><b style="flex:1;min-width:0">${esc(e?e.n:x.n)}</b><button class="rstb" data-ew="delx" data-i="${xi}">Usuń ćwiczenie</button></div>
    ${x.s.map((q,si)=>`<div class="ews"><span class="ewn${q[2]==='w'?' w':''}">${q[2]==='w'?'R':++no}</span>${tm?'<span></span><span></span>':`<input class="inp" inputmode="decimal" data-ewv="${xi}.${si}.0" value="${q[0]??''}" aria-label="Ciężar"><span class="sub">${e&&e.cv==='bw'?'+kg':'kg'}</span>`}<input class="inp" inputmode="numeric" data-ewv="${xi}.${si}.1" value="${q[1]??''}" aria-label="${tm?'Sekundy':'Powtórzenia'}"><span class="sub">${tm?'s':'powt.'}</span><button class="rstb" data-ew="dels" data-i="${xi}.${si}" aria-label="Usuń serię">✕</button></div>`).join('')}
    <button class="btn ghost sm" data-ew="adds" data-i="${xi}">+ seria</button></div>`}).join('')}
   <button class="btn ghost" style="width:100%;margin-top:12px" data-ew="addx">+ Dodaj ćwiczenie</button>
   <button class="btn" style="width:100%;margin-top:8px" data-ew="save">Zapisz zmiany</button>`)}
-function ewSync(){const d=document.getElementById('ew_d'),t=document.getElementById('ew_t');if(d&&d.value)EW.w.d=d.value;if(t)EW.w.t=t.value}
+function ewSync(){const d=document.getElementById('ew_d'),t=document.getElementById('ew_t'),n=document.getElementById('ew_w');if(d&&d.value)EW.w.d=d.value;if(t)EW.w.t=t.value;if(n&&n.value.trim())EW.w.w=n.value.trim().slice(0,60)}
 document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.dataset.ewv;if(!i||!EW)return;const [xi,si,c]=i.split('.').map(Number);const v=ev.target.value.replace(',','.');EW.w.e[xi].s[si][c]=v===''?0:(parseFloat(v)||0)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ew]');if(!b)return;const a=b.dataset.ew;
   if(a==='open'){editWorkout(b.dataset.k);return}
@@ -1106,7 +1106,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ew]');if
     withUndo('Zapisano zmiany',()=>{const i=S.user.findIndex(x=>wkey(x)===k);const base=i>=0?S.user[i]:(HISTORY.find(x=>wkey(x)===k)||{});
       const nw=Object.assign({},base,{d:W.d,t:W.t,w:W.w,e});delete nw.ts;
       if(i>=0)S.user[i]=nw;else{nw.ed=1;S.del=(S.del||[]).concat(k);S.user.push(nw)}
-      save();build();route()})}
+      save();build();route();feedSyncLater(nw.post)})}
 });
 function renderTrening(){
   const v=$('#v-trening'); const a=S.active;
@@ -1686,7 +1686,7 @@ function finish(){
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
   const xp=sets*10+40+newPR.length*60, mins=Math.max(1,Math.round((Date.now()-a.t0)/60000)), W=S.user[S.user.length-1];
-  W.min=mins;save();const postP=sbS&&!window.claude?feedPublish(W,mins,newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean)):null;
+  W.min=mins;save();const canPost=sbS&&!window.claude&&FR.me!==null,prIds=newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean);let pVis=feedVis();
   const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
   const volOf=w=>w.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0);
   const dv=prevSame&&volOf(prevSame)>0?Math.round((vol/volOf(prevSame)-1)*100):null;
@@ -1707,16 +1707,25 @@ function finish(){
    ${rankups.length?`<h3 style="margin:16px 0 6px;text-align:left">Awanse partii</h3><div class="list" style="text-align:left">${rankups.map(m=>`<div class="li"><span style="flex:1">${MU[m]}</span><span class="sub">${TIERS[Math.max(0,A.mus[m].tier.i-1)][0]} →</span><b style="color:${A.mus[m].tier.c}">${A.mus[m].tier.n}</b></div>`).join('')}</div>`:''}`);
   pages.push(`<div class="sub" style="letter-spacing:.18em">PRACOWAŁY MIĘŚNIE</div><div style="margin-top:12px;text-align:left">${mtop.map(([m,n])=>`<div style="margin:9px 0"><div class="row"><b style="flex:1;font-weight:600">${MU[m]}</b><span class="sub">${fmt(n,n%1?1:0)} ${plN(n,'seria','serie','serii')}</span></div><div class="bar" style="margin-top:4px"><i style="width:${n/mmax*100}%;background:${MC[m]}"></i></div></div>`).join('')}</div><div class="sub" style="margin-top:8px">Pomocnicze serie liczą się w połowie.</div>`);
   pages.push(`<div class="sub" style="letter-spacing:.18em">ĆWICZENIA</div><div class="list" style="margin-top:10px;text-align:left">${ex.map(x=>{const e=libOf(x.n),wk=x.s.filter(q=>q[2]!=='w'),bs=wk.slice().sort((p,q)=>(q[0]*(1+q[1]/30))-(p[0]*(1+p[1]/30)))[0];return `<div class="li"><div style="flex:1;min-width:0"><b>${esc(e?e.n:x.n)}</b><div class="sub">${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs&&e?' · najlepsza '+setTxt(e,bs):''}</div></div>${newPR.includes(x.n)?'<span>🏆</span>':''}</div>`}).join('')}</div>
-   <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>${postP?`<button class="btn sm" style="width:100%;margin-top:8px" id="sumpost">${feedVis()==='friends'?'Widzą znajomi · ':''}dodaj opis</button>`:''}`);
+   <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>`);
+  if(canPost)pages.push(`<div class="sub" style="letter-spacing:.18em">POST</div><div style="text-align:left;margin-top:12px">
+   <label class="sub" style="display:block">Tytuł<input class="inp" id="sp_t" maxlength="60" value="${esc(a.title)}" style="width:100%;margin-top:4px"></label>
+   <label class="sub" style="display:block;margin-top:10px">Opis<textarea class="inp" id="sp_n" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px"></textarea></label>
+   <div class="sub" style="margin:10px 0 4px">Kto widzi</div><div class="seg" id="sp_v"><button data-v="friends" class="${pVis==='friends'?'on':''}">Znajomi</button><button data-v="me" class="${pVis==='me'?'on':''}">Tylko ja</button><button data-v="no">Nie publikuj</button></div>
+   <div class="sub">Zmienisz to później w Znajomych.</div></div>`);
   const pop=$('#pop'); pop.innerHTML=`<div class="box sumb"><div class="sumw" id="sumw">${pages.map(p=>`<div class="sump">${p}</div>`).join('')}</div>
    <div class="sumd">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" style="width:100%" id="ok">${pages.length>1?'Dalej':'Gotowe'}</button></div>`;
   $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length)confetti(); setTimeout(()=>{try{showRankUps(before,rankups);checkBadges()}catch(e){console.error(e)}},350);
   const w=$('#sumw'),dots=$$('.sumd i'),ok=$('#ok'),cur=()=>Math.round(w.scrollLeft/w.clientWidth);
-  w.onscroll=()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':'Gotowe'};
-  ok.onclick=()=>{const k=cur();if(k<pages.length-1)w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});else{pop.classList.remove('on');route()}};
+  const lastTxt=()=>canPost&&pVis!=='no'?'Opublikuj':'Gotowe';
+  w.onscroll=()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':lastTxt()};
+  if(canPost)$$('#sp_v button').forEach(b=>b.onclick=()=>{pVis=b.dataset.v;$$('#sp_v button').forEach(x=>x.classList.toggle('on',x===b));if(cur()===pages.length-1)ok.textContent=lastTxt()});
+  ok.onclick=async()=>{const k=cur();if(k<pages.length-1){w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});return}
+    if(canPost&&pVis!=='no'){const t=$('#sp_t').value.trim().slice(0,60);if(t&&t!==W.w){W.w=t;save();build()}ok.disabled=true;ok.textContent='Publikuję…';
+      const id=await feedPublish(W,mins,prIds,{vis:pVis,note:$('#sp_n').value.trim().slice(0,280)||null});ok.disabled=false;
+      if(!id){toast('Nie udało się opublikować. Sprawdź internet.');ok.textContent=lastTxt();return}toast(pVis==='friends'?'<b>Opublikowano</b><br>Widzą znajomi.':'<b>Zapisano na Twojej tablicy</b>')}
+    pop.classList.remove('on');route()};
   $('#sumtpl').onclick=ev=>{const ids=ex.map(x=>{const e=libOf(x.n);return e&&e.id}).filter(Boolean);S.tpl=S.tpl||[];if(!S.tpl.some(t=>t.n===a.title&&t.ids.join()===ids.join()))S.tpl.push({n:a.title,ids});save();ev.target.textContent='Zapisano';ev.target.disabled=true};
-  if($('#sumpost'))$('#sumpost').onclick=async()=>{const id=await postP;if(!id){toast('Nie udało się opublikować. Sprawdź internet.');return}const ok=$('#pop #ok');FD.edit={id,user_id:sbS.id,vis:feedVis(),note:null};
-    $('#pop').classList.remove('on');$('#pop').innerHTML='';postSheet(id)};
   $('#sumsh').onclick=async()=>{const t=`${a.title}, ${new Date().toLocaleDateString('pl-PL')}\n${mins} min · ${sets} ${plN(sets,'seria','serie','serii')} · ${fmt(vol/1000,1)} t\n`+ex.map(x=>{const e=libOf(x.n);const wk=x.s.filter(q=>q[2]!=='w');return '• '+(e?e.n:x.n)+': '+wk.map(q=>e?setTxt(e,q):q[0]+'×'+q[1]).join(', ')}).join('\n')+(prs.length?'\n🏆 '+prs.map(p=>p.e.n).join(', '):'')+'\n\nForge';
     try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('<b>Skopiowano podsumowanie</b>')}catch(e){}};
   renderTrening();
@@ -2590,10 +2599,16 @@ function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||
   const sets=ex.reduce((n,x)=>n+x.n,0),vol=Math.round(W.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0));
   return {min:Math.min(600,mins||0),sets:Math.min(200,sets),vol:Math.min(200000,vol),ex:ex.slice(0,30),prs:[]}}
 /* publikacja po zakończeniu treningu (tylko nowe treningi, od 4.3) */
-async function feedPublish(W,mins,prIds){if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
+async function feedPublish(W,mins,prIds,o){o=o||{};if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
   const d=feedData(W,mins);d.prs=[...new Set(prIds)].filter(id=>/^[a-z][a-z0-9_]{0,39}$/.test(id)).slice(0,30);
-  try{const r=await sbRest('POST','posts',{wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis:feedVis(),title:String(W.w||'Trening').slice(0,60),data:d},{Prefer:'return=representation'});
-    W.post=r[0].id;save();FD.t=0;return r[0].id}catch(e){return null}}
+  try{const r=await sbRest('POST','posts',{wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis:o.vis||feedVis(),title:String(W.w||'Trening').slice(0,60),note:o.note||null,data:d},{Prefer:'return=representation'});
+    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){return null}}
+/* edycja albo usunięcie treningu w historii zmienia też post (po czasie na „Cofnij”) */
+function feedSyncLater(id){if(!id||!sbS)return;setTimeout(async()=>{const W=S.user.find(x=>x.post===id);
+  try{if(!W)await sbRest('DELETE','posts?id=eq.'+id,null,{Prefer:'return=minimal'});
+    else{const d=feedData(W,W.min);const ids=new Set(d.ex.map(x=>x.i));d.prs=(W.pprs||[]).filter(i=>ids.has(i));
+      await sbRest('PATCH','posts?id=eq.'+id,{title:String(W.w||'Trening').slice(0,60),data:d},{Prefer:'return=minimal'})}
+    FD.list=null;FD.prof=null}catch(e){}},7600)}
 function feedWhen(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const day=x=>Math.floor((x-new Date(x).getTimezoneOffset()*6e4)/864e5);
   const dd=day(n)-day(d);return dd===0?'dziś '+hm:dd===1?'wczoraj '+hm:d.toLocaleDateString('pl-PL',{day:'numeric',month:'short'})}
 async function feedLoad(more){if(FD.busy)return;FD.busy=1;try{const before=more&&FD.list&&FD.list.length?FD.list[FD.list.length-1].at:null;
@@ -2615,12 +2630,14 @@ function feedView(){if(!FD.list){if(!FD.busy)feedLoad();return '<div class="card
 /* edycja własnego posta: widoczność i opis */
 function postSheet(id){const p=fdFind(id)||FD.edit;if(!p)return;FD.edit=p;
   sheet(`<h2>Twój post</h2><div class="sub" style="margin-bottom:4px">Kto widzi</div><div class="seg" id="ps_vis"><button class="${p.vis==='friends'?'on':''}" data-v="friends">Znajomi</button><button class="${p.vis==='me'?'on':''}" data-v="me">Tylko ja</button></div>
-   <label class="sub" style="display:block;margin-top:12px">Opis<textarea class="inp" id="ps_note" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px">${esc(p._note??p.note??'')}</textarea></label>
+   <label class="sub" style="display:block;margin-top:12px">Tytuł<input class="inp" id="ps_title" maxlength="60" value="${esc(p._title??p.title??'')}" style="width:100%;margin-top:4px"></label>
+   <label class="sub" style="display:block;margin-top:10px">Opis<textarea class="inp" id="ps_note" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px">${esc(p._note??p.note??'')}</textarea></label>
    <div class="sub" id="ps_err" style="min-height:18px;margin-top:6px"></div>
    <button class="btn" style="width:100%" id="ps_save">Zapisz</button><button class="lnk" style="display:block;margin:14px auto 0;color:var(--bad)" id="ps_del">Usuń post</button>`);
-  let vis=p._vis||p.vis;$$('#ps_vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));const keep=()=>{p._note=$('#ps_note').value;p._vis=vis};$$('#ps_vis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;$$('#ps_vis button').forEach(x=>x.classList.toggle('on',x===b))});
+  let vis=p._vis||p.vis;$$('#ps_vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));const keep=()=>{p._note=$('#ps_note').value;p._title=$('#ps_title').value;p._vis=vis};$$('#ps_vis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;$$('#ps_vis button').forEach(x=>x.classList.toggle('on',x===b))});
   const err=t=>{$('#ps_err').textContent=t};
-  $('#ps_save').onclick=async()=>{const note=$('#ps_note').value.trim().slice(0,280)||null;try{await sbRest('PATCH','posts?id=eq.'+p.id,{vis,note},{Prefer:'return=minimal'});p.vis=vis;p.note=note;delete p._note;delete p._vis;closeSheet();toast('<b>Zapisano</b>');renderZnajomi()}catch(e){err('Nie udało się zapisać.')}};
+  $('#ps_save').onclick=async()=>{const note=$('#ps_note').value.trim().slice(0,280)||null,title=$('#ps_title').value.trim().slice(0,60)||p.title;try{await sbRest('PATCH','posts?id=eq.'+p.id,{vis,note,title},{Prefer:'return=minimal'});p.vis=vis;p.note=note;p.title=title;delete p._note;delete p._vis;delete p._title;
+    const W=S.user.find(x=>x.post==p.id);if(W&&W.w!==title){W.w=title;save();build()}closeSheet();toast('<b>Zapisano</b>');renderZnajomi()}catch(e){err('Nie udało się zapisać.')}};
   $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
 }
 /* komentarze */
@@ -2704,7 +2721,7 @@ document.addEventListener('click',ev=>{
     $('#al').onclick=e2=>{const li2=e2.target.closest('.li');if(li2)doSwap(li2.dataset.id)}; $('#allx').onclick=()=>pickEx(doSwap)}
   else if(a==='finish'){finish()}
   else if(a==='drop'){if(twoTap('drop',b,'Na pewno? Dotknij jeszcze raz')){withUndo('Trening odrzucony',()=>{S.active=null;timer=null;save();renderTrening()})}}
-  else if(a==='delw'){if(twoTap('delw'+b.dataset.k,b,'Na pewno? Dotknij jeszcze raz')){const k=b.dataset.k;closeSheet();withUndo('Usunięto trening',()=>{const i=S.user.findIndex(w=>wkey(w)===k);if(i>=0)S.user.splice(i,1);S.del=(S.del||[]).concat(k);save();build();route()})}}
+  else if(a==='delw'){if(twoTap('delw'+b.dataset.k,b,'Na pewno? Dotknij jeszcze raz')){const k=b.dataset.k;closeSheet();withUndo('Usunięto trening',()=>{const i=S.user.findIndex(w=>wkey(w)===k);if(i>=0){feedSyncLater(S.user[i].post);S.user.splice(i,1)}S.del=(S.del||[]).concat(k);save();build();route()})}}
   else if(a==='allhist'){sheet(`<h2>Wszystkie treningi</h2><div class="list" id="hist2">${histList(200)}</div>`);$('#hist2').onclick=e2=>{const l=e2.target.closest('[data-wk]');if(l)workoutSheet(l.dataset.wk)}}
   else if(a==='goal'){S.set.goal=+arg;save();renderWiecej()}
   else if(a==='bdel'){const i=+arg;withUndo('Usunięto pomiar',()=>{S.body.splice(i,1);save();build();route()})}

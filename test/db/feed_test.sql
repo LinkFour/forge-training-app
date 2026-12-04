@@ -28,12 +28,17 @@ select t.fails(format('insert into posts (wkey, at, vis, title, data) values (%L
 select t.fails(format('insert into posts (wkey, at, title, note, data) values (%L, now(), %L, %L, %L)', 'n', 'N', repeat('a', 281), :'pd'), 'posts_note_check', 'za długi opis odrzucony');
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now() - interval %L, %L, %L)', 'old', '10 days', 'Stary', :'pd'), 'post_time', 'nie da się publikować wstecz');
 select t.fails(format('insert into posts (user_id, wkey, at, title, data) values (%L, %L, now(), %L, %L)', :'f', 'cudzy', 'C', :'pd'), 'permission denied', 'nie da się publikować za kogoś');
-select t.fails(format('update posts set data = %L', jsonb_set(:'pd'::jsonb, '{vol}', '1')), 'permission denied', 'nie da się podmienić danych treningu po publikacji');
+select t.fails(format('update posts set data = %L', jsonb_set(:'pd'::jsonb, '{vol}', '9999999')), 'posts_data_check', 'edycja treningu też przechodzi walidację');
+select t.fails(format('update posts set user_id = %L', :'f'), 'permission denied', 'nie da się przepisać posta na kogoś');
+update posts set title = 'Push A', data = jsonb_set(:'pd'::jsonb, '{vol}', '1') where id = :post_e;
+select t.ok((select title = 'Push A' and (data->>'vol')::int = 1 and wkey = '2026-12-04 18:00 Push' from posts where id = :post_e), 'autor zmienia tytuł i trening, klucz zostaje');
 select t.ok((select count(*) = 2 from feed_list()), 'autor widzi swoje posty, także „tylko ja”');
 
 select set_config('request.uid', :'f', false) \gset
-select t.ok((select count(*) = 1 and bool_and(title = 'Push') from feed_list()), 'znajomy widzi tylko post dla znajomych');
+select t.ok((select count(*) = 1 and bool_and(title = 'Push A') from feed_list()), 'znajomy widzi tylko post dla znajomych');
 select t.ok((select count(*) = 0 from posts), 'tabela postów niedostępna wprost dla cudzych');
+update posts set title = 'Hack';
+select t.ok((select bool_and(title <> 'Hack') from feed_list()), 'nie da się edytować cudzego posta');
 select set_config('request.uid', :'g', false) \gset
 select t.ok((select count(*) = 0 from feed_list()), 'obcy nie widzi niczego');
 select t.fails(format('select feed_like(%s, %L)', :post_e, 'heart'), 'not_found', 'obcy nie może reagować');
