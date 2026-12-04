@@ -1,4 +1,4 @@
--- Forge 4.3: aktywność znajomych (treningi na profilu, serduszka, komentarze, zdjęcia).
+-- Forge 4.3: aktywność znajomych (treningi na profilu, reakcje, komentarze). Bez zdjęć.
 -- Wklej całość w Supabase → SQL Editor → New query → Run (po schema.sql i friends.sql). Można uruchamiać wielokrotnie.
 --
 -- Zasady:
@@ -39,11 +39,10 @@ create table if not exists public.posts (
   title      text        not null check (char_length(title) between 1 and 60),
   note       text        check (note is null or char_length(note) <= 280),
   data       jsonb       not null check (octet_length(data::text) < 8000 and public.feed_valid(data)),
-  photo      boolean     not null default false,
   created_at timestamptz not null default now(),
   unique (user_id, wkey)
 );
-alter table public.posts add column if not exists photo boolean not null default false;
+alter table public.posts drop column if exists photo;
 create index if not exists posts_feed_idx on public.posts (at desc);
 
 alter table public.posts enable row level security;
@@ -51,7 +50,7 @@ drop policy if exists "posts_own" on public.posts;
 create policy "posts_own" on public.posts for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 revoke all on public.posts from anon, authenticated;
 grant select, delete on public.posts to authenticated;
-grant insert (wkey, at, vis, title, note, data), update (vis, title, note, photo) on public.posts to authenticated;
+grant insert (wkey, at, vis, title, note, data), update (vis, title, note) on public.posts to authenticated;
 
 -- limity: post nie z przyszłości, najwyżej 15 postów na dobę
 create or replace function public.posts_guard() returns trigger language plpgsql security definer set search_path = '' as $$
@@ -98,9 +97,9 @@ $$;
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
-returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, photo boolean, likes int, reacts jsonb, my_react text, mine boolean, comments int)
+returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int)
 language sql stable security definer set search_path = '' as $$
-  select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data, p.photo,
+  select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data,
          (select count(*)::int from public.likes l where l.post_id = p.id),
          coalesce((select jsonb_object_agg(k.kind, k.n) from (select l.kind, count(*) n from public.likes l where l.post_id = p.id group by l.kind) k), '{}'::jsonb),
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
@@ -171,30 +170,3 @@ revoke all on function public.feed_valid(jsonb), public.posts_guard(), public.fe
 revoke all on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) from public, anon;
 grant execute on function public.feed_valid(jsonb), public.feed_can_see(public.posts) to authenticated;
 grant execute on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) to authenticated;
-
--- czy widzę zdjęcie o ścieżce <user_id>/<post_id>.jpg (funkcja omija RLS tabeli postów, ale sprawdza widoczność)
-create or replace function public.feed_photo_ok(path text) returns boolean language sql stable security definer set search_path = '' as $$
-  select exists (select 1 from public.posts p
-    where p.user_id::text = split_part(path, '/', 1) and p.id::text = split_part(split_part(path, '/', 2), '.', 1) and public.feed_can_see(p));
-$$;
-revoke all on function public.feed_photo_ok(text) from public, anon;
-grant execute on function public.feed_photo_ok(text) to authenticated;
-
--- Zdjęcia do postów: prywatny kosz 'posts', plik <user_id>/<post_id>.jpg, najwyżej 400 KB, tylko JPEG.
--- Zdjęcie widzi ten, kto widzi post (właściciel albo znajomy przy widoczności 'friends').
-do $$ begin
-  if exists (select 1 from pg_namespace where nspname = 'storage') then
-    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-      values ('posts', 'posts', false, 409600, array['image/jpeg']) on conflict (id) do update set public = false, file_size_limit = 409600, allowed_mime_types = array['image/jpeg'];
-    execute 'drop policy if exists "posts_photo_read" on storage.objects';
-    execute 'drop policy if exists "posts_photo_write" on storage.objects';
-    execute 'drop policy if exists "posts_photo_update" on storage.objects';
-    execute 'drop policy if exists "posts_photo_delete" on storage.objects';
-    execute $p$create policy "posts_photo_read" on storage.objects for select to authenticated using (bucket_id = 'posts' and public.feed_photo_ok(name))$p$;
-    execute $p$create policy "posts_photo_write" on storage.objects for insert to authenticated with check (
-      bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text and storage.filename(name) ~ '^[0-9]+\.jpg$'
-      and exists (select 1 from public.posts p where p.user_id = auth.uid() and p.id::text = split_part(storage.filename(name), '.', 1)))$p$;
-    execute $p$create policy "posts_photo_update" on storage.objects for update to authenticated using (bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text)$p$;
-    execute $p$create policy "posts_photo_delete" on storage.objects for delete to authenticated using (bucket_id = 'posts' and (storage.foldername(name))[1] = auth.uid()::text)$p$;
-  end if;
-end $$;

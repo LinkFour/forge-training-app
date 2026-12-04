@@ -19,7 +19,7 @@
 - [x] Podpowiedź „Dziś: 80 kg × 6” przy ćwiczeniu, dotknięcie wpisuje do serii.
 - [x] Rozpiska talerzy pod serią (sztanga i maszyny na talerze).
 - [x] Poprawki animacji maszyn (ściąganie, wyciskanie, prostowanie siedząc, pec deck, brzuszki, wiosłowanie, stos przy wyciągu).
-- [x] Aktywność znajomych: treningi publikują się po zakończeniu (od 4.3, bez wstecz), widoczność Znajomi (domyślnie) albo Tylko ja, reakcje (serce, ogień, biceps), komentarze, opis i zdjęcie. Bez postów publicznych.
+- [x] Aktywność znajomych: treningi publikują się po zakończeniu (od 4.3, bez wstecz), widoczność Znajomi (domyślnie) albo Tylko ja, reakcje (serce, ogień, biceps), komentarze i opis. Bez postów publicznych i bez zdjęć (za duży rozmiar).
 - [ ] Potem: przegląd animacji partiami.
 
 ## Do zapamiętania

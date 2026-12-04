@@ -14,7 +14,7 @@ Konto służy tylko do tego, żeby treningi były na każdym telefonie, na któr
 - adres e-mail i hasło (hasło przechowuje Supabase w postaci zaszyfrowanej, nikt go nie widzi),
 - dane z aplikacji: treningi, serie, pomiary ciała, ustawienia, własne ćwiczenia i plany.
 
-Zdjęcia sylwetki **nie** są wysyłane, zostają na telefonie. Wysyłane są tylko zdjęcia, które sam dodasz do posta w Aktywności.
+Zdjęcia sylwetki **nie** są wysyłane, zostają na telefonie.
 
 ## Znajomi i rankingi (opcjonalnie)
 Zakładka Znajomi wymaga konta i jest dobrowolna. Po dołączeniu zapisujemy nick i losowy kod do zapraszania. Statystyki wysyłamy tylko, jeśli zgodzisz się je pokazywać:
@@ -29,7 +29,7 @@ Nick jest unikalny. Żeby rankingi były uczciwe, baza sama sprawdza statystyki:
 ## Aktywność (treningi u znajomych)
 Jeśli dołączysz do Znajomych, po zakończeniu treningu publikujemy jego podsumowanie: nazwę, czas trwania, liczbę serii, objętość, najlepszą serię w każdym ćwiczeniu i nowe rekordy. Domyślnie widzą je tylko zaakceptowani znajomi. W ustawieniach Znajomych możesz zmienić to na „Tylko ja”, a przy każdym poście zmienić widoczność albo go usunąć. Nie ma postów publicznych.
 
-Opis i zdjęcie do treningu dodajesz sam. Zdjęcia są przechowywane w prywatnym magazynie w UE, zmniejszone do 1080 px, i widzą je tylko osoby, które widzą dany post. Reakcje i komentarze widzi autor posta i jego znajomi, którzy widzą post. Po usunięciu ze znajomych przestajecie widzieć swoje posty. Usunięcie posta lub konta usuwa też zdjęcia, reakcje i komentarze.
+Opis do treningu dodajesz sam. Do postów nie da się dodawać zdjęć. Reakcje i komentarze widzi autor posta i jego znajomi, którzy widzą post. Po usunięciu ze znajomych przestajecie widzieć swoje posty. Usunięcie posta lub konta usuwa też reakcje i komentarze.
 
 ## Kiedy aplikacja łączy się z internetem
 - **Konto i znajomi:** tylko po zalogowaniu, z serwerem Supabase (region UE, Frankfurt).

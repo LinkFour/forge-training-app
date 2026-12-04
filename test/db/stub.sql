@@ -15,16 +15,6 @@ insert into auth.users values
   ('00000000-0000-0000-0000-00000000000e', 'e@test'), ('00000000-0000-0000-0000-00000000000f', 'f@test'), ('00000000-0000-0000-0000-000000000010', 'g@test')
 on conflict do nothing;
 
--- uproszczony Storage z Supabase (kosze, pliki i funkcje do ścieżek)
-create schema if not exists storage;
-create table if not exists storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
-create table if not exists storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets (id), name text, owner uuid default auth.uid(), unique (bucket_id, name));
-create or replace function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
-create or replace function storage.filename(name text) returns text language sql immutable as $$ select (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)] $$;
-alter table storage.objects enable row level security;
-grant usage on schema storage to authenticated, anon;
-grant select, insert, update, delete on storage.objects to authenticated;
-
 -- narzędzia testowe
 create schema if not exists t;
 grant usage on schema t to anon, authenticated;

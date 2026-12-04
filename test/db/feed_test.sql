@@ -1,4 +1,4 @@
--- Testy aktywności znajomych: posty, reakcje, komentarze, zdjęcia.
+-- Testy aktywności znajomych: posty, reakcje, komentarze.
 \set e '00000000-0000-0000-0000-00000000000e'
 \set f '00000000-0000-0000-0000-00000000000f'
 \set g '00000000-0000-0000-0000-000000000010'
@@ -70,25 +70,10 @@ select set_config('request.uid', :'f', false) \gset
 select count(*) from (select feed_comment(:post_e, 'spam ' || i) from generate_series(1, 30) i) x \gset
 select t.fails(format('select feed_comment(%s, %L)', :post_e, 'jeszcze'), 'comment_limit', 'limit komentarzy na godzinę');
 
-\warn '--- zdjęcia'
-select set_config('request.uid', :'e', false) \gset
-insert into storage.objects (bucket_id, name) values ('posts', :'e' || '/' || :post_e || '.jpg');
-select t.ok(true, 'autor wgrywa zdjęcie do swojego posta');
-select t.fails(format('insert into storage.objects (bucket_id, name) values (%L, %L)', 'posts', :'f' || '/' || :post_e || '.jpg'), 'row-level security', 'nie da się wgrać do cudzego folderu');
-select t.fails(format('insert into storage.objects (bucket_id, name) values (%L, %L)', 'posts', :'e' || '/hack.html'), 'row-level security', 'tylko plik .jpg o numerze posta');
-select t.fails(format('insert into storage.objects (bucket_id, name) values (%L, %L)', 'posts', :'e' || '/999999.jpg'), 'row-level security', 'nie da się wgrać do nieistniejącego posta');
-select set_config('request.uid', :'f', false) \gset
-select t.ok((select count(*) = 1 from storage.objects where bucket_id = 'posts'), 'znajomy widzi zdjęcie');
-select set_config('request.uid', :'g', false) \gset
-select t.ok((select count(*) = 0 from storage.objects where bucket_id = 'posts'), 'obcy nie widzi zdjęcia');
-reset role;
-select t.ok((select not public from storage.buckets where id = 'posts'), 'kosz ze zdjęciami jest prywatny');
-
 \warn '--- koniec znajomości i usuwanie'
 set role authenticated; select set_config('request.uid', :'f', false) \gset
 select fr_remove(:'e');
 select t.ok((select count(*) = 0 from feed_list()), 'po usunięciu ze znajomych posty znikają');
-select t.ok((select count(*) = 0 from storage.objects where bucket_id = 'posts'), 'i zdjęcia też');
 reset role;
 delete from auth.users where id = :'e';
 select t.ok((select count(*) = 0 from posts where user_id = :'e') and (select count(*) = 0 from comments where post_id = :post_e) and (select count(*) = 0 from likes where post_id = :post_e), 'usunięcie konta kasuje posty, reakcje i komentarze');

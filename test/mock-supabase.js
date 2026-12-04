@@ -1,7 +1,7 @@
 /* Atrapa Supabase (logowanie, dokumenty, profile, znajomi) do testów przeglądarkowych.
    Odtwarza zasady z supabase/friends.sql w uproszczeniu; prawdziwą bazę sprawdzają testy SQL. */
 function createMock() {
-  const users = {}, tok = {}, docs = {}, prof = {}, fs = {}, posts = [], likes = {}, comments = [], files = {};
+  const users = {}, tok = {}, docs = {}, prof = {}, fs = {}, posts = [], likes = {}, comments = [];
   let pid = 0, cid = 0;
   let n = 0;
   const code = () => Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[01OI]/g, 'X');
@@ -12,7 +12,7 @@ function createMock() {
   });
   async function handler(route, req) {
     const u = req.url(), m = req.method();
-    let body = null; if (!u.includes('/storage/')) try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch (e) {}
+    let body = null; try { body = req.postData() ? JSON.parse(req.postData()) : null; } catch (e) {}
     const ok = (d, status = 200) => route.fulfill({ status, contentType: 'application/json', body: d == null ? '' : JSON.stringify(d), headers: { 'access-control-allow-origin': '*' } });
     if (u.includes('/auth/v1/signup')) {
       const id = 'u' + ++n; users[body.email] = id; tok['T' + id] = id;
@@ -46,8 +46,8 @@ function createMock() {
     const reacts = (id) => Object.values(likes[id] || {}).reduce((o, k) => ((o[k] = (o[k] || 0) + 1), o), {});
     if (u.includes('/rest/v1/posts')) {
       const id = +((u.match(/id=eq\.(\d+)/) || [])[1] || 0), p = posts.find((x) => x.id === id && x.user_id === me);
-      if (m === 'POST') { const np = { id: ++pid, user_id: me, vis: 'friends', note: null, photo: false, ...body }; posts.push(np); return ok([np], 201); }
-      if (m === 'PATCH') { if (p) for (const k of ['vis', 'note', 'photo']) if (k in body) p[k] = body[k]; return ok(null, 204); }
+      if (m === 'POST') { const np = { id: ++pid, user_id: me, vis: 'friends', note: null, ...body }; posts.push(np); return ok([np], 201); }
+      if (m === 'PATCH') { if (p) for (const k of ['vis', 'note']) if (k in body) p[k] = body[k]; return ok(null, 204); }
       if (m === 'DELETE') { const i = posts.indexOf(p); if (i >= 0) posts.splice(i, 1); return ok(null, 204); }
     }
     if (u.includes('/rpc/feed_list')) return ok(posts.filter((p) => canSee(p) && (!body.p_user || p.user_id === body.p_user) && (!body.p_before || p.at < body.p_before))
@@ -60,10 +60,7 @@ function createMock() {
     if (u.includes('/rpc/feed_comment')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
       comments.push({ id: ++cid, post_id: p.id, user_id: me, body: body.p_body.trim(), at: new Date().toISOString() }); return ok(cid); }
     if (u.includes('/rpc/feed_uncomment')) { const i = comments.findIndex((c) => c.id === body.p_id); if (i >= 0) comments.splice(i, 1); return ok(null, 204); }
-    if (u.includes('/storage/v1/object/')) { const k = u.split('/posts/')[1];
-      if (m === 'POST') { files[k] = req.postDataBuffer(); return ok({ Key: k }); }
-      if (m === 'DELETE') { delete files[k]; return ok({}); }
-      if (m === 'GET') return files[k] ? route.fulfill({ status: 200, contentType: 'image/jpeg', body: files[k], headers: { 'access-control-allow-origin': '*' } }) : ok({ message: 'not found' }, 404); }
+
     if (u.includes('/rpc/fr_request')) {
       const o = Object.keys(prof).find((k) => prof[k].code === body.p_code);
       if (!o) return ok('notfound'); if (o === me) return ok('self');
@@ -75,6 +72,6 @@ function createMock() {
     if (u.includes('/rpc/fr_remove')) { delete fs[pair(me, body.p_other)]; return ok(null, 204); }
     return route.fulfill({ status: 404, body: '' });
   }
-  return { handler, prof, fs, posts, likes, comments, files };
+  return { handler, prof, fs, posts, likes, comments };
 }
 module.exports = { createMock };

@@ -324,7 +324,6 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .sugg{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:12px;padding:8px 12px;margin:0 0 10px;color:var(--tx);font:inherit;cursor:pointer}.sugg b{font-size:var(--t4)}.sugg span{font-size:var(--t2);color:var(--mu)}
 .post{padding:14px}.pnick{background:none;border:0;padding:0;color:var(--tx);font:700 var(--t4) var(--fb);cursor:pointer}.pmore{background:none;border:0;color:var(--mu);font-size:var(--t5);padding:0 4px;cursor:pointer}
 .ppr{font-size:var(--t3);margin:6px 0 0;color:var(--ac2)}.pnote{margin:8px 0 0;font-size:var(--t4);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.pimg{margin:10px -14px 0;aspect-ratio:4/3;background:var(--s2);overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover;display:block}
 .pexs{margin-top:10px}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
 .pact{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.preact,.pcom{background:none;border:0;color:var(--tx);font-size:var(--t5);padding:2px 4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.pcom{font-size:var(--t4);color:var(--mu)}
 .rpick{position:fixed;z-index:60;display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 8px;box-shadow:0 8px 24px #0008}.rpick button{background:none;border:0;font-size:26px;padding:2px 6px;cursor:pointer;transition:transform .12s}.rpick button:active{transform:scale(1.25)}
@@ -1694,7 +1693,7 @@ function finish(){
    ${rankups.length?`<h3 style="margin:16px 0 6px;text-align:left">Awanse partii</h3><div class="list" style="text-align:left">${rankups.map(m=>`<div class="li"><span style="flex:1">${MU[m]}</span><span class="sub">${TIERS[Math.max(0,A.mus[m].tier.i-1)][0]} →</span><b style="color:${A.mus[m].tier.c}">${A.mus[m].tier.n}</b></div>`).join('')}</div>`:''}`);
   pages.push(`<div class="sub" style="letter-spacing:.18em">PRACOWAŁY MIĘŚNIE</div><div style="margin-top:12px;text-align:left">${mtop.map(([m,n])=>`<div style="margin:9px 0"><div class="row"><b style="flex:1;font-weight:600">${MU[m]}</b><span class="sub">${fmt(n,n%1?1:0)} ${plN(n,'seria','serie','serii')}</span></div><div class="bar" style="margin-top:4px"><i style="width:${n/mmax*100}%;background:${MC[m]}"></i></div></div>`).join('')}</div><div class="sub" style="margin-top:8px">Pomocnicze serie liczą się w połowie.</div>`);
   pages.push(`<div class="sub" style="letter-spacing:.18em">ĆWICZENIA</div><div class="list" style="margin-top:10px;text-align:left">${ex.map(x=>{const e=libOf(x.n),wk=x.s.filter(q=>q[2]!=='w'),bs=wk.slice().sort((p,q)=>(q[0]*(1+q[1]/30))-(p[0]*(1+p[1]/30)))[0];return `<div class="li"><div style="flex:1;min-width:0"><b>${esc(e?e.n:x.n)}</b><div class="sub">${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs&&e?' · najlepsza '+setTxt(e,bs):''}</div></div>${newPR.includes(x.n)?'<span>🏆</span>':''}</div>`}).join('')}</div>
-   <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>${postP?`<button class="btn sm" style="width:100%;margin-top:8px" id="sumpost">${feedVis()==='friends'?'Widzą znajomi · ':''}dodaj zdjęcie lub opis</button>`:''}`);
+   <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>${postP?`<button class="btn sm" style="width:100%;margin-top:8px" id="sumpost">${feedVis()==='friends'?'Widzą znajomi · ':''}dodaj opis</button>`:''}`);
   const pop=$('#pop'); pop.innerHTML=`<div class="box sumb"><div class="sumw" id="sumw">${pages.map(p=>`<div class="sump">${p}</div>`).join('')}</div>
    <div class="sumd">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" style="width:100%" id="ok">${pages.length>1?'Dalej':'Gotowe'}</button></div>`;
   $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length)confetti(); setTimeout(()=>{try{showRankUps(before,rankups);checkBadges()}catch(e){console.error(e)}},350);
@@ -1702,7 +1701,7 @@ function finish(){
   w.onscroll=()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':'Gotowe'};
   ok.onclick=()=>{const k=cur();if(k<pages.length-1)w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});else{pop.classList.remove('on');route()}};
   $('#sumtpl').onclick=ev=>{const ids=ex.map(x=>{const e=libOf(x.n);return e&&e.id}).filter(Boolean);S.tpl=S.tpl||[];if(!S.tpl.some(t=>t.n===a.title&&t.ids.join()===ids.join()))S.tpl.push({n:a.title,ids});save();ev.target.textContent='Zapisano';ev.target.disabled=true};
-  if($('#sumpost'))$('#sumpost').onclick=async()=>{const id=await postP;if(!id){toast('Nie udało się opublikować. Sprawdź internet.');return}const ok=$('#pop #ok');FD.edit={id,user_id:sbS.id,vis:feedVis(),note:null,photo:false};
+  if($('#sumpost'))$('#sumpost').onclick=async()=>{const id=await postP;if(!id){toast('Nie udało się opublikować. Sprawdź internet.');return}const ok=$('#pop #ok');FD.edit={id,user_id:sbS.id,vis:feedVis(),note:null};
     $('#pop').classList.remove('on');$('#pop').innerHTML='';postSheet(id)};
   $('#sumsh').onclick=async()=>{const t=`${a.title}, ${new Date().toLocaleDateString('pl-PL')}\n${mins} min · ${sets} ${plN(sets,'seria','serie','serii')} · ${fmt(vol/1000,1)} t\n`+ex.map(x=>{const e=libOf(x.n);const wk=x.s.filter(q=>q[2]!=='w');return '• '+(e?e.n:x.n)+': '+wk.map(q=>e?setTxt(e,q):q[0]+'×'+q[1]).join(', ')}).join('\n')+(prs.length?'\n🏆 '+prs.map(p=>p.e.n).join(', '):'')+'\n\nForge';
     try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('<b>Skopiowano podsumowanie</b>')}catch(e){}};
@@ -2384,7 +2383,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
     else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
-    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);try{const mine=await sbRest('POST','rpc/feed_list',{p_before:null,p_user:sbS.id,p_limit:50})||[];const ph=mine.filter(p=>p.photo).map(p=>p.user_id+'/'+p.id+'.jpg');if(ph.length){const t=await sbToken();await fetch(SB.url+'/storage/v1/object/posts',{method:'DELETE',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({prefixes:ph})})}}catch(e){}await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
   }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
 });
 window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
@@ -2485,7 +2484,7 @@ function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2>
   <div class="frl"><div><b>Ranking w ćwiczeniach</b><span>przysiad, wyciskanie, martwy ciąg i każde inne, które robicie oboje</span></div><div><b>Rangi obok siebie</b><span>ogólna i dla każdej partii mięśni</span></div><div><b>Regularność</b><span>kto ile trenuje w tygodniu</span></div></div></div>`}
 function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
   <div class="frok"><b>Tylko jeśli się zgodzisz:</b> nick, ranga ogólna i rangi partii, rangi i szacowany 1RM w ćwiczeniach rankingowych, średnia liczba treningów w tygodniu, poziom.</div>
-  <div class="frok"><b>Aktywność:</b> nowe treningi (nazwa, czas, serie, najlepsze serie, rekordy) trafiają do znajomych po zakończeniu. Możesz to zmienić na „Tylko ja” w ustawieniach albo przy każdym poście. Zdjęcie i opis dodajesz sam.</div>
+  <div class="frok"><b>Aktywność:</b> nowe treningi (nazwa, czas, serie, najlepsze serie, rekordy) trafiają do znajomych po zakończeniu. Możesz to zmienić na „Tylko ja” w ustawieniach albo przy każdym poście. Opis dodajesz sam.</div>
   <div class="frno"><b>Nigdy:</b> e-mail, masa ciała, pomiary, zdjęcia sylwetki ani notatki do ćwiczeń.</div>
   <div class="sub frrules">Znajomego dodajesz tylko jego kodem i on musi przyjąć zaproszenie. Obcy Cię nie znajdą.<br><br>Porównania działają w obie strony. Widzisz statystyki osób, które też udostępniają, i tylko wtedy, gdy sam udostępniasz.<br><br>Zgodę wyłączysz jednym przyciskiem. Twoje statystyki od razu znikają z serwera.<br><br>Nick jest unikalny. Nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach, więc oszukiwanie się nie opłaca.</div></div>`}
 function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
@@ -2506,7 +2505,6 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
    inc.map(f=>`<div class="card frinc"><div class="sub" style="margin-bottom:10px"><b style="color:var(--tx)">${esc(f.nick)}</b> zaprasza Cię do znajomych.</div><div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-fr="yes" data-k="${f.user_id}">Przyjmij</button><button class="btn ghost sm" style="flex:1" data-fr="no" data-k="${f.user_id}">Odrzuć</button></div></div>`).join('')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
      rk||`<div class="card frempty"><b>${acc.length?'Czekamy na znajomych':'Zacznij od zaproszenia'}</b><div class="sub">${acc.length?'Ranking pojawi się, gdy któryś znajomy włączy porównania.':'Wyślij swój kod komuś, z kim trenujesz. Ranking pojawi się, gdy przyjmie zaproszenie.'}</div></div>`))+(S._zt==='feed'?'':`<div class="row" style="gap:8px"><button class="btn" style="flex:1" data-fr="addsheet">Dodaj znajomego</button><button class="btn ghost" style="flex:1" data-fr="list">Lista (${acc.length+out.length})</button></div>`);
-  if(S._zt==='feed')feedImgs();
 }
 function frAddSheet(){sheet(`<h2>Dodaj znajomego</h2><div class="sub" style="margin-bottom:12px">Wymieńcie się kodami. Wystarczy, że jedna osoba wpisze kod drugiej, a ta przyjmie zaproszenie.</div>
   <div class="frcode"><div><div class="sub">Twój kod</div><b>${esc(FR.me.code)}</b></div><button class="btn ghost sm" data-fr="copy">Kopiuj</button><button class="btn sm" data-fr="sharecode">Wyślij</button></div>
@@ -2569,7 +2567,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
   finally{b.disabled=false}
 });
 /* ================= Aktywność znajomych (4.3): treningi, reakcje, komentarze, zdjęcia ================= */
-const FD={list:null,busy:0,end:0,t:0,img:{}};const REACT={heart:'❤️',fire:'🔥',muscle:'💪'};
+const FD={list:null,busy:0,end:0,t:0};const REACT={heart:'❤️',fire:'🔥',muscle:'💪'};
 const fdFind=id=>(FD.list||[]).concat(FD.prof||[]).find(x=>x.id==id);
 const feedVis=()=>S.set.feedVis||'friends';
 function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||!/^[a-z][a-z0-9_]{0,39}$/.test(e.id))return;const wk=x.s.filter(q=>q[2]!=='w');if(!wk.length)return;
@@ -2587,9 +2585,6 @@ function feedWhen(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('p
 async function feedLoad(more){if(FD.busy)return;FD.busy=1;try{const before=more&&FD.list&&FD.list.length?FD.list[FD.list.length-1].at:null;
     const r=await sbRest('POST','rpc/feed_list',{p_before:before,p_user:null,p_limit:20})||[];FD.list=more?(FD.list||[]).concat(r):r;FD.end=r.length<20;FD.t=Date.now()}
   catch(e){FD.err=(e&&e.code)||String(e)}FD.busy=0;if(location.hash==='#znajomi'&&S._zt==='feed')renderZnajomi()}
-async function feedImg(p){const k=p.user_id+'/'+p.id;if(FD.img[k])return FD.img[k];
-  FD.img[k]=(async()=>{const t=await sbToken();const r=await fetch(SB.url+'/storage/v1/object/authenticated/posts/'+k+'.jpg',{headers:{apikey:SB.key,Authorization:'Bearer '+t}});if(!r.ok)throw 0;return URL.createObjectURL(await r.blob())})();
-  return FD.img[k]}
 function reactSum(r){return Object.entries(r||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>REACT[k]?REACT[k]+(n>1?n:''):'').join(' ')}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+' s':e.cv==='bw'?(x.kg?'+'+fmt(x.kg)+' kg × ':'')+x.r:fmt(x.kg)+' kg × '+x.r}</b></div>`};
@@ -2597,33 +2592,23 @@ function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=
    <h3 style="margin:0 0 2px">${esc(p.title)}</h3><div class="sub">${d.min?d.min+' min · ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')} · ${fmt((d.vol||0)/1000,1)} t</div>
    ${prs.length?`<div class="ppr">🏆 ${prs.length===1?'Rekord':'Rekordy'}: ${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}
    ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
-   ${p.photo?`<div class="pimg" data-img="${p.user_id}/${p.id}"><div class="skel knurl" style="height:100%;margin:0"></div></div>`:''}
    <div class="pexs">${top.map(line).join('')}${ex.length>3?`<details class="cvd"><summary>i ${ex.length-3} więcej</summary>${ex.slice(3).map(line).join('')}</details>`:''}</div>
    <div class="pact"><button class="preact${p.my_react?' on':''}" data-fd="react" data-k="${p.id}" aria-label="Reakcja (przytrzymaj, żeby wybrać)">${p.my_react?REACT[p.my_react]:'🤍'}</button><span class="sub">${reactSum(p.reacts)}</span><span class="sp"></span><button class="pcom" data-fd="com" data-k="${p.id}">💬 ${p.comments||''}</button></div></div>`}
 function feedView(){if(!FD.list){if(!FD.busy)feedLoad();return '<div class="card" aria-busy="true"><div class="skel knurl h"></div><div class="skel knurl"></div><div class="skel knurl w6"></div></div>'}
   if(Date.now()-FD.t>60000)feedLoad();
   if(!FD.list.length)return `<div class="card frempty"><b>Na razie cisza</b><div class="sub">Twoje treningi i treningi znajomych pojawią się tutaj po zakończeniu. Widoczność ustawisz w ustawieniach Znajomych.</div></div>`;
   return FD.list.map(postCard).join('')+(FD.end?'':`<button class="btn ghost" style="width:100%" data-fd="more">Pokaż starsze</button>`)}
-function feedImgs(){document.querySelectorAll('.pimg[data-img]').forEach(el=>{const [u,id]=el.dataset.img.split('/');feedImg({user_id:u,id}).then(src=>{el.innerHTML=`<img src="${src}" alt="Zdjęcie z treningu" loading="lazy">`}).catch(()=>{el.remove()})})}
-/* edycja własnego posta: widoczność, opis, zdjęcie */
+/* edycja własnego posta: widoczność i opis */
 function postSheet(id){const p=fdFind(id)||FD.edit;if(!p)return;FD.edit=p;
   sheet(`<h2>Twój post</h2><div class="sub" style="margin-bottom:4px">Kto widzi</div><div class="seg" id="ps_vis"><button class="${p.vis==='friends'?'on':''}" data-v="friends">Znajomi</button><button class="${p.vis==='me'?'on':''}" data-v="me">Tylko ja</button></div>
    <label class="sub" style="display:block;margin-top:12px">Opis<textarea class="inp" id="ps_note" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px">${esc(p._note??p.note??'')}</textarea></label>
-   <div class="row" style="gap:8px;margin-top:10px"><label class="btn ghost sm" style="flex:1;text-align:center;cursor:pointer">${p.photo?'Zmień zdjęcie':'Dodaj zdjęcie'}<input type="file" id="ps_img" accept="image/*" hidden></label>${p.photo?'<button class="btn ghost sm" style="flex:1" id="ps_noimg">Usuń zdjęcie</button>':''}</div>
    <div class="sub" id="ps_err" style="min-height:18px;margin-top:6px"></div>
    <button class="btn" style="width:100%" id="ps_save">Zapisz</button><button class="lnk" style="display:block;margin:14px auto 0;color:var(--bad)" id="ps_del">Usuń post</button>`);
   let vis=p._vis||p.vis;$$('#ps_vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));const keep=()=>{p._note=$('#ps_note').value;p._vis=vis};$$('#ps_vis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;$$('#ps_vis button').forEach(x=>x.classList.toggle('on',x===b))});
   const err=t=>{$('#ps_err').textContent=t};
-  $('#ps_img').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;keep();err('Przygotowuję zdjęcie…');try{const blob=await shrinkImg(f);await feedUpload(p,blob);p.photo=true;delete FD.img[p.user_id+'/'+p.id];err('');postSheet(p.id)}catch(e){err('Nie udało się wgrać zdjęcia. Spróbuj mniejszego pliku.')}};
-  if($('#ps_noimg'))$('#ps_noimg').onclick=async()=>{keep();try{await feedUnphoto(p);p.photo=false;postSheet(p.id)}catch(e){err('Nie udało się usunąć zdjęcia.')}};
   $('#ps_save').onclick=async()=>{const note=$('#ps_note').value.trim().slice(0,280)||null;try{await sbRest('PATCH','posts?id=eq.'+p.id,{vis,note},{Prefer:'return=minimal'});p.vis=vis;p.note=note;delete p._note;delete p._vis;closeSheet();toast('<b>Zapisano</b>');renderZnajomi()}catch(e){err('Nie udało się zapisać.')}};
-  $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{if(p.photo)await feedUnphoto(p).catch(()=>{});await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
+  $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
 }
-function shrinkImg(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,1080/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
-    const go=q=>c.toBlob(b=>{if(!b)return rej();if(b.size>390000&&q>.45)go(q-.15);else if(b.size>400000)rej();else res(b)},'image/jpeg',q);go(.82)};img.onerror=rej;img.src=u})}
-async function feedUpload(p,blob){const t=await sbToken();const r=await fetch(SB.url+'/storage/v1/object/posts/'+p.user_id+'/'+p.id+'.jpg',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});if(!r.ok)throw 0;
-  await sbRest('PATCH','posts?id=eq.'+p.id,{photo:true},{Prefer:'return=minimal'})}
-async function feedUnphoto(p){const t=await sbToken();await fetch(SB.url+'/storage/v1/object/posts/'+p.user_id+'/'+p.id+'.jpg',{method:'DELETE',headers:{apikey:SB.key,Authorization:'Bearer '+t}});await sbRest('PATCH','posts?id=eq.'+p.id,{photo:false},{Prefer:'return=minimal'})}
 /* komentarze */
 async function comSheet(id){const p=fdFind(id);sheet(`<h2>Komentarze</h2><div id="cm_l" class="cml"><div class="skel knurl"></div></div><div class="row" style="gap:8px;margin-top:10px"><input class="inp" id="cm_t" maxlength="280" placeholder="Napisz komentarz" style="flex:1;min-width:0"><button class="btn" id="cm_s">Wyślij</button></div><div class="sub" id="cm_e" style="min-height:16px;margin-top:4px"></div>`);
   const draw=async()=>{let L=[];try{L=await sbRest('POST','rpc/feed_comments',{p_post:+id})||[]}catch(e){}if(p)p.comments=L.length;
@@ -2648,7 +2633,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-fd]');if
 /* profil znajomego: jego treningi */
 async function profSheet(uid,keep){FD.profU=uid;const f=(FR.list||[]).find(x=>x.user_id===uid);
   if(!keep){sheet(`<h2>${esc(f?f.nick:'')}</h2><div class="skel knurl h"></div>`);try{FD.prof=await sbRest('POST','rpc/feed_list',{p_before:null,p_user:uid,p_limit:20})||[]}catch(e){FD.prof=[]}}
-  sheet(`<h2>${esc(f?f.nick:'')}</h2><button class="btn ghost sm" style="width:100%;margin-bottom:10px" data-fr="cmp" data-k="${uid}">Porównaj rangi</button>${FD.prof.length?FD.prof.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}`);feedImgs()}
+  sheet(`<h2>${esc(f?f.nick:'')}</h2><button class="btn ghost sm" style="width:100%;margin-bottom:10px" data-fr="cmp" data-k="${uid}">Porównaj rangi</button>${FD.prof.length?FD.prof.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}`)}
 /* Postęp: podzakładki Wykresy / Rekordy / Coach w jednej karcie paska */
 function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;v.insertAdjacentHTML('afterbegin',`<div class="seg subnav">${[['postep','Wykresy'],['rekordy','Rekordy'],['coach','Coach']].map(([k,n])=>`<button data-sub="${k}" class="${k===id?'on':''}">${n}</button>`).join('')}</div>`)}
 {const w=(f,id)=>function(){const r=f.apply(this,arguments);subnav(id);return r};renderPostep=w(renderPostep,'postep');renderRekordy=w(renderRekordy,'rekordy');renderCoach=w(renderCoach,'coach')}

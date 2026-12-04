@@ -138,7 +138,7 @@ test('powitanie: „Pomiń” zamyka i nie wraca', async () => {
   assert.equal(await page.evaluate(() => document.querySelector('#sheet').classList.contains('on')), false);
 });
 
-test('aktywność: trening publikuje się u znajomych, reakcje, komentarze, opis i zdjęcie', async () => {
+test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opis', async () => {
   const mock = createMock();
   const a = await openApp(browser, { mock: mock.handler });
   const b = await openApp(browser, { mock: mock.handler });
@@ -156,23 +156,19 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze, opis
   assert.equal(mock.posts[0].vis, 'friends');
   assert.equal(mock.posts[0].data.ex[0].i, 'bench');
   assert.ok(!('bw' in mock.posts[0].data), 'bez masy ciała');
-  // dodanie opisu i zdjęcia z podsumowania
+  // dodanie opisu z podsumowania
   await a.page.click('#sumpost');
   await a.page.fill('#ps_note', 'Nowy rekord!');
-  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-  await a.page.setInputFiles('#ps_img', { name: 'x.png', mimeType: 'image/png', buffer: png });
-  await a.page.waitForFunction(() => /Zmień zdjęcie/.test(document.getElementById('sheet').textContent));
   await a.page.click('#ps_save');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
   assert.equal(mock.posts[0].note, 'Nowy rekord!');
-  assert.equal(mock.posts[0].photo, true);
-  assert.equal(Object.keys(mock.files).length, 1);
   // B widzi post, reaguje i komentuje
   await b.page.evaluate(() => { S._zt = 'feed'; FD.list = null; location.hash = '#postac'; location.hash = '#znajomi'; });
   await b.page.waitForSelector('.post');
   assert.match(await b.page.textContent('.post'), /Push A/);
-  await b.page.waitForSelector('.pimg img');
   await b.page.click('.preact');
   await b.page.waitForFunction(() => FD.list[0].my_react === 'heart');
+  await b.page.waitForSelector('.preact', { state: 'visible' });
   const box = await b.page.locator('.preact').boundingBox();
   await b.page.mouse.move(box.x + 10, box.y + 10); await b.page.mouse.down(); await b.page.waitForTimeout(600); await b.page.mouse.up();
   await b.page.click('.rpick [data-rk="fire"]');
