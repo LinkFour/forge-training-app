@@ -168,9 +168,9 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.match(await b.page.textContent('.post'), /Push A/);
   await b.page.click('.preact');
   await b.page.waitForFunction(() => FD.list[0].my_react === 'heart');
-  await b.page.waitForSelector('.preact', { state: 'visible' });
-  const box = await b.page.locator('.preact').boundingBox();
-  await b.page.mouse.move(box.x + 10, box.y + 10); await b.page.mouse.down(); await b.page.waitForTimeout(600); await b.page.mouse.up();
+  await b.page.waitForTimeout(300);
+  await b.page.locator('.preact').hover();
+  await b.page.mouse.down(); await b.page.waitForTimeout(600); await b.page.mouse.up();
   await b.page.click('.rpick [data-rk="fire"]');
   await b.page.waitForFunction(() => FD.list[0].my_react === 'fire');
   await b.page.click('.pcom');
