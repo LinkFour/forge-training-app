@@ -137,6 +137,6 @@ test('wyszukiwanie po synonimach i slangu', async () => {
 });
 
 test('nazwy z Hevy trafiają do właściwych ćwiczeń', async () => {
-  const r = await app.page.evaluate(() => ['Hack Squat', 'Chest Fly (Machine)', 'Sumo Deadlift', 'Bulgarian Split Squat', 'Triceps Pressdown', 'Hip Thrust (Machine)'].map((n) => (BYH[n] || BYH[ALIAS[n]] || {}).id));
-  assert.deepEqual(r, ['hack', 'butterfly', 'sumodl', 'splitsq', 'pushdown', 'hipthrust']);
+  const r = await app.page.evaluate(() => ['Hack Squat', 'Chest Fly (Machine)', 'Sumo Deadlift', 'Bulgarian Split Squat', 'Triceps Pressdown', 'Hip Thrust (Machine)', 'Rear Kick (Machine)', 'Sumo Squat (Kettlebell)'].map((n) => (BYH[n] || BYH[ALIAS[n]] || {}).id));
+  assert.deepEqual(r, ['hack', 'butterfly', 'sumodl', 'splitsq', 'pushdown', 'hipthrustm', 'glutekickm', 'sumosqdb']);
 });
