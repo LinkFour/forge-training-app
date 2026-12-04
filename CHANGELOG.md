@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Dodane
+- Trening: przy każdym ćwiczeniu podpowiedź „Dziś: 82,5 kg × 8” z ostatnim wynikiem, dotknięcie wpisuje ją do serii.
+- Rozpiska talerzy na stronę pod serią dla sztangi i maszyn na talerze (np. „= 20 + 10 + 2,5 na stronę”).
 - Android: przerwa między seriami na ekranie blokady. Odliczanie w powiadomieniu, przyciski „+15 s” i „Pomiń” działają bez odblokowywania telefonu, na koniec alarm.
 
 ## [4.2.0] - 2026-12-03
