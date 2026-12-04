@@ -137,3 +137,55 @@ test('powitanie: „Pomiń” zamyka i nie wraca', async () => {
   await page.waitForTimeout(1000);
   assert.equal(await page.evaluate(() => document.querySelector('#sheet').classList.contains('on')), false);
 });
+
+test('aktywność: trening publikuje się u znajomych, reakcje, komentarze, opis i zdjęcie', async () => {
+  const mock = createMock();
+  const a = await openApp(browser, { mock: mock.handler });
+  const b = await openApp(browser, { mock: mock.handler });
+  await signup(a.page, 'a@test.pl', 'Kuba', true);
+  await signup(b.page, 'b@test.pl', 'Ania', true);
+  await b.page.click('[data-fr="addsheet"]');
+  await b.page.fill('#fr_code', mock.prof.u1.code);
+  await b.page.click('[data-fr="add"]');
+  await a.page.evaluate(() => { FR.t = 0; frLoad(); });
+  await a.page.click('[data-fr="yes"]');
+  // A robi trening
+  await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
+  await a.page.waitForFunction(() => S.user.length && S.user[S.user.length - 1].post);
+  assert.equal(mock.posts.length, 1);
+  assert.equal(mock.posts[0].vis, 'friends');
+  assert.equal(mock.posts[0].data.ex[0].i, 'bench');
+  assert.ok(!('bw' in mock.posts[0].data), 'bez masy ciała');
+  // dodanie opisu i zdjęcia z podsumowania
+  await a.page.click('#sumpost');
+  await a.page.fill('#ps_note', 'Nowy rekord!');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await a.page.setInputFiles('#ps_img', { name: 'x.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForFunction(() => /Zmień zdjęcie/.test(document.getElementById('sheet').textContent));
+  await a.page.click('#ps_save');
+  assert.equal(mock.posts[0].note, 'Nowy rekord!');
+  assert.equal(mock.posts[0].photo, true);
+  assert.equal(Object.keys(mock.files).length, 1);
+  // B widzi post, reaguje i komentuje
+  await b.page.evaluate(() => { S._zt = 'feed'; FD.list = null; location.hash = '#postac'; location.hash = '#znajomi'; });
+  await b.page.waitForSelector('.post');
+  assert.match(await b.page.textContent('.post'), /Push A/);
+  await b.page.waitForSelector('.pimg img');
+  await b.page.click('.preact');
+  await b.page.waitForFunction(() => FD.list[0].my_react === 'heart');
+  const box = await b.page.locator('.preact').boundingBox();
+  await b.page.mouse.move(box.x + 10, box.y + 10); await b.page.mouse.down(); await b.page.waitForTimeout(600); await b.page.mouse.up();
+  await b.page.click('.rpick [data-rk="fire"]');
+  await b.page.waitForFunction(() => FD.list[0].my_react === 'fire');
+  await b.page.click('.pcom');
+  await b.page.fill('#cm_t', 'Mocarz!');
+  await b.page.click('#cm_s');
+  await b.page.waitForFunction(() => /Mocarz/.test(document.getElementById('cm_l').textContent));
+  assert.equal(mock.comments.length, 1);
+  // „tylko ja” nie trafia do znajomych
+  await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
+  await a.page.waitForFunction(() => S.user[S.user.length - 1].post);
+  await b.page.evaluate(async () => { closeSheet(); await feedLoad(); });
+  assert.equal(await b.page.evaluate(() => FD.list.length), 1);
+  assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});
