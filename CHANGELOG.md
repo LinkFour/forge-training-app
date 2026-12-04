@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Android: przerwa między seriami na ekranie blokady. Odliczanie w powiadomieniu, przyciski „+15 s” i „Pomiń” działają bez odblokowywania telefonu, na koniec alarm.
 
 ## [4.2.0] - 2026-12-03
 ### Dodane
