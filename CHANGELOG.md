@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.3.0] - 2026-12-04
 ### Dodane
 - Znajomi → Aktywność: nowe treningi publikują się po zakończeniu (domyślnie u znajomych, można „Tylko ja”), z czasem, seriami, objętością, najlepszymi seriami i rekordami. Reakcje (dotknięcie: serce, przytrzymanie: serce, ogień albo biceps), komentarze i opis do treningu, profil znajomego z jego treningami. Bez postów publicznych i bez zdjęć.
 - supabase/feed.sql: posty, reakcje i komentarze z regułami dostępu i limitami, z testami bazy.

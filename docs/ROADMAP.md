@@ -14,7 +14,7 @@
 - [x] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
 - [x] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
 
-## W przygotowaniu: 4.3
+## Gotowe w 4.3
 - [x] Android: przerwa na ekranie blokady (odliczanie, +15 s, Pomiń, alarm). Do sprawdzenia na telefonie.
 - [x] Podpowiedź „Dziś: 80 kg × 6” przy ćwiczeniu, dotknięcie wpisuje do serii.
 - [x] Rozpiska talerzy pod serią (sztanga i maszyny na talerze).
