@@ -1672,7 +1672,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  seatdip(k){const hp=[62,102],sh=mv(hp,38,-74),ha=[68,lp(76,106,k)],el=ikp(sh,ha,22,22,(A,B)=>A[0]<B[0]),pv=[104,96];
   let s=floor+stack(122,50,16,k)+rect(40,104,40,5)+rect(56,109,4,26)+rect(42,56,5,48)+ln(pv,[ha[0]+4,ha[1]],E,3)+`<circle cx="104" cy="96" r="3" fill="${E}"/>`+rect(102,99,4,36);
   return s+ln(hp,sh,M,6)+ln(hp,[90,104],M,4)+ln([90,104],[92,134],M,4)+ln(sh,el,G,6)+ln(el,ha,M,4)+ln([ha[0]-3,ha[1]],[ha[0]+9,ha[1]],T,5)+`<circle cx="${f(ha[0]+9)}" cy="${f(ha[1])}" r="2.5" fill="${T}"/>`+hd(mv(sh,13,-70))+lab('siedząc, wypychasz uchwyty w dół')},
- trisusp(k){const ft=[50,134],hp=mv(ft,56,-68),sh=mv(hp,36,-68),el=mv(sh,22,-30),fa=lp(-200,-30,k),ha=mv(el,20,fa);
+ trisusp(k){const ft=[50,134],hp=mv(ft,56,-68),sh=mv(hp,36,-68),el=mv(sh,22,-30),fa=lp(-145,-30,k),ha=mv(el,20,fa);
   return floor+rect(12,0,4,8)+ln([14,6],ha,E,2)+ln(ft,[ft[0]+9,ft[1]],M,4)+ln(ft,hp,M,5)+ln(hp,sh,M,6)+ln(sh,el,G,6)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3.5" fill="${T}"/>`+hd(mv(sh,13,-68))+lab('tyłem do zaczepu, ciało pochylone',146)},
  lyfly(k,o={}){const L=[62,86],R=[98,86],arm=t=>{const a=lp(-78,-186,t),le=mv(L,22,a);return [le,mv(le,20,a+14)]},[le,lh]=arm(k),re=[160-le[0],le[1]],rh=[160-lh[0],lh[1]];let p1='',p2='';for(let i=0;i<=12;i++){const q=arm(i/12)[1];p1+=(i?'L':'M')+f(q[0])+' '+f(q[1]);p2+=(i?'L':'M')+f(160-q[0])+' '+f(q[1])}
   let s=floor+rect(58,94,44,8)+rect(66,102,4,33)+rect(90,102,4,33)+`<path d="${p1}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/><path d="${p2}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
