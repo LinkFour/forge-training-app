@@ -1456,11 +1456,16 @@ dbrow(k){const hp=[60,84],sh=[100,82],kn=[68,98],ft=[44,98],sup=[114,99],leg=[54
   const gr=t==='m'?ln([lh[0],10],[lh[0],22],T,3)+ln([rh[0],10],[rh[0],22],T,3)+ln([lh[0],10],[rh[0],10],T,2):ln([20,16],[140,16],T,3);
   const legs=o.as?ln([74,94+dy],[72,116+dy],M,4)+ln([86,94+dy],[88,116+dy],M,4)+rect(60,118+dy,40,5)+rect(78,123+dy,4,12-dy)+stack(142,70,12,1-k,6):ln([74,94+dy],[72,128+dy],M,4)+ln([86,94+dy],[88,128+dy],M,4);
   return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+legs+hd([80,40+dy])+gr+`<circle cx="${f(lh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/><circle cx="${f(rh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/>`+lab(o.hang?'wis na prostych rękach':o.ng?'opuszczaj się powoli, 3–5 s':grip(o,g)+(o.as?', z asystą':''),146)},
-dips(k){const ha=[88,84],ta=lp(-56,-50,k),sh=[lp(78,84,k),lp(46,68,k)],hp=mv(sh,36,ta+180),el=ikp(sh,ha,22,20,(A,B)=>A[0]<B[0]),kn=mv(hp,28,lp(112,122,k)),an=mv(kn,26,205),hc=mv(sh,13,ta+6);
-  const pc=mv(mv(sh,11,ta+180),5,ta+90),ar=(a,r=8.5)=>mv(hc,r,a),br='#4a2f1f';
+dips(k){const ha=[88,84],ta=lp(-56,-50,k),sh=[lp(78,84,k),lp(46,68,k)],hp=mv(sh,36,ta+180),el=ikp(sh,ha,22,20,(A,B)=>A[0]<B[0]),kn=mv(hp,28,lp(112,122,k)),an=mv(kn,26,205),hc=mv(sh,14,ta+4);
+  const fw=ta+90,br='#4a2f1f',pt=a=>mv(hc,9,a),P2=p=>f(p[0])+' '+f(p[1]);
+  const torso=[mv(sh,7,fw),mv(sh,6,fw+180),mv(hp,4,fw+180),mv(hp,4,fw)];
   let s=floor+ln([56,84],[120,84],T,4)+rect(58,86,4,48)+rect(114,86,4,48);
-  s+=ln(hp,sh,M,7)+ln(hp,kn,M,5)+ln(kn,an,M,4)+`<ellipse cx="${f(pc[0])}" cy="${f(pc[1])}" rx="10" ry="6" transform="rotate(${f(ta)} ${f(pc[0])} ${f(pc[1])})" fill="${G}"/>`+ln(mv(pc,6,ta),mv(pc,-8,ta),'#16805e',1.2);
-  s+=ln(sh,el,G,6)+ln(el,ha,M,4)+hd(hc)+`<path d="M${f(ar(ta+75)[0])} ${f(ar(ta+75)[1])} A8.5 8.5 0 0 1 ${f(ar(ta+175)[0])} ${f(ar(ta+175)[1])} L${f(mv(hc,12.5,ta+125)[0])} ${f(mv(hc,12.5,ta+125)[1])} Z" fill="${br}" stroke="${br}" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=ln(hp,kn,M,9)+ln(kn,an,M,6)+`<ellipse cx="${f((hp[0]+kn[0])/2)}" cy="${f((hp[1]+kn[1])/2)}" rx="9" ry="6" transform="rotate(${f(deg(Math.atan2(kn[1]-hp[1],kn[0]-hp[0])))} ${f((hp[0]+kn[0])/2)} ${f((hp[1]+kn[1])/2)})" fill="${M}"/>`;
+  s+=`<polygon points="${torso.map(P2).join(' ')}" fill="${M}" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`;
+  const pc=mv(mv(sh,10,ta+180),6,fw);s+=`<ellipse cx="${f(pc[0])}" cy="${f(pc[1])}" rx="10" ry="7" transform="rotate(${f(ta)} ${f(pc[0])} ${f(pc[1])})" fill="${G}"/>`+ln(mv(pc,7,ta),mv(pc,-9,ta),'#137a59',1.3);
+  const ua=deg(Math.atan2(el[1]-sh[1],el[0]-sh[0])),um=[(sh[0]+el[0])/2,(sh[1]+el[1])/2];
+  s+=ln(sh,el,G,8)+`<ellipse cx="${f(um[0])}" cy="${f(um[1])}" rx="9" ry="5.5" transform="rotate(${f(ua)} ${f(um[0])} ${f(um[1])})" fill="${G}"/>`+ln(el,ha,M,6)+`<circle cx="${f(sh[0])}" cy="${f(sh[1])}" r="6" fill="${G}"/>`;
+  const b=(a,r=9.5)=>P2(mv(hc,r,a));s+=`<path d="M${b(-10)} Q${b(25,15)} ${b(70,17)} Q${b(115,15)} ${b(165)} Z" fill="${br}"/>`+hd(hc)+`<path d="M${b(-10)} A9.5 9.5 0 0 1 ${b(165)}" fill="none" stroke="${br}" stroke-width="3.5"/>`+ln(mv(hc,3,35),mv(hc,5.5,10),'#e8d8c8',1.4);
   return s+lab('tułów w przód 30–45°',146)},
  chestpress(k,o={}){const hp=[62,102],sh=mv(hp,38,-95),kn=[90,102],an=[92,134];
   if(o.inc){const hp2=[60,104],sh2=mv(hp2,38,-112),pv=[30,2],H=[74,64],R=Math.hypot(H[0]-pv[0],H[1]-pv[1]),a0=deg(Math.atan2(H[1]-pv[1],H[0]-pv[0])),arm=t=>mv(pv,R,lp(a0,a0-16,t)),ha=arm(k),el=ikp(sh2,ha,22,22,(A,B)=>A[1]>B[1]);let pth='';for(let i=0;i<=10;i++){const p=arm(i/10);pth+=(i?'L':'M')+f(p[0])+' '+f(p[1])}
@@ -1571,7 +1576,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=rect(30,90,92,6)+rect(46,96,4,38)+rect(104,96,4,38)+floor+`<path d="${pth}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
   s+=ln(sh,hp,M,7)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(sh,el,G,6)+ln(el,ha,M,4)+(o.d?db(ha,fa+90):plate(ha,8));
   return s+hd([44,82])+lab(o.d?'hantle, chwyt neutralny':'sztanga łamana')},
- pushup(k,o={}){const lift=o.cl&&k<.4?Math.sin(Math.PI*k/.4)*16:0,air=lift>4,hd0=o.ic?[52,104]:air?[64,132-lift-8]:[54,132],ft=o.dc?[132,104]:[132,130],sh=o.ic?[58,lp(72,94,k)]:[58,lp(o.dc?102:98,o.dc?122:120,k)-lift],dir=deg(Math.atan2(sh[1]-ft[1],sh[0]-ft[0])),hp=[lp(ft[0],sh[0],.55),lp(ft[1],sh[1],.55)],el=ikp(sh,hd0,18,18,o.dm?(A,B)=>A[0]>B[0]:(A,B)=>A[1]<B[1]);
+ pushup(k,o={}){const lift=o.cl&&k<.4?Math.sin(Math.PI*k/.4)*16:0,air=lift>4,hd0=o.ic?[56,104]:air?[66,132-lift-8]:[64,132],ft=o.dc?[132,104]:[132,130],sh=o.ic?[lp(50,46,k),lp(69,94,k)]:[lp(58,54,k),lp(o.dc?97:97,122,k)-lift],dir=deg(Math.atan2(sh[1]-ft[1],sh[0]-ft[0])),hp=[lp(ft[0],sh[0],.55),lp(ft[1],sh[1],.55)],el=ikp(sh,hd0,18,18,(A,B)=>A[0]>B[0]);
   let s=floor+(o.dc?rect(116,106,30,29):'')+(o.ic?rect(30,106,32,29):'')+ln(ft,hp,M,5)+ln(hp,sh,M,7)+ln(sh,mv(sh,16,dir+180),G,7)+ln(sh,el,G,5)+ln(el,hd0,M,4)+(air?'':ln(hd0,[hd0[0]-8,hd0[1]],M,4))+ln(ft,[ft[0]+2,ft[1]+4],M,4);
   if(air)s+=ln([hd0[0]-7,hd0[1]-6],[hd0[0]-11,hd0[1]-10],T,1.5)+ln([hd0[0],hd0[1]-9],[hd0[0],hd0[1]-14],T,1.5)+ln([hd0[0]+7,hd0[1]-6],[hd0[0]+11,hd0[1]-10],T,1.5);
   return s+hd(mv(sh,13,dir))+lab(o.dm?'dłonie razem, łokcie przy tułowiu':o.dc?'nogi na podwyższeniu':o.ic?'ręce na ławce lub skrzyni':o.cl?'odepchnij się mocno i klaśnij':'')},
