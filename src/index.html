@@ -1465,11 +1465,11 @@ dips(k){const ha=[88,84],ta=lp(-60,-45,k),sh=[lp(85,104,k),lp(45,66,k)],hp=mv(sh
   const pc=mv(mv(sh,10,ta+180),6,fw);s+=`<ellipse cx="${f(pc[0])}" cy="${f(pc[1])}" rx="10" ry="7" transform="rotate(${f(ta)} ${f(pc[0])} ${f(pc[1])})" fill="${G}"/>`+ln(mv(pc,7,ta),mv(pc,-9,ta),'#137a59',1.3);
   const ua=deg(Math.atan2(el[1]-sh[1],el[0]-sh[0])),um=[(sh[0]+el[0])/2,(sh[1]+el[1])/2];
   s+=ln(sh,el,G,8)+`<ellipse cx="${f(um[0])}" cy="${f(um[1])}" rx="9" ry="5.5" transform="rotate(${f(ua)} ${f(um[0])} ${f(um[1])})" fill="${G}"/>`+ln(el,ha,M,6)+`<circle cx="${f(sh[0])}" cy="${f(sh[1])}" r="6" fill="${G}"/>`;
-  const F=ta+60,b=(a,r=8)=>P2(mv(hc,r,F+a)),hr='#2e1d12',sk='#efd0b0';
-  s+=`<circle cx="${f(hc[0])}" cy="${f(hc[1])}" r="8" fill="${sk}" stroke="${M}" stroke-width="2.5"/>`;
-  s+=`<path d="M${b(165,10.4)} A10.4 10.4 0 0 1 ${b(292,10.4)} L${b(296,7.2)} Q${b(232,2.5)} ${b(168,7.4)} Z" fill="${hr}"/>`;
-  s+=`<path d="M${b(-12,5.6)} A5.6 5.6 0 0 1 ${b(132,5.6)} L${b(134,9)} Q${b(112,13.5)} ${b(80,13.5)} Q${b(30,13)} ${b(-12,8.8)} Z" fill="${br}"/>`;
-  s+=`<path d="M${b(-6,4.6)} Q${b(20,3.4)} ${b(48,5.4)}" fill="none" stroke="${hr}" stroke-width="2.6" stroke-linecap="round"/>`+ln(mv(hc,7.2,F+22),mv(hc,7.4,F+40),sk,1.1)+`<circle cx="${f(mv(hc,4.6,F-30)[0])}" cy="${f(mv(hc,4.6,F-30)[1])}" r=".9" fill="${hr}"/>`;
+  const b=(a,r=8)=>P2(mv(hc,r,a)),hr='#24160d',sk='#efd0b0',ol='#b98b67';
+  s+=`<circle cx="${f(hc[0])}" cy="${f(hc[1])}" r="8.5" fill="${sk}" stroke="${ol}" stroke-width="1.2"/>`+`<path d="M${b(-14,8.3)} Q${b(-6,10.3)} ${b(4,8.4)}" fill="${sk}" stroke="${ol}" stroke-width="1"/>`;
+  s+=`<path d="M${b(162,8.7)} A9.6 9.6 0 0 1 ${b(306,9.4)} Q${b(262,1.5)} ${b(215,.8)} Q${b(185,1.5)} ${b(162,8.7)} Z" fill="${hr}"/>`;
+  s+=`<path d="M${b(128,8.4)} Q${b(104,12.8)} ${b(72,12.6)} Q${b(28,11.6)} ${b(2,8.6)} Q${b(26,5.4)} ${b(52,6.4)} Q${b(95,4)} ${b(128,8.4)} Z" fill="${br}"/>`;
+  s+=`<path d="M${b(4,7.2)} Q${b(18,5.6)} ${b(36,7)}" fill="none" stroke="${hr}" stroke-width="2.4" stroke-linecap="round"/>`+`<circle cx="${f(mv(hc,4.8,-32)[0])}" cy="${f(mv(hc,4.8,-32)[1])}" r="1" fill="${hr}"/>`+`<circle cx="${f(mv(hc,2.6,150)[0])}" cy="${f(mv(hc,2.6,150)[1])}" r="2" fill="${sk}" stroke="${ol}" stroke-width="1"/>`;
   return s+lab('tułów w przód 30–45°',146)},
  chestpress(k,o={}){const hp=[62,102],sh=mv(hp,38,-95),kn=[90,102],an=[92,134];
   if(o.inc){const hp2=[60,104],sh2=mv(hp2,38,-112),pv=[10,24],R=72,a0=44,a1=15,arm=t=>mv(pv,R,lp(a0,a1,t)),ang=lp(a0,a1,k),ha=arm(k),el=ikp(sh2,ha,22,22,(A,B)=>A[1]>B[1]);let pth='';for(let i=0;i<=10;i++){const p=arm(i/10);pth+=(i?'L':'M')+f(p[0])+' '+f(p[1])}
