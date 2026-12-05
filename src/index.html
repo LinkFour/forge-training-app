@@ -1368,10 +1368,11 @@ const P={
  vpress(k,o={}){const dip=o.pp?8*Math.sin(Math.min(k*2.4,1)*Math.PI):0,kb=o.pp?Math.max(0,(k-.3)/.7):k,L=[70,58+dip],R=[90,58+dip],y=lp(56,24,kb)+dip,lh=[61,y],rh=[99,y],le=ik(L,lh,18,17,-1),re=ik(R,rh,18,17,1);
   let s=floor+(o.sm?rect(32,6,4,129)+rect(124,6,4,129)+rect(28,4,12,4)+rect(120,4,12,4):'')+(o.seat?rect(64,40,32,58)+rect(54,96,52,6)+rect(78,102,4,33):'');
   s+=`<polygon points="67,${f(58+dip)} 93,${f(58+dip)} 88,${f(96+dip)} 72,${f(96+dip)}" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="70" cy="${f(58+dip)}" r="5" fill="${G}"/><circle cx="90" cy="${f(58+dip)}" r="5" fill="${G}"/>`;
+  s+=hd([80,46+dip]);
   s+=ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln(o.sm?[34,y]:[50,y],o.sm?[126,y]:[110,y],T,3)+(o.sm?rect(30,y-4,8,8)+rect(122,y-4,8,8):'')+`<circle cx="50" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/><circle cx="110" cy="${f(y)}" r="6" fill="none" stroke="${T}" stroke-width="3"/>`;
   if(o.seat)s+=ln([75,96],[66,104],M,4)+ln([66,104],[64,134],M,4)+ln([85,96],[94,104],M,4)+ln([94,104],[96,134],M,4);
   else{const kx=dip*.7;s+=ln([75,96+dip],[73-kx,115+dip/2],M,4)+ln([73-kx,115+dip/2],[75,134],M,4)+ln([85,96+dip],[87+kx,115+dip/2],M,4)+ln([87+kx,115+dip/2],[85,134],M,4)}
-  return s+hd([80,46+dip])+lab(o.sm?'suwnica Smitha':o.seat?'siedząc':o.pp?'ugięcie kolan i wybicie nogami':'')},
+  return s+lab(o.sm?'suwnica Smitha':o.seat?'siedząc':o.pp?'ugięcie kolan i wybicie nogami':'')},
  bentrow(k,o={}){const pd=o.pd,an=[70,134],kn=mv(an,28,pd?-66:-80),hp=mv(kn,29,pd?-122:-112),ta=pd?-6:-18,sh=mv(hp,36,ta),bx=mv(hp,pd?26:24,ta)[0],top=mv(mv(hp,24,ta),7,ta+90)[1],ha=[bx,lp(pd?122:sh[1]+38,top,k)],el=ik(sh,ha,22,20,1);
   return floor+(o.sm?rail(bx):'')+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,4)+ln(kn,hp,M,6)+ln(hp,sh,G,7)+ln(sh,el,G,5)+ln(el,ha,M,4)+(o.sm?'':ln([bx,pd?124:sh[1]+30],[bx,top-2],E,1))+(o.db?dbe(ha):plate(ha,pd?12:10))+hd(mv(sh,13,ta+12))+lab(o.sm?'suwnica Smitha':pd?'sztanga wraca na podłogę':o.db?'dwie hantle, łokcie przy tułowiu':o.uh?'podchwyt, łokcie przy tułowiu':'')},
  legpress(k,o={}){if(o.cf){const hp=[60,112],u=-45,ta=-150,sh=mv(hp,34,ta),A=mv(hp,58,u),fd=lp(-122,-58,k),B=mv(A,12,fd),d=(B[0]-hp[0])*Math.cos(rad(u))+(B[1]-hp[1])*Math.sin(rad(u)),C=mv(hp,d,u),heel=mv(A,3,fd+180),kn=mv(hp,29,u),hn=mv(mv(C,12,u),10,u+90);
@@ -1794,12 +1795,13 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+ln(ft,hp,M,5)+ln(hp,sh,G,7)+ln(sh,sup,M,4)+dbe([56,132])+`<g opacity=".9">`+ln(sh,el,G,5)+ln(el,ha,M,4)+dbe(ha)+'</g>';
   return s+ln(ft,[ft[0]+2,ft[1]+4],M,4)+hd([44,98])+lab('deska na hantlach, wiosłuj')},
  kbpress(k){const R=[90,58],L=[70,58],ha=[lp(98,94,k),lp(54,18,k)],el=ikp(R,ha,18,18,(A,B)=>A[0]>B[0]);
-  let s=floor+legsStand([80,96]).replace('','')+`<polygon points="66,58 94,58 89,96 71,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="58" r="5" fill="${G}"/>`;
+  let s=floor+ln([75,96],[73,134],M,4)+ln([85,96],[87,134],M,4)+ln([73,134],[66,134],M,4)+ln([87,134],[94,134],M,4)+`<polygon points="66,58 94,58 89,96 71,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><circle cx="90" cy="58" r="5" fill="${G}"/>`;
   s+=ln(L,[64,78],M,4)+ln([64,78],[64,96],M,4)+ln(R,el,G,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0]+5)}" cy="${f(ha[1]+2)}" r="7" fill="none" stroke="${T}" stroke-width="3"/>`+ln([ha[0]-1,ha[1]-4],[ha[0]+3,ha[1]-6],T,3);
   return s+hd([80,44])+lab('kettlebell jednorącz')},
- sidelat(k){const sh=[64,98],hp=[108,100],a=lp(-6,-92,k),el=mv(sh,22,a),ha=mv(el,20,a);
-  let s=floor+rect(40,108,90,6)+rect(52,114,4,21)+rect(114,114,4,21)+`<path d="M${f(mv(sh,42,-6)[0])} ${f(mv(sh,42,-6)[1])} A42 42 0 0 0 ${f(mv(sh,42,-92)[0])} ${f(mv(sh,42,-92)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
-  return s+ln(sh,hp,M,7)+ln(hp,[138,104],M,5)+`<circle cx="64" cy="98" r="6" fill="${G}"/>`+ln(sh,[52,108],M,4)+ln(sh,el,G,5)+ln(el,ha,M,4)+dbe(ha)+hd([50,94])+lab('leżąc na boku na ławce')},
+ sidelat(k){const sh=[64,87],a=lp(-4,-92,k),el=mv(sh,22,a),ha=mv(el,20,a);
+  let s=floor+rect(40,110,92,6)+rect(52,116,4,19)+rect(116,116,4,19)+`<path d="M${f(mv(sh,42,-4)[0])} ${f(mv(sh,42,-4)[1])} A42 42 0 0 0 ${f(mv(sh,42,-92)[0])} ${f(mv(sh,42,-92)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=ln([105,104],[142,108],M,6)+ln([105,96],[140,100],M,6)+`<polygon points="62,84 62,110 106,107 106,93" fill="${E}" fill-opacity=".35" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+ln([62,108],[48,110],M,4)+hd([47,97]);
+  return s+`<circle cx="${sh[0]}" cy="${sh[1]}" r="6" fill="${G}"/>`+ln(sh,el,G,5)+ln(el,ha,M,4)+dbe(ha)+lab('leżąc na boku na ławce')},
  ohcurl(k){const L=[66,56],R=[94,56],le=[42,54],re=[118,54],fa=lp(184,256,k),lh=mv(le,20,fa),rh=[160-lh[0],lh[1]];
   let s=floor+rect(4,8,6,127)+rect(150,8,6,127)+`<circle cx="10" cy="46" r="3" fill="${E}"/><circle cx="150" cy="46" r="3" fill="${E}"/>`+ln([10,46],lh,E,1.5)+ln([150,46],rh,E,1.5);
   s+=`<polygon points="64,56 96,56 90,96 70,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+ln([72,96],[66,134],M,4)+ln([88,96],[94,134],M,4);
