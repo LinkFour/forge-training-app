@@ -603,7 +603,7 @@ L('dbdl','Martwy ciąg (hantle)','Deadlift (Dumbbell)','db',['hams','glutes','lb
 L('backextm','Prostowanie grzbietu (maszyna)','Back Extension (Machine)','st',['lback'],['glutes','hams'],{p:'backext',r:[10,15],inc:5});
 L('shrugm','Szrugsy (maszyna)','Shrug (Machine)','st',['traps'],['forearm'],{p:'shrug',r:[10,15],inc:5});
 L('negpu','Podciąganie negatywne','Negative Pull Up','bw',['lats'],['biceps','traps','forearm'],{p:'vpull',r:[3,8],inc:2.5,t:'c'});
-L('deadhang','Wis na drążku','Dead Hang','tm',['forearm'],['lats'],{p:'hang',r:[20,60],inc:5});
+L('deadhang','Zwis na drążku','Dead Hang','tm',['forearm'],['lats'],{p:'hang',r:[20,60],inc:5});
 L('renegade','Wiosłowanie w podporze (hantle)','Renegade Row (Dumbbell)','db',['lats','traps'],['abs','biceps'],{p:'hrow',r:[6,12],inc:2});
 L('frontbb','Wznosy przodem (sztanga)','Front Raise (Barbell)','bb',['fdelt'],[],{p:'front',r:[10,15],inc:2.5});
 L('kbpress','Wyciskanie nad głowę jednorącz (kettlebell)','Kettlebell Shoulder Press','db',['fdelt','sdelt'],['triceps','abs'],{p:'vpress',r:[6,12],inc:2,t:'c'});
@@ -1351,7 +1351,7 @@ const P={
   s+=ln(L,le,G,5)+ln(R,re,o.one?M:G,5)+ln(le,lh,M,4)+ln(re,rh,M,4);
   s+=o.c?`<circle cx="${f(lh[0])}" cy="${f(lh[1])}" r="3.5" fill="${T}"/>`+(o.one?'':`<circle cx="${f(rh[0])}" cy="${f(rh[1])}" r="3.5" fill="${T}"/>`):dbe(lh)+dbe(rh);
   return s+ln([72,94],[72,134],M,4)+ln([88,94],[88,134],M,4)+hd([80,38])+lab(o.y?'ręce do góry w kształt Y':o.one?'jednorącz, linka z drugiej strony':o.c?'linki skrzyżowane przed sobą':'')},
- curl(k,o={}){const hp=[76,92],sh=[76,52],el=[78,78],fa=lp(90,-62,k),ha=mv(el,22,fa),q=o.q||'db';let w;
+ curl(k,o={}){const hp=[76,92],sh=[76,52],el=[78,78],fa=lp(90,o.rv?-40:-62,k),ha=mv(el,22,fa),q=o.q||'db';let w;
   if(q==='cable')w=ln([96,132],ha,E,1.5)+rect(92,126,8,9)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3.5" fill="${T}"/>`;
   else if(q==='rope'){const y=mv(ha,5,fa+90),b=mv(ha,9,fa-90);w=ln([96,132],y,E,1.5)+rect(92,126,8,9)+ln(y,b,T,3)+ln(mv(y,2,fa),mv(b,2,fa),T,2)+`<circle cx="${f(b[0])}" cy="${f(b[1])}" r="3.5" fill="${T}"/>`}
   else if(q==='hm')w=db(ha,fa+90);
@@ -1456,7 +1456,7 @@ dbrow(k){const hp=[60,84],sh=[100,82],kn=[68,98],ft=[44,98],sup=[114,99],leg=[54
   s+=`<polygon points="${65},${f(54+dy)} ${95},${f(54+dy)} ${88},${f(94+dy)} ${72},${f(94+dy)}" fill="${G}" fill-opacity=".25" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
   const gr=t==='m'?ln([lh[0],10],[lh[0],22],T,3)+ln([rh[0],10],[rh[0],22],T,3)+ln([lh[0],10],[rh[0],10],T,2):ln([20,16],[140,16],T,3);
   const legs=o.as?ln([74,94+dy],[72,116+dy],M,4)+ln([86,94+dy],[88,116+dy],M,4)+rect(60,118+dy,40,5)+rect(78,123+dy,4,12-dy)+stack(142,70,12,1-k,6):ln([74,94+dy],[72,128+dy],M,4)+ln([86,94+dy],[88,128+dy],M,4);
-  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+legs+hd([80,40+dy])+gr+`<circle cx="${f(lh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/><circle cx="${f(rh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/>`+lab(o.hang?'wis na prostych rękach':o.ng?'opuszczaj się powoli, 3–5 s':grip(o,g)+(o.as?', z asystą':''),146)},
+  return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+legs+hd([80,40+dy])+gr+`<circle cx="${f(lh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/><circle cx="${f(rh[0])}" cy="${t==='p'?19:13}" r="2.5" fill="${T}"/>`+lab(o.hang?'zwis na prostych rękach':o.ng?'opuszczaj się powoli, 3–5 s':grip(o,g)+(o.as?', z asystą':''),146)},
 dips(k){const ha=[92,84],ta=lp(-60,-48,k),sh=[lp(88,97,k),lp(45,68,k)],hp=mv(sh,36,ta+180),el=ikp(sh,ha,22,20,(A,B)=>A[0]<B[0]),kn=mv(hp,28,lp(112,122,k)),an=mv(kn,26,205),hc=mv(sh,14,ta+4);
   const fw=ta+90,br='#4a2f1f',pt=a=>mv(hc,9,a),P2=p=>f(p[0])+' '+f(p[1]);
   const torso=[mv(sh,7,fw),mv(sh,6,fw+180),mv(hp,4,fw+180),mv(hp,4,fw)];
@@ -1701,7 +1701,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  wrist(k,o={}){const hp=[50,100],kn=[86,100],sh=mv(hp,36,-62),el=[60,94],wr=[86,94],a=o.rv?lp(40,-30,k):lp(50,-40,k),hn=mv(wr,5,a);
   let s=floor+rect(30,102,40,5)+rect(46,107,4,28);
   return s+ln(hp,sh,M,6)+ln(hp,kn,M,6)+ln(kn,[88,134],M,4)+ln(sh,el,M,4)+ln(el,wr,G,5)+ln(wr,hn,M,4)+(o.d?db(mv(hn,2,a),a+90):plate(mv(hn,2,a),6))+hd(mv(sh,13,-50))+lab(o.rv?'nachwyt, dłonie w dół':o.d?'hantle, przedramiona na udach':'podchwyt, dłonie w górę')},
- carry(k,o={},tm){if(!o.one){const ph=tm===undefined?k:(tm/1800)%1,cam=ph*48,X=x=>x-cam;const legAt=(off)=>{const p=(ph+off)%1,st=p<.5,u=st?p/.5:(p-.5)/.5,fx=st?lp(94,46,u):lp(46,94,u),fy=st?134:134-Math.sin(Math.PI*u)*9;return [fx,fy]};const hp=[70,90],sh=[71,52],f1=legAt(0),f2=legAt(.5),pick=(A,B)=>A[0]>B[0],k1=ikp(hp,f1,22,22,pick),k2=ikp(hp,f2,22,22,pick);
+ carry(k,o={},tm){if(!o.one){const ph=tm===undefined?k:(tm/1800)%1,cam=ph*48,X=x=>x-cam;const legAt=(off)=>{const p=(ph+off)%1,st=p<.5,u=st?p/.5:(p-.5)/.5,fx=st?lp(88,52,u):lp(52,88,u),fy=st?134:134-Math.sin(Math.PI*u)*9;return [fx,fy]};const hp=[70,90],sh=[71,52],f1=legAt(0),f2=legAt(.5),pick=(A,B)=>A[0]>B[0],k1=ikp(hp,f1,25,25,pick),k2=ikp(hp,f2,25,25,pick);
    let s=floor;for(let i=-2;i<9;i++){const x=X(i*24)+cam%24*0;const xx=((i*24-cam)%192+192)%192-16;if(xx>10&&xx<150)s+=ln([xx,135],[xx-4,140],E,1.5)}
    return s+`<g opacity=".45">`+ln(hp,k2,M,6)+ln(k2,f2,M,4)+ln(f2,[f2[0]+8,f2[1]],M,4)+'</g>'+ln(hp,sh,M,6)+ln(hp,k1,M,6)+ln(k1,f1,M,4)+ln(f1,[f1[0]+8,f1[1]],M,4)+`<polygon points="66,46 78,46 76,56 66,56" fill="${G}"/>`+ln(sh,[73,94],G,5)+db([74,98],0)+hd([72,38])+lab('krótkie kroki, ciężar w obu rękach')}
   const ph=tm===undefined?k:(tm/1600)%1,sw=Math.sin(2*Math.PI*ph),ll=Math.max(0,sw)*8,rl=Math.max(0,-sw)*8;
@@ -1868,7 +1868,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
 return {P};
 })();
 const ANIM={squat:{squat:{r:1},smithsquat:{sm:1},frontsquat:{fr:1},goblet:{gb:1},beltsquat:{bs:1},bwsquat:{bw:1},ohsquat:{oh:1},pausesq:{r:1,pz:1}},floorp:['floorpress'],shrug:{shrug:{q:'db'},bbshrug:{q:'bb'},cableshrug:{q:'cable'},shrugm:{q:'m'}},frontraise:{frontdb:{q:'db'},frontplate:{q:'pl'},frontcable:{q:'cable'},frontbb:{q:'bb'}},upright:{uprightrow:{},cableupright:{c:1}},kickback:{kickback:{},tricablekick:{c:1}},skull:{skull:{},dbskull:{d:1}},pushup:{pushup:{},diamondpu:{dm:1},declpushup:{dc:1},incpushup:{ic:1},clappu:{cl:1}},splitsq:['splitsq'],legraise:{hanglr:{},kneeraise:{cc:1},t2b:{t2:1},hangobl:{ob:1}},calfseat:['calfseat'],facepull:['facepull'],ohtri:{ohtri:{c:1},ohtridb:{},ohtribb:{bb:1}},hipab:{hipabd:{ab:1},hipadd:{}},plank:['plank'],pullover:{pulloverpl:{m:'p'},pulloverm:{m:'s'}},cpress:['cablepress'],cardio:{treadmill:{m:'run'},bike:{m:'bike'},elliptical:{m:'ell'},rowerg:{m:'row'},stairs:{m:'stairs'},jumprope:{m:'rope'}},neck:{neckflex:{},neckext:{ext:1}},ohcurl:['ohcablecurl'],roller:['wristroller'],backextm:['backextm'],renegade:['renegade'],kbpress:['kbpress'],sidelat:['sidelat'],hpress:{bench:{},smithbench:{sm:1},cgbench:{cg:1},dbbench:{db:1},hexpress:{hex:1},squeeze:{hex:1},jmpress:{jm:1}},hrow:{rowv:{h:'v'},roww:{h:'w'},rowdual:{h:'d'},cablerow1:{h:'d',one:1}},
- hinge:{rdl:{},pullthrough:{pt:1},dbrdl:{d:1},sldl:{sl:1},goodmorning:{gm:1}},lat:{latdb:{},latcable:{c:1},latonearm:{c:1,one:1},yraise:{c:1,y:1}},curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb'},curldb:{q:'db'},hammer:{q:'hm'},zottman:{q:'db',zt:1},cablecurl:{q:'cable'},ropehammer:{q:'rope'}},
+ hinge:{rdl:{},pullthrough:{pt:1},dbrdl:{d:1},sldl:{sl:1},goodmorning:{gm:1}},lat:{latdb:{},latcable:{c:1},latonearm:{c:1,one:1},yraise:{c:1,y:1}},curl:{curlbb:{q:'bb'},ezcurl:{q:'bb'},revcurl:{q:'bb',rv:1},curldb:{q:'db'},hammer:{q:'hm'},zottman:{q:'db',zt:1},cablecurl:{q:'cable'},ropehammer:{q:'rope'}},
  tri:{pushdown:{},ropepd:{r:1},singlepd:{s:1},revpd:{p:1}},vpress:{ohpbb:{},smithohp:{sm:1},seatedohp:{seat:1},pushpress:{pp:1}},
  bentrow:{bbrow:{},smithrow:{sm:1},pendlay:{pd:1},dbbentrow:{db:1},bbrowuh:{uh:1}},legpress:{legpress:{},calfpress:{cf:1},legpress1:{one:1}},hack:{hack:{},pendulum:{pd:1}},lunge:{lunge:{},walklunge:{wl:1},revlunge:{rv:1},lungebb:{bb:1}},fly:{cablefly:{},cablefly1:{one:1}},legext:['legext'],legcurl:['legcurl'],lylegcurl:{lylegcurl:{},legcurlpl:{pl:1}},calf:{calfst:{m:1},calfdb:{},calf1:{one:1}},crunch:{crunchbw:{},situp:{su:1},oblcrunch:{ob:1}},
  deadlift:{deadlift:{},rackpull:{rp:1},trapbar:{tb:1},dbdl:{d:1}},incpress:{inclinebb:{},smithinc:{sm:1},dbincline:{db:1}},dbpress:['dbohp'],pecdeck:{pecdeck:{},butterfly:{b:1}},dbrow:['dbrow'],pullup:{pullup:{g:20},widepu:{g:36},closepu:{g:9},chinup:{g:14,t:'p'},neutralpu:{g:12,t:'m'},assistpu:{g:20,as:1},negpu:{g:20,ng:1},deadhang:{g:20,hang:1}},dips:['chestdip'],
