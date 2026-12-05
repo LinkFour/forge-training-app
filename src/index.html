@@ -1313,10 +1313,9 @@ const P={
   s+=ln(hp,sh,M,6)+`<ellipse cx="${sh[0]+4}" cy="72" rx="5" ry="7" fill="${G}" fill-opacity="${f(lp(.4,1,k))}"/>`+ln(hp,[88,102],M,4)+ln([88,102],[90,134],M,4)+hd([65,51]);
   if(dx>=0)s+=near;
   return s+ln(sh,el,G,5)+ln(el,hn,M,4)+lab('proste ręce, uchwyty przed siebie',146)},
- vpullM(k,o){const L=[66,54],R=[94,54],g=o.g||18,lh=[lp(80-g-10,80-g-2,k),lp(24,64,k)],rh=[160-lh[0],lh[1]],le=ikp(L,lh,30,24,(A,B)=>A[0]<B[0]),re=[160-le[0],le[1]],pl=[40,16],pr=[120,16];
+ vpullM(k,o){const L=[66,54],R=[94,54],g=o.g||18,ua=lp(-118,-212,k)+(g-18)*.4*(1-k),le=mv(L,24,ua),lh=mv(le,24,lp(-108,-92,k)),rh=[160-lh[0],lh[1]],re=[160-le[0],le[1]],pl=[40,16],pr=[120,16];
   let s=rect(20,8,120,4)+rect(20,8,4,127)+rect(136,8,4,127)+`<circle cx="40" cy="16" r="3" fill="${E}"/><circle cx="120" cy="16" r="3" fill="${E}"/>`+ln(pl,lh,E,4)+ln(pr,rh,E,4);
   if(o.m==='p'){const a=deg(Math.atan2(lh[1]-pl[1],lh[0]-pl[0])),hl=mv(pl,-12,a),hr=[160-hl[0],hl[1]];s+=ln(pl,hl,E,3)+ln(pr,hr,E,3)+plate(hl,7)+plate(hr,7)}else s+=stack(26,70,12,k,6);
-  s+=`<path d="M${f(80-g-10)} 24 L${f(80-g-2)} 64" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
   s+=rect(60,94,40,5)+rect(58,101,44,4)+`<circle cx="66" cy="104" r="5" fill="${E}"/><circle cx="94" cy="104" r="5" fill="${E}"/>`;
   s+=`<polygon points="64,54 96,54 88,94 72,94" fill="${G}" fill-opacity=".25" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
   return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+ln([lh[0],lh[1]-6],[lh[0],lh[1]+6],T,4)+ln([rh[0],rh[1]-6],[rh[0],rh[1]+6],T,4)+ln([72,106],[72,134],M,4)+ln([88,106],[88,134],M,4)+hd([80,40])+lab(o.m==='p'?'maszyna na talerze, łokcie w dół':'maszyna, łokcie w dół do boków',146)},
@@ -1504,7 +1503,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+`<rect x="10" y="129" width="10" height="6" rx="1" fill="${E}"/>`+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,5)+ln(pv,mv(pv,R0+16,ba),T,3)+plate(pl,12);
   s+=`<path d="M ${f(ha[0]-5)} ${f(ha[1]+4)} L ${f(ha[0])} ${f(ha[1]-3)} L ${f(ha[0]+5)} ${f(ha[1]+4)}" fill="none" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>`;
   return s+ln(kn,hp,M,6)+ln(hp,sh,G,7)+ln(sh,el,G,5)+ln(el,ha,M,4)+hd(mv(sh,13,ta+14))},
- rowmach(k,o={}){const hp=[54,104],sh=mv(hp,36,-84);let pv,R,a0,a1;if(o.hi){pv=[124,104];R=60;a0=-110;a1=-145}else if(o.lo){pv=[112,22];R=66;a0=98;a1=122}else{pv=[90.3,134];R=60.1;a0=-74.9;a1=-116}
+ rowmach(k,o={}){const hp=[62,104],sh=mv(hp,36,-84);let pv,R,a0,a1;if(o.hi){pv=[124,104];R=60;a0=-110;a1=-145}else if(o.lo){pv=[112,22];R=66;a0=98;a1=122}else{pv=[90.3,134];R=60.1;a0=-74.9;a1=-116}
   const ang=lp(a0,a1,k),ha=mv(pv,R,ang),el=ikp(sh,ha,24,22,(A,B)=>A[1]>B[1]),kn=[82,102],an=[94,124];let pth='';for(let i=0;i<=10;i++){const p=mv(pv,R,lp(a0,a1,i/10));pth+=(i?'L':'M')+f(p[0])+' '+f(p[1])}
   let s=floor+(o.pl?'':stack(124,40,16,k))+rect(112,12,4,123)+rect(100,12,28,4)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="3" fill="${E}"/>`+rect(36,106,40,5)+rect(52,111,4,24)+`<rect x="70" y="56" width="7" height="34" rx="3" fill="${E}"/>`+rect(92,122,14,4);
   s+=ln(pv,ha,E,3)+`<path d="${pth}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+ln([ha[0],ha[1]-6],[ha[0],ha[1]+6],T,4);
@@ -1684,9 +1683,9 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+ln([ha[0]+2,ha[1]+2],[ha[0]+16,ha[1]+12],T,3)+`<circle cx="${f(ha[0]+4)}" cy="${f(ha[1]+4)}" r="12" fill="none" stroke="${T}" stroke-width="3"/>`;
   s+=ln(hp,fk,M,6)+ln(fk,fa,M,4)+ln(fa,[fa[0]+9,fa[1]],M,4)+ln(hp,bk,M,6)+ln(bk,ba,M,4)+ln(ba,[ba[0]+8,ba[1]],M,4)+ln(hp,sh,G,7)+ln(sh,mv(sh,20,70),M,4)+ln(mv(sh,20,70),kn2,M,4);
   return s+ln(sh,el,G,5)+ln(el,ha,M,4)+hd(mv(sh,13,ta+10))+lab('gryf w poprzek, łokieć wysoko')},
- sapull(k){const R=[94,54],L=[66,54],P0=[104,0],ha=[lp(104,98,k),lp(8,58,k)],el=[lp(99,104,k)+Math.sin(Math.PI*k)*6,lp(31,76,k)];
-  let s=rect(92,0,24,5)+ln(P0,ha,E,1.2)+rect(60,94,40,5)+`<circle cx="66" cy="104" r="5" fill="${E}"/><circle cx="94" cy="104" r="5" fill="${E}"/>`+`<polygon points="64,54 96,54 88,94 72,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+`<polygon points="84,56 96,54 92,80 84,82" fill="${G}" fill-opacity=".5"/>`;
-  return s+ln(L,[62,76],M,4)+ln([62,76],[68,96],M,4)+ln(R,el,G,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="4.5" fill="none" stroke="${T}" stroke-width="2.5"/>`+ln([72,106],[72,134],M,4)+ln([88,106],[88,134],M,4)+hd([80,40])+lab('jednorącz, łokieć do boku',146)},
+ sapull(k){const R=[94,54],L=[66,54],P0=[100,0],ha=[lp(100,98,k),lp(12,52,k)],el=ikp(R,ha,22,22,(A,B)=>A[0]>B[0]);
+  let s=rect(88,0,24,5)+ln(P0,ha,E,1.2)+rect(60,94,40,5)+`<circle cx="66" cy="104" r="5" fill="${E}"/><circle cx="94" cy="104" r="5" fill="${E}"/>`+`<polygon points="64,54 96,54 88,94 72,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+`<polygon points="84,56 96,54 92,80 84,82" fill="${G}" fill-opacity=".5"/>`+`<path d="M101 14 L99 52" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  return s+ln(L,[62,76],M,4)+ln([62,76],[68,96],M,4)+hd([80,40])+ln(R,el,G,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="4.5" fill="none" stroke="${T}" stroke-width="2.5"/>`+ln([72,106],[72,134],M,4)+ln([88,106],[88,134],M,4)+lab('jednorącz, łokieć w dół do boku',146)},
  revhyper(k){const hp=[92,86],a=lp(96,-6,k),kn=mv(hp,28,a),ft=mv(hp,56,a),pv=[96,96],la=deg(Math.atan2(ft[1]-pv[1],ft[0]-pv[0])),hn=mv(mv(pv,32,la),9,la-90);let pth='';for(let i=0;i<=10;i++){const p=mv(hp,56,lp(96,-6,i/10));pth+=(i?'L':'M')+f(p[0])+' '+f(p[1])}
   let s=floor+rect(30,80,66,9)+rect(40,89,5,46)+rect(72,89,5,46)+rect(22,72,4,63)+ln([24,74],[34,74],E,3)+`<path d="${pth}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+ln(pv,mv(ft,4,la),E,4)+`<circle cx="96" cy="96" r="4" fill="none" stroke="${E}" stroke-width="2"/>`+ln(mv(pv,32,la),hn,E,3)+plate(hn,9)+`<rect x="${f(ft[0]-5)}" y="${f(ft[1]-5)}" width="10" height="10" rx="3" fill="${T}"/>`;
   return s+ln([46,80],hp,M,7)+ln(hp,kn,G,7)+ln(kn,ft,G,5)+ln([46,80],[30,74],M,4)+hd([36,72])+lab('tułów na ławce, nogi z biodra w górę')},
@@ -1703,7 +1702,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   return s+ln(hp,sh,M,6)+ln(hp,kn,M,6)+ln(kn,[88,134],M,4)+ln(sh,el,M,4)+ln(el,wr,G,5)+ln(wr,hn,M,4)+(o.d?db(mv(hn,2,a),a+90):plate(mv(hn,2,a),6))+hd(mv(sh,13,-50))+lab(o.rv?'nachwyt, dłonie w dół':o.d?'hantle, przedramiona na udach':'podchwyt, dłonie w górę')},
  carry(k,o={},tm){if(!o.one){const ph=tm===undefined?k:(tm/1800)%1,cam=ph*48,X=x=>x-cam;const legAt=(off)=>{const p=(ph+off)%1,st=p<.5,u=st?p/.5:(p-.5)/.5,fx=st?lp(88,52,u):lp(52,88,u),fy=st?134:134-Math.sin(Math.PI*u)*9;return [fx,fy]};const hp=[70,90],sh=[71,52],f1=legAt(0),f2=legAt(.5),pick=(A,B)=>A[0]>B[0],k1=ikp(hp,f1,25,25,pick),k2=ikp(hp,f2,25,25,pick);
    let s=floor;for(let i=-2;i<9;i++){const x=X(i*24)+cam%24*0;const xx=((i*24-cam)%192+192)%192-16;if(xx>10&&xx<150)s+=ln([xx,135],[xx-4,140],E,1.5)}
-   return s+`<g opacity=".45">`+ln(hp,k2,M,6)+ln(k2,f2,M,4)+ln(f2,[f2[0]+8,f2[1]],M,4)+'</g>'+ln(hp,sh,M,6)+ln(hp,k1,M,6)+ln(k1,f1,M,4)+ln(f1,[f1[0]+8,f1[1]],M,4)+`<polygon points="66,46 78,46 76,56 66,56" fill="${G}"/>`+ln(sh,[73,94],G,5)+db([74,98],0)+hd([72,38])+lab('krótkie kroki, ciężar w obu rękach')}
+   return s+`<g opacity=".45">`+ln(hp,k2,M,6)+ln(k2,f2,M,4)+ln(f2,[f2[0]+8,f2[1]],M,4)+'</g>'+ln(hp,sh,M,6)+ln(hp,k1,M,6)+ln(k1,f1,M,4)+ln(f1,[f1[0]+8,f1[1]],M,4)+`<polygon points="67,50 74,50 76,56 66,56" fill="${G}"/>`+ln(sh,[73,94],G,5)+db([74,98],0)+hd([72,38])+lab('krótkie kroki, ciężar w obu rękach')}
   const ph=tm===undefined?k:(tm/1600)%1,sw=Math.sin(2*Math.PI*ph),ll=Math.max(0,sw)*8,rl=Math.max(0,-sw)*8;
   let s=floor+`<polygon points="64,52 96,52 90,94 70,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><polygon points="64,52 75,44 85,44 96,52" fill="${G}"/>`;
   s+=ln([72,94],[71,114-ll],M,5)+ln([71,114-ll],[72,134-ll],M,4)+ln([88,94],[89,114-rl],M,5)+ln([89,114-rl],[88,134-rl],M,4);
