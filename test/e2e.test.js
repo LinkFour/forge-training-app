@@ -149,19 +149,32 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('[data-fr="add"]');
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
   await a.page.click('[data-fr="yes"]');
-  // A robi trening
+  // A robi trening, przed publikacją zmienia tytuł i dodaje opis
   await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_t');
+  assert.equal(mock.posts.length, 0, 'nic nie publikuje się przed zatwierdzeniem');
+  await a.page.fill('#sp_t', 'Push A ciężki');
+  await a.page.fill('#sp_n', 'Nowy rekord!');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.click('#pop #ok');
   await a.page.waitForFunction(() => S.user.length && S.user[S.user.length - 1].post);
   assert.equal(mock.posts.length, 1);
   assert.equal(mock.posts[0].vis, 'friends');
+  assert.equal(mock.posts[0].title, 'Push A ciężki');
+  assert.equal(mock.posts[0].note, 'Nowy rekord!');
   assert.equal(mock.posts[0].data.ex[0].i, 'bench');
   assert.ok(!('bw' in mock.posts[0].data), 'bez masy ciała');
-  // dodanie opisu z podsumowania
-  await a.page.click('#sumpost');
-  await a.page.fill('#ps_note', 'Nowy rekord!');
-  await a.page.click('#ps_save');
-  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
-  assert.equal(mock.posts[0].note, 'Nowy rekord!');
+  assert.equal(await a.page.evaluate(() => S.user[S.user.length - 1].w), 'Push A ciężki', 'tytuł zmienia też nazwę treningu');
+  // edycja w historii zmienia post
+  await a.page.evaluate(() => { const W = S.user[S.user.length - 1]; editWorkout(wkey(W)); });
+  await a.page.fill('#ew_w', 'Push A');
+  const si = await a.page.evaluate(() => S.user[S.user.length - 1].e[0].s.findIndex((q) => q[2] !== 'w'));
+  await a.page.locator(`[data-ewv="0.${si}.1"]`).fill('8');
+  await a.page.click('[data-ew="save"]');
+  for (let i = 0; i < 60 && mock.posts[0].title !== 'Push A'; i++) await a.page.waitForTimeout(200);
+  assert.equal(mock.posts[0].title, 'Push A');
+  assert.equal(mock.posts[0].data.ex[0].r, 8);
   // B widzi post, reaguje i komentuje
   await b.page.evaluate(() => { S._zt = 'feed'; FD.list = null; location.hash = '#postac'; location.hash = '#znajomi'; });
   await b.page.waitForSelector('.post');
@@ -180,6 +193,12 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.equal(mock.comments.length, 1);
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_t');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.waitForTimeout(600);
+  while (await a.page.isVisible('#ru #ruok')) { await a.page.click('#ru #ruok'); await a.page.waitForTimeout(300); }
+  await a.page.click('#pop #ok');
   await a.page.waitForFunction(() => S.user[S.user.length - 1].post);
   await b.page.evaluate(async () => { closeSheet(); await feedLoad(); });
   assert.equal(await b.page.evaluate(() => FD.list.length), 1);

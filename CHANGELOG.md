@@ -3,6 +3,17 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
+- Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
+### Dodane
+- Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 750 haseł.
+- 68 nowych ćwiczeń (razem 270), m.in. przysiad z masą ciała, sumo, nad głową i z pauzą, wykroki boczne i krzyżowe, hip thrust i odwodzenie na maszynie, pull through, GHR, pistolet, wiosłowanie hantlami i podchwytem, martwy ciąg z hantlami, negatywy, wis, renegade row, thruster, zarzut, rwanie kettlebell, burpees, wskoki, sanie, wall ball, liny, TGU, nożyce, wspinaczka, superman. Każde ma animację, rangę, synonimy i nazwę z Hevy.
+- Cardio (bieżnia, rower, orbitrek, wioślarz, schody, skakanka): czas w minutach, bez rang i bez wpływu na partie. Ćwiczenia na szyję też bez rangi.
+- Post przed publikacją: na ostatniej stronie podsumowania tytuł, opis i „Kto widzi” (Znajomi, Tylko ja, Nie publikuj). Nic nie publikuje się bez „Opublikuj”.
+- Edycja treningu w historii zmienia też jego post (tytuł i serie), a usunięcie treningu usuwa post. Nazwę treningu da się zmienić w edycji. W edycji posta można zmienić tytuł.
+- supabase/feed.sql: post można edytować razem z danymi treningu (ta sama walidacja). Trzeba ponownie uruchomić feed.sql.
+- Import z Hevy rozpoznaje 355 z 428 ćwiczeń Hevy (wcześniej 125). Reszta to głównie gumy, TRX, gimnastyka i sporty.
 
 ## [4.3.1] - 2026-12-04
 ### Dodane

@@ -47,7 +47,7 @@ function createMock() {
     if (u.includes('/rest/v1/posts')) {
       const id = +((u.match(/id=eq\.(\d+)/) || [])[1] || 0), p = posts.find((x) => x.id === id && x.user_id === me);
       if (m === 'POST') { const np = { id: ++pid, user_id: me, vis: 'friends', note: null, ...body }; posts.push(np); return ok([np], 201); }
-      if (m === 'PATCH') { if (p) for (const k of ['vis', 'note']) if (k in body) p[k] = body[k]; return ok(null, 204); }
+      if (m === 'PATCH') { if (p) for (const k of ['vis', 'note', 'title', 'data']) if (k in body) p[k] = body[k]; return ok(null, 204); }
       if (m === 'DELETE') { const i = posts.indexOf(p); if (i >= 0) posts.splice(i, 1); return ok(null, 204); }
     }
     if (u.includes('/rpc/feed_list')) return ok(posts.filter((p) => canSee(p) && (!body.p_user || p.user_id === body.p_user) && (!body.p_before || p.at < body.p_before))

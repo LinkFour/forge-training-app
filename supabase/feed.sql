@@ -50,12 +50,13 @@ drop policy if exists "posts_own" on public.posts;
 create policy "posts_own" on public.posts for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 revoke all on public.posts from anon, authenticated;
 grant select, delete on public.posts to authenticated;
-grant insert (wkey, at, vis, title, note, data), update (vis, title, note) on public.posts to authenticated;
+grant insert (wkey, at, vis, title, note, data), update (vis, title, note, data) on public.posts to authenticated;
 
--- limity: post nie z przyszłości, najwyżej 15 postów na dobę
+-- limity: post nie z przyszłości, najwyżej 15 postów na dobę.
+-- Edycja (4.4): tytuł, opis, widoczność i dane treningu (edycja w historii); data i klucz zostają, dane przechodzą tę samą walidację.
 create or replace function public.posts_guard() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  if tg_op = 'UPDATE' then new.user_id := old.user_id; new.wkey := old.wkey; new.at := old.at; new.data := old.data; new.created_at := old.created_at; return new; end if;
+  if tg_op = 'UPDATE' then new.user_id := old.user_id; new.wkey := old.wkey; new.at := old.at; new.created_at := old.created_at; return new; end if;
   if new.at > now() + interval '1 hour' or new.at < now() - interval '2 days' then raise exception 'post_time' using errcode = 'P0001'; end if;
   if (select count(*) from public.posts where user_id = new.user_id and created_at > now() - interval '1 day') >= 15 then raise exception 'post_limit' using errcode = 'P0001'; end if;
   new.created_at := now();
