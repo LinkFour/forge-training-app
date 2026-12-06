@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.3.2] - 2026-12-06
+### Poprawione
+- iPhone (strona i aplikacja z ekranu początkowego): przy wpisywaniu kodu znajomego Safari nie przybliża już strony, a okno „Dodaj znajomego” podnosi się nad klawiaturę, więc widać pole, przycisk i komunikat.
+- Powiadomienia (np. „Zaproszenie wysłane”) nie chowają się pod wycięciem ekranu.
+
 ## [4.3.1] - 2026-12-04
 ### Dodane
 - Ćwiczenie „Rozpiętki na maszynie (butterfly)”: uchwyty i proste ręce, z animacją i rangą (progi jak dla maszyny do rozpiętek). Import z Hevy: „Chest Fly (Machine)”.
