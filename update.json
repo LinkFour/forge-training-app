@@ -1,10 +1,9 @@
 {
-  "v": "4.3.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.3.0/forge-v4.3.0.apk",
+  "v": "4.3.2",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.3.2/forge-v4.3.2.apk",
   "notes": [
-    "Aktywność znajomych: treningi, reakcje i komentarze",
-    "Przerwa na ekranie blokady z +15 s i Pomiń",
-    "Podpowiedź ciężaru na dziś i talerze pod serią",
-    "Poprawione animacje maszyn"
+    "Zaproszenia w osobnym panelu z rangą zapraszającego",
+    "Szczegóły posta i kopiowanie treningu",
+    "Poprawki na iPhonie"
   ]
 }
