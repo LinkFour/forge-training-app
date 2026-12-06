@@ -4,6 +4,20 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.3.2] - 2026-12-06
+### Dodane
+- Zaproszenia w osobnym panelu z dwiema zakładkami: „Do Ciebie” (Przyjmij / Odrzuć, przy zapraszającym ranga, liczba treningów i poziom, gdy oboje udostępniacie statystyki) i „Od Ciebie” (wysłane, z możliwością anulowania). Po wpisaniu kodu panel otwiera się od razu.
+- Szczegóły posta po dotknięciu: czas, serie, ile ton podniesiono, rekordy i wszystkie ćwiczenia z najlepszymi seriami.
+- „Skopiuj trening” z cudzego (albo swojego) posta: zacznij od razu albo zapisz na później w Moich treningach. Ćwiczenia i liczba serii jak w oryginale, ciężary z najlepszych serii.
+- Do statystyk dla znajomych dochodzi liczba wszystkich treningów. **Wymaga ponownego uruchomienia `supabase/friends.sql`** (nowa funkcja `fr_invites`); bez tego aplikacja działa jak dotąd.
+
+### Zmienione
+- „Lista” w Znajomych pokazuje tylko znajomych, wysłane zaproszenia są w panelu Zaproszeń.
+
+### Poprawione
+- iPhone (strona i aplikacja z ekranu początkowego): przy wpisywaniu kodu znajomego Safari nie przybliża już strony, a okno „Dodaj znajomego” podnosi się nad klawiaturę, więc widać pole, przycisk i komunikat.
+- Powiadomienia (np. „Zaproszenie wysłane”) nie chowają się pod wycięciem ekranu.
+
 ## [4.3.1] - 2026-12-04
 ### Dodane
 - Ćwiczenie „Rozpiętki na maszynie (butterfly)”: uchwyty i proste ręce, z animacją i rangą (progi jak dla maszyny do rozpiętek). Import z Hevy: „Chest Fly (Machine)”.

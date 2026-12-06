@@ -40,6 +40,8 @@ select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(
 select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(:'st'::jsonb, '{ex,bench,e1}', '5000')), 'stats_invalid', '1RM 5000 kg odrzucony');
 select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(:'st'::jsonb, '{mus,chest}', '"<b>"')), 'stats_invalid', 'tekst zamiast liczby odrzucony');
 select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(:'st'::jsonb, '{wk}', '30')), 'stats_invalid', '30 treningów w tygodniu odrzucone');
+select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(:'st'::jsonb, '{nw}', '"9"')), 'stats_invalid', 'liczba treningów jako tekst odrzucona');
+select t.fails(format('update profiles set share = true, stats = %L', jsonb_set(:'st'::jsonb, '{nw}', '99999')), 'stats_invalid', '99999 treningów odrzucone');
 update profiles set share = false, stats = :'st';
 select t.ok((select stats is null from profiles), 'bez zgody statystyki nie są zapisywane');
 select t.fails('update profiles set nick = $$Lukasz2$$', 'too_fast', 'zbyt częste zmiany zablokowane');
@@ -58,9 +60,16 @@ select t.ok(fr_request(:'code_a') = 'pending', 'drugie zaproszenie czeka');
 select t.ok((select count(*) = 1 and bool_and(stats is null) from fr_list()), 'przed akceptacją nie widać statystyk');
 select fr_answer(:'a', true);
 select t.ok((select status = 'pending' from fr_list()), 'zapraszający nie może sam przyjąć swojego zaproszenia');
+select t.ok((select count(*) = 1 and bool_and(not incoming and card is null) from fr_invites()), 'wysłane zaproszenie widać bez wizytówki');
 
 select set_config('request.uid', :'a', false) \gset
 select t.ok((select incoming and stats is null from fr_list() where user_id = :'c'), 'zaproszony widzi zaproszenie bez statystyk');
+select t.ok((select (card->>'t')::numeric = 3.2 and card ? 'nw' and not card ? 'mus' from fr_invites() where user_id = :'c'), 'przy wzajemnej zgodzie wizytówka: ranga i liczba treningów, nic więcej');
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set share = false;
+select t.ok((select incoming and card is null from fr_invites() where user_id = :'c'), 'bez własnej zgody nie widać wizytówki zapraszającego');
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set share = true, stats = :'st';
 select fr_answer(:'c', true);
 select t.ok((select status = 'accepted' and stats is not null from fr_list() where user_id = :'c'), 'po akceptacji obie strony z zgodą widzą statystyki');
 select set_config('request.uid', :'c', false) \gset
@@ -125,5 +134,6 @@ set role anon;
 select t.fails('select * from profiles', 'permission denied', 'anon nie czyta profili');
 select t.fails('select * from docs', 'permission denied', 'anon nie czyta treningów');
 select t.fails('select fr_list()', 'permission denied', 'anon nie wywoła funkcji znajomych');
+select t.fails('select fr_invites()', 'permission denied', 'anon nie widzi zaproszeń');
 select t.fails($q$select fr_request('AAAAAA')$q$, 'permission denied', 'anon nie zaprasza');
 reset role;
