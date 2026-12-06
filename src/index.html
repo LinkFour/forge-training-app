@@ -105,7 +105,7 @@ textarea.bk{width:100%;height:110px;background:var(--s2);border:1px solid var(--
 nav a{font-size:var(--t1);padding:6px 0}
 .ex.done{opacity:.8}
 .tabrow{display:flex;gap:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);z-index:60;background:linear-gradient(135deg,#e08a5e,#f4c34f);color:#1a0d05;padding:12px 18px;border-radius:16px;font-size:var(--t4);text-align:center;box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,1.2,.3,1);max-width:90vw}#toast.on{transform:translate(-50%,0)}#ru{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 28%,#0a0d14),#06080d 70%);overflow:hidden}#ru.on{display:flex;animation:ruin .4s ease}#ru .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 22%,transparent) 0 7deg,transparent 7deg 20deg);animation:spin 40s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%)}#ru .rbox{position:relative;text-align:center;padding:24px;width:100%}#ru .rcr{animation:ruc .9s cubic-bezier(.2,1.3,.4,1) both;margin:18px 0 8px}#ru .rcr .crest{max-width:340px}@keyframes ruin{from{opacity:0}}@keyframes ruc{from{transform:scale(.2) rotate(-12deg);opacity:0}}@keyframes spin{to{transform:rotate(1turn)}}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:60;background:linear-gradient(135deg,#e08a5e,#f4c34f);color:#1a0d05;padding:12px 18px;border-radius:16px;font-size:var(--t4);text-align:center;box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,1.2,.3,1);max-width:90vw}#toast.on{transform:translate(-50%,0)}#ru{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 28%,#0a0d14),#06080d 70%);overflow:hidden}#ru.on{display:flex;animation:ruin .4s ease}#ru .rays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--rc) 22%,transparent) 0 7deg,transparent 7deg 20deg);animation:spin 40s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%)}#ru .rbox{position:relative;text-align:center;padding:24px;width:100%}#ru .rcr{animation:ruc .9s cubic-bezier(.2,1.3,.4,1) both;margin:18px 0 8px}#ru .rcr .crest{max-width:340px}@keyframes ruin{from{opacity:0}}@keyframes ruc{from{transform:scale(.2) rotate(-12deg);opacity:0}}@keyframes spin{to{transform:rotate(1turn)}}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 4px}.mchip{display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff22;background:#ffffff0d;color:var(--tx);border-radius:99px;padding:7px 11px;font:600 var(--t2) var(--fb,inherit);min-height:34px}.mchip i{width:11px;height:11px;border-radius:50%;background:var(--c)}.mchip:active{transform:scale(.95)}
 .seg{display:flex;background:var(--s2);border-radius:12px;padding:3px;margin-bottom:10px}.seg button{flex:1;background:none;border:0;color:var(--mu);padding:9px 6px;border-radius:10px;font:600 var(--t3) var(--fb);cursor:pointer}.seg button.on{background:var(--s1);color:var(--tx);box-shadow:0 1px 6px #0004}.inp{background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:11px 13px;font:var(--t4) var(--fb)}.ladder{width:100%;border-collapse:collapse}.ladder td{padding:7px 6px;border-bottom:1px solid #ffffff0f;font-size:var(--t3)}.ladder td i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.ladder tr.cur td{background:#ffffff0d;font-weight:700}
 .tag{display:inline-block;font-size:var(--t1);padding:1px 8px;border-radius:99px;background:#ffffff14;color:var(--mu)}
@@ -251,7 +251,9 @@ details.cvd .conv{margin:4px 0 2px}
 .pki{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .pki[hidden]{display:none}.pki>span:nth-of-type(1){flex:1;min-width:0}.pki.on{font-weight:700}
 .pkd{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--mu)}
-.sheet{overflow-x:hidden}
+.sheet{overflow-x:hidden;bottom:var(--kb,0px);max-height:calc(86% - var(--kb,0px))}
+/* iOS: pola od 16px, inaczej Safari przybliża stronę przy wpisywaniu */
+@supports (-webkit-touch-callout:none){.inp,input,textarea,select{font-size:16px}}
 .pkr{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;margin:8px 0 0;padding-bottom:2px}.pkr::-webkit-scrollbar{display:none}.pkr .chip{flex:none}
 .pop .box.sumb{padding:20px 0 18px;max-height:calc(100vh - 48px);display:flex;flex-direction:column}.sumb>.btn{margin:0 20px;width:auto!important}
 .sumw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;min-height:0}.sumw::-webkit-scrollbar{display:none}
@@ -324,12 +326,17 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .sugg{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:12px;padding:8px 12px;margin:0 0 10px;color:var(--tx);font:inherit;cursor:pointer}.sugg b{font-size:var(--t4)}.sugg span{font-size:var(--t2);color:var(--mu)}
 .post{padding:14px}.pnick{background:none;border:0;padding:0;color:var(--tx);font:700 var(--t4) var(--fb);cursor:pointer}.pmore{background:none;border:0;color:var(--mu);font-size:var(--t5);padding:0 4px;cursor:pointer}
 .ppr{font-size:var(--t3);margin:6px 0 0;color:var(--ac2)}.pnote{margin:8px 0 0;font-size:var(--t4);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.pexs{margin-top:10px}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
+.pexs{margin-top:10px}.post{cursor:pointer}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
 .pact{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.preact,.pcom{background:none;border:0;color:var(--tx);font-size:var(--t5);padding:2px 4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.pcom{font-size:var(--t4);color:var(--mu)}
 .rpick{position:fixed;z-index:60;display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 8px;box-shadow:0 8px 24px #0008}.rpick button{background:none;border:0;font-size:26px;padding:2px 6px;cursor:pointer;transition:transform .12s}.rpick button:active{transform:scale(1.25)}
 .cml{max-height:50vh;overflow:auto}.cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
-.frinc{border-color:var(--ac)}.frinc .li{gap:8px}
+.frinc{border-color:var(--ac)}
+.frinvb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.frinvb>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.frinvb small{color:var(--mu);font-size:var(--t2)}
+.frinvb.on{border-color:var(--ac)}.frinvb em{font-style:normal;font-weight:800;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-size:var(--t2)}
+.frinvr{padding:14px 2px;border-bottom:1px solid var(--line)}.frinvr .frn{font-weight:700;margin-bottom:4px}
+.frinvc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.frinv0{padding:18px 2px}.frinc .li{gap:8px}
 .frcmp{width:100%;border-collapse:collapse;font-size:var(--t3)}.frcmp td,.frcmp th{padding:7px 4px;border-bottom:1px solid #ffffff0f;text-align:left}.frcmp th{color:var(--mu);font-weight:600}.frcmp td.w{color:var(--ok);font-weight:700}
 </style>
 </head>
@@ -1040,6 +1047,9 @@ function crest(t,sc,big=true,pw=1){
 function badge(t,est){return `<span class="badge" style="background:${t.c}">${t.n}</span>${est==='est'?' <span class="pill" title="Orientacyjna drabinka">~</span>':''}`}
 function count(el,to,d=1,ms=900){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to,d);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=fmt(to*(1-Math.pow(1-k,3)),d);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function sheet(html){ $('#sheet').innerHTML='<div class="grab"></div>'+html; $('#bg').classList.add('on'); $('#sheet').classList.add('on'); }
+/* klawiatura na iOS zasłaniała dolny arkusz (np. wpisywanie kodu znajomego): podnosimy go nad klawiaturę */
+if(window.visualViewport){const vv=window.visualViewport,kbFit=()=>{const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--kb',kb+'px')};vv.addEventListener('resize',kbFit);vv.addEventListener('scroll',kbFit)}
+document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(INPUT|TEXTAREA)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest'})}catch(_){}},350)});
 function closeSheet(){ $('#bg').classList.remove('on'); $('#sheet').classList.remove('on'); try{FD.profU=null}catch(e){} }
 $('#bg').onclick=closeSheet;
 function confetti(){const cs=['#e08a5e','#6cd4ff','#f4c34f','#b88aff','#3ecf8e'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDuration=1.6+Math.random()*1.6+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
@@ -2699,13 +2709,16 @@ function frStats(){
   const top=Object.entries(ex).sort((a,b)=>b[1].s-a[1].s).slice(0,40);
   const mus={};Object.keys(A.mus||{}).forEach(m=>{if(A.mus[m].score!=null)mus[m]=+A.mus[m].score.toFixed(2)});
   const now=Date.now(),wk=ALL.filter(w=>now-w.ts<28*DAY).length/4;
-  return {v:1,nr:A.nr||0,t:+(A.total||0).toFixed(2),lvl:A.lvl||1,mus,ex:Object.fromEntries(top),wk:+wk.toFixed(1)};
+  const o={v:1,nr:A.nr||0,t:+(A.total||0).toFixed(2),lvl:A.lvl||1,mus,ex:Object.fromEntries(top),wk:+wk.toFixed(1)};if(FR.nw)o.nw=Math.min(20000,ALL.length);return o;
 }
-async function frMe(){if(!sbS||window.claude)return;try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;if(FR.me)frPush()}catch(e){}}
+async function frMe(){if(!sbS||window.claude)return;try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;if(FR.me){await frInvLoad();frPush()}}catch(e){}}
+async function frInvLoad(){try{FR.inv=await sbRest('POST','rpc/fr_invites',{})||[];FR.nw=1}catch(e){FR.inv=null}}
+function frInvs(){const L=FR.list||[];if(FR.inv){const ids=new Set(L.filter(f=>f.status==='pending').map(f=>f.user_id));return FR.inv.filter(f=>ids.has(f.user_id))}
+  return L.filter(f=>f.status==='pending').map(f=>({user_id:f.user_id,nick:f.nick,incoming:f.incoming,card:null}))}
 async function frPush(force){if(!sbS||!FR.me||!FR.me.share)return;const st=JSON.stringify(frStats());if(!force&&st===frLastSt)return;frLastSt=st;
   try{await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{stats:JSON.parse(st)},{Prefer:'return=minimal'})}catch(e){frLastSt=''}}
 async function frLoad(){if(FR.busy)return;FR.busy=1;FR.err='';
-  try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;FR.list=FR.me?(await sbRest('POST','rpc/fr_list',{}))||[]:null;if(FR.me)frPush()}
+  try{const p=await sbRest('GET','profiles?select=nick,code,share');FR.me=p&&p[0]||null;FR.list=FR.me?(await sbRest('POST','rpc/fr_list',{}))||[]:null;if(FR.me){await frInvLoad();frPush()}}
   catch(e){FR.err=(e&&e.code)||String(e)}
   FR.busy=0;FR.t=Date.now();if(location.hash==='#znajomi')renderZnajomi()}
 const frTier=s=>tierOf(Math.max(0,s||0));
@@ -2732,10 +2745,10 @@ function frRanking(){const L=frEntries();if(L.length<2)return '';
 function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2><div class="sub">Zaproś ludzi, z którymi trenujesz. Porównujcie rangi, ścigajcie się w rankingach ćwiczeń i pilnujcie się nawzajem. Trudniej odpuścić trening, kiedy kumpel właśnie wbił nowy rekord.</div>
   <div class="frl"><div><b>Ranking w ćwiczeniach</b><span>przysiad, wyciskanie, martwy ciąg i każde inne, które robicie oboje</span></div><div><b>Rangi obok siebie</b><span>ogólna i dla każdej partii mięśni</span></div><div><b>Regularność</b><span>kto ile trenuje w tygodniu</span></div></div></div>`}
 function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
-  <div class="frok"><b>Tylko jeśli się zgodzisz:</b> nick, ranga ogólna i rangi partii, rangi i szacowany 1RM w ćwiczeniach rankingowych, średnia liczba treningów w tygodniu, poziom.</div>
+  <div class="frok"><b>Tylko jeśli się zgodzisz:</b> nick, ranga ogólna i rangi partii, rangi i szacowany 1RM w ćwiczeniach rankingowych, średnia liczba treningów w tygodniu i liczba wszystkich treningów, poziom.</div>
   <div class="frok"><b>Aktywność:</b> nowe treningi (nazwa, czas, serie, najlepsze serie, rekordy) trafiają do znajomych po zakończeniu. Możesz to zmienić na „Tylko ja” w ustawieniach albo przy każdym poście. Opis dodajesz sam.</div>
   <div class="frno"><b>Nigdy:</b> e-mail, masa ciała, pomiary, zdjęcia sylwetki ani notatki do ćwiczeń.</div>
-  <div class="sub frrules">Znajomego dodajesz tylko jego kodem i on musi przyjąć zaproszenie. Obcy Cię nie znajdą.<br><br>Porównania działają w obie strony. Widzisz statystyki osób, które też udostępniają, i tylko wtedy, gdy sam udostępniasz.<br><br>Zgodę wyłączysz jednym przyciskiem. Twoje statystyki od razu znikają z serwera.<br><br>Nick jest unikalny. Nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach, więc oszukiwanie się nie opłaca.</div></div>`}
+  <div class="sub frrules">Znajomego dodajesz tylko jego kodem i on musi przyjąć zaproszenie. Obcy Cię nie znajdą. Osoba, którą zapraszasz, widzi Twój nick, a gdy oboje udostępniacie statystyki, także rangę, poziom i liczbę treningów.<br><br>Porównania działają w obie strony. Widzisz statystyki osób, które też udostępniają, i tylko wtedy, gdy sam udostępniasz.<br><br>Zgodę wyłączysz jednym przyciskiem. Twoje statystyki od razu znikają z serwera.<br><br>Nick jest unikalny. Nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach, więc oszukiwanie się nie opłaca.</div></div>`}
 function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(!sbOn()||window.claude){v.innerHTML=H+'<div class="card"><div class="sub">Znajomi i rankingi działają w aplikacji Forge z kontem.</div></div>';return}
   if(!sbS){v.innerHTML=H+frIntro()+`<div class="card"><h3>Potrzebne konto</h3><div class="sub" style="margin:4px 0 10px">Znajomi działają na koncie Forge. Konto przy okazji zabezpiecza Twoje treningi w chmurze.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;return}
@@ -2751,16 +2764,23 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   const me=FR.me,rk=me.share?frRanking():'';
   v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1><button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`+
    `<div class="seg" style="margin-bottom:12px">${[['rank','Ranking'],['feed','Aktywność']].map(([k,n])=>`<button class="${(S._zt||'rank')===k?'on':''}" data-fr="zt" data-k="${k}">${n}</button>`).join('')}</div>`+
-   inc.map(f=>`<div class="card frinc"><div class="sub" style="margin-bottom:10px"><b style="color:var(--tx)">${esc(f.nick)}</b> zaprasza Cię do znajomych.</div><div class="row" style="gap:8px"><button class="btn sm" style="flex:1" data-fr="yes" data-k="${f.user_id}">Przyjmij</button><button class="btn ghost sm" style="flex:1" data-fr="no" data-k="${f.user_id}">Odrzuć</button></div></div>`).join('')+
+   (inc.length||out.length?`<button class="card frinvb${inc.length?' on':''}" data-fr="inv" data-k="${inc.length?'in':'out'}"><span><b>Zaproszenia</b><small>${inc.length?(inc.length===1?esc(inc[0].nick)+' zaprasza Cię do znajomych':inc.length+' '+plN(inc.length,'osoba czeka','osoby czekają','osób czeka')+' na Twoją odpowiedź'):'Wysłane: '+out.length+', czekają na odpowiedź'}</small></span>${inc.length?`<em>${inc.length}</em>`:''}<i class="lch"></i></button>`:'')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
-     rk||`<div class="card frempty"><b>${acc.length?'Czekamy na znajomych':'Zacznij od zaproszenia'}</b><div class="sub">${acc.length?'Ranking pojawi się, gdy któryś znajomy włączy porównania.':'Wyślij swój kod komuś, z kim trenujesz. Ranking pojawi się, gdy przyjmie zaproszenie.'}</div></div>`))+(S._zt==='feed'?'':`<div class="row" style="gap:8px"><button class="btn" style="flex:1" data-fr="addsheet">Dodaj znajomego</button><button class="btn ghost" style="flex:1" data-fr="list">Lista (${acc.length+out.length})</button></div>`);
+     rk||`<div class="card frempty"><b>${acc.length?'Czekamy na znajomych':'Zacznij od zaproszenia'}</b><div class="sub">${acc.length?'Ranking pojawi się, gdy któryś znajomy włączy porównania.':'Wyślij swój kod komuś, z kim trenujesz. Ranking pojawi się, gdy przyjmie zaproszenie.'}</div></div>`))+(S._zt==='feed'?'':`<div class="row" style="gap:8px"><button class="btn" style="flex:1" data-fr="addsheet">Dodaj znajomego</button><button class="btn ghost" style="flex:1" data-fr="list">Lista (${acc.length})</button></div>`);
 }
 function frAddSheet(){sheet(`<h2>Dodaj znajomego</h2><div class="sub" style="margin-bottom:12px">Wymieńcie się kodami. Wystarczy, że jedna osoba wpisze kod drugiej, a ta przyjmie zaproszenie.</div>
   <div class="frcode"><div><div class="sub">Twój kod</div><b>${esc(FR.me.code)}</b></div><button class="btn ghost sm" data-fr="copy">Kopiuj</button><button class="btn sm" data-fr="sharecode">Wyślij</button></div>
   <div class="row" style="gap:8px;margin-top:16px"><input class="inp" id="fr_code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Kod znajomego" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em"><button class="btn" data-fr="add">Dodaj</button></div>
   <div class="sub" id="fr_err" style="min-height:18px;margin-top:6px"></div>`)}
-function frListSheet(){const L=FR.list||[],acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
-  sheet(`<h2>Twoi znajomi</h2>${acc.length||out.length?`<div class="list">${acc.map(f=>`<div class="li frr" data-fr="cmp" data-k="${f.user_id}"><span class="frn">${esc(f.nick)}</span>${f.stats&&f.stats.nr?frBadge(frTier(f.stats.t)):`<span class="sub">${f.share?'bez rangi':'nie udostępnia'}</span>`}<i class="lch"></i></div>`).join('')}${out.map(f=>`<div class="li"><span class="frn">${esc(f.nick)}</span><span class="sub">czeka</span><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join('')}</div>`:'<div class="sub">Na razie pusto.</div>'}`)}
+function frListSheet(){const L=FR.list||[],acc=L.filter(f=>f.status==='accepted'),out=[];
+  sheet(`<h2>Twoi znajomi</h2>${acc.length?`<div class="list">${acc.map(f=>`<div class="li frr" data-fr="cmp" data-k="${f.user_id}"><span class="frn">${esc(f.nick)}</span>${f.stats&&f.stats.nr?frBadge(frTier(f.stats.t)):`<span class="sub">${f.share?'bez rangi':'nie udostępnia'}</span>`}<i class="lch"></i></div>`).join('')}${out.map(f=>`<div class="li"><span class="frn">${esc(f.nick)}</span><span class="sub">czeka</span><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join('')}</div>`:'<div class="sub">Na razie pusto. Zaproszenia, które czekają, znajdziesz w Zaproszeniach.</div>'}`)}
+/* panel zaproszeń (4.3.2): do Ciebie / od Ciebie, z krótką wizytówką zapraszającego */
+function frInvSheet(tab){const I=frInvs(),inc=I.filter(f=>f.incoming),out=I.filter(f=>!f.incoming);FR.invTab=tab=tab||FR.invTab||(inc.length?'in':'out');
+  const card=f=>{const c=f.card;if(!c)return `<span class="sub">${FR.me.share?(FR.inv?'nie udostępnia statystyk':''):'włącz porównania, żeby zobaczyć rangę'}</span>`;
+    const t=c.nr?frTier(c.t):null;return `<span class="frinvc">${t?frBadge(t):'<span class="sub">bez rangi</span>'}${c.nw!=null?`<span class="sub">${c.nw} ${plN(c.nw,'trening','treningi','treningów')}</span>`:''}${c.lvl?`<span class="sub">poz. ${c.lvl}</span>`:''}</span>`};
+  const rows=tab==='in'?(inc.length?inc.map(f=>`<div class="frinvr"><div class="frn">${esc(f.nick)}</div>${card(f)}<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" style="flex:1" data-fr="yes" data-k="${f.user_id}">Przyjmij</button><button class="btn ghost sm" style="flex:1" data-fr="no" data-k="${f.user_id}">Odrzuć</button></div></div>`).join(''):'<div class="sub frinv0">Nikt na razie nie czeka na Twoją odpowiedź.</div>')
+    :(out.length?out.map(f=>`<div class="li"><div style="flex:1;min-width:0"><div class="frn">${esc(f.nick)}</div><span class="sub">czeka na odpowiedź${f.at?' · wysłane '+feedWhen(f.at):''}</span></div><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join(''):'<div class="sub frinv0">Nie masz wysłanych zaproszeń. Dodaj kogoś jego kodem.</div>');
+  sheet(`<h2>Zaproszenia</h2><div class="seg" style="margin-bottom:6px"><button class="${tab==='in'?'on':''}" data-fr="inv" data-k="in">Do Ciebie${inc.length?' ('+inc.length+')':''}</button><button class="${tab==='out'?'on':''}" data-fr="inv" data-k="out">Od Ciebie${out.length?' ('+out.length+')':''}</button></div><div class="list">${rows}</div>`)}
 function frSetSheet(){const me=FR.me;sheet(`<h2>Ustawienia Znajomych</h2><div class="sub" style="margin-bottom:4px">Nick</div><div class="row" style="gap:8px"><input class="inp" id="fr_nick" maxlength="24" value="${esc(me.nick)}" style="flex:1;min-width:0"><button class="btn ghost sm" data-fr="nick">Zapisz</button></div>
   <div class="sub" style="margin:16px 0 4px">Pokazuj moje statystyki znajomym</div><div class="seg"><button class="${me.share?'on':''}" data-fr="share" data-k="1">Tak</button><button class="${me.share?'':'on'}" data-fr="share" data-k="0">Nie</button></div>
   <div class="sub" style="margin:16px 0 4px">Moje treningi po zakończeniu</div><div class="seg"><button class="${feedVis()==='friends'?'on':''}" data-fr="fvis" data-k="friends">Widzą znajomi</button><button class="${feedVis()==='me'?'on':''}" data-fr="fvis" data-k="me">Tylko ja</button></div>
@@ -2782,6 +2802,7 @@ function frCmp(id){const f=(FR.list||[]).find(x=>x.user_id===id);if(!f)return;co
      <details class="cvd" style="margin-top:6px"><summary>Wszystkie partie</summary><table class="frcmp">${Object.keys(MU).filter(k=>m.mus[k]!=null||o.mus[k]!=null).map(k=>`<tr><td>${MU[k]}</td>${cell(m.mus[k])}${cell(o.mus[k])}</tr>`).join('')}</table></details>
      ${ex.length?`<h3 style="margin:16px 0 4px">Wspólne ćwiczenia</h3><table class="frcmp">${hd}${ex.slice(0,4).map(exRow).join('')}</table>${ex.length>4?`<details class="cvd" style="margin-top:6px"><summary>Pokaż wszystkie (${ex.length})</summary><table class="frcmp">${ex.slice(4).map(exRow).join('')}</table></details>`:''}`:''}`}
   sheet(`<h2>${esc(f.nick)}</h2>${body}<button class="lnk" style="display:block;margin-top:22px;color:var(--mu)" data-fr="del" data-k="${f.user_id}">Usuń ze znajomych</button>`)}
+function frInvAfter(){if(!$('#sheet').classList.contains('on'))return;if(frInvs().length)frInvSheet(FR.invTab);else closeSheet()}
 function frErr(t,ok){const e=document.getElementById('fr_err');if(e){e.textContent=t;e.style.color=ok?'var(--ok)':'var(--bad)'}}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr]');if(!b)return;const a=b.dataset.fr,k=b.dataset.k;
   if(a==='zt'){S._zt=k;renderZnajomi();return}
@@ -2791,6 +2812,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
   if(a==='pickex'){frPickEx();return}
   if(a==='addsheet'){frAddSheet();return}
   if(a==='list'){frListSheet();return}
+  if(a==='inv'){frInvSheet(k);return}
   if(a==='set'){frSetSheet();return}
   if(a==='cmp'){frCmp(k);return}
   if(a==='info'){sheet('<h2>Prywatność w Znajomych</h2>'+frConsent().replace('<div class="card">','<div>'));return}
@@ -2806,9 +2828,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
       const r=await sbRest('POST','profiles',{nick:n,share:sh,stats:sh?frStats():null},{Prefer:'return=representation'});FR.me=r[0];FR.list=[];FR.t=Date.now();frLastSt=sh?JSON.stringify(frStats()):'';
       toast(sh?'<b>Witaj w Znajomych!</b><br>Wyślij swój kod komuś, z kim trenujesz.':'<b>Dołączyłeś</b><br>Porównania włączysz w każdej chwili.');renderZnajomi()}
     else if(a==='add'){const c=($('#fr_code').value||'').trim().toUpperCase();if(c.length!==6){frErr('Kod ma 6 znaków.');return}
-      const r=await sbRest('POST','rpc/fr_request',{p_code:c});if(r==='sent'||r==='accepted'){closeSheet();toast(r==='sent'?'<b>Zaproszenie wysłane</b><br>Pojawi się na liście, gdy znajomy je przyjmie.':'<b>Jesteście znajomymi!</b>');FR.t=0;await frLoad()}else frErr(FRMSG[r]||r)}
-    else if(a==='yes'||a==='no'){await sbRest('POST','rpc/fr_answer',{p_other:k,p_ok:a==='yes'});if(a==='yes')toast('<b>Nowy znajomy!</b>');FR.t=0;await frLoad()}
-    else if(a==='del'){await sbRest('POST','rpc/fr_remove',{p_other:k});closeSheet();FR.t=0;await frLoad()}
+      const r=await sbRest('POST','rpc/fr_request',{p_code:c});if(r==='sent'||r==='accepted'){toast(r==='sent'?'<b>Zaproszenie wysłane</b>':'<b>Jesteście znajomymi!</b>');FR.t=0;await frLoad();if(r==='sent')frInvSheet('out');else closeSheet()}else frErr(FRMSG[r]||r)}
+    else if(a==='yes'||a==='no'){await sbRest('POST','rpc/fr_answer',{p_other:k,p_ok:a==='yes'});if(a==='yes')toast('<b>Nowy znajomy!</b>');FR.t=0;await frLoad();frInvAfter()}
+    else if(a==='del'){const inv=!!b.closest('.sheet')&&frInvs().some(f=>f.user_id===k);await sbRest('POST','rpc/fr_remove',{p_other:k});FR.t=0;await frLoad();if(inv)frInvAfter();else closeSheet()}
     else if(a==='share'){const sh=k==='1';if(sh===FR.me.share)return;await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{share:sh,stats:sh?frStats():null},{Prefer:'return=minimal'});FR.me.share=sh;frLastSt=sh?JSON.stringify(frStats()):'';
       closeSheet();toast(sh?'<b>Porównania włączone</b>':'<b>Porównania wyłączone</b><br>Twoje statystyki zostały usunięte z serwera.');FR.t=0;await frLoad()}
     else if(a==='nick'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){toast('Nick może mieć 2–24 znaki: litery, cyfry, spację, _ . -');return}await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{nick:n},{Prefer:'return=minimal'});FR.me.nick=n;closeSheet();toast('<b>Zapisano nick</b>');renderZnajomi()}
@@ -2853,6 +2875,23 @@ function feedView(){if(!FD.list){if(!FD.busy)feedLoad();return '<div class="card
   if(Date.now()-FD.t>60000)feedLoad();
   if(!FD.list.length)return `<div class="card frempty"><b>Na razie cisza</b><div class="sub">Twoje treningi i treningi znajomych pojawią się tutaj po zakończeniu. Widoczność ustawisz w ustawieniach Znajomych.</div></div>`;
   return FD.list.map(postCard).join('')+(FD.end?'':`<button class="btn ghost" style="width:100%" data-fd="more">Pokaż starsze</button>`)}
+/* szczegóły posta (4.3.2): statystyki i kopiowanie treningu */
+function postView(id,cp){const p=fdFind(id);if(!p)return;const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),prs=(d.prs||[]).filter(frLib),vol=d.vol||0;
+  sheet(`<h2 style="margin-bottom:2px">${esc(p.title)}</h2><div class="sub">${esc(p.nick)} · ${feedWhen(p.at)}</div>
+   <div class="grid3" style="margin:14px 0 6px"><div class="tile"><b>${d.min||'–'}</b><span>min</span></div><div class="tile"><b>${d.sets||0}</b><span>${plN(d.sets||0,'seria','serie','serii')}</span></div><div class="tile"><b>${fmt(vol/1000,vol>=1e5?0:1)}<small> t</small></b><span>podniesione</span></div></div>
+   ${prs.length?`<div class="ppr">🏆 ${prs.length===1?'Rekord':'Rekordy'}: ${prs.map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}
+   ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
+   <h3 style="margin:14px 0 2px">Ćwiczenia (${ex.length})</h3><div class="list">${ex.map(x=>{const e=LIB[x.i];return `<div class="li"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${x.n} ${plN(x.n,'seria','serie','serii')} · najlepsza ${setTxt(e,[x.kg,x.r])}</div></div>${prs.includes(x.i)?'<span>🏆</span>':''}</div>`}).join('')}</div>
+   ${ex.length?(cp?`<div class="sub" style="margin:16px 0 8px">Ćwiczenia i liczba serii jak w tym treningu, ciężary z najlepszych serii. Zmienisz je w trakcie.</div><div class="row" style="gap:8px"><button class="btn" style="flex:1" id="pv_go">Zacznij teraz</button><button class="btn ghost" style="flex:1" id="pv_tpl">Zapisz na później</button></div>`
+     :`<button class="btn ghost" style="width:100%;margin-top:16px" id="pv_cp">Skopiuj trening</button>`):''}`);
+  const cpEl=$('#pv_cp');if(cpEl)cpEl.onclick=()=>postView(id,1);
+  const go=$('#pv_go');if(go)go.onclick=()=>{if(S.active){toast('<b>Trwa trening</b><br>Zakończ go, zanim zaczniesz kolejny.');return}startCopy(p.title,ex.map(x=>[x.i,x.n,x.kg,x.r]))};
+  const tp=$('#pv_tpl');if(tp)tp.onclick=()=>{S.tpl=S.tpl||[];const n=String(p.title||'Trening').slice(0,60);S.tpl.push({n,ids:ex.map(x=>x.i),cp:ex.map(x=>[Math.min(10,x.n),x.kg,x.r])});save();closeSheet();toast('<b>Zapisano</b><br>„'+esc(n)+'” jest w Moich treningach')}}
+/* trening z gotowymi seriami: [id, liczba serii, kg, powt.] */
+function startCopy(title,L){L=L.filter(x=>LIB[x[0]]);if(!L.length)return;
+  S.active={t0:Date.now(),title:title||'Trening',ex:L.map(([id,n,kg,r])=>({id,note:'',s:Array.from({length:Math.max(1,Math.min(10,n))},()=>({k:'n',kg:+kg||0,r:+r||0,auto:1,done:false}))}))};
+  save();renderTrening();location.hash='#trening';closeSheet()}
+document.addEventListener('click',ev=>{const c=ev.target.closest('.post[data-pid]');if(!c||ev.target.closest('button,a,details,summary,.rpick'))return;postView(c.dataset.pid)});
 /* edycja własnego posta: widoczność i opis */
 function postSheet(id){const p=fdFind(id)||FD.edit;if(!p)return;FD.edit=p;
   sheet(`<h2>Twój post</h2><div class="sub" style="margin-bottom:4px">Kto widzi</div><div class="seg" id="ps_vis"><button class="${p.vis==='friends'?'on':''}" data-v="friends">Znajomi</button><button class="${p.vis==='me'?'on':''}" data-v="me">Tylko ja</button></div>
@@ -2935,7 +2974,7 @@ document.addEventListener('click',ev=>{
   else if(a==='renw'){const k=b.dataset.k,w=ALL.find(x=>wkey(x)===k);if(!w)return;sheet(`<h2>Zmień nazwę</h2><input id="rn" class="inp" value="${esc(wname(w))}" maxlength="40" style="width:100%;margin:8px 0 12px"><button class="btn" style="width:100%" id="rnok">Zapisz nazwę</button>`);$('#rn').focus();$('#rnok').onclick=()=>{const t=$('#rn').value.trim();S.ren=S.ren||{};if(t&&t!==w.w)S.ren[k]=t;else delete S.ren[k];save();closeSheet();route()}}
   else if(a==='savetpl'){S.tpl=S.tpl||[];S.tpl.push({n:ac.title,ids:ac.ex.map(x=>x.id)});save();toast('<b>Zapisano</b><br>„'+esc(ac.title)+'” jest w Moich treningach')}
   else if(a==='savetplw'){const w=ALL.find(x=>wkey(x)===b.dataset.k);if(!w)return;const ids=w.e.map(x=>{const e=libOf(x.n);return e&&e.id}).filter(Boolean);S.tpl=S.tpl||[];S.tpl.push({n:wname(w),ids});save();toast('<b>Zapisano</b><br>„'+esc(wname(w))+'” jest w Moich treningach');closeSheet();route()}
-  else if(a==='tpl'){const t=S.tpl[+arg];if(t)startWorkout(t.n,t.ids.filter(id=>LIB[id]))}
+  else if(a==='tpl'){const t=S.tpl[+arg];if(t){if(t.cp&&t.cp.length===t.ids.length)startCopy(t.n,t.ids.map((id,i)=>[id,...t.cp[i]]));else startWorkout(t.n,t.ids.filter(id=>LIB[id]))}}
   else if(a==='tpldel'){if(twoTap('tpl'+arg,b,'Usunąć?')){withUndo('Usunięto zapisany trening',()=>{S.tpl.splice(+arg,1);save();renderTrening()})}}
   else if(a==='del'){withUndo('Usunięto ćwiczenie',()=>{ac.ex.splice(+arg,1);save();renderTrening()})}
   else if(a==='up'||a==='dn'){const i=+arg,j=a==='up'?i-1:i+1;if(j>=0&&j<ac.ex.length){[ac.ex[i],ac.ex[j]]=[ac.ex[j],ac.ex[i]];save();renderTrening()}}

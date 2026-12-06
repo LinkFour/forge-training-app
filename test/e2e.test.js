@@ -61,8 +61,19 @@ test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączen
   await b.page.click('[data-fr="addsheet"]');
   await b.page.fill('#fr_code', codeA.toLowerCase());
   await b.page.click('[data-fr="add"]');
+  // po wysłaniu od razu panel zaproszeń z wysłanymi
+  await b.page.waitForFunction(() => /Zaproszenia/.test(document.querySelector('#sheet h2').textContent) && /Kuba/.test(document.querySelector('#sheet .list').textContent));
+  assert.match(await b.page.textContent('#sheet .seg .on'), /Od Ciebie/);
+  assert.equal(mock.prof.u2.stats.nw, 1, 'liczba treningów w statystykach');
+  await b.page.evaluate(() => closeSheet());
+  assert.match(await b.page.textContent('[data-fr="list"]'), /Lista \(0\)/, 'lista liczy tylko znajomych');
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
-  await a.page.click('[data-fr="yes"]');
+  await a.page.waitForSelector('.frinvb.on');
+  await a.page.click('.frinvb');
+  const inv = await a.page.textContent('#sheet .list');
+  assert.match(inv, /Ania/); assert.match(inv, /1 trening/); assert.ok(await a.page.$('#sheet .frinvc .frt'), 'ranga zapraszającego');
+  await a.page.click('#sheet [data-fr="yes"]');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
   await a.page.waitForSelector('.frr.me');
   const rows = await a.page.$$eval('.frr .frn', (els) => els.map((e) => e.textContent));
   assert.equal(rows.length, 2);
@@ -147,8 +158,12 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('[data-fr="addsheet"]');
   await b.page.fill('#fr_code', mock.prof.u1.code);
   await b.page.click('[data-fr="add"]');
+  await b.page.waitForSelector('#sheet .frinv0, #sheet .li');
+  await b.page.evaluate(() => closeSheet());
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
-  await a.page.click('[data-fr="yes"]');
+  await a.page.click('.frinvb');
+  await a.page.click('#sheet [data-fr="yes"]');
+  await a.page.waitForFunction(() => FR.list.some((f) => f.status === 'accepted'));
   // A robi trening, przed publikacją zmienia tytuł i dodaje opis
   await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
   await a.page.waitForSelector('#sp_t');
@@ -186,6 +201,20 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.mouse.down(); await b.page.waitForTimeout(600); await b.page.mouse.up();
   await b.page.click('.rpick [data-rk="fire"]');
   await b.page.waitForFunction(() => FD.list[0].my_react === 'fire');
+  // szczegóły posta i kopiowanie treningu
+  await b.page.click('.post h3');
+  assert.match(await b.page.textContent('#sheet'), /podniesione/);
+  const n0 = mock.posts[0].data.ex[0].n;
+  assert.match(await b.page.textContent('#sheet .tile:nth-child(3)'), new RegExp(String(Math.round(((n0 - 1) * 0.5 + 0.8) * 10) / 10).replace('.', '[,.]')));
+  await b.page.click('#pv_cp');
+  await b.page.click('#pv_tpl');
+  const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
+  assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
+  await b.page.evaluate(() => { location.hash = '#trening'; });
+  await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
+  const act = await b.page.evaluate(() => S.active && S.active.ex.map((x) => [x.id, x.s.length, x.s[0].kg, x.s[0].r]));
+  assert.deepEqual(act, [['bench', n0, 100, 8]]);
+  await b.page.evaluate(() => { S.active = null; save(); location.hash = '#znajomi'; });
   await b.page.click('.pcom');
   await b.page.fill('#cm_t', 'Mocarz!');
   await b.page.click('#cm_s');

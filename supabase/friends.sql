@@ -22,7 +22,9 @@ create or replace function public.fr_valid(s jsonb) returns boolean language plp
 declare k text; v jsonb; n int;
 begin
   if jsonb_typeof(s) <> 'object' then return false; end if;
-  if exists (select 1 from jsonb_object_keys(s) x where x not in ('v','nr','t','lvl','mus','ex','wk')) then return false; end if;
+  if exists (select 1 from jsonb_object_keys(s) x where x not in ('v','nr','t','lvl','mus','ex','wk','nw')) then return false; end if;
+  -- nw (od 4.3.2): liczba wszystkich treningów, pole opcjonalne
+  if s ? 'nw' and (jsonb_typeof(s->'nw') <> 'number' or (s->>'nw')::numeric not between 0 and 20000) then return false; end if;
   if jsonb_typeof(s->'t') <> 'number' or (s->>'t')::numeric not between 0 and 10 then return false; end if;
   if jsonb_typeof(s->'nr') <> 'number' or (s->>'nr')::numeric not between 0 and 30 then return false; end if;
   if jsonb_typeof(s->'lvl') <> 'number' or (s->>'lvl')::numeric not between 1 and 500 then return false; end if;
@@ -210,8 +212,23 @@ language sql stable security definer set search_path = '' as $$
   where auth.uid() in (f.a, f.b);
 $$;
 
+-- Zaproszenia (4.3.2): wysłane i przychodzące. Przy przychodzących krótka wizytówka zapraszającego
+-- (ranga, poziom, liczba treningów), tylko gdy obie strony udostępniają statystyki.
+create or replace function public.fr_invites()
+returns table (user_id uuid, nick text, incoming boolean, at timestamptz, card jsonb)
+language sql stable security definer set search_path = '' as $$
+  with me as (select p.share from public.profiles p where p.user_id = auth.uid())
+  select o.user_id, o.nick, (f.requester <> auth.uid()), f.created_at,
+         case when f.requester <> auth.uid() and o.share and o.stats is not null and coalesce((select share from me), false)
+              then jsonb_build_object('nr', o.stats->'nr', 't', o.stats->'t', 'lvl', o.stats->'lvl', 'nw', o.stats->'nw') end
+  from public.friendships f
+  join public.profiles o on o.user_id = case when f.a = auth.uid() then f.b else f.a end
+  where auth.uid() in (f.a, f.b) and f.status = 'pending'
+  order by f.created_at desc;
+$$;
+
 revoke all on function public.fr_code(), public.fr_valid(jsonb), public.profiles_guard() from public, anon;
 grant execute on function public.fr_valid(jsonb) to authenticated;
-revoke all on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list() from public, anon;
-grant execute on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list() to authenticated;
+revoke all on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list(), public.fr_invites() from public, anon;
+grant execute on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list(), public.fr_invites() to authenticated;
 grant execute on function public.fr_code() to authenticated;
