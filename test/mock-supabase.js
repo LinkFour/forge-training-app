@@ -41,6 +41,10 @@ function createMock() {
       if (m === 'PATCH') { Object.assign(prof[me], body); if (!prof[me].share) prof[me].stats = null; return ok(null, 204); }
     }
     if (u.includes('/rpc/fr_list')) return ok(list(me));
+    if (u.includes('/rpc/fr_invites')) return ok(Object.entries(fs).filter(([k, f]) => k.split('|').includes(me) && f.status === 'pending').map(([k, f]) => {
+      const o = k.split('|').find((x) => x !== me), op = prof[o], inc = f.req !== me, st = op.stats;
+      return { user_id: o, nick: op.nick, incoming: inc, at: new Date().toISOString(), card: inc && op.share && st && prof[me].share ? { nr: st.nr, t: st.t, lvl: st.lvl, nw: st.nw } : null };
+    }));
     const friends = (a, b) => a === b || (fs[pair(a, b)] && fs[pair(a, b)].status === 'accepted');
     const canSee = (p) => p.user_id === me || (p.vis === 'friends' && friends(me, p.user_id));
     const reacts = (id) => Object.values(likes[id] || {}).reduce((o, k) => ((o[k] = (o[k] || 0) + 1), o), {});
