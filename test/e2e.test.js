@@ -233,3 +233,35 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.equal(await b.page.evaluate(() => FD.list.length), 1);
   assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
 });
+
+test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    S.body = [{ d: '2026-01-01', kg: 80 }];
+    S.user = [{ d: '2026-11-01', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] },
+      { d: '2026-11-04', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[105, 3, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] },
+      { d: '2026-11-08', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] }];
+    save(); build();
+  });
+  // historia: 105 kg to rekord ciężaru, 4×5 rekord objętości (1500 → 2000 kg), 1315 kg nie
+  const k = await page.evaluate(() => A.prs.map((p) => p.k));
+  assert.deepEqual(k, ['kg', 'vol']);
+  assert.deepEqual(await page.evaluate(() => [A.ex[LIB.bench.h].mkg, A.ex[LIB.bench.h].mvol]), [105, 2000]);
+  // w treningu: zwiń i rozwiń
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 110, r: 2 }, { k: 'n', kg: 100, r: 10 }, { k: 'n', kg: 100, r: 10 }]; save(); renderTrening(); });
+  await page.click('[data-a="ck:0.0"]');
+  assert.match(await page.textContent('#toast'), /Ciężar: 110×2/);
+  await page.click('[data-a="ck:0.1"]');
+  await page.click('[data-a="ck:0.2"]');
+  assert.match(await page.textContent('#toast'), /Objętość: 2220 kg/);
+  await page.click('.exfb');
+  assert.match(await page.textContent('.exf'), /3\/3 serie/);
+  assert.equal(await page.$('[data-i="0.0.kg"]'), null, 'zwinięte ćwiczenie nie pokazuje serii');
+  await page.click('.exf');
+  assert.ok(await page.$('[data-i="0.0.kg"]'));
+  await page.click('[data-a="finish"]');
+  await page.waitForSelector('#pop.on');
+  const sum = await page.evaluate(() => document.getElementById('pop').textContent);
+  assert.match(sum, /Ciężar/); assert.match(sum, /Objętość/);
+  assert.deepEqual(errors, []);
+});

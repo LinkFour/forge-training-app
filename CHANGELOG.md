@@ -7,6 +7,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
+- Zwijanie ćwiczenia w trakcie treningu: zwinięte pokazuje tylko nazwę, ile serii zaliczonych i najlepszą serię.
+- Rekordy ćwiczenia liczone osobno: najcięższy ciężar i największa objętość w jednym treningu (dla ćwiczeń z masą ciała suma powtórzeń). Każdy z nich to osobny rekord w trakcie treningu, w podsumowaniu, w XP i w odznace „Rekordy osobiste”. Ranga dalej opiera się na szacowanym 1RM.
 - Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 750 haseł.
 - 68 nowych ćwiczeń (razem 270), m.in. przysiad z masą ciała, sumo, nad głową i z pauzą, wykroki boczne i krzyżowe, hip thrust i odwodzenie na maszynie, pull through, GHR, pistolet, wiosłowanie hantlami i podchwytem, martwy ciąg z hantlami, negatywy, wis, renegade row, thruster, zarzut, rwanie kettlebell, burpees, wskoki, sanie, wall ball, liny, TGU, nożyce, wspinaczka, superman. Każde ma animację, rangę, synonimy i nazwę z Hevy.
 - Cardio (bieżnia, rower, orbitrek, wioślarz, schody, skakanka): czas w minutach, bez rang i bez wpływu na partie. Ćwiczenia na szyję też bez rangi.
