@@ -1448,9 +1448,9 @@ const P={
  lylegcurl(k,o={}){const sh=[40,84],hp=[76,84],kn=[106,84],sa=lp(0,-120,k),an=mv(kn,28,sa),rl=mv(kn,31,sa);let pth='';for(let i=0;i<=10;i++){const q=mv(kn,31,lp(0,-120,i/10));pth+=(i?'L':'M')+f(q[0])+' '+f(q[1])}
   let s=floor+(o.pl?plate(mv(mv(kn,20,sa),9,sa-90),9)+ln(mv(kn,20,sa),mv(mv(kn,20,sa),9,sa-90),E,3):stack(2,56,12,k,6))+rect(24,88,82,6)+rect(34,94,4,40)+rect(96,94,4,40)+rect(18,92,4,8)+`<path d="${pth}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+ln(kn,mv(kn,36,sa),E,3)+`<circle cx="${kn[0]}" cy="${kn[1]}" r="4" fill="none" stroke="${E}" stroke-width="2"/><circle cx="${f(rl[0])}" cy="${f(rl[1])}" r="6" fill="${T}"/>`;
   return s+ln(sh,hp,M,6)+ln(hp,kn,G,7)+ln(kn,an,M,4)+ln(sh,[32,94],M,4)+ln([32,94],[20,94],M,4)+hd([27,80])+lab(o.pl?'maszyna na talerze':'')},
-calf(k,o={}){const ball=[90,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
-  if(o.one){const k2=[hp[0]+6,hp[1]+25],f2=[hp[0]-10,hp[1]+38],hw=[118,sh[1]+18];return floor+rect(80,124,40,11)+rect(124,40,4,95)+ln(hp,k2,M,5)+ln(k2,f2,M,4)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+ln(sh,[sh[0]+16,sh[1]+14],M,4)+ln([sh[0]+16,sh[1]+14],[124,hw[1]],M,4)+hd([sh[0],sh[1]-13])+lab('na jednej nodze, ręka na podporze')}
-  return floor+rect(80,124,40,11)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+(o.m?`<rect x="${f(sh[0]-9)}" y="${f(sh[1]-5)}" width="18" height="6" rx="3" fill="${T}"/>`+ln([sh[0]+12,sh[1]-2],[sh[0]+12,135],E,3)+ln(sh,mv(sh,14,60),M,4)+ln(mv(sh,14,60),[sh[0]+6,sh[1]-3],M,4):ln(sh,ha,M,4)+db(ha,0))+hd([sh[0],sh[1]-13])+(o.m?'':lab('hantla w ręce, wspięcie na palce'))},
+calf(k,o={}){const ball=[90,121],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[95,121],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[an[0],hp[1]-32],ha=mv(sh,36,92);
+  if(o.one){const k2=[hp[0]+6,hp[1]+25],f2=[hp[0]-10,hp[1]+38],hw=[118,sh[1]+18];return floor+rect(85,121,38,14)+rect(124,40,4,95)+ln(hp,k2,M,5)+ln(k2,f2,M,4)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+ln(sh,[sh[0]+16,sh[1]+14],M,4)+ln([sh[0]+16,sh[1]+14],[124,hw[1]],M,4)+hd([sh[0],sh[1]-13])+lab('na jednej nodze, ręka na podporze',146)}
+  return floor+rect(85,121,38,14)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,5)+(o.m?`<rect x="${f(sh[0]-9)}" y="${f(sh[1]-5)}" width="18" height="6" rx="3" fill="${T}"/>`+ln([sh[0]+12,sh[1]-2],[sh[0]+12,135],E,3)+ln(sh,mv(sh,14,60),M,4)+ln(mv(sh,14,60),[sh[0]+6,sh[1]-3],M,4):ln(sh,ha,M,4)+db(ha,0))+hd([sh[0],sh[1]-13])+(o.m?'':lab('hantla w ręce, pięty poza krawędzią',146))},
  crunch(k,o={}){const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,o.su?282:242,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],el=mv(h,13,ua+75);
   return floor+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sh,el,M,4)+ln(el,mv(h,-2,ua),M,4)+hd(h)+lab(o.su?'pełny siad, tułów do kolan':o.ob?'łokieć do przeciwnego kolana':'')},
  deadlift(k,o={}){const kk=o.rp?lp(.5,1,k):k,an=[72,134],kn=mv(an,28,lp(o.tb?-56:-62,-90,kk)),hp=mv(kn,29,lp(o.tb?-160:-152,-90,kk)),ta=lp(o.tb?-40:-32,-88,kk),sh=mv(hp,36,ta),ha=mv(sh,lp(44,40,kk),90);
@@ -1757,8 +1757,8 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
    return s+ln(an,[an[0]-2,an[1]-9],M,4)+ln(an,kn,M,5)+ln(kn,hp,G,7)+ln(hp,sh,G,6)+ln(sh,el,M,4)+ln(el,ha,M,4)+hd(mv(sh,13,a))+lab('uda na poduszce, kostki pod wałkiem')}
   const kn=[70,130],an=[34,130],a=lp(-88,-16,k),hp=mv(kn,30,a),sh=mv(hp,36,a),hd0=mv(sh,13,a),ha=mv(sh,lp(12,30,k),lp(110,30,k));
   return floor+rect(56,130,24,5)+`<circle cx="30" cy="124" r="5" fill="${E}"/>`+rect(18,122,6,13)+ln(kn,an,M,5)+ln(kn,hp,G,7)+ln(hp,sh,M,6)+ln(sh,ha,M,4)+hd(hd0)+lab('stopy zablokowane, ciało proste')},
- cablekick(k){const hp=[80,92],sh=mv(hp,36,-76),a=lp(94,206,k),kn=mv(hp,21,a),ft=mv(kn,21,a-10);
-  return floor+rect(132,4,5,131)+`<circle cx="132" cy="128" r="3" fill="${E}"/>`+ln([132,128],ft,E,1.5)+ln(hp,[82,113],M,5)+ln([82,113],[82,134],M,4)+ln([82,134],[90,134],M,4)+ln(hp,kn,G,7)+ln(kn,ft,M,5)+`<rect x="${f(ft[0]-3)}" y="${f(ft[1]-3)}" width="6" height="6" rx="2" fill="${T}"/>`+ln(hp,sh,M,5)+ln(sh,[128,64],M,4)+hd(mv(sh,13,-70))+lab('noga z mankietem w tył')},
+ cablekick(k){const hp=[76,78],sh=mv(hp,36,-70),a=lp(95,152,k),kn=mv(hp,29,a),ft=mv(kn,28,a+lp(-8,4,k)),hh=[110,62],el=ikp(sh,hh,17,17,(A,B)=>A[1]>B[1]);
+  return floor+rect(110,4,5,131)+`<circle cx="110" cy="128" r="3" fill="${E}"/>`+ln([110,128],ft,E,1.5)+ln(hp,[77,106],M,6)+ln([77,106],[76,134],M,4)+ln([76,134],[85,134],M,4)+ln(hp,kn,G,7)+ln(kn,ft,M,5)+`<rect x="${f(ft[0]-3)}" y="${f(ft[1]-3)}" width="6" height="6" rx="2" fill="${T}"/>`+ln(hp,sh,M,6)+ln(sh,el,M,4)+ln(el,hh,M,4)+hd(mv(sh,13,-70))+lab('noga z mankietem w tył')},
  donkey(k){const ball=[72,124],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[77,124],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[hp[0]+36,hp[1]+2],hn=[sh[0]+2,104];
   return floor+rect(62,124,40,11)+rect(106,104,30,31)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,6)+ln(sh,hn,M,4)+hd([sh[0]+12,sh[1]-2])+lab('tułów poziomo, ruch tylko w kostce')},
  abwheel(k){const kn=[104,132],w=[lp(76,30,k),126],sh=[lp(74,46,k),lp(96,112,k)],hp=[lp(98,86,k),lp(100,120,k)],dir=deg(Math.atan2(sh[1]-hp[1],sh[0]-hp[0]));
@@ -1800,9 +1800,9 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   return floor+arm(side?k:0,1)+leg(side?0:k,1)+ln(hp,sh,G,7)+arm(side?0:k,0)+leg(side?k:0,0)+hd([108,96])+lab('przeciwna ręka i noga, plecy prosto')},
  lsit(k){const sh=[76,84],hp=[78,116],lg=lp(0,-2,k);
   return floor+rect(64,124,26,4)+rect(66,128,4,7)+rect(84,128,4,7)+ln(sh,[78,124],M,4)+ln(sh,hp,G,7)+ln(hp,mv(hp,54,lg),M,6)+hd([76,71])+lab('nogi proste w poziomie')},
- latlunge(k,o={}){const hx=o.cr?lp(80,72,k):lp(80,58,k),hy=lp(78,o.cr?100:98,k),Lh=[hx-7,hy],Rh=[hx+7,hy],sy=hy-36;
+ latlunge(k,o={}){const hx=o.cr?lp(80,74,k):lp(80,58,k),hy=lp(78,o.cr?96:98,k),Lh=[hx-7,hy],Rh=[hx+7,hy],sy=hy-36;
   let lf,rf,lk,rk;
-  if(o.cr){lf=[72,134];rf=[lp(88,52,k),lp(134,128,k)];lk=ikp(Lh,lf,30,32,(A,B)=>A[0]<B[0]);rk=ikp(Rh,rf,30,32,(A,B)=>A[1]>B[1])}
+  if(o.cr){lf=[70,134];rf=[lp(88,58,k),lp(134,128,k)];lk=[(Lh[0]+lf[0])/2-lp(1,7,k),(Lh[1]+lf[1])/2];rk=[lp(87,74,k),lp(106,124,k)]}
   else{lf=[44,134];rf=[116,134];lk=ikp(Lh,lf,30,32,(A,B)=>A[0]<B[0]);rk=ikp(Rh,rf,30,32,(A,B)=>A[0]>B[0])}
   const back=o.cr?`<g opacity=".55">`+ln(Rh,rk,M,6)+ln(rk,rf,M,4)+'</g>':'';
   let s=floor+back+ln(Lh,lk,G,7)+ln(lk,lf,G,5)+(o.cr?'':ln(Rh,rk,M,6)+ln(rk,rf,M,4))+`<polygon points="${f(hx-14)},${f(sy)} ${f(hx+14)},${f(sy)} ${f(hx+8)},${f(hy)} ${f(hx-8)},${f(hy)}" fill="${G}" fill-opacity=".25" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`;
@@ -1812,15 +1812,16 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+rect(112,30,5,105)+rect(100,58,14,20)+stack(124,56,14,k,6)+`<circle cx="${kn[0]}" cy="${kn[1]}" r="4" fill="none" stroke="${E}" stroke-width="2"/>`+ln(kn,mv(kn,30,lp(92,212,k)),E,3);
   s+=ln(hp,[72,134],M,5)+ln([72,134],[81,134],M,4)+ln(hp,kn,G,7)+ln(kn,an,M,4)+`<rect x="${f(pd[0]-4)}" y="${f(pd[1]-4)}" width="8" height="8" rx="3" fill="${T}"/>`;
   return s+ln(hp,sh,M,5)+ln(sh,[104,64],M,4)+hd(mv(sh,13,-58))+lab('stojąc, pięta do pośladka')},
- kickm(k){const hp=[66,88],sh=mv(hp,38,-24),a=lp(108,196,k),kn=mv(hp,30,a),ft=mv(kn,28,a+lp(-70,-10,k)),pv=[66,100];
-  let s=floor+rect(96,70,8,14)+rect(98,84,4,51)+rect(112,40,4,95)+ln([108,44],[116,44],E,3)+ln(pv,ft,E,3)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="4" fill="none" stroke="${E}" stroke-width="2"/>`;
-  s+=ln(hp,[70,112],M,6)+ln([70,112],[70,134],M,4)+ln([70,134],[79,134],M,4)+ln(hp,kn,G,7)+ln(kn,ft,M,4)+`<rect x="${f(ft[0]-6)}" y="${f(ft[1]-3)}" width="12" height="6" rx="2" fill="${T}" transform="rotate(${f(a+20)} ${f(ft[0])} ${f(ft[1])})"/>`;
-  return s+ln(hp,sh,M,6)+ln(sh,[110,58],M,4)+hd(mv(sh,13,-24))+lab('stopa pcha płytę w tył')},
- cableabd(k){const L=[74,92],R=[86,92],a=lp(90,58,k),ft=mv(R,42,a),cf=mv(R,38,a);
-  let s=floor+rect(10,40,6,95)+`<circle cx="16" cy="128" r="3" fill="${E}"/>`+ln([16,128],cf,E,1.5)+`<path d="M${f(mv(R,42,90)[0])} ${f(mv(R,42,90)[1])} A42 42 0 0 0 ${f(mv(R,42,58)[0])} ${f(mv(R,42,58)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
-  s+=ln(L,[73,134],M,5)+ln([73,134],[65,134],M,4)+ln(R,ft,M,5)+`<rect x="${f(cf[0]-4)}" y="${f(cf[1]-3)}" width="8" height="6" rx="2" fill="${T}"/>`;
-  s+=`<polygon points="66,54 94,54 89,94 71,94" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="89" cy="88" rx="6" ry="8" fill="${G}"/>`+ln([66,56],[42,70],M,4)+ln([42,70],[16,62],M,4)+ln([94,56],[100,84],M,4);
-  return s+hd([80,40])+lab('noga w bok, tułów prosty',146)},
+ kickm(k){const hp=[66,84],ta=-40,sh=mv(hp,38,ta),fr=ta+90,a=lp(82,192,k),kn=mv(hp,30,a),sa=lp(150,196,k),ft=mv(kn,28,sa),pv=[64,94];
+  const pad0=mv(mv(hp,14,ta),8,fr),pad1=mv(mv(hp,34,ta),8,fr),pm=mv(mv(hp,24,ta),12,fr),hh=mv(mv(hp,42,ta),14,fr),el=ikp(sh,hh,14,14,(A,B)=>A[1]>B[1]);
+  let s=floor+rect(56,128,30,7)+ln(pad0,pad1,E,8)+ln(pm,[pm[0]+4,135],E,4)+ln(hh,[hh[0]+2,pm[1]],E,3)+ln(pv,ft,E,3)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="4" fill="none" stroke="${E}" stroke-width="2"/>`+ln(mv(ft,7,sa+90),mv(ft,7,sa-90),T,4);
+  s+=ln(hp,[68,108],M,6)+ln([68,108],[68,128],M,4)+ln([68,128],[77,128],M,4)+ln(hp,kn,G,7)+ln(kn,ft,M,4);
+  return s+ln(hp,sh,M,6)+ln(sh,el,M,4)+ln(el,hh,M,4)+hd(mv(sh,13,ta))+lab('tułów na poduszce, pięta pcha płytę')},
+ cableabd(k){const L=[74,82],R=[86,82],a=lp(90,62,k),ft=mv(R,54,a),cf=mv(R,49,a);
+  let s=floor+rect(24,30,6,105)+`<circle cx="30" cy="128" r="3" fill="${E}"/>`+ln([30,128],cf,E,1.5)+`<path d="M${f(mv(R,54,90)[0])} ${f(mv(R,54,90)[1])} A54 54 0 0 0 ${f(mv(R,54,62)[0])} ${f(mv(R,54,62)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=ln(L,[73,108],M,6)+ln([73,108],[72,134],M,4)+ln([72,134],[64,134],M,4)+ln(R,mv(R,28,a),G,7)+ln(mv(R,28,a),ft,M,4)+`<rect x="${f(cf[0]-4)}" y="${f(cf[1]-3)}" width="8" height="6" rx="2" fill="${T}"/>`;
+  s+=`<polygon points="66,44 94,44 88,82 72,82" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/><ellipse cx="90" cy="78" rx="5" ry="7" fill="${G}"/>`+ln([66,46],[48,58],M,4)+ln([48,58],[30,52],M,4)+ln([94,46],[98,66],M,4)+ln([98,66],[96,82],M,4);
+  return s+hd([80,31])+lab('noga w bok, tułów prosty',146)},
  pistol(k){const an=[70,134],kn=mv(an,28,lp(-92,-40,k)),hp=mv(kn,29,lp(-92,-176,k)),ta=lp(-88,-52,k),sh=mv(hp,36,ta),fl=lp(78,-2,k),fk=mv(hp,29,fl),ff=mv(fk,28,fl),ha=mv(mv(sh,17,lp(20,-6,k)),17,lp(10,-6,k));
   return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(hp,fk,M,6)+ln(fk,ff,M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,mv(sh,17,lp(20,-6,k)),M,4)+ln(mv(sh,17,lp(20,-6,k)),ha,M,4)+hd(mv(sh,13,ta+5))+lab('na jednej nodze')},
  wallsit(k){const br=lp(0,1,k);const hp=[60,104],kn=[90,104],an=[91,134],sh=[58,68];
