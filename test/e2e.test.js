@@ -332,11 +332,11 @@ test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiaj
   const r = await page.evaluate(() => ({
     sk: LIB.skull.n, skd: LIB.skull.d,
     sq: libOf('Squeeze Press (Dumbbell)').id, sq2: libOf('Dumbbell Squeeze Press').id,
-    bc: libOf('Behind the Back Curl (Cable)').id, old: libOf('Wyciskanie francuskie leżąc (sztanga łamana)').id,
+    bc: libOf('Behind the Back Curl (Cable)').id, old: libOf('Skullcrusher (Barbell)').id,
     gone: !!(LIB.squeeze || LIB.behindcable),
     found: exSearch(Object.values(LIB), 'squeeze').map(e => e.id),
   }));
-  assert.equal(r.sk, 'Francuz leżąc (sztanga łamana)');
+  assert.equal(r.sk, 'Wyciskanie francuskie leżąc (sztanga łamana)');
   assert.ok(r.skd.length > 5);
   assert.equal(r.sq, 'hexpress'); assert.equal(r.sq2, 'hexpress');
   assert.equal(r.bc, 'bayesian'); assert.equal(r.old, 'skull');

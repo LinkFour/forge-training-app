@@ -6,7 +6,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Zmienione
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
-- Popularne nazwy z siłowni jako główne (np. „Francuz leżąc”, „Arnoldki”, „RDL”, „Suwnica skośna”, „Russian twist”), a pod nimi krótki opis ruchu po polsku. Opis widać przy wyborze ćwiczenia, w bibliotece, w karcie ćwiczenia i w trakcie treningu. Stare nazwy dalej działają w wyszukiwarce i imporcie.
+- Popularne nazwy z siłowni jako główne (np. „Arnoldki”, „RDL”, „Suwnica skośna”, „Russian twist”), a pod nimi krótki opis ruchu po polsku. Opis widać przy wyborze ćwiczenia, w bibliotece, w karcie ćwiczenia i w trakcie treningu. Stare nazwy dalej działają w wyszukiwarce i imporcie.
 - Scalone duplikaty: squeeze press to teraz hex press, a uginanie za plecami na wyciągu to bayesian curl. Historia, szablony i trwający trening przechodzą na nie same.
 ### Dodane
 - Seria przy nicku: „🔥 6 tyg.”, gdy ktoś od tylu tygodni z rzędu robi co najmniej 3 treningi w tygodniu. Poziom, seria, wspólny trening i rekordy mają jeden wygląd: kolorowe obramowane znaczki.
