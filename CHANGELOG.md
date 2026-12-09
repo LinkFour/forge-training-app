@@ -7,6 +7,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
+- Ochrona przed literówką: przy nierealnej wartości (np. 60 powtórzeń z ciężarem albo ponad 500 kg) aplikacja pyta, czy to na pewno, i zalicza serię dopiero po drugim dotknięciu ✓.
 - Zwijanie ćwiczenia w trakcie treningu: zwinięte pokazuje tylko nazwę, ile serii zaliczonych i najlepszą serię.
 - Rekordy ćwiczenia liczone osobno: najcięższy ciężar i największa objętość w jednym treningu (dla ćwiczeń z masą ciała suma powtórzeń). Każdy z nich to osobny rekord w trakcie treningu, w podsumowaniu, w XP i w odznace „Rekordy osobiste”. Ranga dalej opiera się na szacowanym 1RM.
 - Wyszukiwanie po synonimach i slangu (np. „motylek”, „allahy”, „bułgary”, „OHP”, „klata”), ponad 750 haseł.

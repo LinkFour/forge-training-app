@@ -265,3 +265,14 @@ test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości',
   assert.match(sum, /Ciężar/); assert.match(sum, /Objętość/);
   assert.deepEqual(errors, []);
 });
+
+test('trening: podejrzana liczba powtórzeń wymaga potwierdzenia', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 70, r: 60 }]; save(); renderTrening(); });
+  await page.click('[data-a="ck:0.0"]');
+  assert.match(await page.textContent('#toast'), /Na pewno 60 powtórzeń/);
+  assert.ok(!(await page.evaluate(() => S.active.ex[0].s[0].done)));
+  await page.click('[data-a="ck:0.0"]');
+  assert.equal(await page.evaluate(() => S.active.ex[0].s[0].done), true);
+  assert.deepEqual(errors, []);
+});
