@@ -28,6 +28,13 @@ public class UpdaterPlugin extends Plugin {
         return new File(dir, "forge.apk");
     }
 
+    /** Po starcie aplikacji usuwa stary instalator (zostaje tylko na czas instalacji, najwyżej godzinę). */
+    @Override
+    public void load() {
+        File f = apkFile();
+        if (f.exists() && System.currentTimeMillis() - f.lastModified() > 3600000L) f.delete();
+    }
+
     @PluginMethod
     public void download(PluginCall call) {
         String url = call.getString("url", "");

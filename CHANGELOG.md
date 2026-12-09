@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Pobrany instalator aktualizacji jest usuwany po instalacji (przy następnym uruchomieniu aplikacji), więc nie zajmuje miejsca.
 
 ## [4.4.1] - 2026-12-09
 ### Dodane
