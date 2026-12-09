@@ -1407,11 +1407,11 @@ const P={
    let s=floor+rect(32,114,4,21)+rect(80,114,4,21)+ln([28,114],[96,114],E,4)+ln(mv(hp,-6,ta),mv(hp,40,ta),E,6)+ln(mv(mv(hp,44,u),16,u+90),mv(mv(hp,100,u),16,u+90),E,4)+rect(128,52,4,83);
    s+=ln(mv(C,3,u),mv(C,14,u),E,10)+ln(mv(C,12,u),hn,E,3)+plate(hn,9)+ln(mv(C,18,u+90),mv(C,-16,u+90),T,4)+`<path d="M${f(mv(hp,61,u)[0])} ${f(mv(hp,61,u)[1]+14)} l${f(Math.cos(rad(u))*9)} ${f(Math.sin(rad(u))*9)}" stroke="${E}" stroke-width="1" stroke-dasharray="2 2"/>`;
    return s+ln(hp,sh,M,5)+ln(hp,kn,M,7)+ln(kn,A,G,6)+ln(heel,B,M,4)+ln(sh,mv(sh,20,70),M,4)+ln(mv(sh,20,70),[hp[0]+4,hp[1]+2],M,4)+hd(mv(sh,13,ta))+lab('kolana proste, pracują łydki')}
-  const hp=[52,108],ta=-128,sh=mv(hp,36,ta),ft=o.cf?[lp(102,108,k),lp(78,72,k)]:[lp(86,108,k),lp(94,72,k)],kn=o.cf?[lp(hp[0],ft[0],.5)+1,lp(hp[1],ft[1],.5)-2]:ik(hp,ft,30,28,-1),cb=mv(ft,9,45),hn=mv(cb,8,-45);
+  const hp=[52,108],ta=-128,sh=mv(hp,36,ta),ft=o.cf?[lp(102,108,k),lp(78,72,k)]:[lp(86,101,k),lp(94,79,k)],kn=o.cf?[lp(hp[0],ft[0],.5)+1,lp(hp[1],ft[1],.5)-2]:ik(hp,ft,30,28,-1),cb=mv(ft,9,45),hn=mv(cb,8,-45);
   let s=floor+rect(34,118,4,17)+rect(84,118,4,17)+rect(138,58,4,77)+ln([84,124],[146,62],E,4)+ln([30,118],[92,118],E,4)+ln(mv(hp,-6,ta),mv(hp,42,ta),E,5);
   s+=ln(mv(ft,-1,45),cb,E,9)+ln(cb,mv(cb,12,-45),E,4)+plate(hn,9)+ln([ft[0]-9,ft[1]-9],[ft[0]+9,ft[1]+9],T,4);
   if(o.cf){const toe=mv(ft,-7,45),hl=mv(ft,lp(8,4,k),135);s+=`<polygon points="${f(toe[0])},${f(toe[1])} ${f(hl[0])},${f(hl[1])} ${f(ft[0]-4)},${f(ft[1]+2)}" fill="${G}"/>`;return s+ln(hp,sh,M,5)+ln(hp,kn,M,7)+ln(kn,ft,G,5)+ln(sh,mv(sh,24,60),M,4)+hd(mv(sh,13,ta))+lab('nogi proste, pracują tylko stopy')}
-  s+=`<path d="M${f(86+9)} ${f(94+9)} L${f(108+9)} ${f(72+9)}" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=`<path d="M${f(86+9)} ${f(94+9)} L${f(101+9)} ${f(79+9)}" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
   return s+ln(hp,sh,M,5)+ln(hp,kn,G,7)+ln(kn,ft,G,5)+ln(sh,mv(sh,24,60),M,4)+hd(mv(sh,13,ta))+lab(o.one?'jedna noga na platformie':'')},
  hack(k,o={}){if(o.pd){const pv=[26,14],R=50,ang=lp(40,64,k),sh=mv(pv,R,ang),td=80,hp=mv(sh,36,td),an=[110,124],kn=ikp(hp,an,30,30,(A,B)=>A[0]>B[0]);
    let s=floor+rect(14,8,24,6)+rect(18,14,5,121)+ln(pv,mv(sh,6,ang),E,5)+ln(mv(sh,-4,td+180),mv(hp,6,td),E,7)+`<circle cx="26" cy="14" r="4" fill="none" stroke="${E}" stroke-width="2"/>`+ln(mv(pv,18,ang),mv(mv(pv,18,ang),10,ang+90),E,3)+plate(mv(mv(pv,18,ang),10,ang+90),9)+`<path d="M${f(mv(pv,R,40)[0])} ${f(mv(pv,R,40)[1])} A${R} ${R} 0 0 1 ${f(mv(pv,R,64)[0])} ${f(mv(pv,R,64)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+`<polygon points="96,132 132,118 134,123 98,135" fill="${E}"/>`+`<rect x="${f(sh[0]-2)}" y="${f(sh[1]-8)}" width="14" height="6" rx="3" fill="${T}"/>`;
@@ -1751,8 +1751,10 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   s+=ln([80,hy+3],[80,py-9],E,2)+plate([80,py],9);
   s+=ln(Lh,lk,G,7)+ln(lk,lf,M,4)+ln(Rh,rk,G,7)+ln(rk,rf,M,4)+ln(lf,[lf[0]-8,lf[1]],M,4)+ln(rf,[rf[0]+8,rf[1]],M,4)+`<polygon points="66,${f(sy)} 94,${f(sy)} 88,${f(hy)} 72,${f(hy)}" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+ln([69,hy-2],[91,hy-2],T,4);
   return s+ln([68,sy+2],le,M,4)+ln(le,lh,M,4)+ln([92,sy+2],re,M,4)+ln(re,rh,M,4)+hd([80,sy-12])+lab('pas na biodrach, ciężar między nogami',146)},
- nordic(k,o={}){if(o.gh){const kn=[64,104],an=[30,96],a=lp(-80,4,k),hp=mv(kn,30,a),sh=mv(hp,36,a),ha=mv(sh,14,a+150);
-  return floor+rect(56,108,26,8)+rect(66,116,6,19)+rect(18,90,8,8)+rect(20,98,4,37)+ln(kn,an,M,5)+ln(kn,hp,G,7)+ln(hp,sh,M,6)+ln(sh,ha,M,4)+hd(mv(sh,13,a))+lab('maszyna GHD, stopy zablokowane')}
+ nordic(k,o={}){if(o.gh){ // GHD: uda na okrągłej poduszce, kostki pod wałkiem, z poziomu do pionu uginając kolana
+   const an=[36,90],kn=[62,100],a=lp(4,-82,k),hp=mv(kn,30,a),sh=mv(hp,36,a),el=mv(sh,10,a+120),ha=mv(el,10,a+20);
+   let s=floor+ln([30,135],[66,135],E,4)+rect(26,80,5,55)+`<circle cx="${an[0]+1}" cy="${an[1]-6}" r="4.5" fill="${E}"/><circle cx="${an[0]+1}" cy="${an[1]+7}" r="4.5" fill="${E}"/>`+rect(66,114,5,21)+`<circle cx="70" cy="110" r="10" fill="${E}"/>`;
+   return s+ln(an,[an[0]-2,an[1]-9],M,4)+ln(an,kn,M,5)+ln(kn,hp,G,7)+ln(hp,sh,G,6)+ln(sh,el,M,4)+ln(el,ha,M,4)+hd(mv(sh,13,a))+lab('uda na poduszce, kostki pod wałkiem')}
   const kn=[70,130],an=[34,130],a=lp(-88,-16,k),hp=mv(kn,30,a),sh=mv(hp,36,a),hd0=mv(sh,13,a),ha=mv(sh,lp(12,30,k),lp(110,30,k));
   return floor+rect(56,130,24,5)+`<circle cx="30" cy="124" r="5" fill="${E}"/>`+rect(18,122,6,13)+ln(kn,an,M,5)+ln(kn,hp,G,7)+ln(hp,sh,M,6)+ln(sh,ha,M,4)+hd(hd0)+lab('stopy zablokowane, ciało proste')},
  cablekick(k){const hp=[80,92],sh=mv(hp,36,-76),a=lp(94,206,k),kn=mv(hp,21,a),ft=mv(kn,21,a-10);
