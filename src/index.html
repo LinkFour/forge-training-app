@@ -1327,7 +1327,7 @@ const P={
   if(o.oh){const bar=mv(sh,34,-104),el=mv(sh,17,-104);return s+hd(h)+ln(sh,el,M,4)+ln(el,bar,M,4)+ln([bar[0]-16,bar[1]],[bar[0]+16,bar[1]],T,3)+plate([bar[0]-16,bar[1]],6)+plate([bar[0]+16,bar[1]],6)+lab('sztanga nad głową, ręce proste',146)}
   if(o.bw){const el=mv(sh,17,lp(-4,-14,k)),ha=mv(el,17,lp(-4,-14,k));return s+ln(sh,el,M,4)+ln(el,ha,M,4)+hd(h)+lab('bez obciążenia, ręce przed sobą')}
   let bar=mv(mv(sh,-4,ta),9,ta-90);if(o.sm)bar=[71,bar[1]];const el=mv(sh,18,ta+225);
-  return s+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(h)+lab(o.sm?'suwnica Smitha':o.pz?'pauza 1–2 s na dole':'')},
+  return s+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(h)+lab(o.sm?'suwnica Smitha':o.pz?'pauza 1–2 s na dole':'',o.sm?146:14)},
  butterflyA(k){const hp=[60,102],sh=[63,64],th=lp(-24,84,k)*Math.PI/180,dx=44*Math.sin(th),hn=[sh[0]+dx,68],el=[sh[0]+dx*.5,70],fh=[sh[0]+dx*.88-3,66],fe=[sh[0]+dx*.44-2,68],pv=[63,16];
   const hd2=(x,c,o)=>`<rect x="${f(x-2.5)}" y="56" width="5" height="22" rx="2.5" fill="${c}" opacity="${o}"/>`;
   let s=floor+stack(14,50,14,k)+rect(34,10,64,4)+rect(34,10,4,125)+`<circle cx="${pv[0]}" cy="${pv[1]}" r="3" fill="${E}"/>`+rect(40,104,40,5)+rect(56,109,4,26)+rect(42,56,5,48);
@@ -1411,7 +1411,7 @@ const P={
   return s+ln(hp,sh,M,5)+ln(hp,kn,G,7)+ln(kn,ft,G,5)+ln(sh,mv(sh,24,60),M,4)+hd(mv(sh,13,ta))+lab(o.one?'jedna noga na platformie':'')},
  hack(k,o={}){if(o.pd){const pv=[26,14],R=50,ang=lp(40,64,k),sh=mv(pv,R,ang),td=80,hp=mv(sh,36,td),an=[110,124],kn=ikp(hp,an,30,30,(A,B)=>A[0]>B[0]);
    let s=floor+rect(14,8,24,6)+rect(18,14,5,121)+ln(pv,mv(sh,6,ang),E,5)+ln(mv(sh,-4,td+180),mv(hp,6,td),E,7)+`<circle cx="26" cy="14" r="4" fill="none" stroke="${E}" stroke-width="2"/>`+ln(mv(pv,18,ang),mv(mv(pv,18,ang),10,ang+90),E,3)+plate(mv(mv(pv,18,ang),10,ang+90),9)+`<path d="M${f(mv(pv,R,40)[0])} ${f(mv(pv,R,40)[1])} A${R} ${R} 0 0 1 ${f(mv(pv,R,64)[0])} ${f(mv(pv,R,64)[1])}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+`<polygon points="96,132 132,118 134,123 98,135" fill="${E}"/>`+`<rect x="${f(sh[0]-2)}" y="${f(sh[1]-8)}" width="14" height="6" rx="3" fill="${T}"/>`;
-   return s+ln(an,[an[0]+9,an[1]-3],M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,mv(sh,16,40),M,4)+ln(mv(sh,16,40),[sh[0]+10,sh[1]-4],M,4)+hd(mv(sh,13,td+180-8))+lab('ramię wahadła z osią u góry')}
+   return s+ln(an,[an[0]+9,an[1]-3],M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,mv(sh,16,40),M,4)+ln(mv(sh,16,40),[sh[0]+10,sh[1]-4],M,4)+hd(mv(sh,13,td+180-8))+lab('ramię wahadła z osią u góry',146)}
   const ra=62,an=[102,126],h0=[62,70],hp=o.pd?mv(mv(h0,lp(0,30,k),ra),Math.sin(k*Math.PI)*6,ra-90):mv(h0,lp(0,30,k),ra),kn=ik(hp,an,30,30,-1),ta=ra-180,sh=mv(hp,36,ta),bk=152,fw=-28;
   let s=floor+ln([21,15],[85,135],E,3)+ln([14,19],[76,135],E,3)+rect(16,10,10,6)+ln(mv(mv(hp,-6,ta),6,bk),mv(mv(hp,40,ta),6,bk),E,7);
   const sp=mv(sh,-3,ta),hn=mv(mv(hp,28,ta),13,bk);s+=ln(mv(mv(hp,28,ta),6,bk),hn,E,3)+plate(hn,9)+ln(sp,mv(sp,13,fw),T,6)+`<polygon points="88,132 126,122 128,127 90,135" fill="${E}"/>`;
