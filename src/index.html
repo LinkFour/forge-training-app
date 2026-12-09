@@ -2887,13 +2887,13 @@ async function feedLoad(more){if(FD.busy)return;FD.busy=1;try{const before=more&
     const r=await sbRest('POST','rpc/feed_list',{p_before:before,p_user:null,p_limit:20})||[];FD.list=more?(FD.list||[]).concat(r):r;FD.end=r.length<20;FD.t=Date.now()}
   catch(e){FD.err=(e&&e.code)||String(e)}FD.busy=0;if(location.hash==='#znajomi'&&S._zt==='feed')renderZnajomi()}
 function reactSum(r){return Object.entries(r||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>REACT[k]?REACT[k]+(n>1?n:''):'').join(' ')}
-/* wspólny trening (4.4): posty znajomych, które nachodzą na siebie w czasie i mają te same albo podobne ćwiczenia */
+/* wspólny trening (4.4): posty znajomych, które nachodzą na siebie w czasie i mają co najmniej 3 te same ćwiczenia */
 function feedTog(p){const L=FD.list||[];if(!FD.tog||FD.togN!==L.length||FD.togL!==L){FD.tog={};FD.togN=L.length;FD.togL=L}if(p.id in FD.tog)return FD.tog[p.id];
-  const span=q=>{const end=Date.parse(q.at),m=Math.min(240,Math.max(20,+((q.data||{}).min)||60));return [end-m*6e4,end]},ids=q=>((q.data||{}).ex||[]).map(x=>x.i).filter(i=>LIB[i]),grp=q=>new Set(ids(q).map(i=>grpOf(LIB[i].pr[0])).filter(Boolean));
-  const [a0,a1]=span(p),pi=ids(p),pg=grp(p),out=[];
+  const span=q=>{const end=Date.parse(q.at),m=Math.min(240,Math.max(20,+((q.data||{}).min)||60));return [end-m*6e4,end]},ids=q=>((q.data||{}).ex||[]).map(x=>x.i).filter(i=>LIB[i]);
+  const [a0,a1]=span(p),pi=ids(p),out=[];
   if(pi.length)for(const q of L){if(q.user_id===p.user_id||out.includes(q.nick))continue;const [b0,b1]=span(q);if(a0>b1+18e5||b0>a1+18e5)continue;
-    const qi=ids(q);if(!qi.length)continue;const same=pi.some(i=>qi.includes(i)),qg=grp(q),inter=[...pg].filter(g=>qg.has(g)).length,uni=new Set([...pg,...qg]).size;
-    if(same||uni&&inter/uni>=.5)out.push(q.nick)}
+    const qi=ids(q);if(!qi.length)continue;const same=new Set(pi.filter(i=>qi.includes(i))).size;
+    if(same>=3)out.push(q.nick)}
   return FD.tog[p.id]=out}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?(x.kg?'+'+fmt(x.kg)+' kg × ':'')+x.r:fmt(x.kg)+' kg × '+x.r}</b></div>`};

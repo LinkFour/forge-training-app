@@ -277,16 +277,16 @@ test('trening: podejrzana liczba powtórzeń wymaga potwierdzenia', async () => 
   assert.deepEqual(errors, []);
 });
 
-test('aktywność: wspólny trening wykrywany po czasie i podobnych ćwiczeniach', async () => {
+test('aktywność: wspólny trening wykrywany po czasie i co najmniej 3 tych samych ćwiczeniach', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
     const t = (h) => new Date(Date.UTC(2026, 11, 9, h, 0)).toISOString(), P = (id, u, nick, at, ex, min = 60) => ({ id, user_id: u, nick, at, title: 'T', vis: 'friends', data: { min, sets: 9, vol: 3000, ex: ex.map((i) => ({ i, kg: 50, r: 8, n: 3 })), prs: [] } });
-    FD.list = [P(1, 'a', 'Kuba', t(18), ['bench', 'ohpbb']), P(2, 'b', 'Ania', t(18), ['bench']), P(3, 'c', 'Ola', t(18), ['squat']), P(4, 'd', 'Ewa', t(12), ['bench']), P(5, 'e', 'Zosia', t(19), ['dips', 'ohpbb'])];
+    FD.list = [P(1, 'a', 'Kuba', t(18), ['bench', 'ohpbb', 'pushdown', 'squat']), P(2, 'b', 'Ania', t(18), ['bench', 'ohpbb', 'pushdown']), P(3, 'c', 'Ola', t(18), ['bench', 'ohpbb', 'deadlift']), P(4, 'd', 'Ewa', t(12), ['bench', 'ohpbb', 'pushdown']), P(5, 'e', 'Zosia', t(19), ['bench', 'ohpbb', 'pushdown', 'squat']), P(6, 'f', 'Iga', t(18), ['bench'])];
     return FD.list.map((p) => feedTog(p).join(','));
   });
-  // Ania: to samo ćwiczenie; Zosia: inna godzina, ale nachodzi i ta sama partia (push); Ola: nogi; Ewa: rano
-  assert.deepEqual(r, ['Ania,Zosia', 'Kuba,Zosia', '', '', 'Kuba,Ania']);
-  assert.match(await page.evaluate(() => postCard(FD.list[0])), /Trening razem z: Ania, Zosia/);
+  // Ania i Zosia: 3+ te same i nachodzą w czasie; Ola: tylko 2 wspólne; Ewa: rano; Iga: jedno wspólne to za mało
+  assert.deepEqual(r, ['Ania,Zosia', 'Kuba,Zosia', '', '', 'Kuba,Ania', '']);
+  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Trening razem z: Kuba, Zosia/);
   assert.deepEqual(errors, []);
 });
 
