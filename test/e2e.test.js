@@ -65,12 +65,14 @@ test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączen
   await b.page.waitForFunction(() => /Zaproszenia/.test(document.querySelector('#sheet h2').textContent) && /Kuba/.test(document.querySelector('#sheet .list').textContent));
   assert.match(await b.page.textContent('#sheet .seg .on'), /Od Ciebie/);
   assert.equal(mock.prof.u2.stats.nw, 1, 'liczba treningów w statystykach');
+  assert.equal(mock.prof.u2.lvl, await b.page.evaluate(() => A.lvl), 'poziom wysłany do profilu');
   await b.page.evaluate(() => closeSheet());
   assert.match(await b.page.textContent('[data-fr="list"]'), /Lista \(0\)/, 'lista liczy tylko znajomych');
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
   await a.page.waitForSelector('.frinvb.on');
   await a.page.click('.frinvb');
   const inv = await a.page.textContent('#sheet .list');
+  assert.ok(await a.page.$('#sheet .frinvr .lvb'), 'poziom przy nicku zapraszającego');
   assert.match(inv, /Ania/); assert.match(inv, /1 trening/); assert.ok(await a.page.$('#sheet .frinvc .frt'), 'ranga zapraszającego');
   await a.page.click('#sheet [data-fr="yes"]');
   await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));

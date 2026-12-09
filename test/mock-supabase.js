@@ -8,7 +8,7 @@ function createMock() {
   const pair = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
   const list = (me) => Object.entries(fs).filter(([k]) => k.split('|').includes(me)).map(([k, f]) => {
     const o = k.split('|').find((x) => x !== me), op = prof[o], vis = f.status === 'accepted' && op.share && prof[me] && prof[me].share;
-    return { user_id: o, nick: op.nick, status: f.status, incoming: f.req !== me, share: f.status === 'accepted' && op.share, stats: vis ? op.stats : null };
+    return { user_id: o, nick: op.nick, status: f.status, incoming: f.req !== me, share: f.status === 'accepted' && op.share, stats: vis ? op.stats : null, lvl: op.lvl ?? null };
   });
   async function handler(route, req) {
     const u = req.url(), m = req.method();
@@ -32,7 +32,7 @@ function createMock() {
       if (m === 'DELETE') { delete docs[me + p]; return ok(null, 204); }
     }
     if (u.includes('/rest/v1/profiles')) {
-      const pick = (p) => ({ nick: p.nick, code: p.code, share: p.share });
+      const pick = (p) => ({ nick: p.nick, code: p.code, share: p.share, lvl: p.lvl ?? null });
       if (m === 'GET') return ok(prof[me] ? [pick(prof[me])] : []);
       if (m === 'POST') {
         if (Object.values(prof).some((p) => p.nick.toLowerCase() === body.nick.toLowerCase())) return ok({ message: 'duplicate key value violates unique constraint "profiles_nick_uq"' }, 409);
@@ -43,7 +43,7 @@ function createMock() {
     if (u.includes('/rpc/fr_list')) return ok(list(me));
     if (u.includes('/rpc/fr_invites')) return ok(Object.entries(fs).filter(([k, f]) => k.split('|').includes(me) && f.status === 'pending').map(([k, f]) => {
       const o = k.split('|').find((x) => x !== me), op = prof[o], inc = f.req !== me, st = op.stats;
-      return { user_id: o, nick: op.nick, incoming: inc, at: new Date().toISOString(), card: inc && op.share && st && prof[me].share ? { nr: st.nr, t: st.t, lvl: st.lvl, nw: st.nw } : null };
+      return { user_id: o, nick: op.nick, lvl: op.lvl ?? null, incoming: inc, at: new Date().toISOString(), card: inc && op.share && st && prof[me].share ? { nr: st.nr, t: st.t, lvl: st.lvl, nw: st.nw } : null };
     }));
     const friends = (a, b) => a === b || (fs[pair(a, b)] && fs[pair(a, b)].status === 'accepted');
     const canSee = (p) => p.user_id === me || (p.vis === 'friends' && friends(me, p.user_id));
@@ -56,7 +56,7 @@ function createMock() {
     }
     if (u.includes('/rpc/feed_list')) return ok(posts.filter((p) => canSee(p) && (!body.p_user || p.user_id === body.p_user) && (!body.p_before || p.at < body.p_before))
       .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, body.p_limit || 20)
-      .map((p) => ({ ...p, nick: prof[p.user_id].nick, likes: Object.keys(likes[p.id] || {}).length, reacts: reacts(p.id), my_react: (likes[p.id] || {})[me] || null, mine: p.user_id === me, comments: comments.filter((c) => c.post_id === p.id).length })));
+      .map((p) => ({ ...p, nick: prof[p.user_id].nick, lvl: prof[p.user_id].lvl ?? null, likes: Object.keys(likes[p.id] || {}).length, reacts: reacts(p.id), my_react: (likes[p.id] || {})[me] || null, mine: p.user_id === me, comments: comments.filter((c) => c.post_id === p.id).length })));
     if (u.includes('/rpc/feed_like')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
       likes[p.id] = likes[p.id] || {}; if (body.p_kind) likes[p.id][me] = body.p_kind; else delete likes[p.id][me]; return ok(reacts(p.id)); }
     if (u.includes('/rpc/feed_comments')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok([]);

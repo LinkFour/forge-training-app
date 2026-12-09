@@ -98,14 +98,15 @@ $$;
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
-returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int)
+returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint)
 language sql stable security definer set search_path = '' as $$
   select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data,
          (select count(*)::int from public.likes l where l.post_id = p.id),
          coalesce((select jsonb_object_agg(k.kind, k.n) from (select l.kind, count(*) n from public.likes l where l.post_id = p.id group by l.kind) k), '{}'::jsonb),
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
          p.user_id = auth.uid(),
-         (select count(*)::int from public.comments c where c.post_id = p.id)
+         (select count(*)::int from public.comments c where c.post_id = p.id),
+         pr.lvl
   from public.posts p join public.profiles pr on pr.user_id = p.user_id
   where public.feed_can_see(p)
     and (p_before is null or p.at < p_before)
@@ -132,14 +133,15 @@ begin
 end $$;
 
 -- komentarze: tylko pod postem, który widzę
+drop function if exists public.feed_comments(bigint);
 create or replace function public.feed_comments(p_post bigint)
-returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean)
+returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean, lvl smallint)
 language plpgsql stable security definer set search_path = '' as $$
 declare p public.posts;
 begin
   select * into p from public.posts where posts.id = p_post;
   if not found or not public.feed_can_see(p) then return; end if;
-  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid())
+  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid()), pr.lvl
     from public.comments c join public.profiles pr on pr.user_id = c.user_id where c.post_id = p_post order by c.at limit 200;
 end $$;
 
