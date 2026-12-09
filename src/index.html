@@ -1862,11 +1862,13 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  climbers(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/900)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
   const ha=[54,132],sh=[58,100],hp=[96,110],leg=(t,far)=>{const ft=[lp(148,78,t),lp(130,124,t)],kn=ikp(hp,ft,30,32,(A,B)=>A[1]>B[1]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
   return floor+leg(side?k:0,1)+ln(hp,sh,G,7)+ln(sh,ha,M,5)+leg(side?0:k,0)+hd([46,94])+lab('kolana na zmianę do klatki')},
- shtaps(k,o,tm){ // bokiem, większa postać: ręka podporowa pionowo, druga unosi się do barku (błysk przy dotyku)
+ shtaps(k,o,tm){ // widok z przodu (od głowy): proste ręce pod barkami, dłoń przechodzi do przeciwnego barku
   let side=0;if(tm!==undefined){const q=(tm/1800)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
-  const sh=[42,92],ft=[146,128],hp=[94,110],h1=[42,132],h2=[lp(44,50,k),lp(132,94,k)],e2=ikp(sh,h2,21,21,(A,B)=>A[0]<B[0]);
-  const tap=ln(sh,e2,M,5)+ln(e2,h2,M,4)+`<circle cx="${f(h2[0])}" cy="${f(h2[1])}" r="3" fill="${M}"/>`+(k>.85?`<circle cx="${sh[0]+3}" cy="${sh[1]}" r="8" fill="none" stroke="${G}" stroke-width="1.5"/>`:''),sup=ln(sh,h1,M,6)+ln(h1,[34,132],M,4);
-  return floor+(side?`<g opacity=".45">${tap}</g>`:'')+ln(ft,hp,M,6)+ln(hp,sh,G,8)+sup+(side?'':tap)+hd([28,86])+lab(side?'teraz druga ręka':'biodra nieruchomo, dłoń do barku')},
+  const L=[54,88],R=[106,88],tp=side?R:L,ot=side?L:R,dir=side?-1:1,h=[lp(tp[0],ot[0]-dir*6,k),lp(132,ot[1]+3,k)-Math.sin(Math.PI*k)*6],e=ikp(tp,h,22,22,(A,B)=>A[1]>B[1]);
+  let s=floor+`<g opacity=".4">`+ln([72,100],[76,118],M,6)+ln([88,100],[84,118],M,6)+ln([76,118],[77,124],M,4)+ln([84,118],[83,124],M,4)+'</g>';
+  s+=`<polygon points="54,88 106,88 90,102 70,102" fill="${G}" fill-opacity=".3" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=ln(ot,[ot[0],132],M,6)+ln([ot[0]-6,133],[ot[0]+6,133],M,4)+hd([80,92])+ln(tp,e,M,6)+ln(e,h,M,5)+`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="3.5" fill="${M}"/>`+(k>.85?`<circle cx="${ot[0]}" cy="${ot[1]}" r="9" fill="none" stroke="${G}" stroke-width="1.5"/>`:'');
+  return s+lab(side?'teraz druga ręka':'dłoń do przeciwnego barku')},
  tgu(k,o,tm){let t=PH(k,tm,9000);t=t<.5?t*2:2-2*t; // obie ręce i obie nogi: ręka z kettlebellem cały czas pionowo
   const F=[[0,{hd:[38,124],sh:[50,124],hp:[86,126],el:[50,104],ha:[50,84],se:[64,132],sa:[78,132],k1:[104,108],a1:[116,132],k2:[112,130],a2:[138,131]}],
    [.14,{hd:[46,104],sh:[56,112],hp:[86,126],el:[56,92],ha:[56,72],se:[52,132],sa:[66,132],k1:[104,108],a1:[116,132],k2:[112,130],a2:[138,131]}],
