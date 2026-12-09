@@ -68,8 +68,19 @@
       ${(u.notes||[]).length?`<div class="list" style="margin-bottom:14px">${u.notes.slice(0,6).map(n=>`<div class="li" style="padding:8px 2px">${esc2(n)}</div>`).join('')}</div>`:''}
       <button class="btn" style="width:100%" id="upd_go">Pobierz aktualizację</button>
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" id="upd_later">Później</button>${must?'':'<button class="btn ghost" style="flex:1" id="upd_skip">Pomiń tę wersję</button>'}</div>
-      <div class="sub" style="margin-top:10px">Pobierze się plik APK. Otwórz go i zainstaluj na obecną aplikację.</div>`);
-    document.getElementById('upd_go').onclick=()=>{location.href=apk};
+      <div class="sub" id="upd_hint" style="margin-top:10px">Aktualizacja pobierze się w aplikacji, a potem Android zapyta o instalację.</div>`);
+    const UP=C.Plugins&&C.Plugins.Updater,go=document.getElementById('upd_go'),hint=document.getElementById('upd_hint');
+    let ready=false,busy=false,wait=false;
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wait&&document.getElementById('upd_go')){wait=false;inst()}});
+    const inst=async()=>{try{const r=await UP.install();if(r&&r.perm){wait=true;go.textContent='Zainstaluj';hint.textContent='Pozwól Forge instalować aplikacje, wróć tutaj i dotknij „Zainstaluj”.'}}catch(e){location.href=apk}};
+    go.onclick=async()=>{
+      if(!UP){location.href=apk;return}
+      if(ready){inst();return}
+      if(busy)return;busy=true;go.textContent='Pobieranie… 0%';hint.textContent='Nie zamykaj aplikacji, to potrwa chwilę.';
+      let h=null;try{h=await UP.addListener('progress',x=>{go.textContent='Pobieranie… '+Math.round(x.p*100)+'%'})}catch(e){}
+      try{await UP.download({url:apk});ready=true;go.textContent='Zainstaluj';hint.textContent='Dane zostaną na miejscu.';inst()}
+      catch(e){go.textContent='Spróbuj ponownie';hint.textContent='Nie udało się pobrać. Sprawdź internet.'}
+      finally{busy=false;try{h&&h.remove()}catch(e){}}};
     document.getElementById('upd_later').onclick=()=>closeSheet();
     const sk=document.getElementById('upd_skip');if(sk)sk.onclick=()=>{try{S.set.updSkip=u.v;save()}catch(e){}closeSheet()};
   }
