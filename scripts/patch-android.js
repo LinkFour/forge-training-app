@@ -45,7 +45,7 @@ fs.writeFileSync(gradlePath, gradle);
 // 3) manifest: powiadomienia, dokładne alarmy, wibracja, blokada uśpienia
 const manifestPath = path.join(androidDir, 'app', 'src', 'main', 'AndroidManifest.xml');
 let manifest = fs.readFileSync(manifestPath, 'utf8');
-for (const p of ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'VIBRATE', 'WAKE_LOCK']) {
+for (const p of ['POST_NOTIFICATIONS', 'SCHEDULE_EXACT_ALARM', 'VIBRATE', 'WAKE_LOCK', 'REQUEST_INSTALL_PACKAGES']) {
   const name = 'android.permission.' + p;
   if (!manifest.includes(name)) manifest = manifest.replace('</manifest>', `    <uses-permission android:name="${name}" />\n</manifest>`);
 }
@@ -58,7 +58,7 @@ const srcDir = path.join(root, 'native', 'android');
 for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.java'))) fs.copyFileSync(path.join(srcDir, f), path.join(javaDir, f));
 const mainPath = path.join(javaDir, 'MainActivity.java');
 let main = fs.readFileSync(mainPath, 'utf8');
-if (!main.includes('RestTimerPlugin')) {
+if (!main.includes('UpdaterPlugin')) {
   main = `package pl.forge.trening;
 
 import android.os.Bundle;
@@ -68,6 +68,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RestTimerPlugin.class);
+        registerPlugin(UpdaterPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
