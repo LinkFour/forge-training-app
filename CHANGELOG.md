@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.4.0] - 2026-12-09
 ### Zmienione
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
