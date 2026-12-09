@@ -243,6 +243,30 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.evaluate(async () => { closeSheet(); await ntLoad(); });
   assert.equal(await b.page.evaluate(() => NT.L.filter((n) => n.kind === 'reply' && n.unread).length), 1, 'odpowiedź trafia do powiadomień');
   await a.page.evaluate(() => closeSheet());
+  // profil: zdjęcie i opis u A, podgląd u B po dotknięciu nicku
+  await a.page.evaluate(() => { closeSheet(); profSheet(sbS.id); });
+  await a.page.click('#pf_ed');
+  const png = Buffer.from((await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#e46f2b'; g.fillRect(0, 0, 300, 200); return c.toDataURL('image/png'); })).split(',')[1], 'base64');
+  await a.page.setInputFiles('#pf_f', { name: 'a.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));
+  assert.match(await a.page.textContent('#pf_st'), /zmienione/);
+  const avKey = mock.prof[await a.page.evaluate(() => sbS.id)].av;
+  assert.match(avKey, /^[0-9a-f]{16}$/);
+  assert.equal(Object.keys(mock.files).length, 1, 'zdjęcie wysłane do Storage');
+  await a.page.fill('#pf_bio', 'Klata\u0007 w poniedziałki');
+  await a.page.click('#pf_ok');
+  await a.page.waitForSelector('.pfbio');
+  assert.equal(mock.prof[await a.page.evaluate(() => sbS.id)].bio, 'Klata w poniedziałki');
+  await a.page.evaluate(() => closeSheet());
+  await b.page.evaluate(() => { FD.list = null; AV[Object.keys(AV)[0]] = undefined; location.hash = '#postac'; location.hash = '#znajomi'; });
+  await b.page.waitForSelector('.post .pnick');
+  await b.page.click('.post .pnick');
+  await b.page.waitForSelector('.pfbio');
+  assert.match(await b.page.textContent('#sheet'), /Klata w poniedziałki/);
+  assert.match(await b.page.textContent('#sheet'), /Ostatnie treningi/);
+  assert.ok(await b.page.isVisible('#sheet [data-fr="vs"]'), 'znajomy może się porównać');
+  assert.equal(await b.page.evaluate(() => AV[FD.profU]), avKey, 'B zna zdjęcie A');
+  await b.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
   await a.page.waitForSelector('#sp_t');

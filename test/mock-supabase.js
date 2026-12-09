@@ -1,7 +1,7 @@
 /* Atrapa Supabase (logowanie, dokumenty, profile, znajomi) do testów przeglądarkowych.
    Odtwarza zasady z supabase/friends.sql w uproszczeniu; prawdziwą bazę sprawdzają testy SQL. */
 function createMock() {
-  const users = {}, tok = {}, docs = {}, prof = {}, fs = {}, posts = [], likes = {}, comments = [];
+  const users = {}, tok = {}, docs = {}, prof = {}, fs = {}, posts = [], likes = {}, comments = [], files = {};
   let pid = 0, cid = 0;
   let n = 0;
   const code = () => Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[01OI]/g, 'X');
@@ -33,13 +33,26 @@ function createMock() {
       if (m === 'DELETE') { delete docs[me + p]; return ok(null, 204); }
     }
     if (u.includes('/rest/v1/profiles')) {
-      const pick = (p) => ({ nick: p.nick, code: p.code, share: p.share, lvl: p.lvl ?? null, strk: p.strk ?? null });
+      const pick = (p) => ({ nick: p.nick, code: p.code, share: p.share, lvl: p.lvl ?? null, strk: p.strk ?? null, bio: p.bio ?? null, av: p.av ?? null });
       if (m === 'GET') return ok(prof[me] ? [pick(prof[me])] : []);
       if (m === 'POST') {
         if (Object.values(prof).some((p) => p.nick.toLowerCase() === body.nick.toLowerCase())) return ok({ message: 'duplicate key value violates unique constraint "profiles_nick_uq"' }, 409);
         prof[me] = { nick: body.nick, code: code(), share: body.share, stats: body.share ? body.stats : null }; return ok([pick(prof[me])], 201);
       }
       if (m === 'PATCH') { Object.assign(prof[me], body); if (!prof[me].share) prof[me].stats = null; return ok(null, 204); }
+    }
+    if (u.includes('/storage/v1/object/avatars/')) {
+      const name = decodeURIComponent(u.split('/storage/v1/object/avatars/')[1]);
+      if (!new RegExp('^' + me + '/[0-9a-f]{16}\\.jpg$').test(name)) return ok({ message: 'new row violates row-level security policy' }, 403);
+      if (m === 'POST') { files[name] = req.postDataBuffer() ? req.postDataBuffer().length : 0; return ok({ Key: 'avatars/' + name }); }
+      if (m === 'DELETE') { delete files[name]; return ok([]); }
+    }
+    if (u.includes('/rpc/prof_mini')) return ok((body.p_ids || []).filter((id) => prof[id] && prof[id].av).map((id) => ({ user_id: id, av: prof[id].av })));
+    if (u.includes('/rpc/prof_view')) {
+      const o = prof[body.p_user]; if (!o) return ok([]);
+      const f = fs[pair(me, body.p_user)], rel = body.p_user === me ? 'me' : f ? f.status : null;
+      const st = rel === 'me' ? o.stats : rel === 'accepted' && o.share && prof[me] && prof[me].share ? o.stats : null;
+      return ok([{ user_id: body.p_user, nick: o.nick, lvl: o.lvl ?? null, strk: o.strk ?? null, bio: o.bio ?? null, av: o.av ?? null, rel, share: o.share, stats: st }]);
     }
     if (u.includes('/rpc/fr_list')) return ok(list(me));
     if (u.includes('/rpc/fr_invites')) return ok(Object.entries(fs).filter(([k, f]) => k.split('|').includes(me) && f.status === 'pending').map(([k, f]) => {
@@ -82,6 +95,6 @@ function createMock() {
     if (u.includes('/rpc/fr_remove')) { delete fs[pair(me, body.p_other)]; return ok(null, 204); }
     return route.fulfill({ status: 404, body: '' });
   }
-  return { handler, prof, fs, posts, likes, comments };
+  return { handler, prof, fs, posts, likes, comments, files };
 }
 module.exports = { createMock };
