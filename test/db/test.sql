@@ -78,6 +78,21 @@ select t.ok((select status = 'accepted' and stats is not null from fr_list() whe
 select set_config('request.uid', :'c', false) \gset
 select t.ok((select stats is not null from fr_list() where user_id = :'a'), 'działa w obie strony');
 
+\warn '--- profil: opis, zdjęcie, podgląd'
+reset role; select t.age(:'c', 10); set role authenticated; select set_config('request.uid', :'c', false) \gset
+update profiles set bio = 'Siłownia 4x w tygodniu', av = '0123456789abcdef';
+reset role; select t.age(:'c', 10); set role authenticated; select set_config('request.uid', :'c', false) \gset
+select t.fails($q$update profiles set bio = repeat('x', 121)$q$, 'profiles_bio_ok', 'za długi opis odrzucony');
+select t.fails($q$update profiles set av = '../../a.jpg'$q$, 'profiles_av_ok', 'zła nazwa zdjęcia odrzucona');
+select t.fails($q$update profiles set bio = E'linia\nnowa'$q$, 'profiles_bio_ok', 'znaki sterujące w opisie odrzucone');
+select set_config('request.uid', :'a', false) \gset
+select t.ok((select rel = 'accepted' and bio = 'Siłownia 4x w tygodniu' and av = '0123456789abcdef' and stats is not null from prof_view(:'c')), 'znajomy z wzajemną zgodą widzi profil ze statystykami');
+select t.ok((select rel = 'me' and stats is not null from prof_view(:'a')), 'własny profil ze statystykami');
+select set_config('request.uid', :'b', false) \gset
+select t.ok((select coalesce(rel, '') not in ('accepted', 'me') and nick = 'Zosia' and av = '0123456789abcdef' and stats is null from prof_view(:'c')), 'obcy widzi nick, opis i zdjęcie, bez statystyk');
+select t.ok((select count(*) = 1 from prof_mini(array[:'c', :'a']::uuid[])), 'lista zdjęć zwraca tylko osoby ze zdjęciem');
+select t.ok((select count(*) = 1 from prof_mini(array(select :'c'::uuid from generate_series(1, 150)))), 'lista zdjęć działa przy wielu id');
+
 \warn '--- wycofanie zgody'
 select set_config('request.uid', :'a', false) \gset
 reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
@@ -138,5 +153,7 @@ select t.fails('select * from profiles', 'permission denied', 'anon nie czyta pr
 select t.fails('select * from docs', 'permission denied', 'anon nie czyta treningów');
 select t.fails('select fr_list()', 'permission denied', 'anon nie wywoła funkcji znajomych');
 select t.fails('select fr_invites()', 'permission denied', 'anon nie widzi zaproszeń');
+select t.fails($q$select prof_view('00000000-0000-0000-0000-00000000000a')$q$, 'permission denied', 'anon nie widzi profili');
+select t.fails($q$select prof_mini(array['00000000-0000-0000-0000-00000000000a']::uuid[])$q$, 'permission denied', 'anon nie widzi zdjęć');
 select t.fails($q$select fr_request('AAAAAA')$q$, 'permission denied', 'anon nie zaprasza');
 reset role;

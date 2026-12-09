@@ -77,7 +77,15 @@ create policy "profiles_own" on public.profiles for all to authenticated
 revoke all on public.profiles from anon, authenticated;
 grant select, delete on public.profiles to authenticated;
 -- kod nadaje baza, użytkownik nie może go zmienić ani podszyć się pod cudzy
-grant insert (nick, share, stats, lvl, strk), update (nick, share, stats, lvl, strk) on public.profiles to authenticated;
+-- Profil (4.5): krótki opis i zdjęcie profilowe (losowa nazwa pliku w Storage, 16 znaków hex).
+alter table public.profiles add column if not exists bio text;
+alter table public.profiles add column if not exists av text;
+alter table public.profiles drop constraint if exists profiles_bio_ok;
+alter table public.profiles add constraint profiles_bio_ok check (bio is null or (char_length(bio) <= 120 and bio !~ '[[:cntrl:]]'));
+alter table public.profiles drop constraint if exists profiles_av_ok;
+alter table public.profiles add constraint profiles_av_ok check (av is null or av ~ '^[0-9a-f]{16}$');
+revoke insert, update on public.profiles from authenticated;
+grant insert (nick, share, stats, lvl, strk, bio, av), update (nick, share, stats, lvl, strk, bio, av) on public.profiles to authenticated;
 
 -- Anti-cheat: punkt odniesienia dla każdego wyniku, niedostępny dla użytkownika.
 -- Wynik może urosnąć o 1 rangę od razu i o kolejne 0,3 rangi na każdy dzień od ostatniego wzrostu.
@@ -244,3 +252,54 @@ grant execute on function public.fr_valid(jsonb) to authenticated;
 revoke all on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list(), public.fr_invites() from public, anon;
 grant execute on function public.fr_request(text), public.fr_answer(uuid, boolean), public.fr_remove(uuid), public.fr_list(), public.fr_invites() to authenticated;
 grant execute on function public.fr_code() to authenticated;
+
+-- Profil (4.5): podgląd profilu. Nick, poziom, seria, opis i zdjęcie widzi każdy zalogowany.
+-- Rangi i rekordy tylko znajomi, gdy obie strony udostępniają statystyki (jak w porównaniu).
+create or replace function public.prof_view(p_user uuid)
+returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb)
+language sql stable security definer set search_path = '' as $$
+  with me as (select p.share from public.profiles p where p.user_id = auth.uid()),
+       f as (select fr.status from public.friendships fr where auth.uid() in (fr.a, fr.b) and p_user in (fr.a, fr.b) and p_user <> auth.uid())
+  select o.user_id, o.nick, o.lvl, o.strk, o.bio, o.av,
+         case when o.user_id = auth.uid() then 'me' else (select status from f) end,
+         o.share,
+         case when o.user_id = auth.uid() then o.stats
+              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end
+  from public.profiles o
+  where o.user_id = p_user and auth.uid() is not null;
+$$;
+
+-- Zdjęcia profilowe do list (aktywność, komentarze, ranking): tylko klucz pliku, najwyżej 100 osób naraz.
+create or replace function public.prof_mini(p_ids uuid[])
+returns table (user_id uuid, av text)
+language sql stable security definer set search_path = '' as $$
+  select o.user_id, o.av from public.profiles o
+  where auth.uid() is not null and o.av is not null and o.user_id = any (p_ids[1:100]);
+$$;
+revoke all on function public.prof_view(uuid), public.prof_mini(uuid[]) from public, anon;
+grant execute on function public.prof_view(uuid), public.prof_mini(uuid[]) to authenticated;
+
+-- Storage: publiczny kubełek na zdjęcia profilowe (JPEG do 100 KB). Każdy zapisuje i usuwa tylko pliki w swoim folderze.
+-- Na czystym PostgreSQL (testy) schematu storage nie ma, więc ten fragment się pomija.
+do $do$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'storage') then
+    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+      values ('avatars', 'avatars', true, 102400, array['image/jpeg'])
+      on conflict (id) do update set public = true, file_size_limit = 102400, allowed_mime_types = array['image/jpeg'];
+    drop policy if exists "avatars_ins" on storage.objects;
+    drop policy if exists "avatars_sel" on storage.objects;
+    drop policy if exists "avatars_upd" on storage.objects;
+    drop policy if exists "avatars_del" on storage.objects;
+    create policy "avatars_ins" on storage.objects for insert to authenticated
+      with check (bucket_id = 'avatars' and name ~ ('^' || auth.uid()::text || '/[0-9a-f]{16}\.jpg$'));
+    create policy "avatars_sel" on storage.objects for select to authenticated
+      using (bucket_id = 'avatars' and name like auth.uid()::text || '/%');
+    create policy "avatars_upd" on storage.objects for update to authenticated
+      using (bucket_id = 'avatars' and name like auth.uid()::text || '/%')
+      with check (bucket_id = 'avatars' and name ~ ('^' || auth.uid()::text || '/[0-9a-f]{16}\.jpg$'));
+    create policy "avatars_del" on storage.objects for delete to authenticated
+      using (bucket_id = 'avatars' and name like auth.uid()::text || '/%');
+  end if;
+end
+$do$;
