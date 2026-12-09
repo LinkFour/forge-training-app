@@ -1,9 +1,9 @@
 {
-  "v": "4.3.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.3.2/forge-v4.3.2.apk",
+  "v": "4.4.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.4.0/forge-v4.4.0.apk",
   "notes": [
-    "Zaproszenia w osobnym panelu z rangą zapraszającego",
-    "Szczegóły posta i kopiowanie treningu",
-    "Poprawki na iPhonie"
+    "Poziom i seria przy nicku, powiadomienia i odpowiedzi na komentarze",
+    "Osobne rekordy ciężaru i objętości, zwijanie ćwiczeń, wspólny trening",
+    "Popularne nazwy ćwiczeń i poprawione animacje"
   ]
 }
