@@ -807,8 +807,8 @@ const recVol=(e,L)=>!e||e.cv==='tm'?0:L.reduce((n,q)=>n+(e.cv==='bw'||e.asst?(+q
 const volTxt=(e,v)=>e.cv==='bw'||e.asst?v+' '+plN(v,'powtórzenie','powtórzenia','powtórzeń'):v>=10000?fmt(v/1000,1)+' t':fmt(v,0)+' kg';
 function obCrunch(k,tm){let side=0;if(tm!==undefined){const q=(tm/2600)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
   const G='var(--ag,#1D9E75)',M='var(--am,#888)',E='var(--ae,#bbb)',rad=d=>d*Math.PI/180,mv=(p,l,a)=>[p[0]+l*Math.cos(rad(a)),p[1]+l*Math.sin(rad(a))],lp=(a,b,t)=>a+(b-a)*t,f=n=>(+n).toFixed(1),ln=(a,b,c,w)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,236,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],hn=mv(h,-3,ua),kd=Math.atan2(106-hn[1],100-hn[0])*180/Math.PI,ea=lp(ua+75,kd,k),el=mv(hn,15,ea),sb=mv(sh,7,ua+90),sf=mv(sh,-7,ua+90);
-  const near=ln(sh,el,M,4)+ln(el,hn,M,4),far=ln(sh,mv(hn,13,ua+110),M,4)+ln(mv(hn,13,ua+110),hn,M,4);
+  const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,236,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],hn=mv(h,-2,ua),el=mv(h,13,ua+75),sb=mv(sh,7,ua+90),sf=mv(sh,-7,ua+90);
+  const near=ln(sh,el,M,4)+ln(el,hn,M,4),far=ln(sh,mv(h,13,ua+95),M,4);
   return `<line x1="10" y1="135" x2="150" y2="135" stroke="${E}" stroke-width="2"/>`+(side?`<g opacity=".45">${near}</g>`:far)+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sb,sf,G,4)+(side?far:near)+`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`+`<path d="M${f(sh[0]-8)} ${f(sh[1]-14)} a10 6 0 0 1 16 0" fill="none" stroke="${E}" stroke-width="1.2" stroke-dasharray="2 2"/>`+`<text x="8" y="14" font-size="9" font-family="sans-serif" fill="${E}">${side?'teraz drugi łokieć':'skręt: łokieć do przeciwnego kolana'}</text>`}
 function build(){
   const DEL=new Set(S.del||[]); ALL=HISTORY.concat(S.user).filter(w=>w.ed||!DEL.has(w.d+' '+(w.t||'')+' '+w.w)).map(w=>({...w,ts:Date.parse(w.d+'T'+(w.t||'12:00'))})).sort((a,b)=>a.ts-b.ts);
@@ -1557,7 +1557,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+rect(34,122,12,13)+`<circle cx="40" cy="124" r="3" fill="${E}"/>`+ln([40,124],ha,E,1.5)+`<path d="${pth}" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
   s+=ln(hp,[92,115],M,4)+ln([92,115],[97,134],M,4)+ln(hp,[72,115],M,4)+ln([72,115],[65,134],M,4)+ln(hp,sh,M,6);
   return s+ln(sh,el,G,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3" fill="${T}"/>`+hd(mv(sh,13,-80))},
- russian(k){const rot=lp(-1,1,k),sc=[80+rot*5,66],w=15*(1-.3*Math.abs(rot)),L=[sc[0]-w,sc[1]+rot*2],R=[sc[0]+w,sc[1]-rot*2],pl=mv([80,68],22,90-rot*58),eL=ikp(L,pl,17,17,(A,B)=>A[1]>B[1]),eR=ikp(R,pl,17,17,(A,B)=>A[1]>B[1]);
+ russian(k){const rot=lp(-1,1,k),sc=[80+rot*5,66],w=15*(1-.3*Math.abs(rot)),L=[sc[0]-w,sc[1]+rot*2],R=[sc[0]+w,sc[1]-rot*2],pl=mv([80,68],22,90-rot*58),eL=ikp(L,pl,17,17,(A,B)=>A[0]<B[0]),eR=ikp(R,pl,17,17,(A,B)=>A[0]>B[0]);
   let s=floor+`<path d="M50 104 Q80 68 110 104" fill="none" stroke="${E}" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M50 104 l1 -7 M50 104 l6 -3 M110 104 l-1 -7 M110 104 l-6 -3" stroke="${E}" stroke-width="1.2"/>`;
   s+=`<polygon points="${f(L[0])},${f(L[1])} ${f(R[0])},${f(R[1])} 88,116 72,116" fill="${G}" fill-opacity=".25" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+ln([L[0]+2,L[1]+12],[73,114],G,4)+ln([R[0]-2,R[1]+12],[87,114],G,4)+ln([70,118],[90,118],M,5);
   s+=ln([74,118],[62,104],M,5)+ln([62,104],[56,120],M,4)+ln([86,118],[98,104],M,5)+ln([98,104],[104,120],M,4);
@@ -1869,7 +1869,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   return s+lab(up?'nawijaj: nadgarstki na zmianę':'opuszczaj powoli')},
  superman(k){const hp=[86,126],a=lp(180,194,k),sh=mv(hp,36,a),ha=mv(sh,34,a+6),ft=mv(hp,52,lp(0,-12,k));
   return floor+ln(hp,ft,G,6)+ln(hp,sh,G,8)+ln(sh,ha,M,4)+hd(mv(sh,12,a-4))+lab('na brzuchu, ręce i nogi w górę')},
- climbers(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/900)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
+ climbers(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/1600)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
   const ha=[54,132],sh=[58,100],hp=[96,110],leg=(t,far)=>{const ft=[lp(148,84,t),lp(130,128,t)],kn=[lp(122,70,t),lp(120,116,t)];return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
   return floor+leg(side?k:0,1)+ln(hp,sh,G,7)+ln(sh,ha,M,5)+leg(side?0:k,0)+hd([46,94])+lab('kolana na zmianę do klatki')},
  shtaps(k,o,tm){ // widok z przodu (od głowy): proste ręce pod barkami, dłoń przechodzi do przeciwnego barku
