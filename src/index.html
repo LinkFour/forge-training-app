@@ -363,6 +363,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
     <section class="view" id="v-postep"></section>
     <section class="view" id="v-rekordy"></section>
     <section class="view" id="v-znajomi"></section>
+    <section class="view" id="v-profil"></section>
     <section class="view" id="v-wiecej"></section>
   </main>
   <nav id="nav">
@@ -370,7 +371,6 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
     <a href="#trening" data-v="trening"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg>Trening</a>
     <a href="#postep" data-v="postep"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 3 3 6-8"/></svg>Postęp</a>
     <a href="#znajomi" data-v="znajomi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17" cy="8.6" r="2.5"/><path d="M16.2 14.1c2.8.3 4.8 2.6 4.8 5.9"/></svg>Znajomi</a>
-    <a href="#wiecej" data-v="wiecej"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>Więcej</a>
   </nav>
 </div>
 <div class="sheetbg" id="bg"></div>
@@ -2129,7 +2129,7 @@ function rankLegend(t){
 }
 function renderPostac(mode=S._mode||'ready'){
   if(mode==='grp')mode='ready'; S._mode=mode; const v=$('#v-postac'); const t=A.tier; const wk=streaks(), left=Math.max(0,wk.goal-wk.thisWk);
-  v.innerHTML=`<div class="row" style="align-items:center"><div style="flex:1;min-width:0"><h1 style="overflow-wrap:anywhere${(S.set.name||'').length>10?';font-size:var(--t8)':''}">Cześć${S.set.name?', '+esc(S.set.name):''}</h1></div>${typeof sbS!=='undefined'&&sbS&&typeof FR!=='undefined'&&FR.me?`<button class="pfme" data-fd="prof" data-k="${sbS.id}" aria-label="Mój profil">${avI(sbS.id,FR.me.nick,46,A.lvl)}</button>`:''}</div>
+  v.innerHTML=`<div class="row" style="align-items:center"><div style="flex:1;min-width:0"><h1 style="overflow-wrap:anywhere${(S.set.name||'').length>10?';font-size:var(--t8)':''}">Cześć${S.set.name?', '+esc(S.set.name):''}</h1></div>${typeof sbS!=='undefined'&&sbS&&typeof FR!=='undefined'&&FR.me?`<a class="pfme" href="#profil" aria-label="Mój profil">${avI(sbS.id,FR.me.nick,46,A.lvl)}</a>`:''}</div>
   <div class="card rankcard" style="margin-top:10px;text-align:center;--tc:${t.c}">${crest(t,A.total)}<div style="margin-top:4px"><div class="sub">Ranga całej postaci</div><div class="big glint" style="--c:${t.c};color:${t.c}">${t.n}</div>
    <div class="bar" style="margin:8px 0 4px"><i style="width:${t.f*100}%;background:${t.c}"></i></div><div class="sub">${t.i<9?'Do rangi '+TIERS[t.i+1][0]+': '+Math.round((1-t.f)*100)+'%':'Najwyższa ranga'}</div>
    <div class="bar" style="margin:10px 0 4px"><i style="width:${A.xpf*100}%;background:${lvCol(A.lvl)}"></i></div><div class="sub">Poziom ${lvB(A.lvl)} · do następnego ${fmt(Math.max(0,A.xn-A.xp),0)} XP</div>
@@ -2326,7 +2326,7 @@ function renderWiecej(){
   const lk=lastOf('kg'), hist=S.body.map((b,i)=>({b,i})).reverse(), showAll=!!S._bmAll;
   const sw=(k,n,on,sub)=>`<div class="row" style="margin:4px 0;min-height:44px"><div style="flex:1">${n}${sub?`<div class="sub">${sub}</div>`:''}</div><button class="sw ${on?'on':''}" data-a="${k}" role="switch" aria-checked="${on}" aria-label="${n}"></button></div>`;
   const nav=(a,n,id)=>`<div class="li" ${id?`id="${id}"`:`data-a="${a}"`} style="cursor:pointer"><span style="flex:1">${n}</span><i class="lch"></i></div>`;
-  v.innerHTML=`<h1>Więcej</h1>${cloudCard()}
+  v.innerHTML=`<h1>Ustawienia i więcej</h1>${cloudCard()}
   <div class="card"><h3>Cel tygodniowy</h3><div class="sub" style="margin:2px 0 10px">Ile treningów w tygodniu planujesz? Coach będzie to śledzić.</div>
    <div class="seg" style="margin:0">${[2,3,4,5].map(n=>`<button class="${(S.set.goal||3)===n?'on':''}" data-a="goal:${n}">${n} w tyg.</button>`).join('')}</div></div>
   <div class="card" style="padding:4px 16px"><div class="list">${nav('allhist','Historia treningów')}${nav('','Biblioteka ćwiczeń','tolib')}${nav('newex','Dodaj własne ćwiczenie')}</div></div>
@@ -3100,23 +3100,20 @@ function profEdit(){if(!sbS||!FR.me)return;avMine();const me=FR.me;
   sheet(`<h2>Edytuj profil</h2><div class="pfe"><div id="pf_av">${avI(sbS.id,me.nick,88,A.lvl)}</div><div class="pfeb"><label class="btn ghost sm" for="pf_f">Zmień zdjęcie</label><input type="file" id="pf_f" accept="image/*" hidden>${me.av?'<button class="btn ghost sm" id="pf_rm">Usuń zdjęcie</button>':''}</div></div>
    <div class="sub" id="pf_st" style="min-height:16px;margin:6px 0"></div>
    <label class="sub" for="pf_bio" style="display:block;margin-bottom:4px">Opis (widzą go wszyscy)</label><textarea class="inp" id="pf_bio" style="display:block;width:100%;box-sizing:border-box;resize:vertical" maxlength="120" rows="3" placeholder="Np. cel, ulubione ćwiczenie albo siłownia">${esc(me.bio||'')}</textarea><div class="sub" id="pf_n" style="text-align:right"></div>
-   <button class="btn" style="width:100%;margin-top:8px" id="pf_ok">Zapisz</button><button class="btn ghost" style="width:100%;margin-top:8px" data-fd="prof" data-k="${sbS.id}">Wróć do profilu</button>`);
+   <button class="btn" style="width:100%;margin-top:8px" id="pf_ok">Zapisz</button><button class="btn ghost" style="width:100%;margin-top:8px" id="pf_back">Gotowe</button>`);
+  $('#pf_back').onclick=()=>{PV.t=0;PV.html=null;if(location.hash==='#profil'){closeSheet();renderProfil()}else profSheet(sbS.id)};
   const st=$('#pf_st'),ta=$('#pf_bio'),cnt=()=>{$('#pf_n').textContent=ta.value.length+' / 120'};cnt();ta.oninput=cnt;
   $('#pf_f').onchange=async ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;st.textContent='Wysyłam zdjęcie…';
     try{await avUpload(f);profEdit();$('#pf_st').textContent='Zdjęcie zmienione.'}catch(e){st.textContent='Nie udało się: '+(e&&typeof e.code==='string'?e.code:'błąd')+'.'}};
   const rm=$('#pf_rm');if(rm)rm.onclick=async()=>{st.textContent='Usuwam…';const old=me.av;try{await profPatch({av:null});AV[sbS.id]=null;avDel(old);profEdit();$('#pf_st').textContent='Zdjęcie usunięte.'}catch(e){st.textContent='Nie udało się.'}};
   $('#pf_ok').onclick=async()=>{const v=ta.value.replace(/[\u0000-\u001f\u007f]+/g,' ').replace(/\s+/g,' ').trim().slice(0,120);st.textContent='Zapisuję…';
-    try{await profPatch({bio:v||null});profSheet(sbS.id)}catch(e){st.textContent='Nie udało się zapisać ('+((e&&e.code)||'błąd')+').'}}}
+    try{await profPatch({bio:v||null});PV.t=0;PV.html=null;if(location.hash==='#profil'){closeSheet();renderProfil()}else profSheet(sbS.id)}catch(e){st.textContent='Nie udało się zapisać ('+((e&&e.code)||'błąd')+').'}}}
 let BODYX=null;
-async function profSheet(uid){if(!sbS)return;FD.profU=uid;const mine=uid===sbS.id,f=(FR.list||[]).find(x=>x.user_id===uid);
-  const nick0=mine?(FR.me&&FR.me.nick):f?f.nick:'';
-  sheet(`<div class="pfh">${avI(uid,nick0,72)}<div><h2 style="margin:0">${esc(nick0||'')}</h2></div></div><div class="skel knurl h"></div><div class="skel knurl"></div>`);
-  let P=null,posts=[];
+async function profData(uid){const mine=sbS&&uid===sbS.id,f=(FR.list||[]).find(x=>x.user_id===uid);let P=null,posts=[];
   try{[P,posts]=await Promise.all([sbRest('POST','rpc/prof_view',{p_user:uid}).then(r=>r&&r[0]).catch(()=>null),sbRest('POST','rpc/feed_list',{p_before:null,p_user:uid,p_limit:10}).catch(()=>[])])}catch(e){}
-  if(FD.profU!==uid||!$('#sheet').classList.contains('on'))return;
-  P=P||{user_id:uid,nick:nick0,lvl:f&&f.lvl,strk:f&&f.strk,rel:mine?'me':f?f.status:null,stats:f&&f.stats};
-  if(P.av!==undefined)AV[uid]=P.av||null;
-  const lv=mine?A.lvl:P.lvl,sk=mine?myStrk():P.strk,st=mine?frStats():P.stats;FD.prof=posts||[];
+  P=P||{user_id:uid,nick:mine?FR.me&&FR.me.nick:f?f.nick:'',lvl:f&&f.lvl,strk:f&&f.strk,rel:mine?'me':f?f.status:null,stats:f&&f.stats,bio:mine&&FR.me?FR.me.bio:null};
+  if(P.av!==undefined)AV[uid]=P.av||null;return {P,posts:posts||[]}}
+function profHtml(uid,P,posts,inView){const mine=sbS&&uid===sbS.id,lv=mine?A.lvl:P.lvl,sk=mine?myStrk():P.strk,st=mine?frStats():P.stats;FD.prof=posts;
   let ranks='',recs='';
   if(st&&st.nr){
     BODYX=mine?null:(st.mus||{});const body=bodySVG('rank');BODYX=null;
@@ -3124,14 +3121,27 @@ async function profSheet(uid){if(!sbS)return;FD.profU=uid;const mine=uid===sbS.i
     const ex=Object.entries(st.ex||{}).filter(([k,v])=>frLib(k)&&(v.e1||v.r)).sort((a,b)=>b[1].s-a[1].s).slice(0,6);
     if(ex.length)recs=`<div class="card pfc"><h3 style="margin:0 0 6px">Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?fmt(v.e1)+' kg':v.r+' powt.'}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
   else if(!mine)ranks=`<div class="sub pfc">${P.rel==='accepted'?(!(FR.me&&FR.me.share)?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć rangi i rekordy.':P.share?'Jeszcze bez rang.':'Ten znajomy nie udostępnia rang i rekordów.'):'Rangi i rekordy widzą tylko znajomi.'}</div>`;
-  sheet(`<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><h2 style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</h2><div class="chips" style="margin-top:4px">${lvB(lv)}${stB(sk)}</div></div></div>
-   ${P.bio?`<div class="pfbio">${esc(P.bio)}</div>`:''}
-   ${mine?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" id="pf_ed">Edytuj profil</button>`:P.rel==='accepted'?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" data-fr="vs" data-k="${uid}">Porównaj się</button>`:''}
-   ${ranks}${recs}<h3 style="margin:14px 0 6px">Ostatnie treningi</h3>${FD.prof.length?FD.prof.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}`);
-  const ed=$('#pf_ed');if(ed)ed.onclick=profEdit}
+  return `<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><${inView?'h1':'h2'} style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</${inView?'h1':'h2'}><div class="chips" style="margin-top:4px">${lvB(lv)}${stB(sk)}</div></div></div>
+   ${P.bio?`<div class="pfbio">${esc(P.bio)}</div>`:mine?'<div class="sub pfbio">Dodaj krótki opis, np. cel albo ulubione ćwiczenie.</div>':''}
+   ${mine?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" data-pf="edit">Edytuj profil</button>`:P.rel==='accepted'?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" data-fr="vs" data-k="${uid}">Porównaj się</button>`:''}
+   ${ranks}${recs}<h3 style="margin:14px 0 6px">${mine?'Twoje':'Ostatnie'} treningi</h3>${posts.length?posts.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}`}
+async function profSheet(uid){if(!sbS)return;if(uid===sbS.id&&location.hash==='#profil'){closeSheet();renderProfil();return}
+  FD.profU=uid;const f=(FR.list||[]).find(x=>x.user_id===uid),nick0=uid===sbS.id?(FR.me&&FR.me.nick):f?f.nick:'';
+  sheet(`<div class="pfh">${avI(uid,nick0,72)}<div><h2 style="margin:0">${esc(nick0||'')}</h2></div></div><div class="skel knurl h"></div><div class="skel knurl"></div>`);
+  const {P,posts}=await profData(uid);if(FD.profU!==uid||!$('#sheet').classList.contains('on'))return;
+  sheet(profHtml(uid,P,posts))}
+const PV={};
+function renderProfil(){const v=$('#v-profil');
+  if(!sbS||!FR.me){v.innerHTML=`<div class="card frempty"><b>Profil jest częścią Znajomych</b><div class="sub" style="margin:4px 0 12px">Załóż konto i ustaw nick w Znajomych. Potem dodasz zdjęcie i opis, a znajomi zobaczą Twoje rangi, rekordy i treningi.</div><a class="btn" style="display:block;text-align:center;text-decoration:none" href="#znajomi">Przejdź do Znajomych</a></div>`;
+    if(sbS&&FR.me===undefined&&!FR.busy)frLoad().then(()=>{if(location.hash==='#profil')renderProfil()});return}
+  const uid=sbS.id;
+  v.innerHTML=PV.html&&PV.uid===uid?PV.html:`<div class="pfh">${avI(uid,FR.me.nick,72,A.lvl)}<div><h1 style="margin:0">${esc(FR.me.nick)}</h1></div></div><div class="skel knurl h"></div>`;
+  if(PV.busy||(PV.t&&Date.now()-PV.t<30000&&PV.uid===uid))return;PV.busy=1;
+  profData(uid).then(({P,posts})=>{PV.busy=0;PV.t=Date.now();PV.uid=uid;P.nick=FR.me.nick;P.bio=FR.me.bio;PV.html=profHtml(uid,P,posts,1);if(location.hash==='#profil'){v.innerHTML=PV.html;subnav('profil')}})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pf="edit"]');if(b)profEdit()});
 /* Postęp: podzakładki Wykresy / Rekordy / Coach w jednej karcie paska */
-function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;v.insertAdjacentHTML('afterbegin',`<div class="seg subnav">${[['postep','Wykresy'],['rekordy','Rekordy'],['coach','Coach']].map(([k,n])=>`<button data-sub="${k}" class="${k===id?'on':''}">${n}</button>`).join('')}</div>`)}
-{const w=(f,id)=>function(){const r=f.apply(this,arguments);subnav(id);return r};renderPostep=w(renderPostep,'postep');renderRekordy=w(renderRekordy,'rekordy');renderCoach=w(renderCoach,'coach')}
+function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;const T=['postac','profil','wiecej'].includes(id)?[['postac','Postać'],['profil','Profil'],['wiecej','Ustawienia']]:[['postep','Wykresy'],['rekordy','Rekordy'],['coach','Coach']];v.insertAdjacentHTML('afterbegin',`<div class="seg subnav">${T.map(([k,n])=>`<button data-sub="${k}" class="${k===id?'on':''}">${n}</button>`).join('')}</div>`)}
+{const w=(f,id)=>function(){const r=f.apply(this,arguments);subnav(id);return r};renderPostac=w(renderPostac,'postac');renderProfil=w(renderProfil,'profil');renderWiecej=w(renderWiecej,'wiecej');renderPostep=w(renderPostep,'postep');renderRekordy=w(renderRekordy,'rekordy');renderCoach=w(renderCoach,'coach')}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-sub]');if(b&&location.hash!=='#'+b.dataset.sub)location.hash='#'+b.dataset.sub});
 cloudInit();
 /* ================= akcje i routing ================= */
@@ -3204,10 +3214,10 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.dataset.i;if(!i||!S.active)return;const [xi,si,k]=i.split('.');const s=S.active.ex[+xi].s[+si];const val=ev.target.value.replace(',','.');s[k]=val===''?null:parseFloat(val);if(k==='kg')s.auto=0;save();
   if(k==='kg'){const h=document.getElementById('h'+xi+'_'+si);if(h){const e=LIB[S.active.ex[xi].id];h.textContent=e.cv==='db'?(s.kg?'= '+fmt(s.kg/2)+' kg na rękę':''):plateHint(e,s.kg)}}});
 function route(){
-  const ids=['postac','trening','coach','postep','rekordy','znajomi','wiecej'];
+  const ids=['postac','profil','trening','coach','postep','rekordy','znajomi','wiecej'];
   const v=(location.hash||'#postac').slice(1); const id=ids.includes(v)?v:'postac';
-  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
-  ({postac:()=>renderPostac(),trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
+  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep',profil:'postac',wiecej:'postac'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
+  ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
 build(); try{checkBadges()}catch(e){} if(S.active&&!location.hash)location.hash='#trening'; route();

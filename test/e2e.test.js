@@ -27,7 +27,7 @@ test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zak
   await page.fill('[data-ewv="0.0.1"]', '12');
   await page.click('[data-ew="save"]');
   assert.equal(await page.evaluate(() => ALL[0].e[0].s[0][1]), 12);
-  for (const h of ['postac', 'postep', 'rekordy', 'coach', 'znajomi', 'wiecej']) {
+  for (const h of ['postac', 'profil', 'postep', 'rekordy', 'coach', 'znajomi', 'wiecej']) {
     await page.evaluate((h) => { location.hash = '#' + h; }, h);
     await page.waitForTimeout(150);
     assert.ok(await page.evaluate((h) => document.getElementById('v-' + h).innerHTML.length > 50, h), `pusta zakładka ${h}`);
@@ -245,7 +245,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await a.page.evaluate(() => closeSheet());
   // profil: zdjęcie i opis u A, podgląd u B po dotknięciu nicku
   await a.page.evaluate(() => { closeSheet(); profSheet(sbS.id); });
-  await a.page.click('#pf_ed');
+  await a.page.click('#sheet [data-pf="edit"]');
   const png = Buffer.from((await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#e46f2b'; g.fillRect(0, 0, 300, 200); return c.toDataURL('image/png'); })).split(',')[1], 'base64');
   await a.page.setInputFiles('#pf_f', { name: 'a.png', mimeType: 'image/png', buffer: png });
   await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));

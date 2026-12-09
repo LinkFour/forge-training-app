@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Dolny pasek ma 4 przyciski: Postać, Trening, Postęp, Znajomi. W Postaci na górze trzy zakładki: Postać (bez zmian), Profil (zdjęcie, opis, rangi, rekordy i Twoje treningi) oraz Ustawienia (dawne „Więcej”).
 ### Dodane
 - Profile: zdjęcie profilowe i krótki opis (do 120 znaków). Profil otwiera się po dotknięciu nicku albo zdjęcia (aktywność, komentarze, ranking, znajomi, powiadomienia), a własny z Postaci. Na profilu: poziom, seria, opis, rangi partii na sylwetce, rekordy i ostatnie treningi. Zdjęcie, nick i opis widzi każdy zalogowany, rangi i rekordy tylko znajomi przy wzajemnej zgodzie. Zdjęcie jest zmniejszane na telefonie do 256×256 (ok. 20–30 KB), stare jest usuwane przy zmianie i przy usunięciu konta. **Wymaga ponownego uruchomienia `supabase/friends.sql`** (kolumny bio i av, funkcje prof_view i prof_mini, kubełek avatars w Storage).
 ### Zmienione
