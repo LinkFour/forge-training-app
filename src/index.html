@@ -1921,25 +1921,47 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   if(t>.24&&t<.34)fx+=`<path d="M92 133 l-9 -5 M128 133 l9 -5 M100 119 l-4 -7 M120 119 l4 -7" stroke="${T}" stroke-width="2" stroke-linecap="round"/>`;
   const ball=sq?`<ellipse cx="110" cy="130" rx="10" ry="5" fill="none" stroke="${T}" stroke-width="3"/>`:`<circle cx="${f(bp[0])}" cy="${f(bp[1])}" r="7" fill="none" stroke="${T}" stroke-width="3"/>`;
   return floor+fx+FIG(p,{tr:1,ua:1})+ball+lab(t<.3?'z całej siły w ziemię':'złap po odbiciu, znów w górę',146)},
- cardio(k,o={},tm){const ph=PH(k,tm,o.m==='run'?900:o.m==='rope'?700:1400),c=Math.cos(2*Math.PI*ph),sn=Math.sin(2*Math.PI*ph);let s=floor;
-  if(o.m==='run'){const hp=[78,84],sh=[82,48],leg=(off,far)=>{const q=(ph+off)%1,st=q<.5,u=st?q/.5:(q-.5)/.5,ft=st?[lp(98,52,u),122]:[lp(52,98,u),122-Math.sin(Math.PI*u)*12],kn=ikp(hp,ft,22,22,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
-   s+=ln([30,126],[124,126],E,5)+ln([124,126],[132,104],E,4)+ln([132,104],[132,60],E,4)+rect(120,56,18,8)+`<circle cx="36" cy="128" r="4" fill="${E}"/><circle cx="118" cy="128" r="4" fill="${E}"/>`;
-   return s+leg(.5,1)+ln(hp,sh,M,6)+ln(sh,[82+sn*8,66],M,4)+ln([82+sn*8,66],[92+sn*8,60],M,4)+leg(0,0)+hd([84,35])+lab('bieżnia: marsz albo bieg')}
+ cardio(k,o={},tm){const ms={run:1100,rope:900,row:3200,stairs:1800,ell:1800,bike:1400}[o.m]||1400,ph=PH(k,tm,ms),c=Math.cos(2*Math.PI*ph),sn=Math.sin(2*Math.PI*ph);let s=floor;
+  if(o.m==='run'){ // bieg: faza podporu po taśmie, wymach z uniesieniem pięty, ręce zgięte pracują naprzemiennie
+   const bob=Math.abs(Math.sin(2*Math.PI*ph))*3,hp=[80,82-bob],sh=[86,47-bob],foot=q=>{q=(q%1+1)%1;if(q<.45){const u=q/.45;return [lp(98,56,u),124]}const u=(q-.45)/.55;return [lp(56,100,u*u*(3-2*u)),124-Math.sin(Math.PI*u)*15-Math.sin(Math.PI*Math.min(1,u*2))*6]};
+   const leg=(q,far)=>{const ft=foot(q),kn=ikp(hp,ft,23,23,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+ln(ft,[ft[0]+7,ft[1]],M,3)+'</g>'};
+   const arm=(q,far)=>{const a=90+Math.sin(2*Math.PI*q)*38,el=mv(sh,17,a),ha=mv(el,15,a-85);return `<g opacity="${far?.45:1}">`+ln(sh,el,M,4)+ln(el,ha,M,4)+'</g>'};
+   s+=ln([26,128],[124,128],E,5)+ln([124,128],[134,106],E,4)+ln([134,106],[134,58],E,4)+rect(122,52,20,9)+ln([134,74],[112,74],E,3)+`<circle cx="32" cy="130" r="4" fill="${E}"/><circle cx="118" cy="130" r="4" fill="${E}"/>`;
+   for(let j=0;j<6;j++){const x=((j*18-ph*42)%108+108)%108+26;s+=ln([x,128],[x+4,128],T,2)}
+   return s+leg(ph+.5,1)+arm(ph,1)+ln(hp,sh,M,6)+leg(ph,0)+arm(ph+.5,0)+hd([89,34-bob])+lab('bieżnia: bieg, ręce zgięte',146)}
   if(o.m==='bike'){const cx=94,cy=110,pa=mv([cx,cy],10,deg(2*Math.PI*ph)),pb=mv([cx,cy],10,deg(2*Math.PI*ph)+180),hp=[66,74],sh=[90,46],leg=(ft,far)=>{const kn=ikp(hp,ft,26,26,(A,B)=>A[1]<B[1]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
    s+=rect(56,76,22,5)+ln([66,80],[80,134],E,5)+ln([80,134],[124,134],E,5)+ln([94,110],[112,60],E,4)+rect(104,54,16,5)+`<circle cx="${cx}" cy="${cy}" r="12" fill="none" stroke="${E}" stroke-width="2"/>`;
    return s+leg(pb,1)+ln(hp,sh,M,6)+ln(sh,[110,58],M,4)+leg(pa,0)+hd([98,36])+lab('rower: równe tempo')}
-  if(o.m==='ell'){const hp=[72,78],sh=[76,42],fa=[lp(62,96,(c+1)/2),lp(122,114,(sn+1)/2)],fb=[lp(96,62,(c+1)/2),lp(114,122,(sn+1)/2)],leg=(ft,far)=>{const kn=ikp(hp,ft,24,24,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
-   s+=ln([40,134],[128,134],E,4)+ln([118,134],[118,40],E,4)+`<ellipse cx="79" cy="118" rx="20" ry="6" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`+ln([lp(104,112,(c+1)/2),36],[fa[0]+4,fa[1]],E,3);
-   return s+leg(fb,1)+ln(hp,sh,M,6)+ln(sh,[94,58],M,4)+ln([94,58],[lp(104,112,(c+1)/2),40],M,4)+leg(fa,0)+hd([78,29])+lab('orbitrek: ręce i nogi razem')}
-  if(o.m==='row'){const t=(1-c)/2,hp=[lp(56,98,t)+0,112],ta=lp(-70,-110,t),sh=mv(hp,34,ta),ft=[126,112],kn=ikp(hp,ft,26,26,(A,B)=>A[1]<B[1]),ha=[lp(118,lp(70,90,t),Math.min(1,t*1.4)),lp(98,92,t)],el=ikp(sh,ha,18,18,(A,B)=>A[1]>B[1]);
-   s+=ln([20,118],[136,118],E,4)+rect(26,118,4,17)+rect(126,104,6,31)+`<circle cx="138" cy="98" r="9" fill="none" stroke="${E}" stroke-width="2"/>`+ln([138,98],ha,E,1.5)+rect(hp[0]-8,114,18,4);
-   return s+ln(hp,kn,G,7)+ln(kn,ft,M,4)+ln(hp,sh,G,6)+ln(sh,el,M,5)+ln(el,ha,M,4)+hd(mv(sh,12,ta))+lab('wioślarz: nogi, tułów, ręce')}
-  if(o.m==='stairs'){const hp=[74,lp(70,66,(sn+1)/2)],sh=[78,34],step=(i)=>rect(40+i*30,124-i*14,40,10),fa=[90,lp(104,118,(c+1)/2)],fb=[84,lp(118,104,(c+1)/2)],leg=(ft,far)=>{const kn=ikp(hp,ft,26,26,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+ln(ft,[ft[0]+8,ft[1]],M,4)+'</g>'};
-   let st='';for(let i=0;i<4;i++){const y=((i*14+ph*14)%56);st+=rect(50,132-y-6,60,5)}
-   return s+`<g opacity=".7">${st}</g>`+rect(118,40,4,95)+leg(fb,1)+ln(hp,sh,M,6)+ln(sh,[100,52],M,4)+ln([100,52],[118,52],M,4)+leg(fa,0)+hd([80,21])+lab('schody: krok za krokiem w górę')}
-  const jy=Math.abs(sn)*8,hp=[78,84-jy],sh=[79,48-jy],ra=deg(2*Math.PI*ph),rp=mv([80,74],60,ra+90);
-  s+=`<ellipse cx="80" cy="${f(74-jy/2)}" rx="${f(Math.abs(Math.cos(rad(ra)))*28+6)}" ry="58" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="2 3"/>`;
-  return s+ln(hp,[80,112-jy],G,6)+ln([80,112-jy],[80,132-jy],G,4)+ln(hp,sh,M,6)+ln(sh,[66,68-jy],M,4)+ln([66,68-jy],[58,86-jy],M,4)+ln(sh,[94,68-jy],M,4)+ln([94,68-jy],[102,86-jy],M,4)+hd([80,35-jy])+`<circle cx="${f(rp[0])}" cy="${f(rp[1])}" r="2.5" fill="${T}"/>`+lab('skakanka: niskie, szybkie podskoki')},
+  if(o.m==='ell'){ // orbitrek: koło zamachowe z przodu, ramiona pedałów jeżdżą po szynie z tyłu, ruchome uchwyty
+   const th=2*Math.PI*ph,fw=[120,116],cr=t=>[fw[0]+10*Math.cos(t),fw[1]+10*Math.sin(t)],rr=C=>[C[0]-Math.sqrt(72*72-(126-C[1])**2),126],ped=t=>{const C=cr(t),R=rr(C);return [lp(C[0],R[0],.62),lp(C[1],R[1],.62)-4]};
+   const hp=[70,lp(74,71,(sn+1)/2)],sh=[76,38],fa=ped(th),fb=ped(th+Math.PI),piv=[110,88],hA=mv(piv,46,-106+Math.cos(th)*14),hB=mv(piv,46,-106-Math.cos(th)*14);
+   const leg=(ft,far)=>{const kn=ikp(hp,ft,26,26,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
+   const rail=(t,far)=>{const C=cr(t),R=rr(C),P=ped(t);return `<g opacity="${far?.4:1}">`+ln(C,R,E,4)+`<circle cx="${f(R[0])}" cy="${f(R[1])}" r="3" fill="${E}"/>`+rect(P[0]-8,P[1]+2,16,3)+'</g>'};
+   s+=ln([30,130],[136,130],E,5)+ln([30,126],[66,126],E,2)+ln([128,130],[118,90],E,5)+rect(108,26,22,12)+ln([119,38],[118,90],E,4)+`<circle cx="${fw[0]}" cy="${fw[1]}" r="13" fill="none" stroke="${E}" stroke-width="3"/><circle cx="${fw[0]}" cy="${fw[1]}" r="2.5" fill="${E}"/>`;
+   s+=`<g opacity=".4">`+ln(piv,hB,E,4)+'</g>'+rail(th+Math.PI,1)+leg(fb,1)+rail(th,0)+ln(piv,hA,E,4)+`<circle cx="${piv[0]}" cy="${piv[1]}" r="3" fill="${E}"/>`;
+   const el=ikp(sh,hA,18,20,(A,B)=>A[1]>B[1]);
+   return s+ln(hp,sh,M,6)+leg(fa,0)+ln(sh,el,M,4)+ln(el,hA,M,4)+hd([79,25])+lab('orbitrek: ręce i nogi razem',146)}
+  if(o.m==='row'){ // wioślarz: nogi, potem tułów, potem ręce; powrót odwrotnie
+   const K=[[0,{h:82,t:-62,d:34}],[.25,{h:58,t:-72,d:34}],[.38,{h:56,t:-106,d:34}],[.5,{h:56,t:-108,d:13}],[.62,{h:56,t:-106,d:34}],[.75,{h:58,t:-70,d:34}],[1,{h:82,t:-62,d:34}]];
+   let a=0;while(a<K.length-2&&ph>K[a+1][0])a++;const u0=(ph-K[a][0])/(K[a+1][0]-K[a][0]),u=u0*u0*(3-2*u0),V=key=>lp(K[a][1][key],K[a+1][1][key],u);
+   const hp=[V('h'),112],ta=V('t'),sh=mv(hp,34,ta),ft=[110,110],kn=ikp(hp,ft,26,26,(A,B)=>A[1]<B[1]),ha=mv(sh,V('d'),6),el=ikp(sh,ha,17,17,(A,B)=>A[1]>B[1]);
+   s+=ln([20,118],[136,118],E,4)+rect(26,118,4,17)+rect(126,100,6,35)+`<circle cx="134" cy="98" r="10" fill="none" stroke="${E}" stroke-width="2"/>`+ln([134,98],ha,E,1.5)+rect(hp[0]-8,114,18,4)+ln([106,106],[114,116],T,3);
+   return s+ln(hp,kn,G,7)+ln(kn,ft,M,4)+ln(hp,sh,G,6)+ln(sh,el,M,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3" fill="${T}"/>`+hd(mv(sh,12,ta))+lab('nogi, tułów, ręce; wolno w powrocie',146)}
+  if(o.m==='stairs'){ // schody ruchome: stopnie zjeżdżają w dół, stopa wchodzi na wyższy stopień, ręce na poręczach
+   const stp=t=>[lp(116,36,t),lp(76,140,t)],hp=[78,lp(62,59,(c+1)/2)],sh=[hp[0]+4,hp[1]-34];
+   let st='';for(let j=0;j<5;j++){const t=((j/5)+.1+ph*.4)%1;if(t<.92){const p=stp(t);st+=rect(p[0]-12,p[1],26,4)}}
+   const fq=q=>{q=(q%1+1)%1;if(q<.5)return (p=>[p[0],p[1]-1])(stp(.3+q*.4));const u=(q-.5)/.5,A=stp(.5),B=stp(.3);return [lp(A[0],B[0],u),lp(A[1],B[1],u)-1-Math.sin(Math.PI*u)*12]};
+   const leg=(q,far)=>{const ft=fq(q),kn=ikp(hp,ft,24,24,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+ln(ft,[ft[0]+8,ft[1]],M,4)+'</g>'};
+   const ha=[98,57],el=ikp(sh,ha,17,18,(A,B)=>A[1]>B[1]);
+   s+=`<polygon points="48,134 132,134 132,36 124,36 124,74" fill="none" stroke="${E}" stroke-width="3" stroke-linejoin="round"/>`+st+rect(114,24,24,12)+ln([124,40],[60,80],E,4)+ln([124,40],[124,36],E,4);
+   return s+leg(ph+.5,1)+ln(hp,sh,M,6)+ln(sh,el,M,4)+ln(el,ha,M,4)+leg(ph,0)+hd([sh[0]+2,sh[1]-13])+lab('schody: krok za krokiem',146)}
+  // skakanka z boku: lina zatacza koło wokół ciała, podskok przy przejściu pod stopami, na zmianę lewa i prawa noga
+  const rev=Math.floor(tm===undefined?k*2:tm/ms),odd=rev%2,phi=2*Math.PI*ph,jump=Math.max(0,Math.cos(phi))**2*8,hp=[80,82-jump],sh=[81,46-jump];
+  const ap=[82-Math.sin(phi)*46,78+Math.cos(phi)*56],hL=[88,84-jump],dx=ap[0]-hL[0],dy=ap[1]-hL[1],L=Math.hypot(dx,dy)||1,nx=-dy*.32,ny=dx*.32,mx=(hL[0]+ap[0])/2,my=(hL[1]+ap[1])/2;
+  const rope=`<path d="M${f(hL[0])} ${f(hL[1])} Q${f(mx+nx)} ${f(my+ny)} ${f(ap[0])} ${f(ap[1])} Q${f(mx-nx)} ${f(my-ny)} ${f(hL[0])} ${f(hL[1])}" fill="none" stroke="${E}" stroke-width="2.5"/>`;
+  const stance=far=>`<g opacity="${far?.45:1}">`+ln(hp,[81,108-jump],G,6)+ln([81,108-jump],[80,132-jump],G,4)+ln([80,132-jump],[88,132-jump],M,3)+'</g>',free=far=>`<g opacity="${far?.45:1}">`+ln(hp,[84,107-jump],G,6)+ln([84,107-jump],[73,122-jump],G,4)+'</g>';
+  const behind=ap[0]<81;
+  return s+(behind?rope:'')+(odd?stance(1)+free(0):free(1)+stance(0))+ln(hp,sh,M,6)+ln(sh,[84,66-jump],M,4)+ln([84,66-jump],hL,M,4)+hd([82,33-jump])+(behind?'':rope)+lab(odd?'teraz prawa noga':'lewa noga, niskie podskoki',146)},
  neck(k,o={}){const sh=[56,96],a=o.ext?lp(160,200,k):lp(200,150,k),hc=mv(sh,15,a),pl=mv(sh,15,a+(o.ext?90:-90)),ha=o.ext?mv(hc,12,a+90):mv(hc,12,a-90);
   let s=floor+rect(52,100,80,6)+rect(64,106,4,29)+rect(118,106,4,29);
   return s+ln(sh,[110,98],M,7)+ln([110,98],[130,96],M,5)+ln([130,96],[134,134],M,4)+ln(sh,mv(sh,8,a),G,6)+`<circle cx="${f(hc[0])}" cy="${f(hc[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`+plate(ha,8)+ln(sh,[70,lp(o.ext?90:108,o.ext?90:108,k)],M,4)+lab(o.ext?'na brzuchu, talerz z tyłu głowy':'na plecach, talerz na czole')},
