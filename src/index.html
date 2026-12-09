@@ -1717,7 +1717,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  curl2(k,o={}){const m=o.m;let s=floor,sh,el,fa,ha,extra='';
   if(m==='inc'){const hp=[62,104];sh=mv(hp,38,-118);el=[sh[0],sh[1]+24];fa=lp(90,-80,k);ha=mv(el,22,fa);s+=ln(mv(hp,8,-118+180),mv(hp,50,-118),E,6)+rect(56,108,4,27)+rect(60,104,34,4);extra=ln(hp,sh,M,6)+ln(hp,[92,104],M,4)+ln([92,104],[94,134],M,4)+hd(mv(sh,13,-118))+'ławka skośna, ręce zwisają za tułowiem'}
   else if(m==='spider'){const hp=[50,112];sh=[86,74];el=[87,98];fa=lp(90,-70,k);ha=mv(el,22,fa);s+=ln([42,122],[92,74],E,6)+rect(44,122,4,13)+rect(84,82,4,53);extra=ln(hp,sh,M,7)+ln(hp,[40,124],M,5)+ln([40,124],[34,134],M,4)+hd([95,64])+'klatką na skosie, ręce pionowo w dół'}
-  else if(m==='conc'){const hp=[56,100];sh=mv(hp,36,-55);el=[80,96];fa=lp(94,-100,k);ha=mv(el,20,fa);s+=rect(36,102,40,5)+rect(52,107,4,28);extra=ln(hp,sh,M,6)+ln(hp,[88,100],M,5)+ln([88,100],[90,134],M,4)+hd(mv(sh,13,-48))+'łokieć oparty o udo'}
+  else if(m==='conc'){const hp=[56,100];sh=mv(hp,36,-55);el=[80,96];fa=lp(92,-38,k);ha=mv(el,20,fa);s+=rect(36,102,40,5)+rect(52,107,4,28);extra=ln(hp,sh,M,6)+ln(hp,[88,100],M,5)+ln([88,100],[90,134],M,4)+hd(mv(sh,13,-48))+'łokieć oparty o udo'}
   else if(m==='bay'){const hp=[78,94];sh=[78,54];el=mv(sh,24,102);fa=lp(100,-55,k);ha=mv(el,20,fa);s+=rect(14,118,12,17)+ln([20,122],ha,E,1.5);extra=ln(hp,sh,M,5)+ln(hp,[86,114],M,4)+ln([86,114],[92,134],M,4)+ln(hp,[72,114],M,4)+ln([72,114],[66,134],M,4)+hd([80,40])+(o.bh?'ręka za plecami':'ramię za tułowiem, tyłem do wyciągu')}
   else{const hp=[78,94];sh=[78,54];ha=[86,lp(96,62,k)];el=ikp(sh,ha,22,22,(A,B)=>A[0]<B[0]);fa=0;extra=ln(hp,sh,M,5)+ln(hp,[80,114],M,4)+ln([80,114],[80,134],M,4)+hd([79,40])+'sztanga przy tułowiu, łokcie do tyłu';s+=`<path d="M92 98 L92 60" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`}
   const w=m==='drag'?plate(ha,9):m==='bay'?`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3.5" fill="${T}"/>`:dbe(ha);const txt=extra.slice(extra.lastIndexOf('>')+1);
@@ -1806,7 +1806,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  pistol(k){const an=[70,134],kn=mv(an,28,lp(-92,-40,k)),hp=mv(kn,29,lp(-92,-176,k)),ta=lp(-88,-52,k),sh=mv(hp,36,ta),fl=lp(78,-2,k),fk=mv(hp,29,fl),ff=mv(fk,28,fl),ha=mv(mv(sh,17,lp(20,-6,k)),17,lp(10,-6,k));
   return floor+ln(an,[an[0]+10,an[1]],M,4)+ln(hp,fk,M,6)+ln(fk,ff,M,4)+ln(an,kn,G,6)+ln(kn,hp,G,7)+ln(hp,sh,M,5)+ln(sh,mv(sh,17,lp(20,-6,k)),M,4)+ln(mv(sh,17,lp(20,-6,k)),ha,M,4)+hd(mv(sh,13,ta+5))+lab('na jednej nodze')},
  wallsit(k){const br=lp(0,1,k);const hp=[60,104],kn=[90,104],an=[91,134],sh=[58,68];
-  return floor+rect(44,8,6,127)+ln(an,[an[0]+9,an[1]],M,4)+ln(kn,an,M,5)+ln(hp,kn,G,7)+ln(hp,sh,M,6)+ln(sh,[70,90],M,4)+ln([70,90],[84,100],M,4)+hd([60,55])+`<path d="M64 100 A10 10 0 0 1 74 104" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="2 2" opacity="${f(.5+br*.5)}"/>`+lab('plecy przy ścianie, kolana pod kątem 90°',146)},
+  return floor+rect(44,8,6,127)+ln(an,[an[0]+9,an[1]],M,4)+ln(kn,an,M,5)+ln(hp,kn,G,7)+ln(hp,sh,M,6)+ln(sh,[70,90],M,4)+ln([70,90],[84,100],M,4)+hd([60,55])+`<path d="M64 100 A10 10 0 0 1 74 104" fill="none" stroke="${E}" stroke-width="1" stroke-dasharray="2 2" opacity="${f(.5+br*.5)}"/>`+lab('plecy o ścianę, kolana 90°',146)},
  cpress(k){const hp=[66,104],sh=[64,66],ha=[lp(78,104,k),lp(72,66,k)],el=ikp(sh,ha,22,22,(A,B)=>A[1]>B[1]);
   let s=floor+rect(8,20,6,115)+`<circle cx="14" cy="${f(ha[1])}" r="3" fill="${E}"/>`+ln([14,ha[1]],ha,E,1.5)+rect(46,106,40,5)+rect(62,111,4,24);
   s+=`<path d="M78 72 L104 66" stroke="${E}" stroke-width="1" stroke-dasharray="3 3"/>`;
@@ -1830,11 +1830,13 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   let s=floor+rect(4,8,6,127)+rect(150,8,6,127)+`<circle cx="10" cy="46" r="3" fill="${E}"/><circle cx="150" cy="46" r="3" fill="${E}"/>`+ln([10,46],lh,E,1.5)+ln([150,46],rh,E,1.5);
   s+=`<polygon points="64,56 96,56 90,96 70,96" fill="none" stroke="${M}" stroke-width="3" stroke-linejoin="round"/>`+ln([72,96],[66,134],M,4)+ln([88,96],[94,134],M,4);
   return s+ln(L,le,G,5)+ln(R,re,G,5)+ln(le,lh,M,4)+ln(re,rh,M,4)+`<circle cx="${f(lh[0])}" cy="${f(lh[1])}" r="3.5" fill="${T}"/><circle cx="${f(rh[0])}" cy="${f(rh[1])}" r="3.5" fill="${T}"/>`+`<circle cx="42" cy="54" r="4" fill="${G}"/><circle cx="118" cy="54" r="4" fill="${G}"/>`+hd([80,42])+lab('ręce w bok na wysokości barków',146)},
- roller(k,o,tm){const ang=(tm===undefined?k*4:tm/500)%(2*Math.PI),hy=lp(124,80,k),sh=[64,58],hn=[110,62];
-  let s=floor+ln([64,96],[60,134],M,4)+ln([64,96],[70,134],M,4)+ln([64,58],[64,96],M,5)+hd([66,44])+ln(sh,hn,M,4);
-  s+=ln([110,62],[110,hy-6],E,1.5)+`<rect x="102" y="${f(hy-6)}" width="16" height="12" rx="2" fill="none" stroke="${T}" stroke-width="2.5"/>`;
-  const p=mv(hn,6,deg(ang));s+=`<circle cx="110" cy="62" r="6" fill="none" stroke="${T}" stroke-width="3"/>`+ln(hn,p,T,2)+`<ellipse cx="96" cy="60" rx="10" ry="4" fill="${G}" fill-opacity=".6"/>`;
-  return s+lab('zwijaj linkę nadgarstkami')},
+ roller(k,o,tm){ // nawijanie: obrót bębna = długość nawiniętej linki; w górę 3/4 cyklu, potem powolne opuszczanie
+  const ph=tm===undefined?k:(tm/6000)%1,up=ph<.75,u=up?ph/.75:1-(ph-.75)/.25,hy=lp(124,80,u),sh=[64,58],hn=[110,62],r=6+u*1.6,ang=-u*44/6;
+  const tw=up?Math.sin(ph/.75*Math.PI*14):0,wr=[101,60],hand=mv(wr,9,tw*40);
+  let s=floor+ln([64,96],[60,134],M,4)+ln([64,96],[70,134],M,4)+ln([64,58],[64,96],M,5)+hd([66,44])+ln(sh,wr,M,4)+`<ellipse cx="88" cy="60" rx="10" ry="4" fill="${G}" fill-opacity=".6"/>`;
+  s+=ln([hn[0]+r,hn[1]],[hn[0]+r,hy-6],E,1.5)+`<rect x="${f(hn[0]+r-8)}" y="${f(hy-6)}" width="16" height="12" rx="2" fill="none" stroke="${T}" stroke-width="2.5"/>`;
+  s+=`<circle cx="${hn[0]}" cy="${hn[1]}" r="${f(r)}" fill="none" stroke="${T}" stroke-width="3"/>`+ln(hn,mv(hn,r,deg(ang)),T,2)+ln(wr,hand,M,4)+`<circle cx="${f(wr[0])}" cy="${f(wr[1])}" r="2" fill="${M}"/>`;
+  return s+lab(up?'nawijaj: nadgarstki na zmianę':'opuszczaj powoli')},
  superman(k){const hp=[86,126],a=lp(180,194,k),sh=mv(hp,36,a),ha=mv(sh,34,a+6),ft=mv(hp,52,lp(0,-12,k));
   return floor+ln(hp,ft,G,6)+ln(hp,sh,G,8)+ln(sh,ha,M,4)+hd(mv(sh,12,a-4))+lab('na brzuchu, ręce i nogi w górę')},
  climbers(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/900)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
