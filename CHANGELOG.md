@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.4.1] - 2026-12-09
 ### Dodane
 - Aktualizacja w aplikacji (Android): „Pobierz aktualizację” pobiera nową wersję w aplikacji z paskiem postępu, a potem od razu otwiera systemowe okno „Zainstaluj”. Za pierwszym razem Android poprosi o zgodę na instalowanie aplikacji z Forge.
 
