@@ -1942,8 +1942,7 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
    const el=ikp(sh,hA,18,20,(A,B)=>A[1]>B[1]);
    return s+ln(hp,sh,M,6)+leg(fa,0)+ln(sh,el,M,4)+ln(el,hA,M,4)+hd([79,25])+lab('orbitrek: ręce i nogi razem',146)}
   if(o.m==='row'){ // wioślarz: nogi, potem tułów, potem ręce; powrót odwrotnie
-   const K=[[0,{h:82,t:-62,d:34}],[.25,{h:58,t:-72,d:34}],[.38,{h:56,t:-106,d:34}],[.5,{h:56,t:-108,d:13}],[.62,{h:56,t:-106,d:34}],[.75,{h:58,t:-70,d:34}],[1,{h:82,t:-62,d:34}]];
-   let a=0;while(a<K.length-2&&ph>K[a+1][0])a++;const u0=(ph-K[a][0])/(K[a+1][0]-K[a][0]),u=u0*u0*(3-2*u0),V=key=>lp(K[a][1][key],K[a+1][1][key],u);
+   const sm=(p,q,x)=>{const u=Math.max(0,Math.min(1,(x-p)/(q-p)));return u*u*(3-2*u)},V=key=>key==='h'?82-26*sm(0,.3,ph)+26*sm(.6,1,ph):key==='t'?-62-46*sm(.1,.36,ph)+46*sm(.46,.82,ph):34-21*sm(.2,.43,ph)+21*sm(.43,.62,ph);
    const hp=[V('h'),112],ta=V('t'),sh=mv(hp,34,ta),ft=[110,110],kn=ikp(hp,ft,26,26,(A,B)=>A[1]<B[1]),ha=mv(sh,V('d'),6),el=ikp(sh,ha,17,17,(A,B)=>A[1]>B[1]);
    s+=ln([20,118],[136,118],E,4)+rect(26,118,4,17)+rect(126,100,6,35)+`<circle cx="134" cy="98" r="10" fill="none" stroke="${E}" stroke-width="2"/>`+ln([134,98],ha,E,1.5)+rect(hp[0]-8,114,18,4)+ln([106,106],[114,116],T,3);
    return s+ln(hp,kn,G,7)+ln(kn,ft,M,4)+ln(hp,sh,G,6)+ln(sh,el,M,5)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3" fill="${T}"/>`+hd(mv(sh,12,ta))+lab('nogi, tułów, ręce; wolno w powrocie',146)}
