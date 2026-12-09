@@ -1759,8 +1759,9 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   return floor+rect(56,130,24,5)+`<circle cx="30" cy="124" r="5" fill="${E}"/>`+rect(18,122,6,13)+ln(kn,an,M,5)+ln(kn,hp,G,7)+ln(hp,sh,M,6)+ln(sh,ha,M,4)+hd(hd0)+lab('stopy zablokowane, ciało proste')},
  cablekick(k){const hp=[76,78],sh=mv(hp,36,-70),a=lp(95,152,k),kn=mv(hp,29,a),ft=mv(kn,28,a+lp(-8,4,k)),hh=[110,62],el=ikp(sh,hh,17,17,(A,B)=>A[1]>B[1]);
   return floor+rect(110,4,5,131)+`<circle cx="110" cy="128" r="3" fill="${E}"/>`+ln([110,128],ft,E,1.5)+ln(hp,[77,106],M,6)+ln([77,106],[76,134],M,4)+ln([76,134],[85,134],M,4)+ln(hp,kn,G,7)+ln(kn,ft,M,5)+`<rect x="${f(ft[0]-3)}" y="${f(ft[1]-3)}" width="6" height="6" rx="2" fill="${T}"/>`+ln(hp,sh,M,6)+ln(sh,el,M,4)+ln(el,hh,M,4)+hd(mv(sh,13,-70))+lab('noga z mankietem w tył')},
- donkey(k){const ball=[72,121],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[77,121],kn=[an[0]+1,an[1]-26],hp=[an[0],an[1]-52],sh=[hp[0]+36,hp[1]+2],hn=[sh[0]+4,92],he=ikp(sh,hn,16,16,(A,B)=>A[0]>B[0]);
-  return floor+rect(67,121,36,14)+rect(106,92,30,43)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,6)+ln(hp,sh,M,6)+ln(sh,he,M,4)+ln(he,hn,M,4)+hd([sh[0]+12,sh[1]-2])+lab('tułów poziomo, ruch tylko w kostce')},
+ donkey(k){ // nogi pionowo, tułów poziomo, proste ręce na ławce z przodu; pięty poza krawędzią
+  const ball=[70,121],hl=mv(ball,10,lp(158,222,k)),an=mv(hl,3,-60),toe=[75,121],kn=[an[0]+1,an[1]-27],hp=[an[0],an[1]-55],sh=[hp[0]+36,hp[1]-1],ha=[sh[0]+2,100],el=ikp(sh,ha,18,18,(A,B)=>A[0]<B[0]);
+  return floor+rect(65,121,30,14)+rect(98,100,36,6)+rect(102,106,4,29)+rect(126,106,4,29)+`<polygon points="${f(hl[0])},${f(hl[1])} ${f(an[0])},${f(an[1]-3)} ${toe[0]},${toe[1]-3} ${toe[0]},${toe[1]}" fill="${M}"/>`+ln(an,kn,G,6)+ln(kn,hp,M,7)+ln(hp,sh,M,6)+ln(sh,el,M,4)+ln(el,ha,M,4)+hd([sh[0]+13,sh[1]-3])+lab('tułów poziomo, ruch tylko w kostce')},
  abwheel(k){const kn=[104,132],w=[lp(76,30,k),126],sh=[lp(74,46,k),lp(96,112,k)],hp=[lp(98,86,k),lp(100,120,k)],dir=deg(Math.atan2(sh[1]-hp[1],sh[0]-hp[0]));
   return floor+`<circle cx="${f(w[0])}" cy="126" r="8" fill="none" stroke="${T}" stroke-width="3"/>`+ln([w[0]-8,126],[w[0]+8,126],T,2)+ln(kn,[128,132],M,4)+ln(kn,hp,M,6)+ln(hp,sh,G,7)+ln(sh,w,M,4)+hd(mv(sh,12,dir+10))+lab('na kolanach, wyjazd do przodu')},
  sidebend(k){const tl=lp(-16,12,k),b=[80,96],c=mv(b,38,-90+tl),L=mv(c,15,180+tl),R=mv(c,15,tl),rh=[R[0],R[1]+40];
@@ -1861,10 +1862,11 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
  climbers(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/900)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
   const ha=[54,132],sh=[58,100],hp=[96,110],leg=(t,far)=>{const ft=[lp(148,78,t),lp(130,124,t)],kn=ikp(hp,ft,30,32,(A,B)=>A[1]>B[1]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
   return floor+leg(side?k:0,1)+ln(hp,sh,G,7)+ln(sh,ha,M,5)+leg(side?0:k,0)+hd([46,94])+lab('kolana na zmianę do klatki')},
- shtaps(k,o,tm){let side=0;if(tm!==undefined){const q=(tm/1600)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
-  const sh=[56,100],ft=[134,130],hp=[96,113],h1=[56,132],h2=[lp(60,62,k),lp(132,104,k)],e2=ikp(sh,h2,16,16,(A,B)=>A[0]<B[0]);
-  const tap=ln(sh,e2,M,4)+ln(e2,h2,M,4)+`<circle cx="${f(h2[0])}" cy="${f(h2[1])}" r="2.5" fill="${M}"/>`,sup=ln(sh,h1,M,5);
-  return floor+ln(ft,hp,M,5)+ln(hp,sh,G,7)+`<g opacity=".45">${side?tap:sup}</g>`+(side?sup:tap)+hd([44,94])+lab(side?'teraz druga ręka':'biodra nieruchomo, dłoń do barku')},
+ shtaps(k,o,tm){ // bokiem, większa postać: ręka podporowa pionowo, druga unosi się do barku (błysk przy dotyku)
+  let side=0;if(tm!==undefined){const q=(tm/1800)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
+  const sh=[42,92],ft=[146,128],hp=[94,110],h1=[42,132],h2=[lp(44,50,k),lp(132,94,k)],e2=ikp(sh,h2,21,21,(A,B)=>A[0]<B[0]);
+  const tap=ln(sh,e2,M,5)+ln(e2,h2,M,4)+`<circle cx="${f(h2[0])}" cy="${f(h2[1])}" r="3" fill="${M}"/>`+(k>.85?`<circle cx="${sh[0]+3}" cy="${sh[1]}" r="8" fill="none" stroke="${G}" stroke-width="1.5"/>`:''),sup=ln(sh,h1,M,6)+ln(h1,[34,132],M,4);
+  return floor+(side?`<g opacity=".45">${tap}</g>`:'')+ln(ft,hp,M,6)+ln(hp,sh,G,8)+sup+(side?'':tap)+hd([28,86])+lab(side?'teraz druga ręka':'biodra nieruchomo, dłoń do barku')},
  tgu(k,o,tm){let t=PH(k,tm,9000);t=t<.5?t*2:2-2*t; // obie ręce i obie nogi: ręka z kettlebellem cały czas pionowo
   const F=[[0,{hd:[38,124],sh:[50,124],hp:[86,126],el:[50,104],ha:[50,84],se:[64,132],sa:[78,132],k1:[104,108],a1:[116,132],k2:[112,130],a2:[138,131]}],
    [.14,{hd:[46,104],sh:[56,112],hp:[86,126],el:[56,92],ha:[56,72],se:[52,132],sa:[66,132],k1:[104,108],a1:[116,132],k2:[112,130],a2:[138,131]}],
@@ -1893,10 +1895,13 @@ tbar(k){const an=[78,134],kn=mv(an,28,-72),hp=mv(kn,30,-126),ta=-26,sh=mv(hp,38,
   const wave=(h,ph,op)=>{let d='M'+f(h[0])+' '+f(h[1]);for(let i=1;i<=16;i++){const x=lp(h[0],150,i/16),a=lp(h[1]-98,0,i/16);d+=' L'+f(x)+' '+f(110+a+Math.sin(tt*1.2-i*.8+ph)*lp(10,2,i/16))}return `<path d="${d}" fill="none" stroke="${T}" stroke-width="2.5" opacity="${op}"/>`};
   let s=floor+rect(148,104,8,31)+ln(hp,[74,112],M,7)+ln([74,112],[70,134],M,4)+ln(hp,[64,118],M,7)+ln([64,118],[56,134],M,4)+ln(hp,sh,M,6)+hd([60,46]);
   const e2=[72,lp(82,64,(side+1)/2)];return s+`<g opacity=".45">`+ln(sh,e2,G,5)+ln(e2,h2,M,4)+'</g>'+wave(h2,Math.PI,.45)+wave(h1,0,1)+ln(sh,[72,lp(64,82,(side+1)/2)],G,5)+ln([72,lp(64,82,(side+1)/2)],h1,M,4)+lab('ręce na zmianę góra i dół',146)},
- slam(k,o,tm){const t=PH(k,tm,2600),up=PZ(ST,{el:[78,22],ha:[82,6]}),F=[[0,up],[.22,{an:[72,134],kn:[80,108],hp:[64,86],sh:[90,56],hd:[100,46],el:[104,70],ha:[110,88]}],[.4,{an:[72,134],kn:[92,112],hp:[62,106],sh:[86,80],hd:[97,72],el:[96,100],ha:[104,120]}],[.5,{an:[72,134],kn:[92,112],hp:[62,106],sh:[86,80],hd:[97,72],el:[96,100],ha:[104,120]}],[.7,PZ(ST,{el:[88,58],ha:[84,46]})],[.85,up],[1,up]],p=KF(F,t);
-  let bp;if(t<.2||t>=.5)bp=[p.ha[0],p.ha[1]+3];else if(t<.3){const u=(t-.2)/.1;bp=[lp(110,106,u),lp(92,127,u*u)]}else if(t<.4){const u=(t-.3)/.1;bp=[lp(106,104,u),127-Math.sin(Math.PI*u)*7]}else bp=[104,127];
-  const hit=t>.28&&t<.34?`<path d="M94 133 l-6 -4 M118 133 l6 -4 M106 118 l0 -6" stroke="${E}" stroke-width="1.5"/>`:'';
-  return floor+hit+FIG(p,{tr:1,ua:1})+`<circle cx="${f(bp[0])}" cy="${f(bp[1])}" r="7" fill="none" stroke="${T}" stroke-width="3"/>`+lab(t<.3?'znad głowy z całej siły w ziemię':'podnieś z przysiadu i znów nad głowę',146)},
+ slam(k,o,tm){const t=PH(k,tm,2400),R={an:[74,128],kn:[73,103],hp:[70,74],sh:[67,40],hd:[65,27],el:[67,24],ha:[65,10]},
+  F=[[0,R],[.15,R],[.25,{an:[72,134],kn:[82,108],hp:[60,90],sh:[92,62],hd:[104,56],el:[106,80],ha:[110,98]}],[.33,{an:[72,134],kn:[86,110],hp:[60,98],sh:[90,72],hd:[102,66],el:[102,90],ha:[106,104]}],[.45,{an:[72,134],kn:[92,112],hp:[62,106],sh:[86,80],hd:[97,72],el:[98,96],ha:[106,108]}],[.65,PZ(ST,{el:[88,58],ha:[84,46]})],[.8,R],[1,R]],p=KF(F,t);
+  let bp,sq=0;if(t<.17||t>=.45)bp=[p.ha[0],p.ha[1]+3];else if(t<.24){const u=(t-.17)/.07;bp=[lp(p.ha[0],110,u),lp(p.ha[1]+3,127,u*u)]}else if(t<.28){bp=[110,129];sq=1}else{const u=(t-.28)/.17;bp=[lp(110,106,u),127-Math.sin(Math.PI*u*.85)*30]}
+  let fx='';if(t>.15&&t<.26)fx+=`<path d="M58 30 Q104 32 116 86 M48 44 Q96 46 104 96" fill="none" stroke="${E}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  if(t>.24&&t<.34)fx+=`<path d="M92 133 l-9 -5 M128 133 l9 -5 M100 119 l-4 -7 M120 119 l4 -7" stroke="${T}" stroke-width="2" stroke-linecap="round"/>`;
+  const ball=sq?`<ellipse cx="110" cy="130" rx="10" ry="5" fill="none" stroke="${T}" stroke-width="3"/>`:`<circle cx="${f(bp[0])}" cy="${f(bp[1])}" r="7" fill="none" stroke="${T}" stroke-width="3"/>`;
+  return floor+fx+FIG(p,{tr:1,ua:1})+ball+lab(t<.3?'z całej siły w ziemię':'złap po odbiciu, znów w górę',146)},
  cardio(k,o={},tm){const ph=PH(k,tm,o.m==='run'?900:o.m==='rope'?700:1400),c=Math.cos(2*Math.PI*ph),sn=Math.sin(2*Math.PI*ph);let s=floor;
   if(o.m==='run'){const hp=[78,84],sh=[82,48],leg=(off,far)=>{const q=(ph+off)%1,st=q<.5,u=st?q/.5:(q-.5)/.5,ft=st?[lp(98,52,u),122]:[lp(52,98,u),122-Math.sin(Math.PI*u)*12],kn=ikp(hp,ft,22,22,(A,B)=>A[0]>B[0]);return `<g opacity="${far?.45:1}">`+ln(hp,kn,G,6)+ln(kn,ft,M,4)+'</g>'};
    s+=ln([30,126],[124,126],E,5)+ln([124,126],[132,104],E,4)+ln([132,104],[132,60],E,4)+rect(120,56,18,8)+`<circle cx="36" cy="128" r="4" fill="${E}"/><circle cx="118" cy="128" r="4" fill="${E}"/>`;
