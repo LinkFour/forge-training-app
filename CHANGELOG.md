@@ -7,7 +7,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
-- Poziom przy nicku: w aktywności, komentarzach, rankingu, liście znajomych i zaproszeniach. Kolor zależy od progu: od 1 szary, od 5 zielony, od 10 niebieski, od 15 fioletowy, od 20 różowy, od 30 złoty. Poziom widać zawsze, także bez udostępniania statystyk. **Wymaga ponownego uruchomienia `supabase/friends.sql` i `supabase/feed.sql`**; bez tego aplikacja działa, tylko bez poziomów u innych.
+- Powiadomienia w aplikacji: dzwonek w Znajomych i kropka na zakładce, gdy ktoś zareaguje lub skomentuje Twój post albo odpowie na Twój komentarz.
+- Odpowiedzi na komentarze (wątek pod komentarzem) i znacznik „Autor” przy komentarzach autora posta.
+- Poziom przy nicku: w aktywności, komentarzach, rankingu, liście znajomych i zaproszeniach. Kolor zmienia się co 5 poziomów, tęczą od końca: od fioletu przez niebieski, zieleń, żółć i pomarańcz do czerwieni (od 45). Legenda poziomów jest w Postaci, obok legendy rang. Poziom widać zawsze, także bez udostępniania statystyk. **Wymaga ponownego uruchomienia `supabase/friends.sql` i `supabase/feed.sql`**; bez tego aplikacja działa, tylko bez poziomów u innych.
 - Ostatnia karta podsumowania treningu: nazwa treningu (z podpowiedzią z partii mięśni, np. „Klatka i triceps”) oraz opis i widoczność posta. Pole nazwy jest też bez konta.
 - Wspólny trening: gdy znajomi trenowali w tym samym czasie (treningi nachodzą na siebie, z zapasem 30 min) i mają co najmniej 3 te same ćwiczenia, przy ich postach pojawia się „🤝 Trening razem z: …”.
 - Ochrona przed literówką: przy nierealnej wartości (np. 60 powtórzeń z ciężarem albo ponad 500 kg) aplikacja pyta, czy to na pewno, i zalicza serię dopiero po drugim dotknięciu ✓.

@@ -75,6 +75,19 @@ select set_config('request.uid', :'f', false) \gset
 select count(*) from (select feed_comment(:post_e, 'spam ' || i) from generate_series(1, 30) i) x \gset
 select t.fails(format('select feed_comment(%s, %L)', :post_e, 'jeszcze'), 'comment_limit', 'limit komentarzy na godzinę');
 
+\warn '--- odpowiedzi, autor i powiadomienia'
+select id as cf from feed_comments(:post_e) where user_id = :'f' order by at limit 1 \gset
+select set_config('request.uid', :'e', false) \gset
+select feed_comment(:post_e, 'Dzięki!', :cf) as cr \gset
+select t.ok((select reply_to = :cf and author from feed_comments(:post_e) where id = :cr), 'odpowiedź zapamiętuje komentarz i ma znacznik autora');
+select t.ok((select not author from feed_comments(:post_e) where id = :cf), 'komentarz znajomego bez znacznika autora');
+select t.fails(format('select feed_comment(%s, %L, %s)', :post_e, 'x', 999999), 'not_found', 'odpowiedź do nieistniejącego komentarza odrzucona');
+select t.ok((select count(*) filter (where kind = 'react') = 1 and count(*) filter (where kind = 'comment') >= 1 and bool_and(unread) and bool_and(user_id = :'f') from feed_notifs(50)), 'autor posta widzi reakcje i komentarze znajomego jako nowe');
+select feed_seen();
+select t.ok((select not bool_or(unread) from feed_notifs()), 'po otwarciu powiadomień nic nie jest nowe');
+select set_config('request.uid', :'f', false) \gset
+select t.ok((select count(*) = 1 and bool_and(kind = 'reply' and body = 'Dzięki!' and unread) from feed_notifs()), 'znajomy dostaje powiadomienie o odpowiedzi na swój komentarz');
+
 \warn '--- koniec znajomości i usuwanie'
 set role authenticated; select set_config('request.uid', :'f', false) \gset
 select fr_remove(:'e');
@@ -85,5 +98,6 @@ select t.ok((select count(*) = 0 from posts where user_id = :'e') and (select co
 
 set role anon;
 select t.fails('select * from feed_list()', 'permission denied', 'anon nie czyta aktywności');
+select t.fails('select * from feed_notifs()', 'permission denied', 'anon nie czyta powiadomień');
 reset role;
 \warn 'WSZYSTKIE TESTY BAZY PRZESZŁY'

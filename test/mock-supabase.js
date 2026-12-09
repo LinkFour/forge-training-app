@@ -6,6 +6,7 @@ function createMock() {
   let n = 0;
   const code = () => Math.random().toString(36).slice(2, 8).toUpperCase().replace(/[01OI]/g, 'X');
   const pair = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
+  const seen = {};
   const list = (me) => Object.entries(fs).filter(([k]) => k.split('|').includes(me)).map(([k, f]) => {
     const o = k.split('|').find((x) => x !== me), op = prof[o], vis = f.status === 'accepted' && op.share && prof[me] && prof[me].share;
     return { user_id: o, nick: op.nick, status: f.status, incoming: f.req !== me, share: f.status === 'accepted' && op.share, stats: vis ? op.stats : null, lvl: op.lvl ?? null };
@@ -60,9 +61,14 @@ function createMock() {
     if (u.includes('/rpc/feed_like')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
       likes[p.id] = likes[p.id] || {}; if (body.p_kind) likes[p.id][me] = body.p_kind; else delete likes[p.id][me]; return ok(reacts(p.id)); }
     if (u.includes('/rpc/feed_comments')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok([]);
-      return ok(comments.filter((c) => c.post_id === p.id).map((c) => ({ ...c, nick: prof[c.user_id].nick, mine: c.user_id === me || p.user_id === me }))); }
+      return ok(comments.filter((c) => c.post_id === p.id).map((c) => ({ ...c, nick: prof[c.user_id].nick, mine: c.user_id === me || p.user_id === me, author: c.user_id === p.user_id, reply_to: c.reply_to ?? null }))); }
     if (u.includes('/rpc/feed_comment')) { const p = posts.find((x) => x.id === body.p_post); if (!p || !canSee(p)) return ok({ message: 'not_found' }, 400);
-      comments.push({ id: ++cid, post_id: p.id, user_id: me, body: body.p_body.trim(), at: new Date().toISOString() }); return ok(cid); }
+      comments.push({ id: ++cid, post_id: p.id, user_id: me, body: body.p_body.trim(), reply_to: body.p_reply ?? null, at: new Date().toISOString() }); return ok(cid); }
+    if (u.includes('/rpc/feed_seen')) { seen[me] = new Date().toISOString(); return ok(null, 204); }
+    if (u.includes('/rpc/feed_notifs')) { const mine = (id) => posts.find((x) => x.id === id && x.user_id === me), t0 = seen[me] || '';
+      const L = []; for (const [pid, m] of Object.entries(likes)) { const p = mine(+pid); if (p) for (const [uid, k] of Object.entries(m)) if (uid !== me) L.push({ kind: 'react', post_id: p.id, title: p.title, user_id: uid, nick: prof[uid].nick, react: k, body: null, at: new Date().toISOString() }); }
+      for (const c of comments) { const p = posts.find((x) => x.id === c.post_id), par = comments.find((x) => x.id === c.reply_to); if (c.user_id === me) continue; if (p.user_id === me) L.push({ kind: 'comment', post_id: p.id, title: p.title, user_id: c.user_id, nick: prof[c.user_id].nick, body: c.body, at: c.at }); else if (par && par.user_id === me) L.push({ kind: 'reply', post_id: p.id, title: p.title, user_id: c.user_id, nick: prof[c.user_id].nick, body: c.body, at: c.at }); }
+      return ok(L.map((n) => ({ ...n, unread: n.at > t0 }))); }
     if (u.includes('/rpc/feed_uncomment')) { const i = comments.findIndex((c) => c.id === body.p_id); if (i >= 0) comments.splice(i, 1); return ok(null, 204); }
 
     if (u.includes('/rpc/fr_request')) {

@@ -300,6 +300,9 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .frchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:2px -2px 6px;scrollbar-width:none}.frchips::-webkit-scrollbar{display:none}
 .frr{gap:10px;cursor:pointer}.frr.me{background:#ffffff0a;border-radius:10px}.frp{width:22px;text-align:center;color:var(--mu)}.frp.p0{color:#f4c34f}.frp.p1{color:#c9d0dc}.frp.p2{color:#cf8553}.frn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.frn small{color:var(--mu);font-weight:400}
 .frt{font:700 var(--t1) var(--fb);color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 8px;white-space:nowrap}.frv{min-width:64px;text-align:right;font-variant-numeric:tabular-nums;font-size:var(--t3)}
+.ntb{position:relative;margin-right:4px!important}.ntb em{position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--bad);color:#fff;font:800 10px/17px var(--fb);font-style:normal}
+.nvb{position:absolute;top:4px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--bad)}#nav a{position:relative}
+.ntr{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;cursor:pointer}.ntr.on{background:color-mix(in srgb,var(--ac) 10%,transparent)}.ntx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frgear{background:none;border:0;color:var(--mu);padding:8px;margin:0 -8px 8px 0;cursor:pointer}.frgear svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
 .frpick{display:flex;align-items:center;width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;color:var(--tx);padding:11px 13px;font:600 var(--t4) var(--fb);margin-bottom:8px;cursor:pointer;text-align:left}.frpick span{flex:1}
 .frempty b{display:block;margin-bottom:4px}
@@ -334,7 +337,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .pexs{margin-top:10px}.post{cursor:pointer}.lvb{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;border:1.5px solid var(--lc);color:var(--lc);font:800 11px/1 var(--fb);vertical-align:2px;background:color-mix(in srgb,var(--lc) 14%,transparent)}.ptog{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);font-size:var(--t2);font-weight:700}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
 .pact{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.preact,.pcom{background:none;border:0;color:var(--tx);font-size:var(--t5);padding:2px 4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.pcom{font-size:var(--t4);color:var(--mu)}
 .rpick{position:fixed;z-index:60;display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 8px;box-shadow:0 8px 24px #0008}.rpick button{background:none;border:0;font-size:26px;padding:2px 6px;cursor:pointer;transition:transform .12s}.rpick button:active{transform:scale(1.25)}
-.cml{max-height:50vh;overflow:auto}.cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
+.cml{max-height:50vh;overflow:auto}.cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi.rp{margin-left:18px;padding-left:10px;border-left:2px solid var(--line)}.cmau{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--ac);color:var(--bg);font-size:10px;font-weight:800;vertical-align:2px}.cmrp{margin-top:8px;font-size:var(--t2);color:var(--mu)}.cmrp .lnk{margin-left:8px}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}
 .frinvb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
@@ -2037,6 +2040,8 @@ function bodyLegend(mode){
   if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga. Rośnie z każdym różnym ćwiczeniem na tę partię zrobionym na dobrym poziomie.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:${TIERV[i]}"></i>${x[0]}</div>`).join('')}<div><i style="background:#4a5266"></i>brak rangi</div></div>${hint}`;
   return `<div class="lgl" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(MU).map(m=>`<div><i style="background:${MC[m]}"></i>${MU[m]}</div>`).join('')}</div>${hint}`;
 }
+function lvlLegend(){const r=[];for(let b=0;b<10;b++){const a=b?b*5:1,z=b<9?b*5+4:0;r.push(`<div class="li"><span style="flex:1">${z?a+'–'+z:a+' i wyżej'}</span>${lvB(a)}${A.lvl>=a&&(!z||A.lvl<=z)?' <small class="sub">Ty</small>':''}</div>`)}
+  return `<div class="sub" style="margin-bottom:8px">Poziom rośnie z XP za każdy trening: serie, ukończenie treningu i rekordy. Kolor poziomu zmienia się co 5 poziomów i widać go przy nicku u znajomych.</div><div class="list">${r.join('')}</div>`}
 function rankLegend(t){
   return `<div class="sub" style="margin-bottom:6px">Ranga postaci to średnia z rang partii mięśni (0–10), a 10 głównych partii liczy się zawsze, także te nietrenowane. Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty, im wyższa jego ranga, tym więcej. Warianty jednego ruchu liczą się raz, więc najwięcej dają różne ćwiczenia. Jedno mocne ćwiczenie to partia o rangę niżej, a kilka różnych na dobrym poziomie podnosi ją o pół rangi. Każde kolejne ćwiczenie daje coraz mniej, więc nawet bardzo wiele ćwiczeń to najwyżej nieco ponad rangę w górę. Wyniki są porównywane z normami innych osób, w stosunku do masy ciała.</div>
   <div class="rkl">${TIERS.map((x,i)=>`<div class="${i===t.i?'cur':''}">${crest({n:x[0],c:x[1],i},i+.5,false)}<div style="flex:1"><b style="color:${x[1]}">${x[0]}</b><div class="sub">${i}–${i+1} / 10${i===t.i?' · Twoja ranga':''}</div></div></div>`).join('')}</div>
@@ -2049,8 +2054,8 @@ function renderPostac(mode=S._mode||'ready'){
   v.innerHTML=`<div class="row"><div><h1 style="overflow-wrap:anywhere${(S.set.name||'').length>10?';font-size:var(--t8)':''}">Cześć${S.set.name?', '+esc(S.set.name):''}</h1></div></div>
   <div class="card rankcard" style="margin-top:10px;text-align:center;--tc:${t.c}">${crest(t,A.total)}<div style="margin-top:4px"><div class="sub">Ranga całej postaci</div><div class="big glint" style="--c:${t.c};color:${t.c}">${t.n}</div>
    <div class="bar" style="margin:8px 0 4px"><i style="width:${t.f*100}%;background:${t.c}"></i></div><div class="sub">${t.i<9?'Do rangi '+TIERS[t.i+1][0]+': '+Math.round((1-t.f)*100)+'%':'Najwyższa ranga'}</div>
-   <div class="bar" style="margin:10px 0 4px"><i style="width:${A.xpf*100}%;background:var(--ac)"></i></div><div class="sub">Poziom ${A.lvl} · do następnego ${fmt(Math.max(0,A.xn-A.xp),0)} XP</div>
-   <div style="margin-top:12px">${legBtn('ranks','Rangi',rankLegend(t),'Rangi')}</div></div></div>
+   <div class="bar" style="margin:10px 0 4px"><i style="width:${A.xpf*100}%;background:${lvCol(A.lvl)}"></i></div><div class="sub">Poziom ${lvB(A.lvl)} · do następnego ${fmt(Math.max(0,A.xn-A.xp),0)} XP</div>
+   <div style="margin-top:12px">${legBtn('ranks','Rangi',rankLegend(t),'Rangi')} ${legBtn('lvls','Poziomy',lvlLegend(),'Poziomy')}</div></div></div>
   <div class="chips" id="modes">${[['ready','Gotowość'],['rank','Rangi'],['vol','Objętość']].map(([k,n])=>`<span class="chip ${mode===k?'on':''}" data-mode="${k}">${n}</span>`).join('')}</div>
   <div class="card" style="padding:8px">${bodySVG(mode)}<div class="lgrow" style="justify-content:center;margin:6px 0 4px"><button class="lgb" id="mctg" aria-expanded="${S._mcOpen?'true':'false'}">${S._mcOpen?'Ukryj partie':'Partie ('+Object.keys(MU).length+')'}</button>${legBtn('body',{ready:'Gotowość',rank:'Rangi partii',vol:'Objętość, 7 dni',grp:'Kolory partii'}[mode],bodyLegend(mode))}</div>${S._mcOpen?`<div class="mchips">${Object.keys(MU).map(m=>`<button class="mchip" data-mc="${m}" style="--c:${colFor(mode,m)}"><i></i>${MU[m]}</button>`).join('')}</div>`:''}
    </div>
@@ -2735,7 +2740,18 @@ function frStats(){
   const now=Date.now(),wk=ALL.filter(w=>now-w.ts<28*DAY).length/4;
   const o={v:1,nr:A.nr||0,t:+(A.total||0).toFixed(2),lvl:A.lvl||1,mus,ex:Object.fromEntries(top),wk:+wk.toFixed(1)};if(FR.nw)o.nw=Math.min(20000,ALL.length);return o;
 }
-async function frMe(){if(!sbS||window.claude)return;try{FR.me=await frGetMe();if(FR.me){await frInvLoad();frPush()}}catch(e){}}
+async function frMe(){if(!sbS||window.claude)return;try{FR.me=await frGetMe();if(FR.me){await frInvLoad();ntLoad();frPush()}}catch(e){}}
+/* powiadomienia w aplikacji (4.4): reakcje i komentarze pod moimi postami, odpowiedzi na moje komentarze */
+const NT={L:null};
+async function ntLoad(){if(!sbS||!FR.me)return;try{NT.L=await sbRest('POST','rpc/feed_notifs',{p_limit:30})||[]}catch(e){NT.L=null}ntBadge()}
+const ntUnread=()=>(NT.L||[]).filter(n=>n.unread).length;
+function ntBadge(){const n=ntUnread(),a=document.querySelector('#nav a[data-v="znajomi"]');if(a){let b=a.querySelector('.nvb');if(!b){b=document.createElement('i');b.className='nvb';a.appendChild(b)}b.hidden=!n}
+  const bb=document.querySelector('#ntb em');if(bb){bb.textContent=n>29?'30+':n;bb.hidden=!n}}
+function ntSheet(){const L=NT.L||[],RE={heart:'❤️',fire:'🔥',muscle:'💪'};
+  sheet(`<h2>Powiadomienia</h2>${L.length?`<div class="list">${L.map((n,i)=>`<button class="li ntr${n.unread?' on':''}" data-nt="${i}"><div style="flex:1;min-width:0;text-align:left"><div><b>${esc(n.nick)}</b>${lvB(lvlFor(n.user_id,n.lvl))} ${n.kind==='react'?(RE[n.react]||'❤️')+' reaguje na':n.kind==='reply'?'odpowiada na Twój komentarz pod':'komentuje'} „${esc(n.title)}”</div>${n.body?`<div class="sub ntx">${esc(n.body)}</div>`:''}<div class="sub">${feedWhen(n.at)}</div></div></button>`).join('')}</div>`:'<div class="sub">Tu zobaczysz reakcje i komentarze pod swoimi postami oraz odpowiedzi na swoje komentarze.</div>'}`);
+  $$('#sheet [data-nt]').forEach(b=>b.onclick=()=>{const n=L[+b.dataset.nt];if(!n)return;if(n.kind==='react'&&fdFind(n.post_id))postView(n.post_id);else comSheet(n.post_id)});
+  if(ntUnread()){sbRest('POST','rpc/feed_seen',{}).catch(()=>{});L.forEach(n=>n.unread=false);ntBadge()}}
+setInterval(()=>{if(document.visibilityState==='visible'&&sbS&&FR.me)ntLoad()},120000);
 async function frInvLoad(){try{FR.inv=await sbRest('POST','rpc/fr_invites',{})||[];FR.nw=1}catch(e){FR.inv=null}}
 function frInvs(){const L=FR.list||[];if(FR.inv){const ids=new Set(L.filter(f=>f.status==='pending').map(f=>f.user_id));return FR.inv.filter(f=>ids.has(f.user_id))}
   return L.filter(f=>f.status==='pending').map(f=>({user_id:f.user_id,nick:f.nick,incoming:f.incoming,card:null,lvl:f.lvl}))}
@@ -2744,7 +2760,7 @@ async function frPush(force){if(!sbS||!FR.me)return;const b={};if(FR.me.share)b.
 /* profil; kolumna lvl jest od 4.4, na starszej bazie bez niej */
 async function frGetMe(){let p;try{p=await sbRest('GET','profiles?select=nick,code,share,lvl')}catch(e){p=await sbRest('GET','profiles?select=nick,code,share')}return p&&p[0]||null}
 async function frLoad(){if(FR.busy)return;FR.busy=1;FR.err='';
-  try{FR.me=await frGetMe();FR.list=FR.me?(await sbRest('POST','rpc/fr_list',{}))||[]:null;if(FR.me){await frInvLoad();frPush()}}
+  try{FR.me=await frGetMe();FR.list=FR.me?(await sbRest('POST','rpc/fr_list',{}))||[]:null;if(FR.me){await frInvLoad();ntLoad();frPush()}}
   catch(e){FR.err=(e&&e.code)||String(e)}
   FR.busy=0;FR.t=Date.now();if(location.hash==='#znajomi')renderZnajomi()}
 const frTier=s=>tierOf(Math.max(0,s||0));
@@ -2788,7 +2804,7 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(Date.now()-FR.t>60000)frLoad();
   const L=FR.list||[],inc=L.filter(f=>f.status==='pending'&&f.incoming),acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
   const me=FR.me,rk=me.share?frRanking():'';
-  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1><button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`+
+  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1>${NT.L?`<button class="frgear ntb" id="ntb" data-fr="nt" aria-label="Powiadomienia"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><em ${ntUnread()?'':'hidden'}>${ntUnread()>29?'30+':ntUnread()}</em></button>`:''}<button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15.1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6V4.5a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>`+
    `<div class="seg" style="margin-bottom:12px">${[['rank','Ranking'],['feed','Aktywność']].map(([k,n])=>`<button class="${(S._zt||'rank')===k?'on':''}" data-fr="zt" data-k="${k}">${n}</button>`).join('')}</div>`+
    (inc.length||out.length?`<button class="card frinvb${inc.length?' on':''}" data-fr="inv" data-k="${inc.length?'in':'out'}"><span><b>Zaproszenia</b><small>${inc.length?(inc.length===1?esc(inc[0].nick)+' zaprasza Cię do znajomych':inc.length+' '+plN(inc.length,'osoba czeka','osoby czekają','osób czeka')+' na Twoją odpowiedź'):'Wysłane: '+out.length+', czekają na odpowiedź'}</small></span>${inc.length?`<em>${inc.length}</em>`:''}<i class="lch"></i></button>`:'')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
@@ -2839,6 +2855,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
   if(a==='addsheet'){frAddSheet();return}
   if(a==='list'){frListSheet();return}
   if(a==='inv'){frInvSheet(k);return}
+  if(a==='nt'){ntSheet();return}
   if(a==='set'){frSetSheet();return}
   if(a==='cmp'){frCmp(k);return}
   if(a==='info'){sheet('<h2>Prywatność w Znajomych</h2>'+frConsent().replace('<div class="card">','<div>'));return}
@@ -2898,9 +2915,10 @@ function feedTog(p){const L=FD.list||[];if(!FD.tog||FD.togN!==L.length||FD.togL!
     if(same>=3)out.push(q.nick)}
   return FD.tog[p.id]=out}
 /* poziom przy nicku (4.4): kolor zależy od progu */
-const LVC=[[30,'#ffb547'],[20,'#ff6fae'],[15,'#a98bff'],[10,'#5aa9ff'],[5,'#34c38f'],[1,'#9aa3b2']];
+// kolor co 5 poziomów, tęcza od końca: fiolet → niebieski → zieleń → żółć → pomarańcz → czerwień (od 45)
+const lvCol=l=>{const h=Math.max(0,270-30*Math.floor((+l||1)/5));return `hsl(${h} 90% ${h>=200?72:64}%)`};
 function lvlFor(uid,l){if(sbS&&uid===sbS.id)return A.lvl;const f=(FR.list||[]).find(x=>x.user_id===uid);return (f&&f.lvl)||l||0}
-function lvB(l){l=+l||0;if(l<1)return '';const c=LVC.find(([n])=>l>=n)[1];return `<span class="lvb" style="--lc:${c}" title="Poziom ${l}">${l}</span>`}
+function lvB(l){l=+l||0;if(l<1)return '';const c=lvCol(l);return `<span class="lvb" style="--lc:${c}" title="Poziom ${l}">${l}</span>`}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?(x.kg?'+'+fmt(x.kg)+' kg × ':'')+x.r:fmt(x.kg)+' kg × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:6px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${esc(p.nick)}${lvB(lvlFor(p.user_id,p.lvl))}</button><span class="sub" style="margin-left:8px">${feedWhen(p.at)}${p.vis==='me'?' · tylko ja':''}</span><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">⋯</button>`:''}</div>
@@ -2944,11 +2962,18 @@ function postSheet(id){const p=fdFind(id)||FD.edit;if(!p)return;FD.edit=p;
   $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
 }
 /* komentarze */
-async function comSheet(id){const p=fdFind(id);sheet(`<h2>Komentarze</h2><div id="cm_l" class="cml"><div class="skel knurl"></div></div><div class="row" style="gap:8px;margin-top:10px"><input class="inp" id="cm_t" maxlength="280" placeholder="Napisz komentarz" style="flex:1;min-width:0"><button class="btn" id="cm_s">Wyślij</button></div><div class="sub" id="cm_e" style="min-height:16px;margin-top:4px"></div>`);
+async function comSheet(id){const p=fdFind(id);let rp=null;
+  sheet(`<h2>Komentarze</h2><div id="cm_l" class="cml"><div class="skel knurl"></div></div><div class="cmrp" id="cm_rp" hidden></div><div class="row" style="gap:8px;margin-top:10px"><input class="inp" id="cm_t" maxlength="280" placeholder="Napisz komentarz" style="flex:1;min-width:0"><button class="btn" id="cm_s">Wyślij</button></div><div class="sub" id="cm_e" style="min-height:16px;margin-top:4px"></div>`);
+  const setRp=c=>{rp=c;const el=$('#cm_rp');el.hidden=!c;el.innerHTML=c?`Odpowiadasz: <b>${esc(c.nick)}</b><button class="lnk" id="cm_rx" aria-label="Anuluj odpowiedź">✕</button>`:'';if(c){$('#cm_rx').onclick=()=>setRp(null);$('#cm_t').focus()}};
   const draw=async()=>{let L=[];try{L=await sbRest('POST','rpc/feed_comments',{p_post:+id})||[]}catch(e){}if(p)p.comments=L.length;
-    $('#cm_l').innerHTML=L.length?L.map(c=>`<div class="cmi"><b>${esc(c.nick)}${lvB(lvlFor(c.user_id,c.lvl))}</b> ${esc(c.body)}<div class="sub">${feedWhen(c.at)}${c.mine?` · <button class="lnk" data-cdel="${c.id}">usuń</button>`:''}</div></div>`).join(''):'<div class="sub">Bądź pierwszy.</div>';
+    const v2=L.some(c=>'reply_to' in c),by={};L.forEach(c=>by[c.id]=c);
+    const root=c=>{let r=c,n=0;while(r.reply_to&&by[r.reply_to]&&n++<20)r=by[r.reply_to];return r}; // odpowiedzi pod komentarzem, od którego zaczął się wątek
+    const top=L.filter(c=>!c.reply_to||!by[c.reply_to]),kids=c=>L.filter(q=>q!==c&&q.reply_to&&by[q.reply_to]&&root(q)===c);
+    const one=(c,sub)=>`<div class="cmi${sub?' rp':''}"><b>${esc(c.nick)}${lvB(lvlFor(c.user_id,c.lvl))}</b>${c.author?'<span class="cmau">Autor</span>':''}${sub&&c.reply_to&&by[c.reply_to]&&by[c.reply_to]!==root(c)?` <span class="sub">@${esc(by[c.reply_to].nick)}</span>`:''} ${esc(c.body)}<div class="sub">${feedWhen(c.at)}${v2?` · <button class="lnk" data-crp="${c.id}">Odpowiedz</button>`:''}${c.mine?` · <button class="lnk" data-cdel="${c.id}">usuń</button>`:''}</div></div>`;
+    $('#cm_l').innerHTML=L.length?top.map(c=>one(c)+kids(c).map(q=>one(q,1)).join('')).join(''):'<div class="sub">Bądź pierwszy.</div>';
+    $$('#cm_l [data-crp]').forEach(b=>b.onclick=()=>setRp(by[b.dataset.crp]));
     $$('#cm_l [data-cdel]').forEach(b=>b.onclick=async()=>{try{await sbRest('POST','rpc/feed_uncomment',{p_id:+b.dataset.cdel})}catch(e){}draw()})};
-  $('#cm_s').onclick=async()=>{const v=$('#cm_t').value.trim();if(!v)return;$('#cm_s').disabled=true;try{await sbRest('POST','rpc/feed_comment',{p_post:+id,p_body:v});$('#cm_t').value='';$('#cm_e').textContent='';await draw()}catch(e){$('#cm_e').textContent=/comment_limit/.test(String(e&&e.code||e))?'Za dużo komentarzy w ciągu godziny.':'Nie udało się wysłać.'}$('#cm_s').disabled=false};
+  $('#cm_s').onclick=async()=>{const v=$('#cm_t').value.trim();if(!v)return;$('#cm_s').disabled=true;try{await sbRest('POST','rpc/feed_comment',rp?{p_post:+id,p_body:v,p_reply:rp.id}:{p_post:+id,p_body:v});$('#cm_t').value='';$('#cm_e').textContent='';setRp(null);await draw()}catch(e){$('#cm_e').textContent=/comment_limit/.test(String(e&&e.code||e))?'Za dużo komentarzy w ciągu godziny.':'Nie udało się wysłać.'}$('#cm_s').disabled=false};
   draw()}
 /* reakcje: dotknięcie = serce (albo zdjęcie mojej), przytrzymanie = wybór */
 async function feedReact(id,kind){const p=fdFind(id);if(!p)return;const prev=p.my_react;p.my_react=kind;

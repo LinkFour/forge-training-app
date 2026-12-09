@@ -86,6 +86,8 @@ create table if not exists public.comments (
   at      timestamptz not null default now()
 );
 create index if not exists comments_post_idx on public.comments (post_id, at);
+-- odpowiedź na komentarz (4.4)
+alter table public.comments add column if not exists reply_to bigint references public.comments (id) on delete set null;
 alter table public.comments enable row level security;
 revoke all on public.comments from anon, authenticated;
 
@@ -135,17 +137,19 @@ end $$;
 -- komentarze: tylko pod postem, który widzę
 drop function if exists public.feed_comments(bigint);
 create or replace function public.feed_comments(p_post bigint)
-returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean, lvl smallint)
+returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean, lvl smallint, author boolean, reply_to bigint)
 language plpgsql stable security definer set search_path = '' as $$
 declare p public.posts;
 begin
   select * into p from public.posts where posts.id = p_post;
   if not found or not public.feed_can_see(p) then return; end if;
-  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid()), pr.lvl
+  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid()), pr.lvl, c.user_id = p.user_id, c.reply_to
     from public.comments c join public.profiles pr on pr.user_id = c.user_id where c.post_id = p_post order by c.at limit 200;
 end $$;
 
-create or replace function public.feed_comment(p_post bigint, p_body text) returns bigint
+drop function if exists public.feed_comment(bigint, text);
+drop function if exists public.feed_comment(bigint, text, bigint);
+create or replace function public.feed_comment(p_post bigint, p_body text, p_reply bigint default null) returns bigint
 language plpgsql security definer set search_path = '' as $$
 declare p public.posts; nid bigint; b text := btrim(coalesce(p_body, ''));
 begin
@@ -155,7 +159,8 @@ begin
   select * into p from public.posts where id = p_post;
   if not found or not public.feed_can_see(p) then raise exception 'not_found' using errcode = 'P0001'; end if;
   if (select count(*) from public.comments where user_id = auth.uid() and at > now() - interval '1 hour') >= 30 then raise exception 'comment_limit' using errcode = 'P0001'; end if;
-  insert into public.comments (post_id, user_id, body) values (p_post, auth.uid(), b) returning id into nid;
+  if p_reply is not null and not exists (select 1 from public.comments where id = p_reply and post_id = p_post) then raise exception 'not_found' using errcode = 'P0001'; end if;
+  insert into public.comments (post_id, user_id, body, reply_to) values (p_post, auth.uid(), b, p_reply) returning id into nid;
   return nid;
 end $$;
 
@@ -166,8 +171,48 @@ language sql security definer set search_path = '' as $$
   where c.id = p_id and p.id = c.post_id and auth.uid() in (c.user_id, p.user_id);
 $$;
 
-revoke all on function public.feed_comments(bigint), public.feed_comment(bigint, text), public.feed_uncomment(bigint) from public, anon;
-grant execute on function public.feed_comments(bigint), public.feed_comment(bigint, text), public.feed_uncomment(bigint) to authenticated;
+-- Powiadomienia w aplikacji (4.4): reakcje i komentarze innych pod moimi postami oraz odpowiedzi na moje komentarze. Czytam tylko swoje.
+create table if not exists public.notif_seen (
+  user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+alter table public.notif_seen enable row level security;
+revoke all on public.notif_seen from anon, authenticated;
+create index if not exists likes_at_idx on public.likes (at desc);
+
+create or replace function public.feed_notifs(p_limit int default 30)
+returns table (kind text, post_id bigint, title text, user_id uuid, nick text, lvl smallint, react text, body text, at timestamptz, unread boolean)
+language sql stable security definer set search_path = '' as $$
+  with seen as (select coalesce((select s.at from public.notif_seen s where s.user_id = auth.uid()), '-infinity'::timestamptz) t),
+  n as (
+    select 'react'::text k, p.id pid, p.title, l.user_id uid, l.kind rk, null::text b, l.at
+      from public.likes l join public.posts p on p.id = l.post_id
+      where p.user_id = auth.uid() and l.user_id <> auth.uid()
+    union all
+    select 'comment', p.id, p.title, c.user_id, null, c.body, c.at
+      from public.comments c join public.posts p on p.id = c.post_id
+      where p.user_id = auth.uid() and c.user_id <> auth.uid()
+    union all
+    select 'reply', p.id, p.title, c.user_id, null, c.body, c.at
+      from public.comments c join public.comments m on m.id = c.reply_to join public.posts p on p.id = c.post_id
+      where m.user_id = auth.uid() and p.user_id <> auth.uid() and c.user_id <> auth.uid()
+  )
+  select n.k, n.pid, n.title, n.uid, pr.nick, pr.lvl, n.rk, n.b, n.at, n.at > (select t from seen)
+  from n join public.profiles pr on pr.user_id = n.uid
+  order by n.at desc
+  limit least(greatest(coalesce(p_limit, 30), 1), 50);
+$$;
+
+create or replace function public.feed_seen() returns void
+language sql security definer set search_path = '' as $$
+  insert into public.notif_seen (user_id, at) values (auth.uid(), now())
+  on conflict (user_id) do update set at = now();
+$$;
+
+revoke all on function public.feed_comments(bigint), public.feed_comment(bigint, text, bigint), public.feed_uncomment(bigint) from public, anon;
+revoke all on function public.feed_notifs(int), public.feed_seen() from public, anon;
+grant execute on function public.feed_notifs(int), public.feed_seen() to authenticated;
+grant execute on function public.feed_comments(bigint), public.feed_comment(bigint, text, bigint), public.feed_uncomment(bigint) to authenticated;
 
 revoke all on function public.feed_valid(jsonb), public.posts_guard(), public.feed_can_see(public.posts) from public, anon;
 revoke all on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) from public, anon;

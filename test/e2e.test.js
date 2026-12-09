@@ -222,6 +222,26 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('#cm_s');
   await b.page.waitForFunction(() => /Mocarz/.test(document.getElementById('cm_l').textContent));
   assert.equal(mock.comments.length, 1);
+  // powiadomienia u autora, odpowiedź i znacznik „Autor”
+  await a.page.evaluate(async () => { closeSheet(); location.hash = '#znajomi'; FR.t = 0; await frLoad(); renderZnajomi(); });
+  await a.page.waitForFunction(() => document.querySelector('#ntb em') && !document.querySelector('#ntb em').hidden);
+  assert.equal(await a.page.textContent('#ntb em'), '2', 'reakcja i komentarz');
+  assert.ok(await a.page.isVisible('#nav a[data-v="znajomi"] .nvb'), 'kropka na zakładce Znajomi');
+  await a.page.click('#ntb');
+  const nt = await a.page.textContent('#sheet .list');
+  assert.match(nt, /Ania/); assert.match(nt, /komentuje/); assert.match(nt, /Mocarz/);
+  assert.ok(await a.page.isHidden('#ntb em'), 'po otwarciu licznik znika');
+  await a.page.click('#sheet [data-nt]:has-text("komentuje")');
+  await a.page.waitForSelector('#cm_l [data-crp]');
+  await a.page.click('#cm_l [data-crp]');
+  assert.match(await a.page.textContent('#cm_rp'), /Odpowiadasz: Ania/);
+  await a.page.fill('#cm_t', 'Dzięki!');
+  await a.page.click('#cm_s');
+  await a.page.waitForSelector('#cm_l .cmi.rp .cmau');
+  assert.equal(mock.comments[1].reply_to, mock.comments[0].id);
+  await b.page.evaluate(async () => { closeSheet(); await ntLoad(); });
+  assert.equal(await b.page.evaluate(() => NT.L.filter((n) => n.kind === 'reply' && n.unread).length), 1, 'odpowiedź trafia do powiadomień');
+  await a.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
   await a.page.waitForSelector('#sp_t');
