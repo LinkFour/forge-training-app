@@ -368,3 +368,34 @@ test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiaj
   assert.ok(r.found.includes('hexpress'));
   assert.deepEqual(errors, []);
 });
+
+test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treningi zwinięte', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S._pf = null; location.hash = '#trening'; });
+  await page.click('[data-a="empty"]');
+  assert.ok(await page.isHidden('#pkp'), 'filtry schowane');
+  await page.click('#pkf');
+  await page.click('#pkp [data-g="eq"][data-k="db"]');
+  await page.click('#pkp [data-g="mu"][data-k="chest"]');
+  assert.match(await page.textContent('#pkok'), /Pokaż \d+ ćwicze/);
+  await page.click('#pkok');
+  assert.equal(await page.textContent('#pkn'), '2');
+  const ok = await page.$$eval('#pl .li', (L) => L.map((x) => { const e = LIB[x.dataset.id]; return eqOf(e) === 'db' && e.pr.includes('chest'); }));
+  assert.ok(ok.length > 3 && ok.every(Boolean), 'tylko hantle na klatkę');
+  await page.click('#pkact [data-x="all"]');
+  assert.equal(await page.textContent('#pkn'), '');
+  await page.click('#pkt [data-t="mine"]');
+  assert.match(await page.textContent('#pl'), /Jeszcze nic nie robiłeś/);
+  await page.click('#pkt [data-t="all"]');
+  await page.fill('#q', 'squeeze');
+  await page.click('#pl .li[data-id="hexpress"]');
+  assert.deepEqual(await page.evaluate(() => S.active.ex.map((x) => x.id)), ['hexpress']);
+  await page.evaluate(() => { S.active = null; save(); renderTrening(); });
+  assert.equal(await page.$$eval('.rcard .rcb', (L) => L.length), 0, 'polecane zwinięte');
+  await page.click('.rcard [data-a="rt:fbw"]');
+  await page.click('.rcard [data-a="rx:fbw.0"]');
+  assert.match(await page.textContent('.rcard .rcb'), /Zacznij/);
+  await page.click('.rcard .rcb [data-a="var:fbw.0"]');
+  assert.ok(await page.evaluate(() => S.active && S.active.ex.length >= 5));
+  assert.deepEqual(errors, []);
+});

@@ -342,6 +342,11 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .pnick{display:inline-flex;align-items:center}.cmn{background:none;border:0;padding:0;color:var(--tx);font:inherit;display:inline-flex;align-items:center;cursor:pointer;margin-right:4px}.cmn .avt{margin-right:6px}
 .pfme{background:none;border:0;padding:0;cursor:pointer}.pfme .avt{margin:0}
 .pfh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.pfh .avt{margin-right:8px}.pfbio{margin:2px 0 8px;overflow-wrap:anywhere}.pfc{margin-top:10px}.pfbody{max-width:300px;margin:6px auto 0}.pfe{display:flex;align-items:center;gap:14px}.pfeb{display:flex;flex-direction:column;gap:8px}.pfeb .btn{text-align:center}
+.rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}.rtabs::-webkit-scrollbar{display:none}.rtabs button{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:999px;padding:7px 13px;font:600 var(--t2) var(--fb);cursor:pointer}.rtabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.rcl{margin-top:6px}.rcr{border-bottom:1px solid var(--line)}.rcr:last-child{border-bottom:0}.rch{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px 0;color:var(--tx);text-align:left;font:inherit;cursor:pointer}.rch span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rch b{font-size:var(--t4)}.rch small{color:var(--mu);font-size:var(--t2)}.rcb{padding:0 0 12px}
+.pkbar{display:flex;gap:8px;align-items:center}.pkbar .search{flex:1;min-width:0;margin:0}.pkfb{flex:none;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:600 var(--t3) var(--fb);display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pkfb.on{border-color:var(--ac);color:var(--ac2)}.pkfb em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:#fff;font-size:11px;display:grid;place-items:center}.pkfb em:empty{display:none}
+.pkseg{margin:10px 0 6px}.pkact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.pkact:empty{display:none}.pkact .chip{font-size:var(--t1)}
+.pkp{background:var(--s2);border-radius:14px;padding:4px 12px 12px;margin:6px 0}.pkh{font:700 var(--t2) var(--fb);color:var(--mu);margin:12px 0 6px}.pkw{display:flex;flex-wrap:wrap;gap:6px}.pkw .chip,.pkact .chip{cursor:pointer;font:inherit;font-size:var(--t2);border:1px solid var(--line);background:var(--s1);color:var(--tx);padding:6px 11px;border-radius:999px}.pkw .chip.on,.pkact .chip.on{background:var(--ac);border-color:var(--ac);color:#fff}.pkg{display:flex;gap:8px;align-items:baseline;margin:4px 0}.pkg>span{width:58px;flex:none;font-size:var(--t2);color:var(--tx)}
 .cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi.rp{margin-left:18px;padding-left:10px;border-left:2px solid var(--line)}.cmau{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--ac);color:var(--bg);font-size:10px;font-weight:800;vertical-align:2px}.cmrp{margin-top:8px;font-size:var(--t2);color:var(--mu)}.cmrp .lnk{margin-left:8px}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}
@@ -1172,6 +1177,15 @@ function startWorkout(title,ids){
   if(dlActive())applyDeload(S.active);
   save(); renderTrening(); location.hash='#trening'; closeSheet();
 }
+/* polecane treningi: zakładki według celu, zwarte wiersze, szczegóły po dotknięciu */
+function recCard(sg,best,why){const tab=S._rt||'dzis',g=tab==='dzis'?best:tab,vs=VAR[g]||[],ex=S._rx;
+  const tabs=[['dzis','Na dziś'],...['push','pull','legs','core','fbw'].map(k=>[k,GNAME2[k]])];
+  const row=(v,i)=>{const k=g+'.'+i,o=ex===k,min=Math.round((v.ids.length*8+5)/5)*5;
+    return `<div class="rcr${o?' on':''}"><button class="rch" data-a="rx:${k}" aria-expanded="${o}"><span><b>${esc(v.n)}</b><small>${v.ids.length} ${plN(v.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')} · ok. ${min} min · ${esc(v.d)}</small></span><i class="lch ${o?'up':'dn'}"></i></button>
+     ${o?`<div class="rcb"><div class="list">${planFor(v.ids).map(p=>{const e=LIB[p.id],l=p.sets[p.sets.length-1];return `<div class="li" style="padding:7px 0;gap:10px"><span style="flex:1;min-width:0">${esc(e.n)}</span><span class="sub" style="white-space:nowrap">${p.sets.filter(s=>s.k==='n').length}×${l.r}${e.cv==='tm'?tmU(e):''} · ${e.cv==='tm'?'':l.kg!=null?kgTxt(e,l.kg)+(e.cv==='bw'?'':' kg'):'dobierz'}</span></div>`}).join('')}</div><button class="btn" style="width:100%;margin-top:8px" data-a="var:${g}.${i}">Zacznij</button></div>`:''}</div>`};
+  return `<div class="card rcard"><h3 style="margin-bottom:8px">Polecane treningi</h3><div class="rtabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" data-a="rt:${k}">${n}</button>`).join('')}</div>
+   ${tab==='dzis'?`<div class="sub" style="margin:8px 0 2px"><b style="color:var(--tx)">${GNAME2[best]}</b> · ${why.replace(/^[^:]*: /,'')}</div>`:''}
+   <div class="rcl">${vs.map(row).join('')}</div>${tab!=='dzis'?`<button class="lnk" style="margin-top:8px" data-a="go:${g}">Pusty trening ${GNAME2[g]}</button>`:''}</div>`}
 function variantsSheet(g){
   const vs=VAR[g];
   sheet(`<h2>${GNAME2[g]}: warianty</h2><div class="sub" style="margin-bottom:10px">Ciężary są dobrane na podstawie historii. Ćwiczenia możesz zmienić w trakcie.</div>
@@ -1249,12 +1263,11 @@ function renderTrening(){
     v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${dlBanner()}
     <div class="row" style="gap:8px;margin:6px 0 12px"><button class="btn" style="flex:1" data-a="empty">+ Nowy trening</button>${ALL.length?`<button class="btn ghost" style="flex:1" data-a="repeat">Powtórz ostatni</button>`:''}</div>
     ${S.prog?progCard():''}
+    ${(S.tpl&&S.tpl.length)?`<div class="card"><h3 style="margin-bottom:6px">Moje treningi</h3>${S.tpl.map((t,i)=>`<div class="row" style="margin:6px 0"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><div class="sub">${t.ids.map(id=>LIB[id]?LIB[id].n:'').filter(Boolean).slice(0,4).join(' · ')}${t.ids.length>4?' …':''}</div></div><button class="btn sm" data-a="tpl:${i}">Start</button><button class="btn ghost sm" data-a="tpldel:${i}" style="margin-left:6px">✕</button></div>`).join('')}</div>`:''}
+    ${recCard(sg,best,why)}
     <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="flex:1">Historia</h3>${ALL.length>4?`<button class="btn ghost sm" data-a="allhist">Wszystkie (${ALL.length})</button>`:''}</div>
      ${hl?`<div class="sub" style="margin-bottom:4px">Dotknij treningu, żeby go zobaczyć, edytować albo usunąć.</div><div class="list" id="hist">${hl}</div>`:'<div class="sub">Tu pojawią się Twoje treningi.</div>'}</div>
-${S.prog?'':progCard()}    ${(S.tpl&&S.tpl.length)?`<div class="card" style="margin-top:12px"><h3 style="margin-bottom:6px">Moje treningi</h3>${S.tpl.map((t,i)=>`<div class="row" style="margin:6px 0"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><div class="sub">${t.ids.map(id=>LIB[id]?LIB[id].n:'').filter(Boolean).slice(0,4).join(' · ')}${t.ids.length>4?' …':''}</div></div><button class="btn sm" data-a="tpl:${i}">Start</button><button class="btn ghost sm" data-a="tpldel:${i}" style="margin-left:6px">✕</button></div>`).join('')}</div>`:''}    ${foldS('t_sug','Propozycja na dziś',esc(bv.n),0)}<div class="sub" style="margin-bottom:8px">${why}</div>
-    <div class="list" style="margin:4px 0 12px">${planFor(bv.ids).map(p=>{const e=LIB[p.id],l=p.sets[p.sets.length-1];return `<div class="li" style="padding:8px 0;gap:10px"><span style="flex:1;min-width:0;font-size:var(--t4)">${esc(e.n)}</span><span class="sub" style="white-space:nowrap">${p.sets.filter(s=>s.k==='n').length}×${l.r}${e.cv==='tm'?tmU(e):''} · ${e.cv==='tm'?'':l.kg!=null?kgTxt(e,l.kg)+(e.cv==='bw'?'':' kg'):'dobierz'}</span></div>`}).join('')}</div>
-    <button class="btn ghost" style="width:100%" data-a="var:${best}.0">Zacznij ten trening</button><button class="btn ghost sm" style="width:100%;margin-top:8px" data-a="vs:${best}">Inne warianty ${GNAME2[best]}</button>
-    <div class="sub" style="margin:14px 0 6px">Albo wybierz grupę</div><div class="grid3">${['push','pull','legs','core','fbw'].map(g=>`<button class="btn ghost sm" data-a="vs:${g}">${GNAME2[g]}</button>`).join('')}</div>${foldE}
+    ${S.prog?'':progCard()}
     ${foldS('t_ready','Gotowość partii','',0)}${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Gotowość jest szacowana z ostatnich serii. Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2–3 dni. </div>${foldE}`;
     return;
   }
@@ -1294,20 +1307,54 @@ const MG2=[['','Wszystkie'],['chest','Klatka',['chest']],['back','Plecy',['lats'
 const MUSYN={chest:'klata klatka piersiowa piersiowe',fdelt:'barki przód barku naramienne',sdelt:'barki boki barków naramienne',rdelt:'barki tył barku naramienne',biceps:'bicek bicepsy ręce ramiona',triceps:'tricek tricepsy ręce ramiona',forearm:'przedramiona chwyt',lats:'plecy najszersze grzbiet',traps:'plecy kaptury czworoboczne',lback:'plecy dolne prostowniki lędźwie',abs:'brzuch kaloryfer sześciopak core',obl:'brzuch skośne boczki core',quads:'nogi uda czwórki czworogłowe',hams:'nogi dwugłowe tył uda',glutes:'nogi pośladki pupa',calves:'nogi łydki'};
 function exSearch(list,q,eq,mg){const toks=norm(q).split(/\s+/).filter(Boolean),M=MG2.find(x=>x[0]===mg);
   return list.filter(e=>(!eq||eqOf(e)===eq)&&(!mg||(M&&M[2].some(m=>e.pr.includes(m))))&&(!toks.length||(()=>{const hay=norm(e.n+' '+(e.d||'')+' '+e.h+' '+(SYN[e.id]||[]).join(' ')+' '+e.pr.map(m=>MU[m]+' '+(MUSYN[m]||'')).join(' ')+' '+CV[e.cv][0]);return toks.every(t=>hay.includes(t))})()))}
+/* wybór ćwiczenia: wyszukiwarka, Twoje/Wszystkie i filtry schowane pod jednym przyciskiem */
+const PKMG=[['Klatka',['chest']],['Plecy',['lats','traps','lback']],['Barki',['fdelt','sdelt','rdelt']],['Ręce',['biceps','triceps','forearm']],['Nogi',['quads','hams','glutes','calves']],['Brzuch',['abs','obl']]];
+const PKON=[['done','Robione przeze mnie'],['anim','Z animacją'],['rank','Z rangą']];
+const PKSO=[['','Najczęściej robione'],['rec','Ostatnio robione'],['az','Nazwa A–Z']];
+const EQN={bb:'Sztanga',db:'Hantle',plate:'Maszyna na talerze',machine:'Maszyna ze stosem',cable:'Wyciąg',bw:'Masa ciała'};
+function pkF(){const f=S._pf||(S._pf={eq:[],mu:[],on:[],so:'',tab:'all'});['eq','mu','on'].forEach(k=>{if(!Array.isArray(f[k]))f[k]=[]});return f}
+const pkCnt=f=>f.eq.length+f.mu.length+f.on.length;
+function pkList(filter,q){const f=pkF(),used=e=>(A.ex[e.h]&&A.ex[e.h].cnt)||0,last=e=>{const x=A.ex[e.h];return x&&x.sess&&x.sess.length?x.sess[x.sess.length-1].ts:0};
+  let L=exSearch(Object.values(LIB).filter(e=>!filter||filter(e)),q,'','').filter(e=>(!f.eq.length||f.eq.includes(eqOf(e)))&&(!f.mu.length||f.mu.some(m=>e.pr.includes(m)))
+    &&(!f.on.includes('done')||used(e)>0)&&(!f.on.includes('anim')||ANOF[e.id])&&(!f.on.includes('rank')||(e.cls&&CLS[e.cls])));
+  if(f.tab==='mine')L=L.filter(e=>used(e)>0);
+  const qq=norm(q).trim(),rk=e=>!qq?0:norm(e.n).startsWith(qq)?0:norm(e.n).includes(qq)?1:(SYN[e.id]||[]).some(x=>norm(x).startsWith(qq))?2:3;
+  const so=f.tab==='mine'&&!f.so?'rec':f.so;
+  return L.sort((a,b)=>rk(a)-rk(b)||(so==='az'?a.n.localeCompare(b.n,'pl'):so==='rec'?last(b)-last(a)||used(b)-used(a):used(b)-used(a))||a.n.localeCompare(b.n,'pl'))}
 function pickEx(cb,filter){
-  const st={q:'',eq:S._peq||'',mg:S._pmg||''};
-  sheet(`<h2>Wybierz ćwiczenie</h2><input class="search" id="q" placeholder="Szukaj po polsku lub angielsku, np. pulldown" autocomplete="off">
-  <div class="chips pkr" id="peq">${EQ.map(([k,n])=>`<span class="chip ${st.eq===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div>
-  <div class="chips pkr" id="pmg">${MG2.map(([k,n])=>`<span class="chip ${st.mg===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div>
+  const f=pkF();let q='',open=false;
+  sheet(`<h2>Wybierz ćwiczenie</h2><div class="pkbar"><input class="search" id="q" placeholder="Szukaj, np. wyciskanie albo pulldown" autocomplete="off"><button class="pkfb" id="pkf" aria-expanded="false">Filtry<em id="pkn"></em></button></div>
+  <div class="seg pkseg" id="pkt"><button data-t="all">Wszystkie</button><button data-t="mine">Twoje</button></div>
+  <div id="pkact" class="pkact"></div><div id="pkp" class="pkp" style="display:none"></div>
   <div class="sub" id="pcnt" style="margin:2px 0 4px"></div><div class="list" id="pl"></div><button class="btn ghost" style="width:100%;margin-top:10px" id="cust">+ Własne ćwiczenie</button>`);
   const used=e=>(A.ex[e.h]&&A.ex[e.h].cnt)||0;
-  const draw=()=>{const q=norm(st.q).trim(),rk=e=>!q?0:norm(e.n).startsWith(q)?0:norm(e.n).includes(q)?1:(SYN[e.id]||[]).some(x=>norm(x).startsWith(q))?2:3;
-    const L=exSearch(Object.values(LIB).filter(e=>!filter||filter(e)),st.q,st.eq,st.mg).sort((a,b)=>rk(a)-rk(b)||used(b)-used(a)||a.n.localeCompare(b.n,'pl'));
-    $('#pcnt').textContent=L.length+' '+plN(L.length,'ćwiczenie','ćwiczenia','ćwiczeń');
-    $('#pl').innerHTML=L.slice(0,150).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b>${e.d?`<div class="sub exd">${esc(e.d)}</div>`:''}<div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${({bb:'Sztanga',db:'Hantle',plate:'Maszyna na talerze',machine:'Maszyna ze stosem',cable:'Wyciąg',bw:'Masa ciała'})[eqOf(e)]}${used(e)?' · '+used(e)+'×':''}</div><div class="sub" style="font-size:var(--t1);opacity:.75">${esc(e.h)}</div></div></div>`).join('')||'<div class="tip">Nic nie pasuje. Zmień filtry albo dodaj własne ćwiczenie.</div>'};
-  const chipRow=(id,key,sk)=>$$('#'+id+' .chip').forEach(c=>c.onclick=()=>{st[key]=c.dataset.k;S[sk]=st[key];$$('#'+id+' .chip').forEach(x=>x.classList.toggle('on',x===c));draw()});
-  chipRow('peq','eq','_peq');chipRow('pmg','mg','_pmg');
-  draw(); $('#q').oninput=ev=>{st.q=ev.target.value;draw()}; $('#pl').onclick=ev=>{const li=ev.target.closest('.li');if(li){closeSheet();cb(li.dataset.id)}}; $('#cust').onclick=()=>customForm(cb);
+  const chip=(g,k,n,on)=>`<button class="chip${on?' on':''}" data-g="${g}" data-k="${k}">${n}</button>`;
+  const panel=()=>`<div class="pkh">Sprzęt</div><div class="pkw">${EQ.filter(x=>x[0]).map(([k,n])=>chip('eq',k,n,f.eq.includes(k))).join('')}</div>
+    <div class="pkh">Partia</div>${PKMG.map(([g,ms])=>`<div class="pkg"><span>${g}</span><div class="pkw">${ms.map(m=>chip('mu',m,(t=>t.charAt(0).toUpperCase()+t.slice(1))(MU[m].replace(/^(Barki|Plecy) /,'')),f.mu.includes(m))).join('')}</div></div>`).join('')}
+    <div class="pkh">Pokaż tylko</div><div class="pkw">${PKON.map(([k,n])=>chip('on',k,n,f.on.includes(k))).join('')}</div>
+    <div class="pkh">Sortuj</div><div class="pkw">${PKSO.map(([k,n])=>`<button class="chip${f.so===k?' on':''}" data-so="${k}">${n}</button>`).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" style="flex:1" id="pkclr">Wyczyść</button><button class="btn" style="flex:2" id="pkok"></button></div>`;
+  const draw=()=>{const L=pkList(filter,q),n=pkCnt(f);
+    $$('#pkt button').forEach(b=>b.classList.toggle('on',b.dataset.t===(f.tab||'all')));
+    $('#pkn').textContent=n?n:'';$('#pkf').classList.toggle('on',!!n||open);$('#pkf').setAttribute('aria-expanded',open);
+    const act=[...f.eq.map(k=>['eq',k,EQN[k]]),...f.mu.map(k=>['mu',k,MU[k]]),...f.on.map(k=>['on',k,PKON.find(x=>x[0]===k)[1]])];
+    $('#pkact').innerHTML=!open&&act.length?act.map(([g,k,t])=>`<button class="chip on" data-x="${g}.${k}">${esc(t)} ✕</button>`).join('')+'<button class="lnk" data-x="all">Wyczyść</button>':'';
+    const p=$('#pkp');p.style.display=open?'':'none';if(open){p.innerHTML=panel();$('#pkok').textContent='Pokaż '+L.length+' '+plN(L.length,'ćwiczenie','ćwiczenia','ćwiczeń')}
+    ['#pl','#pcnt','#cust'].forEach(k=>$(k).style.display=open?'none':'');if(open)return;
+    $('#pcnt').textContent=L.length+' '+plN(L.length,'ćwiczenie','ćwiczenia','ćwiczeń')+(f.tab==='mine'?', od ostatnio robionych':'');
+    $('#pl').innerHTML=L.slice(0,150).map(e=>`<div class="li" data-id="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b>${e.d?`<div class="sub exd">${esc(e.d)}</div>`:''}<div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${EQN[eqOf(e)]}${used(e)?' · '+used(e)+'×':''}</div></div>${ANOF[e.id]?'<span class="anp">▶</span>':''}</div>`).join('')||`<div class="tip">${f.tab==='mine'&&!q&&!pkCnt(f)?'Jeszcze nic nie robiłeś. Zajrzyj do „Wszystkie”.':'Nic nie pasuje. Zmień filtry albo dodaj własne ćwiczenie.'}</div>`};
+  const tog=(arr,k)=>{const i=arr.indexOf(k);if(i<0)arr.push(k);else arr.splice(i,1)};
+  $('#sheet').onclick=ev=>{if(!document.getElementById('pkt')){$('#sheet').onclick=null;return}const t=ev.target;
+    const g=t.closest('[data-g]');if(g){tog(f[g.dataset.g],g.dataset.k);save();draw();return}
+    const so=t.closest('[data-so]');if(so){f.so=so.dataset.so;save();draw();return}
+    const x=t.closest('[data-x]');if(x){if(x.dataset.x==='all'){f.eq=[];f.mu=[];f.on=[]}else{const [gg,k]=x.dataset.x.split('.');tog(f[gg],k)}save();draw();return}
+    const tb=t.closest('#pkt button');if(tb){f.tab=tb.dataset.t;save();draw();return}
+    if(t.closest('#pkf')){open=!open;draw();return}
+    if(t.closest('#pkok')){open=false;draw();$('#sheet').scrollTop=0;return}
+    if(t.closest('#pkclr')){f.eq=[];f.mu=[];f.on=[];f.so='';save();draw();return}
+    const li=t.closest('#pl .li');if(li){$('#sheet').onclick=null;closeSheet();cb(li.dataset.id);return}
+    if(t.closest('#cust')){$('#sheet').onclick=null;customForm(cb)}};
+  draw();$('#q').oninput=ev=>{q=ev.target.value;if(open){open=false}draw()};
 }
 
 /* animacje ruchu: patyczaki z kośćmi o stałej długości, pozycja liczona z kątów w stawach */
@@ -2261,36 +2308,42 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('[data-alts]');
 function renderRekordy(){
   const v=$('#v-rekordy'); const f=S._rf||'all', mode=S._rv||'mine', q=(S._rq||'').toLowerCase();
   const seg=`<div class="seg"><button class="${mode==='mine'?'on':''}" data-rv="mine">Moje rekordy</button><button class="${mode==='lib'?'on':''}" data-rv="lib">Wszystkie ćwiczenia (${Object.keys(LIB).length})</button></div>`;
-  const SH=['fdelt','sdelt','rdelt'], MG={...GRP,sh:SH}, ms=S._rm||'';
-  const chips=`<div class="chips" id="rf">${[['all','Wszystkie'],...Object.keys(GRP).map(g=>[g,GNAME[g]]),['sh','Barki']].map(([k,n])=>`<span class="chip ${f===k?'on':''}" data-f="${k}">${n}</span>`).join('')}</div>`
-   +(f!=='all'&&MG[f].length>1?`<div class="chips" id="rm"><span class="chip ${!ms?'on':''}" data-m="">Wszystkie</span>${MG[f].map(m=>`<span class="chip ${ms===m?'on':''}" data-m="${m}">${MU[m]}</span>`).join('')}</div>`:'');
+  const F=S._lf||(S._lf={eq:[],mu:[]});
   const sortK=S._rs||'rank', sorts=[['rank','Ranga'],['e1','Ciężar'],['rec','Ostatnio'],['az','A–Z']];
-  const sortRow=`<div class="chips" id="rs2"><span class="sub" style="align-self:center">Sortuj:</span>${sorts.map(([k,n])=>`<span class="chip ${sortK===k?'on':''}" data-s="${k}">${n}</span>`).join('')}</div>`;
-  const inG=(e)=>f==='all'||(ms&&MG[f].includes(ms)?e.pr.includes(ms):MG[f].some(g=>e.pr.includes(g)));
+  const inG=e=>(!F.mu.length||F.mu.some(m=>e.pr.includes(m)))&&(!F.eq.length||F.eq.includes(eqOf(e)))&&(!q||exSearch([e],q,'','').length);
   const lastTs=st=>st&&st.sess&&st.sess.length?st.sess[st.sess.length-1].ts:0;
   const cmp=(a,b)=>{const sa=A.ex[a.h],sb=A.ex[b.h];
     if(sortK==='az')return a.n.localeCompare(b.n,'pl');
     if(sortK==='rec')return lastTs(sb)-lastTs(sa)||a.n.localeCompare(b.n,'pl');
     if(sortK==='e1')return ((sb&&sb.best.e1)||0)-((sa&&sa.best.e1)||0)||a.n.localeCompare(b.n,'pl');
     return ((sb&&sb.score)||-1)-((sa&&sa.score)||-1)||((sb&&sb.best.e1)||0)-((sa&&sa.best.e1)||0)||a.n.localeCompare(b.n,'pl')};
+  const chip=(g,k,n,on)=>`<button class="chip${on?' on':''}" data-lg="${g}" data-k="${k}">${n}</button>`,nf=F.eq.length+F.mu.length;
+  const act=[...F.eq.map(k=>['eq',k,EQN[k]]),...F.mu.map(k=>['mu',k,MU[k]])];
+  const nAll=(mode==='mine'?Object.values(A.ex).filter(x=>x.e&&(x.best.e1>0||x.bs)&&inG(x.e)):Object.values(LIB).filter(inG)).length;
+  const fbar=`<div class="pkbar" style="margin-top:10px"><input id="lq" class="search" placeholder="Szukaj ćwiczenia" value="${esc(S._rq||'')}" autocomplete="off"><button class="pkfb${nf||S._lfo?' on':''}" id="lff" aria-expanded="${!!S._lfo}">Filtry<em>${nf||''}</em></button></div>
+   ${!S._lfo&&act.length?`<div class="pkact">${act.map(([g,k,t])=>`<button class="chip on" data-lx="${g}.${k}">${esc(t)} ✕</button>`).join('')}<button class="lnk" data-lx="all">Wyczyść</button></div>`:''}
+   ${S._lfo?`<div class="pkp">${mode==='lib'?`<div class="pkh">Sprzęt</div><div class="pkw">${EQ.filter(x=>x[0]).map(([k,n])=>chip('eq',k,n,F.eq.includes(k))).join('')}</div>`:''}
+    <div class="pkh">Partia</div>${PKMG.map(([g,ms])=>`<div class="pkg"><span>${g}</span><div class="pkw">${ms.map(m=>chip('mu',m,(t=>t.charAt(0).toUpperCase()+t.slice(1))(MU[m].replace(/^(Barki|Plecy) /,'')),F.mu.includes(m))).join('')}</div></div>`).join('')}
+    <div class="pkh">Sortuj</div><div class="pkw">${sorts.map(([k,n])=>`<button class="chip${sortK===k?' on':''}" data-ls="${k}">${n}</button>`).join('')}</div>
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost" style="flex:1" data-lx="all">Wyczyść</button><button class="btn" style="flex:2" id="lfok">Pokaż ${nAll} ${plN(nAll,'ćwiczenie','ćwiczenia','ćwiczeń')}</button></div></div>`:`<div class="sub" style="margin:4px 0 6px">${nAll} ${plN(nAll,'ćwiczenie','ćwiczenia','ćwiczeń')} · sortowanie: ${sorts.find(x=>x[0]===sortK)[1].toLowerCase()}</div>`}`;
   let body='';
   if(mode==='mine'){
     const list=Object.values(A.ex).filter(x=>x.e&&(x.best.e1>0||x.bs)&&inG(x.e)).sort((a,b)=>cmp(a.e,b.e)||(b.bs?b.bs[1]:0)-(a.bs?a.bs[1]:0));
     body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',bsTxt=bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]),val=bw?x.bs[1]:fmt(x.best.e1,1),unit=bw?(x.e.cv==='tm'?tmU(x.e).trim():'powt.'):'kg e1RM';
       return `<div class="rrow" data-open="${x.e.id}"><div class="rt"><b>${esc(x.e.n)}</b>${r?badge(r,x.est):'<span class="pill" data-nonorm="1">bez rangi</span>'}</div><div class="rs"><span>${bsTxt}${x.ratio?' · '+fmt(x.ratio,2)+'× MC':''}</span><span class="rv"><b>${val}</b> ${unit}</span></div>${r?`<div class="bar thin"><i style="width:${r.f*100}%;background:${r.c}"></i></div>`:''}</div>`}).join('')||'<div class="tip">Brak rekordów w tej kategorii.</div>';
   }else{
-    const list=Object.values(LIB).filter(e=>inG(e)&&(!S._req||eqOf(e)===S._req)&&(!q||exSearch([e],q,'','').length)).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
-    body=`<input id="lq" class="inp" placeholder="Szukaj po polsku lub angielsku…" value="${esc(S._rq||'')}" style="width:100%;margin:0 0 4px"><div class="chips pkr" id="req" style="margin-bottom:10px">${EQ.map(([k,n])=>`<span class="chip ${(S._req||'')===k?'on':''}" data-k="${k}">${n}</span>`).join('')}</div><div class="list" id="lib">${list.map(e=>{const st=A.ex[e.h],has=e.cls&&CLS[e.cls];return `<div class="li" data-lib="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b>${e.d?`<div class="sub exd">${esc(e.d)}</div>`:''}<div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div>${st&&st.rank?badge(st.rank,st.est):has?'<span class="pill">norma</span>':'<span class="pill" style="opacity:.55">bez rangi</span>'}</div>`}).join('')||'<div class="tip">Nic nie znaleziono.</div>'}</div>`;
+    const list=Object.values(LIB).filter(e=>inG(e)).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
+    body=`<div class="list" id="lib">${list.map(e=>{const st=A.ex[e.h],has=e.cls&&CLS[e.cls];return `<div class="li" data-lib="${e.id}"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b>${e.d?`<div class="sub exd">${esc(e.d)}</div>`:''}<div class="sub">${e.pr.map(m=>MU[m]).join(', ')} · ${CV[e.cv][0]}</div></div>${st&&st.rank?badge(st.rank,st.est):has?'<span class="pill">norma</span>':'<span class="pill" style="opacity:.55">bez rangi</span>'}</div>`}).join('')||'<div class="tip">Nic nie znaleziono.</div>'}</div>`;
   }
-  v.innerHTML=`<div class="row" style="align-items:flex-end"><h1 style="flex:1">Rekordy</h1><div style="margin-bottom:12px">${legBtn('ranks','Rangi',rankLegend(A.tier),'Rangi')}</div></div>${seg}${chips}${sortRow}${body}`;
+  v.innerHTML=`<div class="row" style="align-items:flex-end"><h1 style="flex:1">Rekordy</h1><div style="margin-bottom:12px">${legBtn('ranks','Rangi',rankLegend(A.tier),'Rangi')}</div></div>${seg}${fbar}${body}`;
   $$('[data-rv]',v).forEach(b=>b.onclick=()=>{S._rv=b.dataset.rv;renderRekordy()});
-  $$('#rf .chip').forEach(c=>c.onclick=()=>{S._rf=c.dataset.f;S._rm='';renderRekordy()});
-  $$('#rf .chip.on,#rm .chip.on').forEach(c=>{const r=c.parentElement;r.scrollLeft=Math.max(0,c.offsetLeft-r.offsetLeft-24)});
-  $$('#rm .chip').forEach(c=>c.onclick=()=>{S._rm=c.dataset.m;renderRekordy()});
-  $$('#rs2 .chip').forEach(c=>c.onclick=()=>{S._rs=c.dataset.s;renderRekordy()});
   $$('[data-open]',v).forEach(c=>c.onclick=()=>libSheet(c.dataset.open));
-  $$('#req .chip',v).forEach(c=>c.onclick=()=>{S._req=c.dataset.k;renderRekordy()});
   $$('[data-lib]',v).forEach(c=>c.onclick=()=>libSheet(c.dataset.lib));
+  const tg=(arr,k)=>{const i=arr.indexOf(k);if(i<0)arr.push(k);else arr.splice(i,1)};
+  $$('[data-lg]',v).forEach(c=>c.onclick=()=>{tg(F[c.dataset.lg],c.dataset.k);save();renderRekordy()});
+  $$('[data-ls]',v).forEach(c=>c.onclick=()=>{S._rs=c.dataset.ls;renderRekordy()});
+  $$('[data-lx]',v).forEach(c=>c.onclick=()=>{const x=c.dataset.lx;if(x==='all'){F.eq=[];F.mu=[]}else{const [g,k]=x.split('.');tg(F[g],k)}save();renderRekordy()});
+  $('#lff',v).onclick=()=>{S._lfo=!S._lfo;renderRekordy()};const ok=$('#lfok',v);if(ok)ok.onclick=()=>{S._lfo=false;renderRekordy()};
   const lq=$('#lq',v); if(lq)lq.oninput=()=>{S._rq=lq.value;const pos=lq.selectionStart;renderRekordy();const n=$('#lq');n.focus();n.setSelectionRange(pos,pos)};
 }
 
@@ -3167,6 +3220,8 @@ document.addEventListener('click',ev=>{
   else if(a==='impdel'){const L=S.user.filter(w=>w.imp===arg).length;withUndo('Usunięto import ('+L+')',()=>{S.user=S.user.filter(w=>w.imp!==arg);S.set.imps=(S.set.imps||[]).filter(i=>i.id!==arg);save();build();route()});renderWiecej()}
   else if(a==='var'){const [g,i]=arg.split('.');const vv=VAR[g][+i];startWorkout(vv.n,vv.ids)}
   else if(a==='vs')variantsSheet(arg);
+  else if(a==='rt'){S._rt=arg;S._rx=null;renderTrening()}
+  else if(a==='rx'){S._rx=S._rx===arg?null:arg;renderTrening()}
   else if(a==='ss'){const i=+arg,x=ac.ex[i];if(x.ss){const g=x.ss;delete x.ss;const left=ac.ex.filter(q=>q.ss===g);if(left.length<2)left.forEach(q=>delete q.ss)}else{const n=ac.ex[i+1];if(!n)return;const used=new Set(ac.ex.map(q=>q.ss).filter(Boolean));const g=n.ss||(x.ss)||'ABCDEFGH'.split('').find(c=>!used.has(c));x.ss=g;n.ss=g}save();renderTrening()}
   else if(a==='rest'){const e=LIB[ac.ex[+arg].id],cur=(S.set.rest||{})[e.id]||0,opts=[30,45,60,90,120,150,180,240,300];
     sheet(`<h2>Przerwa</h2><div class="sub" style="margin-bottom:10px">${esc(e.n)}. Ustawienie zostaje dla tego ćwiczenia w kolejnych treningach.</div><div class="grid3">${opts.map(t=>`<button class="btn ${cur===t?'':'ghost'}" data-rs="${t}">${mmss(t)}</button>`).join('')}</div><button class="btn ${cur?'ghost':''}" style="width:100%;margin-top:10px" data-rs="0">Domyślna (${mmss(S.set.restDef||(e.t==='l'?180:e.t==='c'?120:75))})</button><div class="sub" style="margin-top:10px">Rozgrzewka ma zawsze 1:00, a drop set 0:45. Domyślną przerwę dla wszystkich ćwiczeń zmienisz w Więcej → Ustawienia.</div>`);

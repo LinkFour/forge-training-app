@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Zmienione
+- Wybór ćwiczenia: zamiast dwóch rzędów filtrów jest wyszukiwarka i przycisk „Filtry” z licznikiem. W filtrach: sprzęt (kilka naraz), partie mięśni pogrupowane (Klatka, Plecy, Barki, Ręce, Nogi, Brzuch), „Pokaż tylko” (robione przeze mnie, z animacją, z rangą) i sortowanie (najczęściej, ostatnio, A–Z). Zakładki Wszystkie / Twoje, aktywne filtry jako znaczki do odklikania. To samo w Rekordach (Moje rekordy i Wszystkie ćwiczenia).
+- Polecane treningi: jedna zwarta karta wyżej na ekranie Treningu, z zakładkami Na dziś / Push / Pull / Nogi / Core / FBW. Każdy wariant to jeden wiersz (liczba ćwiczeń, czas, opis), a ćwiczenia z ciężarami i „Zacznij” pokazują się po dotknięciu.
 - Dolny pasek ma 4 przyciski: Postać, Trening, Postęp, Znajomi. W Postaci na górze trzy zakładki: Postać (bez zmian), Profil (zdjęcie, opis, rangi, rekordy i Twoje treningi) oraz Ustawienia (dawne „Więcej”).
 ### Dodane
 - Profile: zdjęcie profilowe i krótki opis (do 120 znaków). Profil otwiera się po dotknięciu nicku albo zdjęcia (aktywność, komentarze, ranking, znajomi, powiadomienia), a własny z Postaci. Na profilu: poziom, seria, opis, rangi partii na sylwetce, rekordy i ostatnie treningi. Zdjęcie, nick i opis widzi każdy zalogowany, rangi i rekordy tylko znajomi przy wzajemnej zgodzie. Zdjęcie jest zmniejszane na telefonie do 256×256 (ok. 20–30 KB), stare jest usuwane przy zmianie i przy usunięciu konta. **Wymaga ponownego uruchomienia `supabase/friends.sql`** (kolumny bio i av, funkcje prof_view i prof_mini, kubełek avatars w Storage).
