@@ -805,11 +805,18 @@ let ALL=[], A={};
 const recKg=(e,kg)=>!e||e.cv==='tm'||e.asst?0:e.cv==='bw'?Math.max(0,kg):kg;
 const recVol=(e,L)=>!e||e.cv==='tm'?0:L.reduce((n,q)=>n+(e.cv==='bw'||e.asst?(+q[1]||0):(+q[0]||0)*(+q[1]||0)),0);
 const volTxt=(e,v)=>e.cv==='bw'||e.asst?v+' '+plN(v,'powtórzenie','powtórzenia','powtórzeń'):v>=10000?fmt(v/1000,1)+' t':fmt(v,0)+' kg';
-function obCrunch(k,tm){let side=0;if(tm!==undefined){const q=(tm/2600)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
-  const G='var(--ag,#1D9E75)',M='var(--am,#888)',E='var(--ae,#bbb)',rad=d=>d*Math.PI/180,mv=(p,l,a)=>[p[0]+l*Math.cos(rad(a)),p[1]+l*Math.sin(rad(a))],lp=(a,b,t)=>a+(b-a)*t,f=n=>(+n).toFixed(1),ln=(a,b,c,w)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  const hp=[78,128],mid=mv(hp,16,180),ua=lp(182,236,k),sh=mv(mid,22,ua),h=mv(sh,12,ua),kn=[100,106],ft=[118,131],hn=mv(h,-2,ua),el=mv(h,13,ua+75),sb=mv(sh,7,ua+90),sf=mv(sh,-7,ua+90);
-  const near=ln(sh,el,M,4)+ln(el,hn,M,4),far=ln(sh,mv(h,13,ua+95),M,4);
-  return `<line x1="10" y1="135" x2="150" y2="135" stroke="${E}" stroke-width="2"/>`+(side?`<g opacity=".45">${near}</g>`:far)+ln(hp,mid,G,7)+ln(mid,sh,G,7)+ln(hp,kn,M,5)+ln(kn,ft,M,4)+ln(ft,[126,131],M,4)+ln(sb,sf,G,4)+(side?far:near)+`<circle cx="${f(h[0])}" cy="${f(h[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`+`<path d="M${f(sh[0]-8)} ${f(sh[1]-14)} a10 6 0 0 1 16 0" fill="none" stroke="${E}" stroke-width="1.2" stroke-dasharray="2 2"/>`+`<text x="8" y="14" font-size="9" font-family="sans-serif" fill="${E}">${side?'teraz drugi łokieć':'skręt: łokieć do przeciwnego kolana'}</text>`}
+function obCrunch(k,tm){ // widok z góry: tułów się unosi i skręca, łokieć idzie do przeciwnego kolana
+  let side=0;if(tm!==undefined){const q=(tm/2600)%2;side=Math.floor(q);k=(1-Math.cos(2*Math.PI*(q%1)))/2}
+  const G='var(--ag,#1D9E75)',M='var(--am,#888)',E='var(--ae,#bbb)',f=n=>(+n).toFixed(1),ln=(a,b,c,w)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const X=x=>side?160-x:x,P=(a,b)=>[X(lp(a[0],b[0],k)),lp(a[1],b[1],k)],lp=(a,b,t)=>a+(b-a)*t; // unoszący się bark i łokieć idą w poprzek do kolana
+  const L=P([65,64],[82,84]),R=P([95,64],[97,70]),hd=P([80,51],[90,64]),eL=P([55,60],[88,100]),eR=P([105,60],[106,62]),hL=P([75,52],[86,64]),hR=P([85,52],[95,62]);
+  let s=`<text x="8" y="14" font-size="9" font-family="sans-serif" fill="${E}">widok z góry</text>`;
+  s+=ln([74,104],[66,116],M,6)+ln([66,116],[68,134],M,4)+ln([86,104],[94,116],M,6)+ln([94,116],[92,134],M,4)+`<circle cx="66" cy="116" r="3" fill="${M}"/><circle cx="94" cy="116" r="3" fill="${M}"/>`;
+  const SA=L[0]<R[0]?L:R,SB=L[0]<R[0]?R:L;
+  s+=`<polygon points="${f(SA[0])},${f(SA[1])} ${f(SB[0])},${f(SB[1])} 88,104 72,104" fill="${G}" fill-opacity=".3" stroke="${G}" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=ln(R,eR,M,4)+ln(eR,hR,M,4)+`<circle cx="${f(hd[0])}" cy="${f(hd[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`+ln(L,eL,M,5)+ln(eL,hL,M,4);
+  const tgt=side?[66,116]:[94,116];if(k>.6)s+=`<path d="M${f(eL[0])} ${f(eL[1])} L${tgt[0]} ${tgt[1]}" stroke="${E}" stroke-width="1" stroke-dasharray="2 3"/>`;
+  return s+`<text x="8" y="148" font-size="9" font-family="sans-serif" fill="${E}">łokieć do przeciwnego kolana</text>`}
 function build(){
   const DEL=new Set(S.del||[]); ALL=HISTORY.concat(S.user).filter(w=>w.ed||!DEL.has(w.d+' '+(w.t||'')+' '+w.w)).map(w=>({...w,ts:Date.parse(w.d+'T'+(w.t||'12:00'))})).sort((a,b)=>a.ts-b.ts);
   const ex={}, mus={}, now=Date.now(); Object.keys(MU).forEach(m=>mus[m]={w7:0,w28:0,F:0,last:0,sc:[],vol7:0}); const gs={push:0,pull:0,legs:0,core:0};
