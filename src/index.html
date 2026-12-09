@@ -331,7 +331,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .sugg{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;background:color-mix(in srgb,var(--ac) 12%,transparent);border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:12px;padding:8px 12px;margin:0 0 10px;color:var(--tx);font:inherit;cursor:pointer}.sugg b{font-size:var(--t4)}.sugg span{font-size:var(--t2);color:var(--mu)}
 .post{padding:14px}.pnick{background:none;border:0;padding:0;color:var(--tx);font:700 var(--t4) var(--fb);cursor:pointer}.pmore{background:none;border:0;color:var(--mu);font-size:var(--t5);padding:0 4px;cursor:pointer}
 .ppr{font-size:var(--t3);margin:6px 0 0;color:var(--ac2)}.pnote{margin:8px 0 0;font-size:var(--t4);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.pexs{margin-top:10px}.post{cursor:pointer}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
+.pexs{margin-top:10px}.post{cursor:pointer}.ptog{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:12px;background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac);font-size:var(--t2);font-weight:700}.pex{display:flex;justify-content:space-between;gap:10px;font-size:var(--t3);padding:3px 0;color:var(--mu)}.pex b{color:var(--tx);font-weight:600;white-space:nowrap}
 .pact{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.preact,.pcom{background:none;border:0;color:var(--tx);font-size:var(--t5);padding:2px 4px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.pcom{font-size:var(--t4);color:var(--mu)}
 .rpick{position:fixed;z-index:60;display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:99px;padding:6px 8px;box-shadow:0 8px 24px #0008}.rpick button{background:none;border:0;font-size:26px;padding:2px 6px;cursor:pointer;transition:transform .12s}.rpick button:active{transform:scale(1.25)}
 .cml{max-height:50vh;overflow:auto}.cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
@@ -2885,10 +2885,18 @@ async function feedLoad(more){if(FD.busy)return;FD.busy=1;try{const before=more&
     const r=await sbRest('POST','rpc/feed_list',{p_before:before,p_user:null,p_limit:20})||[];FD.list=more?(FD.list||[]).concat(r):r;FD.end=r.length<20;FD.t=Date.now()}
   catch(e){FD.err=(e&&e.code)||String(e)}FD.busy=0;if(location.hash==='#znajomi'&&S._zt==='feed')renderZnajomi()}
 function reactSum(r){return Object.entries(r||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>REACT[k]?REACT[k]+(n>1?n:''):'').join(' ')}
+/* wspólny trening (4.4): posty znajomych, które nachodzą na siebie w czasie i mają te same albo podobne ćwiczenia */
+function feedTog(p){const L=FD.list||[];if(!FD.tog||FD.togN!==L.length||FD.togL!==L){FD.tog={};FD.togN=L.length;FD.togL=L}if(p.id in FD.tog)return FD.tog[p.id];
+  const span=q=>{const end=Date.parse(q.at),m=Math.min(240,Math.max(20,+((q.data||{}).min)||60));return [end-m*6e4,end]},ids=q=>((q.data||{}).ex||[]).map(x=>x.i).filter(i=>LIB[i]),grp=q=>new Set(ids(q).map(i=>grpOf(LIB[i].pr[0])).filter(Boolean));
+  const [a0,a1]=span(p),pi=ids(p),pg=grp(p),out=[];
+  if(pi.length)for(const q of L){if(q.user_id===p.user_id||out.includes(q.nick))continue;const [b0,b1]=span(q);if(a0>b1+18e5||b0>a1+18e5)continue;
+    const qi=ids(q);if(!qi.length)continue;const same=pi.some(i=>qi.includes(i)),qg=grp(q),inter=[...pg].filter(g=>qg.has(g)).length,uni=new Set([...pg,...qg]).size;
+    if(same||uni&&inter/uni>=.5)out.push(q.nick)}
+  return FD.tog[p.id]=out}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?(x.kg?'+'+fmt(x.kg)+' kg × ':'')+x.r:fmt(x.kg)+' kg × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:6px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${esc(p.nick)}</button><span class="sub" style="margin-left:8px">${feedWhen(p.at)}${p.vis==='me'?' · tylko ja':''}</span><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">⋯</button>`:''}</div>
-   <h3 style="margin:0 0 2px">${esc(p.title)}</h3><div class="sub">${d.min?d.min+' min · ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')} · ${fmt((d.vol||0)/1000,1)} t</div>
+   <h3 style="margin:0 0 2px">${esc(p.title)}</h3><div class="sub">${d.min?d.min+' min · ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')} · ${fmt((d.vol||0)/1000,1)} t</div>${(t=>t.length?`<div class="ptog">🤝 Trening razem z: ${t.map(esc).join(', ')}</div>`:'')(feedTog(p))}
    ${prs.length?`<div class="ppr">🏆 ${prs.length===1?'Rekord':'Rekordy'}: ${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}
    ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
    <div class="pexs">${top.map(line).join('')}${ex.length>3?`<details class="cvd"><summary>i ${ex.length-3} więcej</summary>${ex.slice(3).map(line).join('')}</details>`:''}</div>
