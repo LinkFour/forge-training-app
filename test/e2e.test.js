@@ -326,3 +326,21 @@ test('podsumowanie: ostatnia karta z nazwą treningu', async () => {
   assert.equal(await page.evaluate(() => S.user[S.user.length - 1].w), 'Push z Kubą');
   assert.deepEqual(errors, []);
 });
+
+test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiają w to samo', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => ({
+    sk: LIB.skull.n, skd: LIB.skull.d,
+    sq: libOf('Squeeze Press (Dumbbell)').id, sq2: libOf('Dumbbell Squeeze Press').id,
+    bc: libOf('Behind the Back Curl (Cable)').id, old: libOf('Wyciskanie francuskie leżąc (sztanga łamana)').id,
+    gone: !!(LIB.squeeze || LIB.behindcable),
+    found: exSearch(Object.values(LIB), 'squeeze').map(e => e.id),
+  }));
+  assert.equal(r.sk, 'Francuz leżąc (sztanga łamana)');
+  assert.ok(r.skd.length > 5);
+  assert.equal(r.sq, 'hexpress'); assert.equal(r.sq2, 'hexpress');
+  assert.equal(r.bc, 'bayesian'); assert.equal(r.old, 'skull');
+  assert.equal(r.gone, false);
+  assert.ok(r.found.includes('hexpress'));
+  assert.deepEqual(errors, []);
+});
