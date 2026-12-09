@@ -1365,11 +1365,11 @@ const P={
   s+=ln(hp,sh,G,7)+ln(hp,kn,M,4)+ln(kn,an,M,4)+ln(sh,el,G,5)+ln(el,ha,M,4);
   s+=h==='v'?`<path d="M${f(ha[0]+6)} ${f(ha[1])} L${f(ha[0]-1)} ${f(ha[1]-6)} L${f(ha[0]-1)} ${f(ha[1]+6)} Z" fill="none" stroke="${T}" stroke-width="2.5" stroke-linejoin="round"/>`:h==='w'?`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3.5" fill="${T}"/>`:`<path d="M${f(ha[0]-1)} ${f(ha[1]-6)} A6 6 0 0 1 ${f(ha[0]-1)} ${f(ha[1]+6)}" fill="none" stroke="${T}" stroke-width="2.5"/>`+ln([ha[0]-1,ha[1]-6],[ha[0]-1,ha[1]+6],T,3);
   return s+hd(mv(sh,13,ta+5))+lab(o.one?'jednorącz, jeden uchwyt':h==='v'?'uchwyt V, chwyt neutralny':h==='w'?'szeroki drążek, nachwyt, łokcie wyżej':'dwa osobne uchwyty')},
- hinge(k,o={}){const an=[74,134],kb=o.sl?.3:o.gm?.5:1,kn=mv(an,28,lp(-90,-90+10*kb,k)),hp=mv(kn,29,lp(-92,-92-20*kb,k)),ta=lp(-88,o.gm?-8:-20,k),sh=mv(hp,36,ta);
+ hinge(k,o={}){const an=[74,134],kb=o.sl?.3:o.gm?.5:1,kn=mv(an,28,lp(-90,-90+10*kb,k)),hp=mv(kn,29,lp(-92,-92-20*kb,k)),ta=lp(-88,o.gm?-8:o.sl?2:-20,k),sh=mv(hp,36,ta);
   let s=floor+ln(an,[an[0]+10,an[1]],M,4)+ln(an,kn,M,4)+ln(kn,hp,G,7)+ln(hp,sh,G,6);
   if(o.gm){const bar=mv(mv(sh,-4,ta),9,ta-90),el=mv(sh,18,ta+225);return s+ln(sh,el,M,4)+ln(el,bar,M,4)+plate(bar)+hd(mv(sh,13,ta+10))+lab('sztanga na plecach')}
   if(o.pt){const ha=[lp(hp[0]+8,hp[0]-10,k),lp(hp[1]+6,hp[1]+22,k)],el=ikp(sh,ha,20,20,(A,B)=>A[0]>B[0]);return rect(8,124,12,11)+s.replace(ln(an,kn,M,4),'')+ln(an,kn,M,4)+ln([14,128],ha,E,1.5)+ln(sh,el,M,4)+ln(el,ha,M,4)+`<circle cx="${f(ha[0])}" cy="${f(ha[1])}" r="3.5" fill="${T}"/>`+hd(mv(sh,13,ta+10))+lab('tyłem do wyciągu')}
-  const ha=mv(sh,38,90);return s+ln(sh,ha,M,4)+(o.d?dbe(ha):plate(ha,11))+hd(mv(sh,13,ta+10))+lab(o.d?'hantle':'')},
+  const ha=mv(sh,38,90);return s+ln(sh,ha,M,4)+(o.d?dbe(ha):plate(ha,11))+hd(mv(sh,13,ta+10))+lab(o.d?'hantle':o.sl?'nogi prawie proste, sztanga nisko':'')},
  lat(k,o={}){const L=[66,52],R=[94,52],end=o.y?224:176,arm=t=>{const la=lp(96,end,t),le=mv(L,22,la);return [le,mv(le,20,la-8)]},[le,lh]=arm(k);let re,rh;
   if(o.one){re=[96,74];rh=[98,96]}else{re=[160-le[0],le[1]];rh=[160-lh[0],lh[1]]}
   let p1='',p2='';for(let i=0;i<=12;i++){const q=arm(i/12)[1];p1+=(i?'L':'M')+f(q[0])+' '+f(q[1]);p2+=(i?'L':'M')+f(160-q[0])+' '+f(q[1])}
