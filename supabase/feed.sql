@@ -100,7 +100,7 @@ $$;
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
-returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint)
+returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint, strk smallint)
 language sql stable security definer set search_path = '' as $$
   select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data,
          (select count(*)::int from public.likes l where l.post_id = p.id),
@@ -108,7 +108,7 @@ language sql stable security definer set search_path = '' as $$
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
          p.user_id = auth.uid(),
          (select count(*)::int from public.comments c where c.post_id = p.id),
-         pr.lvl
+         pr.lvl, pr.strk
   from public.posts p join public.profiles pr on pr.user_id = p.user_id
   where public.feed_can_see(p)
     and (p_before is null or p.at < p_before)

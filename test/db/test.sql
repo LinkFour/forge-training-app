@@ -50,7 +50,7 @@ select t.fails('update profiles set nick = $$Lukasz2$$', 'too_fast', 'zbyt częs
 \warn '--- zaproszenia i wzajemna zgoda'
 select set_config('request.uid', :'c', false) \gset
 select t.ok(fr_request('ABCDEF') = 'noprofile', 'bez profilu nie da się zapraszać');
-insert into profiles (nick, share, stats, lvl) values ('Zosia', true, :'st', 7);
+insert into profiles (nick, share, stats, lvl, strk) values ('Zosia', true, :'st', 7, 4);
 reset role; select code as code_a from profiles where user_id = :'a' \gset
 select code as code_b from profiles where user_id = :'b' \gset
 set role authenticated;
@@ -66,7 +66,7 @@ select t.ok((select count(*) = 1 and bool_and(not incoming and card is null) fro
 select set_config('request.uid', :'a', false) \gset
 select t.ok((select incoming and stats is null from fr_list() where user_id = :'c'), 'zaproszony widzi zaproszenie bez statystyk');
 select t.ok((select lvl = 7 from fr_invites() where user_id = :'c'), 'poziom zapraszającego widać przy zaproszeniu');
-select t.ok((select lvl = 7 from fr_list() where user_id = :'c'), 'poziom widać na liście znajomych');
+select t.ok((select lvl = 7 and strk = 4 from fr_list() where user_id = :'c'), 'poziom i seria widać na liście znajomych');
 select t.ok((select (card->>'t')::numeric = 3.2 and card ? 'nw' and not card ? 'mus' from fr_invites() where user_id = :'c'), 'przy wzajemnej zgodzie wizytówka: ranga i liczba treningów, nic więcej');
 reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
 update profiles set share = false;

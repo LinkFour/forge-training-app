@@ -66,6 +66,7 @@ test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączen
   assert.match(await b.page.textContent('#sheet .seg .on'), /Od Ciebie/);
   assert.equal(mock.prof.u2.stats.nw, 1, 'liczba treningów w statystykach');
   assert.equal(mock.prof.u2.lvl, await b.page.evaluate(() => A.lvl), 'poziom wysłany do profilu');
+  assert.equal(mock.prof.u2.strk, await b.page.evaluate(() => myStrk()), 'seria wysłana do profilu');
   await b.page.evaluate(() => closeSheet());
   assert.match(await b.page.textContent('[data-fr="list"]'), /Lista \(0\)/, 'lista liczy tylko znajomych');
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
@@ -228,7 +229,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.equal(await a.page.textContent('#ntb em'), '2', 'reakcja i komentarz');
   assert.ok(await a.page.isVisible('#nav a[data-v="znajomi"] .nvb'), 'kropka na zakładce Znajomi');
   await a.page.click('#ntb');
-  const nt = await a.page.textContent('#sheet .list');
+  const nt = await a.page.textContent('#sheet .ntl');
   assert.match(nt, /Ania/); assert.match(nt, /komentuje/); assert.match(nt, /Mocarz/);
   assert.ok(await a.page.isHidden('#ntb em'), 'po otwarciu licznik znika');
   await a.page.click('#sheet [data-nt]:has-text("komentuje")');
@@ -308,7 +309,7 @@ test('aktywność: wspólny trening wykrywany po czasie i co najmniej 3 tych sam
   });
   // Ania i Zosia: 3+ te same i nachodzą w czasie; Ola: tylko 2 wspólne; Ewa: rano; Iga: jedno wspólne to za mało
   assert.deepEqual(r, ['Ania,Zosia', 'Kuba,Zosia', '', '', 'Kuba,Ania', '']);
-  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Trening razem z: Kuba, Zosia/);
+  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Razem z: Kuba, Zosia/);
   assert.deepEqual(errors, []);
 });
 
