@@ -7,6 +7,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ranga partii: premia za różnorodność ma teraz sufit. Każde kolejne ćwiczenie daje coraz mniej (2 ćwiczenia ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, najwyżej ≈ +1,15 rangi względem pojedynczego ćwiczenia), żeby kilkadziesiąt ćwiczeń na jedną partię nie dawało od razu najwyższych rang.
 - Jednolite nazwy wszystkich ćwiczeń: ruch, wariant, sprzęt w nawiasie (docs/EXERCISES.md).
 ### Dodane
+- Ostatnia karta podsumowania treningu: nazwa treningu (z podpowiedzią z partii mięśni, np. „Klatka i triceps”) oraz opis i widoczność posta. Pole nazwy jest też bez konta.
 - Wspólny trening: gdy znajomi trenowali w tym samym czasie (treningi nachodzą na siebie, z zapasem 30 min) i robili te same albo podobne ćwiczenia (ta sama partia), przy ich postach pojawia się „🤝 Trening razem z: …”.
 - Ochrona przed literówką: przy nierealnej wartości (np. 60 powtórzeń z ciężarem albo ponad 500 kg) aplikacja pyta, czy to na pewno, i zalicza serię dopiero po drugim dotknięciu ✓.
 - Zwijanie ćwiczenia w trakcie treningu: zwinięte pokazuje tylko nazwę, ile serii zaliczonych i najlepszą serię.

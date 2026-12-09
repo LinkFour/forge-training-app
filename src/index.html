@@ -1965,11 +1965,12 @@ function finish(){
   pages.push(`<div class="sub" style="letter-spacing:.18em">PRACOWAŁY MIĘŚNIE</div><div style="margin-top:12px;text-align:left">${mtop.map(([m,n])=>`<div style="margin:9px 0"><div class="row"><b style="flex:1;font-weight:600">${MU[m]}</b><span class="sub">${fmt(n,n%1?1:0)} ${plN(n,'seria','serie','serii')}</span></div><div class="bar" style="margin-top:4px"><i style="width:${n/mmax*100}%;background:${MC[m]}"></i></div></div>`).join('')}</div><div class="sub" style="margin-top:8px">Pomocnicze serie liczą się w połowie.</div>`);
   pages.push(`<div class="sub" style="letter-spacing:.18em">ĆWICZENIA</div><div class="list" style="margin-top:10px;text-align:left">${ex.map(x=>{const e=libOf(x.n),wk=x.s.filter(q=>q[2]!=='w'),bs=wk.slice().sort((p,q)=>(q[0]*(1+q[1]/30))-(p[0]*(1+p[1]/30)))[0];return `<div class="li"><div style="flex:1;min-width:0"><b>${esc(e?e.n:x.n)}</b><div class="sub">${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs&&e?' · najlepsza '+setTxt(e,bs):''}</div></div>${newPR.includes(x.n)?'<span>🏆</span>':''}</div>`}).join('')}</div>
    <div class="row" style="margin-top:14px;gap:8px"><button class="btn ghost sm" style="flex:1" id="sumtpl">Zapisz jako mój trening</button><button class="btn ghost sm" style="flex:1" id="sumsh">Udostępnij</button></div>`);
-  if(canPost)pages.push(`<div class="sub" style="letter-spacing:.18em">POST</div><div style="text-align:left;margin-top:12px">
-   <label class="sub" style="display:block">Tytuł<input class="inp" id="sp_t" maxlength="60" value="${esc(a.title)}" style="width:100%;margin-top:4px"></label>
-   <label class="sub" style="display:block;margin-top:10px">Opis<textarea class="inp" id="sp_n" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px"></textarea></label>
-   <div class="sub" style="margin:10px 0 4px">Kto widzi</div><div class="seg" id="sp_v"><button data-v="friends" class="${pVis==='friends'?'on':''}">Znajomi</button><button data-v="me" class="${pVis==='me'?'on':''}">Tylko ja</button><button data-v="no">Nie publikuj</button></div>
-   <div class="sub">Zmienisz to później w Znajomych.</div></div>`);
+  const gen=/^(Trening|Trening własny|Pusty trening)$/i.test(a.title.trim()),sug=(()=>{const g=[...new Set(mtop.map(([m])=>/^(Barki|Plecy)/.test(MU[m])?MU[m].split(' ')[0]:MU[m]))].slice(0,2);return g.length?g[0]+(g[1]?' i '+g[1].toLowerCase():''):'Trening'})();
+  pages.push(`<div class="sub" style="letter-spacing:.18em">${canPost?'NAZWA I POST':'NAZWA'}</div><div style="text-align:left;margin-top:12px">
+   <label class="sub" style="display:block">Jak nazwiesz ten trening?<input class="inp" id="sp_t" maxlength="60" value="${gen?'':esc(a.title)}" placeholder="${esc(sug)}" style="width:100%;margin-top:4px"></label>
+   ${canPost?`<label class="sub" style="display:block;margin-top:12px">Opis do posta<textarea class="inp" id="sp_n" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px"></textarea></label>
+   <div class="sub" style="margin:10px 0 4px">Kto widzi post</div><div class="seg" id="sp_v"><button data-v="friends" class="${pVis==='friends'?'on':''}">Znajomi</button><button data-v="me" class="${pVis==='me'?'on':''}">Tylko ja</button><button data-v="no">Nie publikuj</button></div>
+   <div class="sub">Zmienisz to później w Znajomych.</div>`:'<div class="sub" style="margin-top:8px">Nazwa przyda się w historii i przy porównaniu z poprzednim takim treningiem.</div>'}</div>`);
   const pop=$('#pop'); pop.innerHTML=`<div class="box sumb"><div class="sumw" id="sumw">${pages.map(p=>`<div class="sump">${p}</div>`).join('')}</div>
    <div class="sumd">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" style="width:100%" id="ok">${pages.length>1?'Dalej':'Gotowe'}</button></div>`;
   $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length)confetti(); setTimeout(()=>{try{showRankUps(before,rankups);checkBadges()}catch(e){console.error(e)}},350);
@@ -1978,7 +1979,8 @@ function finish(){
   w.onscroll=()=>{const k=cur();dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':lastTxt()};
   if(canPost)$$('#sp_v button').forEach(b=>b.onclick=()=>{pVis=b.dataset.v;$$('#sp_v button').forEach(x=>x.classList.toggle('on',x===b));if(cur()===pages.length-1)ok.textContent=lastTxt()});
   ok.onclick=async()=>{const k=cur();if(k<pages.length-1){w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});return}
-    if(canPost&&pVis!=='no'){const t=$('#sp_t').value.trim().slice(0,60);if(t&&t!==W.w){W.w=t;save();build()}ok.disabled=true;ok.textContent='Publikuję…';
+    {const t=($('#sp_t').value.trim()||(gen?sug:a.title)).slice(0,60);if(t&&t!==W.w){W.w=t;save();build()}}
+    if(canPost&&pVis!=='no'){ok.disabled=true;ok.textContent='Publikuję…';
       const id=await feedPublish(W,mins,prIds,{vis:pVis,note:$('#sp_n').value.trim().slice(0,280)||null});ok.disabled=false;
       if(!id){toast('Nie udało się opublikować. Sprawdź internet.');ok.textContent=lastTxt();return}toast(pVis==='friends'?'<b>Opublikowano</b><br>Widzą znajomi.':'<b>Zapisano na Twojej tablicy</b>')}
     pop.classList.remove('on');route()};

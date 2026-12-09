@@ -289,3 +289,17 @@ test('aktywność: wspólny trening wykrywany po czasie i podobnych ćwiczeniach
   assert.match(await page.evaluate(() => postCard(FD.list[0])), /Trening razem z: Ania, Zosia/);
   assert.deepEqual(errors, []);
 });
+
+test('podsumowanie: ostatnia karta z nazwą treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening'; startWorkout('', ['bench', 'pushdown']); S.active.ex.forEach((x) => x.s.forEach((q) => { q.kg = q.kg || 40; q.r = 8; q.done = true; })); save(); finish(); });
+  await page.waitForSelector('#pop.on #sp_t');
+  assert.equal(await page.inputValue('#sp_t'), '', 'ogólna nazwa nie jest wpisana');
+  assert.match(await page.getAttribute('#sp_t', 'placeholder'), /^(Klatka i triceps|Triceps i klatka)$/);
+  await page.evaluate(() => { const w = document.getElementById('sumw'); w.scrollLeft = w.scrollWidth; });
+  await page.fill('#sp_t', 'Push z Kubą');
+  await page.waitForFunction(() => /Gotowe/.test(document.getElementById('ok').textContent));
+  await page.click('#ok');
+  assert.equal(await page.evaluate(() => S.user[S.user.length - 1].w), 'Push z Kubą');
+  assert.deepEqual(errors, []);
+});
