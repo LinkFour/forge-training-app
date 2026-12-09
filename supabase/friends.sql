@@ -53,6 +53,14 @@ create table if not exists public.profiles (
   stats      jsonb,
   updated_at timestamptz not null default now()
 );
+-- Poziom (4.4): widoczny przy nicku u znajomych i zapraszanych, niezależnie od udostępniania statystyk.
+alter table public.profiles add column if not exists lvl smallint;
+alter table public.profiles drop constraint if exists profiles_lvl_ok;
+alter table public.profiles add constraint profiles_lvl_ok check (lvl is null or lvl between 1 and 500);
+-- Seria (4.4): ile tygodni z rzędu co najmniej 3 treningi. Też widoczna przy nicku.
+alter table public.profiles add column if not exists strk smallint;
+alter table public.profiles drop constraint if exists profiles_strk_ok;
+alter table public.profiles add constraint profiles_strk_ok check (strk is null or strk between 0 and 520);
 
 -- Nick: 2–24 znaki, litery (także polskie), cyfry, spacja, _ . -, bez spacji na końcach. Unikalny bez względu na wielkość liter.
 alter table public.profiles drop constraint if exists profiles_nick_ok;
@@ -69,7 +77,7 @@ create policy "profiles_own" on public.profiles for all to authenticated
 revoke all on public.profiles from anon, authenticated;
 grant select, delete on public.profiles to authenticated;
 -- kod nadaje baza, użytkownik nie może go zmienić ani podszyć się pod cudzy
-grant insert (nick, share, stats), update (nick, share, stats) on public.profiles to authenticated;
+grant insert (nick, share, stats, lvl, strk), update (nick, share, stats, lvl, strk) on public.profiles to authenticated;
 
 -- Anti-cheat: punkt odniesienia dla każdego wyniku, niedostępny dla użytkownika.
 -- Wynik może urosnąć o 1 rangę od razu i o kolejne 0,3 rangi na każdy dzień od ostatniego wzrostu.
@@ -199,14 +207,16 @@ language sql security definer set search_path = '' as $$
 $$;
 
 -- Lista znajomych i zaproszeń. Statystyki tylko przy wzajemnej zgodzie.
+drop function if exists public.fr_list();
 create or replace function public.fr_list()
-returns table (user_id uuid, nick text, status text, incoming boolean, share boolean, stats jsonb, updated_at timestamptz)
+returns table (user_id uuid, nick text, status text, incoming boolean, share boolean, stats jsonb, updated_at timestamptz, lvl smallint, strk smallint)
 language sql stable security definer set search_path = '' as $$
   with me as (select p.user_id, p.share from public.profiles p where p.user_id = auth.uid())
   select o.user_id, o.nick, f.status, (f.requester <> auth.uid()),
          (f.status = 'accepted' and o.share),
          case when f.status = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end,
-         case when f.status = 'accepted' and o.share and coalesce((select share from me), false) then o.updated_at end
+         case when f.status = 'accepted' and o.share and coalesce((select share from me), false) then o.updated_at end,
+         o.lvl, o.strk
   from public.friendships f
   join public.profiles o on o.user_id = case when f.a = auth.uid() then f.b else f.a end
   where auth.uid() in (f.a, f.b);
@@ -214,13 +224,15 @@ $$;
 
 -- Zaproszenia (4.3.2): wysłane i przychodzące. Przy przychodzących krótka wizytówka zapraszającego
 -- (ranga, poziom, liczba treningów), tylko gdy obie strony udostępniają statystyki.
+drop function if exists public.fr_invites();
 create or replace function public.fr_invites()
-returns table (user_id uuid, nick text, incoming boolean, at timestamptz, card jsonb)
+returns table (user_id uuid, nick text, incoming boolean, at timestamptz, card jsonb, lvl smallint, strk smallint)
 language sql stable security definer set search_path = '' as $$
   with me as (select p.share from public.profiles p where p.user_id = auth.uid())
   select o.user_id, o.nick, (f.requester <> auth.uid()), f.created_at,
          case when f.requester <> auth.uid() and o.share and o.stats is not null and coalesce((select share from me), false)
-              then jsonb_build_object('nr', o.stats->'nr', 't', o.stats->'t', 'lvl', o.stats->'lvl', 'nw', o.stats->'nw') end
+              then jsonb_build_object('nr', o.stats->'nr', 't', o.stats->'t', 'lvl', o.stats->'lvl', 'nw', o.stats->'nw') end,
+         o.lvl, o.strk
   from public.friendships f
   join public.profiles o on o.user_id = case when f.a = auth.uid() then f.b else f.a end
   where auth.uid() in (f.a, f.b) and f.status = 'pending'

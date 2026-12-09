@@ -50,12 +50,13 @@ drop policy if exists "posts_own" on public.posts;
 create policy "posts_own" on public.posts for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 revoke all on public.posts from anon, authenticated;
 grant select, delete on public.posts to authenticated;
-grant insert (wkey, at, vis, title, note, data), update (vis, title, note) on public.posts to authenticated;
+grant insert (wkey, at, vis, title, note, data), update (vis, title, note, data) on public.posts to authenticated;
 
--- limity: post nie z przyszłości, najwyżej 15 postów na dobę
+-- limity: post nie z przyszłości, najwyżej 15 postów na dobę.
+-- Edycja (4.4): tytuł, opis, widoczność i dane treningu (edycja w historii); data i klucz zostają, dane przechodzą tę samą walidację.
 create or replace function public.posts_guard() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  if tg_op = 'UPDATE' then new.user_id := old.user_id; new.wkey := old.wkey; new.at := old.at; new.data := old.data; new.created_at := old.created_at; return new; end if;
+  if tg_op = 'UPDATE' then new.user_id := old.user_id; new.wkey := old.wkey; new.at := old.at; new.created_at := old.created_at; return new; end if;
   if new.at > now() + interval '1 hour' or new.at < now() - interval '2 days' then raise exception 'post_time' using errcode = 'P0001'; end if;
   if (select count(*) from public.posts where user_id = new.user_id and created_at > now() - interval '1 day') >= 15 then raise exception 'post_limit' using errcode = 'P0001'; end if;
   new.created_at := now();
@@ -85,6 +86,8 @@ create table if not exists public.comments (
   at      timestamptz not null default now()
 );
 create index if not exists comments_post_idx on public.comments (post_id, at);
+-- odpowiedź na komentarz (4.4)
+alter table public.comments add column if not exists reply_to bigint references public.comments (id) on delete set null;
 alter table public.comments enable row level security;
 revoke all on public.comments from anon, authenticated;
 
@@ -97,14 +100,15 @@ $$;
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
-returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int)
+returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint, strk smallint)
 language sql stable security definer set search_path = '' as $$
   select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data,
          (select count(*)::int from public.likes l where l.post_id = p.id),
          coalesce((select jsonb_object_agg(k.kind, k.n) from (select l.kind, count(*) n from public.likes l where l.post_id = p.id group by l.kind) k), '{}'::jsonb),
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
          p.user_id = auth.uid(),
-         (select count(*)::int from public.comments c where c.post_id = p.id)
+         (select count(*)::int from public.comments c where c.post_id = p.id),
+         pr.lvl, pr.strk
   from public.posts p join public.profiles pr on pr.user_id = p.user_id
   where public.feed_can_see(p)
     and (p_before is null or p.at < p_before)
@@ -131,18 +135,21 @@ begin
 end $$;
 
 -- komentarze: tylko pod postem, który widzę
+drop function if exists public.feed_comments(bigint);
 create or replace function public.feed_comments(p_post bigint)
-returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean)
+returns table (id bigint, user_id uuid, nick text, body text, at timestamptz, mine boolean, lvl smallint, author boolean, reply_to bigint)
 language plpgsql stable security definer set search_path = '' as $$
 declare p public.posts;
 begin
   select * into p from public.posts where posts.id = p_post;
   if not found or not public.feed_can_see(p) then return; end if;
-  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid())
+  return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid()), pr.lvl, c.user_id = p.user_id, c.reply_to
     from public.comments c join public.profiles pr on pr.user_id = c.user_id where c.post_id = p_post order by c.at limit 200;
 end $$;
 
-create or replace function public.feed_comment(p_post bigint, p_body text) returns bigint
+drop function if exists public.feed_comment(bigint, text);
+drop function if exists public.feed_comment(bigint, text, bigint);
+create or replace function public.feed_comment(p_post bigint, p_body text, p_reply bigint default null) returns bigint
 language plpgsql security definer set search_path = '' as $$
 declare p public.posts; nid bigint; b text := btrim(coalesce(p_body, ''));
 begin
@@ -152,7 +159,8 @@ begin
   select * into p from public.posts where id = p_post;
   if not found or not public.feed_can_see(p) then raise exception 'not_found' using errcode = 'P0001'; end if;
   if (select count(*) from public.comments where user_id = auth.uid() and at > now() - interval '1 hour') >= 30 then raise exception 'comment_limit' using errcode = 'P0001'; end if;
-  insert into public.comments (post_id, user_id, body) values (p_post, auth.uid(), b) returning id into nid;
+  if p_reply is not null and not exists (select 1 from public.comments where id = p_reply and post_id = p_post) then raise exception 'not_found' using errcode = 'P0001'; end if;
+  insert into public.comments (post_id, user_id, body, reply_to) values (p_post, auth.uid(), b, p_reply) returning id into nid;
   return nid;
 end $$;
 
@@ -163,8 +171,48 @@ language sql security definer set search_path = '' as $$
   where c.id = p_id and p.id = c.post_id and auth.uid() in (c.user_id, p.user_id);
 $$;
 
-revoke all on function public.feed_comments(bigint), public.feed_comment(bigint, text), public.feed_uncomment(bigint) from public, anon;
-grant execute on function public.feed_comments(bigint), public.feed_comment(bigint, text), public.feed_uncomment(bigint) to authenticated;
+-- Powiadomienia w aplikacji (4.4): reakcje i komentarze innych pod moimi postami oraz odpowiedzi na moje komentarze. Czytam tylko swoje.
+create table if not exists public.notif_seen (
+  user_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+alter table public.notif_seen enable row level security;
+revoke all on public.notif_seen from anon, authenticated;
+create index if not exists likes_at_idx on public.likes (at desc);
+
+create or replace function public.feed_notifs(p_limit int default 30)
+returns table (kind text, post_id bigint, title text, user_id uuid, nick text, lvl smallint, react text, body text, at timestamptz, unread boolean)
+language sql stable security definer set search_path = '' as $$
+  with seen as (select coalesce((select s.at from public.notif_seen s where s.user_id = auth.uid()), '-infinity'::timestamptz) t),
+  n as (
+    select 'react'::text k, p.id pid, p.title, l.user_id uid, l.kind rk, null::text b, l.at
+      from public.likes l join public.posts p on p.id = l.post_id
+      where p.user_id = auth.uid() and l.user_id <> auth.uid()
+    union all
+    select 'comment', p.id, p.title, c.user_id, null, c.body, c.at
+      from public.comments c join public.posts p on p.id = c.post_id
+      where p.user_id = auth.uid() and c.user_id <> auth.uid()
+    union all
+    select 'reply', p.id, p.title, c.user_id, null, c.body, c.at
+      from public.comments c join public.comments m on m.id = c.reply_to join public.posts p on p.id = c.post_id
+      where m.user_id = auth.uid() and p.user_id <> auth.uid() and c.user_id <> auth.uid()
+  )
+  select n.k, n.pid, n.title, n.uid, pr.nick, pr.lvl, n.rk, n.b, n.at, n.at > (select t from seen)
+  from n join public.profiles pr on pr.user_id = n.uid
+  order by n.at desc
+  limit least(greatest(coalesce(p_limit, 30), 1), 50);
+$$;
+
+create or replace function public.feed_seen() returns void
+language sql security definer set search_path = '' as $$
+  insert into public.notif_seen (user_id, at) values (auth.uid(), now())
+  on conflict (user_id) do update set at = now();
+$$;
+
+revoke all on function public.feed_comments(bigint), public.feed_comment(bigint, text, bigint), public.feed_uncomment(bigint) from public, anon;
+revoke all on function public.feed_notifs(int), public.feed_seen() from public, anon;
+grant execute on function public.feed_notifs(int), public.feed_seen() to authenticated;
+grant execute on function public.feed_comments(bigint), public.feed_comment(bigint, text, bigint), public.feed_uncomment(bigint) to authenticated;
 
 revoke all on function public.feed_valid(jsonb), public.posts_guard(), public.feed_can_see(public.posts) from public, anon;
 revoke all on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) from public, anon;

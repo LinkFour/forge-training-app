@@ -28,12 +28,17 @@ select t.fails(format('insert into posts (wkey, at, vis, title, data) values (%L
 select t.fails(format('insert into posts (wkey, at, title, note, data) values (%L, now(), %L, %L, %L)', 'n', 'N', repeat('a', 281), :'pd'), 'posts_note_check', 'za długi opis odrzucony');
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now() - interval %L, %L, %L)', 'old', '10 days', 'Stary', :'pd'), 'post_time', 'nie da się publikować wstecz');
 select t.fails(format('insert into posts (user_id, wkey, at, title, data) values (%L, %L, now(), %L, %L)', :'f', 'cudzy', 'C', :'pd'), 'permission denied', 'nie da się publikować za kogoś');
-select t.fails(format('update posts set data = %L', jsonb_set(:'pd'::jsonb, '{vol}', '1')), 'permission denied', 'nie da się podmienić danych treningu po publikacji');
+select t.fails(format('update posts set data = %L', jsonb_set(:'pd'::jsonb, '{vol}', '9999999')), 'posts_data_check', 'edycja treningu też przechodzi walidację');
+select t.fails(format('update posts set user_id = %L', :'f'), 'permission denied', 'nie da się przepisać posta na kogoś');
+update posts set title = 'Push A', data = jsonb_set(:'pd'::jsonb, '{vol}', '1') where id = :post_e;
+select t.ok((select title = 'Push A' and (data->>'vol')::int = 1 and wkey = '2026-12-04 18:00 Push' from posts where id = :post_e), 'autor zmienia tytuł i trening, klucz zostaje');
 select t.ok((select count(*) = 2 from feed_list()), 'autor widzi swoje posty, także „tylko ja”');
 
 select set_config('request.uid', :'f', false) \gset
-select t.ok((select count(*) = 1 and bool_and(title = 'Push') from feed_list()), 'znajomy widzi tylko post dla znajomych');
+select t.ok((select count(*) = 1 and bool_and(title = 'Push A') from feed_list()), 'znajomy widzi tylko post dla znajomych');
 select t.ok((select count(*) = 0 from posts), 'tabela postów niedostępna wprost dla cudzych');
+update posts set title = 'Hack';
+select t.ok((select bool_and(title <> 'Hack') from feed_list()), 'nie da się edytować cudzego posta');
 select set_config('request.uid', :'g', false) \gset
 select t.ok((select count(*) = 0 from feed_list()), 'obcy nie widzi niczego');
 select t.fails(format('select feed_like(%s, %L)', :post_e, 'heart'), 'not_found', 'obcy nie może reagować');
@@ -70,6 +75,19 @@ select set_config('request.uid', :'f', false) \gset
 select count(*) from (select feed_comment(:post_e, 'spam ' || i) from generate_series(1, 30) i) x \gset
 select t.fails(format('select feed_comment(%s, %L)', :post_e, 'jeszcze'), 'comment_limit', 'limit komentarzy na godzinę');
 
+\warn '--- odpowiedzi, autor i powiadomienia'
+select id as cf from feed_comments(:post_e) where user_id = :'f' order by at limit 1 \gset
+select set_config('request.uid', :'e', false) \gset
+select feed_comment(:post_e, 'Dzięki!', :cf) as cr \gset
+select t.ok((select reply_to = :cf and author from feed_comments(:post_e) where id = :cr), 'odpowiedź zapamiętuje komentarz i ma znacznik autora');
+select t.ok((select not author from feed_comments(:post_e) where id = :cf), 'komentarz znajomego bez znacznika autora');
+select t.fails(format('select feed_comment(%s, %L, %s)', :post_e, 'x', 999999), 'not_found', 'odpowiedź do nieistniejącego komentarza odrzucona');
+select t.ok((select count(*) filter (where kind = 'react') = 1 and count(*) filter (where kind = 'comment') >= 1 and bool_and(unread) and bool_and(user_id = :'f') from feed_notifs(50)), 'autor posta widzi reakcje i komentarze znajomego jako nowe');
+select feed_seen();
+select t.ok((select not bool_or(unread) from feed_notifs()), 'po otwarciu powiadomień nic nie jest nowe');
+select set_config('request.uid', :'f', false) \gset
+select t.ok((select count(*) = 1 and bool_and(kind = 'reply' and body = 'Dzięki!' and unread) from feed_notifs()), 'znajomy dostaje powiadomienie o odpowiedzi na swój komentarz');
+
 \warn '--- koniec znajomości i usuwanie'
 set role authenticated; select set_config('request.uid', :'f', false) \gset
 select fr_remove(:'e');
@@ -80,5 +98,6 @@ select t.ok((select count(*) = 0 from posts where user_id = :'e') and (select co
 
 set role anon;
 select t.fails('select * from feed_list()', 'permission denied', 'anon nie czyta aktywności');
+select t.fails('select * from feed_notifs()', 'permission denied', 'anon nie czyta powiadomień');
 reset role;
 \warn 'WSZYSTKIE TESTY BAZY PRZESZŁY'

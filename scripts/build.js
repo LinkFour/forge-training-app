@@ -38,11 +38,12 @@ function fontsCss() {
 
 function build() {
   let html = fs.readFileSync(src('index.html'), 'utf8');
-  for (const marker of ['/*FONTS*/', '/*ALIAS*/{}']) {
+  for (const marker of ['/*FONTS*/', '/*ALIAS*/{}', '/*SYN*/{}']) {
     if (!html.includes(marker)) throw new Error('Brak znacznika ' + marker + ' w src/index.html');
   }
   html = html.replace('/*FONTS*/', () => fontsCss());
   html = html.replace('/*ALIAS*/{}', () => fs.readFileSync(src('alias.json'), 'utf8').trim());
+  html = html.replace('/*SYN*/{}', () => fs.readFileSync(src('syn.json'), 'utf8').trim());
   html = html.replace("'/*APPV*/dev'", () => JSON.stringify(pkg.version));
   if (native) {
     const layer = fs.readFileSync(src('native.js'), 'utf8').replace(/__VERSION__/g, pkg.version);

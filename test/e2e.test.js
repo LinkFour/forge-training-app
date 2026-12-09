@@ -65,12 +65,15 @@ test('znajomi: dołączenie, zaproszenie kodem, przyjęcie, ranking i wyłączen
   await b.page.waitForFunction(() => /Zaproszenia/.test(document.querySelector('#sheet h2').textContent) && /Kuba/.test(document.querySelector('#sheet .list').textContent));
   assert.match(await b.page.textContent('#sheet .seg .on'), /Od Ciebie/);
   assert.equal(mock.prof.u2.stats.nw, 1, 'liczba treningów w statystykach');
+  assert.equal(mock.prof.u2.lvl, await b.page.evaluate(() => A.lvl), 'poziom wysłany do profilu');
+  assert.equal(mock.prof.u2.strk, await b.page.evaluate(() => myStrk()), 'seria wysłana do profilu');
   await b.page.evaluate(() => closeSheet());
   assert.match(await b.page.textContent('[data-fr="list"]'), /Lista \(0\)/, 'lista liczy tylko znajomych');
   await a.page.evaluate(() => { FR.t = 0; frLoad(); });
   await a.page.waitForSelector('.frinvb.on');
   await a.page.click('.frinvb');
   const inv = await a.page.textContent('#sheet .list');
+  assert.ok(await a.page.$('#sheet .frinvr .lvb'), 'poziom przy nicku zapraszającego');
   assert.match(inv, /Ania/); assert.match(inv, /1 trening/); assert.ok(await a.page.$('#sheet .frinvc .frt'), 'ranga zapraszającego');
   await a.page.click('#sheet [data-fr="yes"]');
   await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
@@ -164,19 +167,32 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await a.page.click('.frinvb');
   await a.page.click('#sheet [data-fr="yes"]');
   await a.page.waitForFunction(() => FR.list.some((f) => f.status === 'accepted'));
-  // A robi trening
+  // A robi trening, przed publikacją zmienia tytuł i dodaje opis
   await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_t');
+  assert.equal(mock.posts.length, 0, 'nic nie publikuje się przed zatwierdzeniem');
+  await a.page.fill('#sp_t', 'Push A ciężki');
+  await a.page.fill('#sp_n', 'Nowy rekord!');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.click('#pop #ok');
   await a.page.waitForFunction(() => S.user.length && S.user[S.user.length - 1].post);
   assert.equal(mock.posts.length, 1);
   assert.equal(mock.posts[0].vis, 'friends');
+  assert.equal(mock.posts[0].title, 'Push A ciężki');
+  assert.equal(mock.posts[0].note, 'Nowy rekord!');
   assert.equal(mock.posts[0].data.ex[0].i, 'bench');
   assert.ok(!('bw' in mock.posts[0].data), 'bez masy ciała');
-  // dodanie opisu z podsumowania
-  await a.page.click('#sumpost');
-  await a.page.fill('#ps_note', 'Nowy rekord!');
-  await a.page.click('#ps_save');
-  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
-  assert.equal(mock.posts[0].note, 'Nowy rekord!');
+  assert.equal(await a.page.evaluate(() => S.user[S.user.length - 1].w), 'Push A ciężki', 'tytuł zmienia też nazwę treningu');
+  // edycja w historii zmienia post
+  await a.page.evaluate(() => { const W = S.user[S.user.length - 1]; editWorkout(wkey(W)); });
+  await a.page.fill('#ew_w', 'Push A');
+  const si = await a.page.evaluate(() => S.user[S.user.length - 1].e[0].s.findIndex((q) => q[2] !== 'w'));
+  await a.page.locator(`[data-ewv="0.${si}.1"]`).fill('8');
+  await a.page.click('[data-ew="save"]');
+  for (let i = 0; i < 60 && mock.posts[0].title !== 'Push A'; i++) await a.page.waitForTimeout(200);
+  assert.equal(mock.posts[0].title, 'Push A');
+  assert.equal(mock.posts[0].data.ex[0].r, 8);
   // B widzi post, reaguje i komentuje
   await b.page.evaluate(() => { S._zt = 'feed'; FD.list = null; location.hash = '#postac'; location.hash = '#znajomi'; });
   await b.page.waitForSelector('.post');
@@ -192,25 +208,139 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('.post h3');
   assert.match(await b.page.textContent('#sheet'), /podniesione/);
   const n0 = mock.posts[0].data.ex[0].n;
-  assert.match(await b.page.textContent('#sheet .tile:nth-child(3)'), new RegExp(String(n0 * 0.5).replace('.', '[,.]')));
+  assert.match(await b.page.textContent('#sheet .tile:nth-child(3)'), new RegExp(String(Math.round(((n0 - 1) * 0.5 + 0.8) * 10) / 10).replace('.', '[,.]')));
   await b.page.click('#pv_cp');
   await b.page.click('#pv_tpl');
   const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
-  assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 5]);
+  assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
   await b.page.evaluate(() => { location.hash = '#trening'; });
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
   const act = await b.page.evaluate(() => S.active && S.active.ex.map((x) => [x.id, x.s.length, x.s[0].kg, x.s[0].r]));
-  assert.deepEqual(act, [['bench', n0, 100, 5]]);
+  assert.deepEqual(act, [['bench', n0, 100, 8]]);
   await b.page.evaluate(() => { S.active = null; save(); location.hash = '#znajomi'; });
   await b.page.click('.pcom');
   await b.page.fill('#cm_t', 'Mocarz!');
   await b.page.click('#cm_s');
   await b.page.waitForFunction(() => /Mocarz/.test(document.getElementById('cm_l').textContent));
   assert.equal(mock.comments.length, 1);
+  // powiadomienia u autora, odpowiedź i znacznik „Autor”
+  await a.page.evaluate(async () => { closeSheet(); location.hash = '#znajomi'; FR.t = 0; await frLoad(); renderZnajomi(); });
+  await a.page.waitForFunction(() => document.querySelector('#ntb em') && !document.querySelector('#ntb em').hidden);
+  assert.equal(await a.page.textContent('#ntb em'), '2', 'reakcja i komentarz');
+  assert.ok(await a.page.isVisible('#nav a[data-v="znajomi"] .nvb'), 'kropka na zakładce Znajomi');
+  await a.page.click('#ntb');
+  const nt = await a.page.textContent('#sheet .ntl');
+  assert.match(nt, /Ania/); assert.match(nt, /komentuje/); assert.match(nt, /Mocarz/);
+  assert.ok(await a.page.isHidden('#ntb em'), 'po otwarciu licznik znika');
+  await a.page.click('#sheet [data-nt]:has-text("komentuje")');
+  await a.page.waitForSelector('#cm_l [data-crp]');
+  await a.page.click('#cm_l [data-crp]');
+  assert.match(await a.page.textContent('#cm_rp'), /Odpowiadasz: Ania/);
+  await a.page.fill('#cm_t', 'Dzięki!');
+  await a.page.click('#cm_s');
+  await a.page.waitForSelector('#cm_l .cmi.rp .cmau');
+  assert.equal(mock.comments[1].reply_to, mock.comments[0].id);
+  await b.page.evaluate(async () => { closeSheet(); await ntLoad(); });
+  assert.equal(await b.page.evaluate(() => NT.L.filter((n) => n.kind === 'reply' && n.unread).length), 1, 'odpowiedź trafia do powiadomień');
+  await a.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_t');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.waitForTimeout(600);
+  while (await a.page.isVisible('#ru #ruok')) { await a.page.click('#ru #ruok'); await a.page.waitForTimeout(300); }
+  await a.page.click('#pop #ok');
   await a.page.waitForFunction(() => S.user[S.user.length - 1].post);
   await b.page.evaluate(async () => { closeSheet(); await feedLoad(); });
   assert.equal(await b.page.evaluate(() => FD.list.length), 1);
   assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});
+
+test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    S.body = [{ d: '2026-01-01', kg: 80 }];
+    S.user = [{ d: '2026-11-01', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] },
+      { d: '2026-11-04', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[105, 3, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] },
+      { d: '2026-11-08', t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] }];
+    save(); build();
+  });
+  // historia: 105 kg to rekord ciężaru, 4×5 rekord objętości (1500 → 2000 kg), 1315 kg nie
+  const k = await page.evaluate(() => A.prs.map((p) => p.k));
+  assert.deepEqual(k, ['kg', 'vol']);
+  assert.deepEqual(await page.evaluate(() => [A.ex[LIB.bench.h].mkg, A.ex[LIB.bench.h].mvol]), [105, 2000]);
+  // w treningu: zwiń i rozwiń
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 110, r: 2 }, { k: 'n', kg: 100, r: 10 }, { k: 'n', kg: 100, r: 10 }]; save(); renderTrening(); });
+  await page.click('[data-a="ck:0.0"]');
+  assert.match(await page.textContent('#toast'), /Ciężar: 110×2/);
+  await page.click('[data-a="ck:0.1"]');
+  await page.click('[data-a="ck:0.2"]');
+  assert.match(await page.textContent('#toast'), /Objętość: 2220 kg/);
+  await page.click('.exfb');
+  assert.match(await page.textContent('.exf'), /3\/3 serie/);
+  assert.equal(await page.$('[data-i="0.0.kg"]'), null, 'zwinięte ćwiczenie nie pokazuje serii');
+  await page.click('.exf');
+  assert.ok(await page.$('[data-i="0.0.kg"]'));
+  await page.click('[data-a="finish"]');
+  await page.waitForSelector('#pop.on');
+  const sum = await page.evaluate(() => document.getElementById('pop').textContent);
+  assert.match(sum, /Ciężar/); assert.match(sum, /Objętość/);
+  assert.deepEqual(errors, []);
+});
+
+test('trening: podejrzana liczba powtórzeń wymaga potwierdzenia', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 70, r: 60 }]; save(); renderTrening(); });
+  await page.click('[data-a="ck:0.0"]');
+  assert.match(await page.textContent('#toast'), /Na pewno 60 powtórzeń/);
+  assert.ok(!(await page.evaluate(() => S.active.ex[0].s[0].done)));
+  await page.click('[data-a="ck:0.0"]');
+  assert.equal(await page.evaluate(() => S.active.ex[0].s[0].done), true);
+  assert.deepEqual(errors, []);
+});
+
+test('aktywność: wspólny trening wykrywany po czasie i co najmniej 3 tych samych ćwiczeniach', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const t = (h) => new Date(Date.UTC(2026, 11, 9, h, 0)).toISOString(), P = (id, u, nick, at, ex, min = 60) => ({ id, user_id: u, nick, at, title: 'T', vis: 'friends', data: { min, sets: 9, vol: 3000, ex: ex.map((i) => ({ i, kg: 50, r: 8, n: 3 })), prs: [] } });
+    FD.list = [P(1, 'a', 'Kuba', t(18), ['bench', 'ohpbb', 'pushdown', 'squat']), P(2, 'b', 'Ania', t(18), ['bench', 'ohpbb', 'pushdown']), P(3, 'c', 'Ola', t(18), ['bench', 'ohpbb', 'deadlift']), P(4, 'd', 'Ewa', t(12), ['bench', 'ohpbb', 'pushdown']), P(5, 'e', 'Zosia', t(19), ['bench', 'ohpbb', 'pushdown', 'squat']), P(6, 'f', 'Iga', t(18), ['bench'])];
+    return FD.list.map((p) => feedTog(p).join(','));
+  });
+  // Ania i Zosia: 3+ te same i nachodzą w czasie; Ola: tylko 2 wspólne; Ewa: rano; Iga: jedno wspólne to za mało
+  assert.deepEqual(r, ['Ania,Zosia', 'Kuba,Zosia', '', '', 'Kuba,Ania', '']);
+  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Razem z: Kuba, Zosia/);
+  assert.deepEqual(errors, []);
+});
+
+test('podsumowanie: ostatnia karta z nazwą treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening'; startWorkout('', ['bench', 'pushdown']); S.active.ex.forEach((x) => x.s.forEach((q) => { q.kg = q.kg || 40; q.r = 8; q.done = true; })); save(); finish(); });
+  await page.waitForSelector('#pop.on #sp_t');
+  assert.equal(await page.inputValue('#sp_t'), '', 'ogólna nazwa nie jest wpisana');
+  assert.match(await page.getAttribute('#sp_t', 'placeholder'), /^(Klatka i triceps|Triceps i klatka)$/);
+  await page.evaluate(() => { const w = document.getElementById('sumw'); w.scrollLeft = w.scrollWidth; });
+  await page.fill('#sp_t', 'Push z Kubą');
+  await page.waitForFunction(() => /Gotowe/.test(document.getElementById('ok').textContent));
+  await page.click('#ok');
+  assert.equal(await page.evaluate(() => S.user[S.user.length - 1].w), 'Push z Kubą');
+  assert.deepEqual(errors, []);
+});
+
+test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiają w to samo', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => ({
+    sk: LIB.skull.n, skd: LIB.skull.d,
+    sq: libOf('Squeeze Press (Dumbbell)').id, sq2: libOf('Dumbbell Squeeze Press').id,
+    bc: libOf('Behind the Back Curl (Cable)').id, old: libOf('Skullcrusher (Barbell)').id,
+    gone: !!(LIB.squeeze || LIB.behindcable),
+    found: exSearch(Object.values(LIB), 'squeeze').map(e => e.id),
+  }));
+  assert.equal(r.sk, 'Wyciskanie francuskie leżąc (sztanga łamana)');
+  assert.ok(r.skd.length > 5);
+  assert.equal(r.sq, 'hexpress'); assert.equal(r.sq2, 'hexpress');
+  assert.equal(r.bc, 'bayesian'); assert.equal(r.old, 'skull');
+  assert.equal(r.gone, false);
+  assert.ok(r.found.includes('hexpress'));
+  assert.deepEqual(errors, []);
 });
