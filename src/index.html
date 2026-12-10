@@ -425,7 +425,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .mcg>button{position:relative}.mcg>button em{position:absolute;left:3px;bottom:3px;display:flex;gap:2px}.mcg em i,.mcl i{width:5px;height:5px;border-radius:50%;display:block}
 .mcl{display:flex;flex-direction:column;gap:8px;font-size:var(--t4)}.mcl span{display:flex;align-items:center;gap:10px}.mcl i{width:8px!important;height:8px!important}
 /* sylwetka (4.7): ciemne ciało, szare mięśnie, kolor tylko tam, gdzie coś znaczy */
-:root{--bdy:#22262e;--bdy2:#2a2f38;--bmu:#3a3f4a;--bl1:#6f4a39;--bl2:#b8693f;--bl3:#f6a777}html.lt{--bdy:#d3d7de;--bdy2:#c7ccd4;--bmu:#b6bcc6;--bl1:#e9c4ad;--bl2:#d0804f;--bl3:#9a4520}
+:root{--bdy:#22262e;--bdy2:#2a2f38;--bmu:#3a3f4a;--bl1:#6f4a39;--bl2:#b8693f;--bl3:#f6a777;--rd0:#3f8a68;--rd1:#9a9446;--rd2:#c27a3e;--rd3:#c24f4c}html.lt{--bdy:#d3d7de;--bdy2:#c7ccd4;--bmu:#b6bcc6;--bl1:#e9c4ad;--bl2:#d0804f;--bl3:#9a4520;--rd0:#5fae88;--rd1:#c2b65a;--rd2:#d98a4a;--rd3:#c9463f}
 .bodywrap{gap:0}.crest{display:block;margin:0 auto;width:72px;aspect-ratio:1}.crest img{width:100%;height:100%;display:block;object-fit:contain}
 .rkl .crest{width:44px;margin:0;flex:none}
 .frt{display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:0;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.frt img{width:18px;height:18px;margin-left:-3px}html.lt .frt{color:color-mix(in srgb,var(--c) 50%,#1b2331);background:color-mix(in srgb,var(--c) 22%,transparent)}html.lt .rkpc{color:color-mix(in srgb,var(--c) 50%,#1b2331)}html.lt .rkn{filter:brightness(.8)}
@@ -1080,16 +1080,17 @@ function colFor(mode,m){
   if(BODYC)return BODYC[m]||'var(--bmu)';
   const M=A.mus[m];
   const tv=i=>`color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))`;
-  if(mode==='ready'||mode==='vol')return BLV[bLvl(mode,M)];
+  if(mode==='ready')return RLV[bLvl('ready',M)];
+  if(mode==='vol')return BLV[bLvl('vol',M)];
   if(mode==='rank'){if(BODYX){const v=BODYX[m];return v!=null?tv(tierOf(Math.max(0,v)).i):'var(--bmu)'}return M.tier?tv(M.tier.i):'var(--bmu)'}
   if(mode==='grp'){return MC[m]}
   return BLV[bLvl('vol',M)];
 }
 /* gotowość i objętość: 4 wyraźne stopnie zamiast płynnego przejścia (4.7.1) */
-const BLV=['var(--bmu)','var(--bl1)','var(--bl2)','var(--bl3)'];
+const BLV=['var(--bmu)','var(--bl1)','var(--bl2)','var(--bl3)'],RLV=['var(--rd0)','var(--rd1)','var(--rd2)','var(--rd3)'];
 const BSTEP={ready:{k:M=>M.fat,th:[15,40,70],t:['wypoczęte','lekko zmęczone','zmęczone','bardzo zmęczone']},vol:{k:M=>M.w7,th:[.5,5,10],t:['brak serii','1-4 serie','5-9 serii','10 i więcej serii']}};
 function bLvl(mode,M){const S2=BSTEP[mode],v=S2.k(M);let i=0;while(i<3&&v>=S2.th[i])i++;return i}
-const bLeg=mode=>`<div class="lgl">${BSTEP[mode].t.map((t,i)=>`<div><i style="background:${BLV[i]}"></i>${t}</div>`).join('')}</div>`;
+const bLeg=mode=>`<div class="lgl">${BSTEP[mode].t.map((t,i)=>`<div><i style="background:${(mode==='ready'?RLV:BLV)[i]}"></i>${t}</div>`).join('')}</div>`;
 function mood(){
   const ms=Object.keys(MU).map(m=>A.mus[m].ready), r=ms.reduce((a,b)=>a+b,0)/ms.length; return r<45?'tired':r<75?'ok':'happy';
 }
