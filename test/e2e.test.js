@@ -314,7 +314,7 @@ test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości',
   await page.click('[data-a="ck:0.1"]');
   await page.click('[data-a="ck:0.2"]');
   assert.match(await page.textContent('#toast'), /Objętość: 2220 kg/);
-  await page.click('.exfb');
+  await page.click('[data-a="fold:0"]');
   assert.match(await page.textContent('.exf'), /3\/3 serie/);
   assert.equal(await page.$('[data-i="0.0.kg"]'), null, 'zwinięte ćwiczenie nie pokazuje serii');
   await page.click('.exf');
@@ -346,7 +346,7 @@ test('aktywność: wspólny trening wykrywany po czasie i co najmniej 3 tych sam
   });
   // Ania i Zosia: 3+ te same i nachodzą w czasie; Ola: tylko 2 wspólne; Ewa: rano; Iga: jedno wspólne to za mało
   assert.deepEqual(r, ['Ania,Zosia', 'Kuba,Zosia', '', '', 'Kuba,Ania', '']);
-  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Razem z: Kuba, Zosia/);
+  assert.match(await page.evaluate(() => postCard(FD.list[1])), /Razem z<\/span> Kuba, Zosia/);
   assert.deepEqual(errors, []);
 });
 
@@ -451,4 +451,37 @@ test('grafiki: karty z treningu (ćwiczenia, mięśnie), kwadrat i relacja, kart
   const kinds = await page.evaluate(() => cardsMe().map((c) => c.k));
   assert.ok(kinds.includes('up'));
   assert.deepEqual(errors, []);
+});
+
+test('spokojniej: menu ćwiczenia, wybór rankingu i profil z posta', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench', 'squat']); });
+  assert.equal(await page.$('#v-trening [data-a="alt:0"]'), null, 'rzadkie narzędzia nie leżą na wierzchu');
+  await page.click('[data-a="exm:0"]');
+  assert.match(await page.textContent('#sheet'), /Zamień ćwiczenie/);
+  await page.click('#sheet [data-a="dn:0"]');
+  assert.deepEqual(await page.evaluate(() => S.active.ex.map((x) => x.id)), ['squat', 'bench']);
+  assert.ok(!(await page.evaluate(() => document.getElementById('sheet').classList.contains('on'))), 'menu się zamyka');
+  await page.click('[data-a="exm:0"]');
+  await page.click('#sheet [data-a="note:0"]');
+  assert.ok(await page.isVisible('[data-nt="0"]'), 'notatka pojawia się po wyborze z menu');
+  await page.evaluate(() => {
+    S.active = null; save();
+    S.user = [{ d: dstr(Date.now() - 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; FR.t = Date.now();
+    const st = frStats();
+    FR.list = [{ user_id: 'u2', nick: 'Bardzo_dlugi_nick_kolegi', status: 'accepted', share: true, stats: st, lvl: 21, strk: 12 }];
+    FD.t = Date.now(); FD.end = 1;
+    FD.list = [{ id: 7, user_id: 'u2', nick: 'Bardzo_dlugi_nick_kolegi', lvl: 21, at: new Date().toISOString(), title: 'Push', vis: 'friends', reacts: {}, comments: 0, data: { min: 50, sets: 6, vol: 3000, ex: [{ i: 'bench', n: 3, kg: 80, r: 8 }], prs: [] } }];
+    location.hash = '#znajomi'; S._zt = 'rank'; renderZnajomi();
+  });
+  assert.equal(await page.$$eval('#v-znajomi .seg', (x) => x.length), 1, 'jedne zakładki: Ranking i Aktywność');
+  assert.match(await page.textContent('#v-znajomi .frr[data-k="u2"] .frn small'), /seria 12 tyg\./);
+  await page.click('[data-fr="rksheet"]');
+  await page.click('#sheet [data-fr="rk"][data-k="wk"]');
+  assert.equal(await page.evaluate(() => FR.rk), 'wk');
+  assert.match(await page.textContent('.frpick'), /Treningi w tygodniu/);
+  await page.evaluate(() => { postView(7); });
+  assert.equal(await page.getAttribute('#sheet .pvh', 'data-fd'), 'prof', 'nick i awatar w poście prowadzą do profilu');
+  assert.deepEqual(errors.filter((e) => !/fetch|Failed|net::/i.test(e)), []);
 });
