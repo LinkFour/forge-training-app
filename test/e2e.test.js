@@ -405,6 +405,8 @@ test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treni
   assert.deepEqual(await page.evaluate(() => S.active.ex.map((x) => x.id)), ['hexpress']);
   await page.evaluate(() => { S.active = null; save(); renderTrening(); });
   assert.equal(await page.$$eval('.rcard .rcb', (L) => L.length), 0, 'polecane zwinięte');
+  assert.equal(await page.$$eval('.rcard .rtabs', (L) => L.length), 0, 'polecane schowane pod nagłówkiem');
+  await page.click('.rcard [data-a="rco"]');
   await page.click('.rcard [data-a="rt:fbw"]');
   await page.click('.rcard [data-a="rx:fbw.0"]');
   assert.match(await page.textContent('.rcard .rcb'), /Zacznij/);
