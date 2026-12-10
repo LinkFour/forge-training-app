@@ -1,10 +1,10 @@
 {
-  "v": "4.5.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.5.2/forge-v4.5.2.apk",
+  "v": "4.6.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.6.0/forge-v4.6.0.apk",
   "notes": [
-    "Nowe kolory w barwach logo, także w jasnym motywie",
-    "Logo w aplikacji i uporządkowany nagłówek",
-    "Równe odstępy, spokojniejsze polecane treningi",
-    "Polskie znaki na grafikach do udostępniania"
+    "Spokojniejszy wygląd w stylu Forge, mniej ramek i kolorów",
+    "Znajomi w dwóch zakładkach, profil prosto z posta",
+    "Nowy kalendarz miesięczny z kropkami Push, Pull, FBW",
+    "Narzędzia ćwiczenia w menu ⋯, prostszy Postęp"
   ]
 }
