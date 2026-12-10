@@ -4,7 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## 4.8.1
 
+### Dodane
+- Nowe ikony dla 18 odznak (Ranny ptaszek, Nocny marek, Feniks, Blejz mode i reszta) w tym samym stylu co pozostałe.
+- Spokojne ilustracje na pustych ekranach: brak treningów, znajomych, aktywności, rekordów i zdjęć sylwetki. Kolory dopasowane do jasnego i ciemnego motywu.
+- Małe emblematy rang w listach i rankingu, czytelne w małym rozmiarze.
+- Tło grafik do udostępniania: ścięte sześciokąty w kolorze Twojej rangi. Leżą tylko tam, gdzie nie ma napisów; w relacji w pasach u góry i u dołu, które Instagram i tak zakrywa.
+
 ### Poprawione
+- Pasek przerwy: na wąskich telefonach czas nie chowa się już pod przyciskami, a podpis „Przerwa” nie jest ucięty.
 - Zapomniany trening: jeśli od ostatniej odhaczonej serii minęły ponad 3 godziny, Trening pokazuje, kiedy była ostatnia seria, i podpowiada, żeby go zakończyć. Po kliknięciu Zakończ trening zapisuje się z dniem i godziną ostatniej serii, a czas trwania liczy się tylko do niej (bez fałszywych 1500 minut i bez odznaki Blejz mode za darmo).
 - Jeśli ktoś już kliknął Zakończ w starszej wersji: tysiące minut nie liczą się do odznak ani do posta, a w Edytuj trening można poprawić datę, godzinę i nowe pole Czas trwania.
 
