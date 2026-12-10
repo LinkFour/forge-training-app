@@ -1406,7 +1406,7 @@ function wCardData(W,extra={}){const w=ALL.find(x=>wkey(x)===wkey(W))||W,ts=w.ts
     return {h:x.n,n:e?e.n:x.n,sets:wk.length,best:ps&&e?setTxt(e,ps):'',all:wk.map(q=>({s:e?setTxt(e,q):q[0]+'×'+q[1],best:q===ps})),pr:pk.length>0,pk,e}}).filter(x=>x.sets);
   const musN={};w.e.forEach(x=>{const e=libOf(x.n);if(!e)return;const n=x.s.filter(q=>q[2]!=='w').length;e.pr.forEach(m=>musN[m]=(musN[m]||0)+n);(e.se||[]).forEach(m=>musN[m]=(musN[m]||0)+n/2)});
   const prs=extra.recs?extra.recs.map(r=>({n:r.e.n,val:r.val,sub:r.lab+(r.diff?', '+r.diff:'')})):ex.filter(x=>x.pr).map(x=>({n:x.n,val:x.best,sub:x.pk.includes('kg')?'Rekord ciężaru':x.pk.includes('vol')?'Rekord objętości':'Rekord'}));
-  return {title:wname(w),ts,min:w.min||0,ex,musN,prs,ups:extra.ups||[],nick:typeof FR!=='undefined'&&FR.me?FR.me.nick:(S.set.name||''),lvl:A.lvl}}
+  return {title:wname(w),ts,min:dur(w),ex,musN,prs,ups:extra.ups||[],nick:typeof FR!=='undefined'&&FR.me?FR.me.nick:(S.set.name||''),lvl:A.lvl}}
 function exPages(D,z=1){const cv=document.createElement('canvas').getContext('2d'),P=88,W=1080,maxW=W-2*P,top=446,bottom=1080-150,pages=[];let cur=[],y=top;
   const gap=34*z,lines=x=>{cv.font=`700 ${Math.round(36*z)}px ${CF.d}`;const L=[[]];let w=0;x.all.forEach(t=>{const tw=cv.measureText(t.s).width;const add=(L[L.length-1].length?gap:0)+tw;if(w+add>maxW&&L[L.length-1].length){L.push([]);w=0}w+=(L[L.length-1].length?gap:0)+tw;L[L.length-1].push(t)});return L};
   D.ex.forEach(x=>{const L=lines(x),h=(50+L.length*46+20)*z;if(y+h>bottom&&cur.length){pages.push(cur);cur=[];y=top}L.forEach((ls,i)=>cur.push({x,name:i===0,sets:ls,last:i===L.length-1}));y+=h});
@@ -1485,16 +1485,18 @@ function workoutSheet(k){
   <button class="btn ghost" style="width:100%;margin-top:8px;color:var(--bad)" data-a="delw" data-k="${esc(k)}">Usuń ten trening</button>`);
 }
 /* ================= edycja zapisanego treningu ================= */
+/* czas trwania treningu: tylko wiarygodne wartości (1 do 300 min), zapomniane treningi z tysiącami minut liczą się jak brak czasu */
+const dur=w=>{const v=+(w&&(w.m||w.min))||0;return v>0&&v<=300?v:0};
 let EW=null;
-function editWorkout(k){const w=ALL.find(x=>wkey(x)===k);if(!w)return;EW={k,w:{d:w.d,t:w.t||'',w:w.w,e:JSON.parse(JSON.stringify(w.e))}};ewRender()}
+function editWorkout(k){const w=ALL.find(x=>wkey(x)===k);if(!w)return;EW={k,w:{d:w.d,t:w.t||'',m:dur(w)||'',w:w.w,e:JSON.parse(JSON.stringify(w.e))}};ewRender()}
 function ewRender(){const w=EW.w;
-  sheet(`<h2 style="margin-bottom:8px">Edytuj trening</h2><label class="sub" style="display:block;margin-bottom:6px">Nazwa<input class="inp" id="ew_w" maxlength="60" value="${esc(w.w||'')}" style="width:100%"></label><div class="grid2" style="margin-bottom:6px"><label class="sub">Data<input class="inp" type="date" id="ew_d" value="${esc(w.d)}" style="width:100%"></label><label class="sub">Godzina<input class="inp" type="time" id="ew_t" value="${esc(w.t)}" style="width:100%"></label></div>
+  sheet(`<h2 style="margin-bottom:8px">Edytuj trening</h2><label class="sub" style="display:block;margin-bottom:6px">Nazwa<input class="inp" id="ew_w" maxlength="60" value="${esc(w.w||'')}" style="width:100%"></label><div class="grid2" style="margin-bottom:6px"><label class="sub">Data<input class="inp" type="date" id="ew_d" value="${esc(w.d)}" style="width:100%"></label><label class="sub">Godzina końca<input class="inp" type="time" id="ew_t" value="${esc(w.t)}" style="width:100%"></label></div><label class="sub" style="display:block;margin-bottom:6px">Czas trwania w minutach<input class="inp" id="ew_m" inputmode="numeric" maxlength="3" value="${esc(String(w.m||''))}" placeholder="np. 60" style="width:100%"></label>
   ${w.e.map((x,xi)=>{const e=libOf(x.n),tm=e&&e.cv==='tm';let no=0;return `<div class="ewx"><div class="row" style="margin-bottom:6px"><b style="flex:1;min-width:0">${esc(e?e.n:x.n)}</b><button class="rstb" data-ew="delx" data-i="${xi}">Usuń ćwiczenie</button></div>
    ${x.s.map((q,si)=>`<div class="ews"><span class="ewn${q[2]==='w'?' w':''}">${q[2]==='w'?'R':++no}</span>${tm?'<span></span><span></span>':`<input class="inp" inputmode="decimal" data-ewv="${xi}.${si}.0" value="${q[0]??''}" aria-label="Ciężar"><span class="sub">${e&&e.cv==='bw'?'+kg':'kg'}</span>`}<input class="inp" inputmode="numeric" data-ewv="${xi}.${si}.1" value="${q[1]??''}" aria-label="${tm?(e&&e.u==='min'?'Minuty':'Sekundy'):'Powtórzenia'}"><span class="sub">${tm?tmU(e).trim():'powt.'}</span><button class="rstb" data-ew="dels" data-i="${xi}.${si}" aria-label="Usuń serię">✕</button></div>`).join('')}
    <button class="btn ghost sm" data-ew="adds" data-i="${xi}">+ seria</button></div>`}).join('')}
   <button class="btn ghost" style="width:100%;margin-top:12px" data-ew="addx">+ Dodaj ćwiczenie</button>
   <button class="btn" style="width:100%;margin-top:8px" data-ew="save">Zapisz zmiany</button>`)}
-function ewSync(){const d=document.getElementById('ew_d'),t=document.getElementById('ew_t'),n=document.getElementById('ew_w');if(d&&d.value)EW.w.d=d.value;if(t)EW.w.t=t.value;if(n&&n.value.trim())EW.w.w=n.value.trim().slice(0,60)}
+function ewSync(){const d=document.getElementById('ew_d'),t=document.getElementById('ew_t'),n=document.getElementById('ew_w');if(d&&d.value)EW.w.d=d.value;if(t)EW.w.t=t.value;if(n&&n.value.trim())EW.w.w=n.value.trim().slice(0,60);const m=document.getElementById('ew_m');if(m)EW.w.m=Math.min(300,Math.max(0,parseInt(m.value,10)||0))}
 document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.dataset.ewv;if(!i||!EW)return;const [xi,si,c]=i.split('.').map(Number);const v=ev.target.value.replace(',','.');EW.w.e[xi].s[si][c]=v===''?0:(parseFloat(v)||0)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ew]');if(!b)return;const a=b.dataset.ew;
   if(a==='open'){editWorkout(b.dataset.k);return}
@@ -1509,7 +1511,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ew]');if
     if(!e.length){toast('Trening musi mieć choć jedną serię. Cały trening usuniesz przyciskiem „Usuń ten trening”.');return}
     const k=EW.k;EW=null;closeSheet();
     withUndo('Zapisano zmiany',()=>{const i=S.user.findIndex(x=>wkey(x)===k);const base=i>=0?S.user[i]:(HISTORY.find(x=>wkey(x)===k)||{});
-      const nw=Object.assign({},base,{d:W.d,t:W.t,w:W.w,e});delete nw.ts;
+      const nw=Object.assign({},base,{d:W.d,t:W.t,w:W.w,e});delete nw.ts;if(W.m){nw.m=W.m;nw.min=W.m}else{delete nw.m;delete nw.min}
       if(i>=0)S.user[i]=nw;else{nw.ed=1;S.del=(S.del||[]).concat(k);S.user.push(nw)}
       save();build();route();feedSyncLater(nw.post)})}
 });
@@ -2823,13 +2825,13 @@ function streaks(g){
 const cum=()=>{let v=0,s=0;const V=[],S2=[];ALL.forEach(w=>{w.e.forEach(x=>x.s.forEach(q=>{if(q[2]==='w')return;s++;v+=(q[0]||0)*(q[1]||0)}));V.push(v/1000);S2.push(s)});return {V,S:S2}};
 const firstAt=(arr,t)=>{const i=arr.findIndex(x=>x>=t);return i>=0?ALL[i].d:null};
 /* odznaki (4.8): 27 kategorii, każda z poziomami; poziom daje 50 XP × numer poziomu, liczone z całej historii */
-function achData(){const legs=new Set(GRP.legs),mm=w=>{const p=(w.t||'12:00').split(':');return (+p[0])*60+(+p[1])-(w.m||0)};
+function achData(){const legs=new Set(GRP.legs),mm=w=>{const p=(w.t||'12:00').split(':');return (+p[0])*60+(+p[1])-dur(w)};
   let early=0,night=0,wknd=0,leg=0,fen=0,blz=0,quick=0,ss=0,prev=null;const exs=new Set(),wk={};
   ALL.forEach(w=>{const st=mm(w),dw=new Date(w.ts).getDay();if(st<600)early++;if(st>=1200)night++;if(dw===0||dw===6)wknd++;
-    if(prev&&w.ts-prev>=21*DAY)fen++;prev=w.ts;if(w.m>=90)blz++;
+    if(prev&&w.ts-prev>=21*DAY)fen++;prev=w.ts;if(dur(w)>=90)blz++;
     let ls=0,sets=0;const k=weekStart(w.ts);wk[k]=wk[k]||new Set();
     (w.e||[]).forEach(x=>{const e=libOf(x.n);exs.add(x.n);if(x.ss)ss++;const n=x.s.filter(q=>q[2]!=='w').length;sets+=n;if(e){if(e.pr.some(m=>legs.has(m)))ls+=n;if(n)e.pr.forEach(m=>wk[k].add(m))}});
-    if(ls>=3)leg++;if(w.m>0&&w.m<35&&sets>=9)quick++});
+    if(ls>=3)leg++;if(dur(w)>0&&dur(w)<35&&sets>=9)quick++});
   const full=Object.values(wk).filter(x=>x.size>=16).length,bx=id=>{const e=LIB[id],x=e&&A.ex[e.h];return x||null};
   const kg=id=>{const x=bx(id);return x?Math.round(x.mkg||0):0},reps=id=>{const x=bx(id);return x&&x.bs?+x.bs[1]||0:0},sec=id=>{const x=bx(id);return x?Math.round(x.pb||0):0};
   return {early,night,wknd,leg,fen,blz,quick,col:exs.size,ss,bench:kg('bench'),squat:kg('squat'),dl:kg('deadlift'),pull:reps('pullup'),plank:sec('plank'),full}}
@@ -3343,7 +3345,7 @@ function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||
     const bs=e.cv==='tm'||e.cv==='bw'?wk.slice().sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]:wk.slice().sort((a,b)=>e1rm(b[0],b[1],e)-e1rm(a[0],a[1],e))[0];
     ex.push({i:e.id,kg:Math.min(600,Math.max(0,+bs[0]||0)),r:Math.min(3600,Math.max(0,+bs[1]||0)),n:Math.min(50,wk.length)})});
   const sets=ex.reduce((n,x)=>n+x.n,0),vol=Math.round(W.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0));
-  return {min:Math.min(600,mins||0),sets:Math.min(200,sets),vol:Math.min(200000,vol),ex:ex.slice(0,30),prs:[]}}
+  return {min:dur({m:mins}),sets:Math.min(200,sets),vol:Math.min(200000,vol),ex:ex.slice(0,30),prs:[]}}
 /* publikacja po zakończeniu treningu (tylko nowe treningi, od 4.3) */
 async function feedPublish(W,mins,prIds,o){o=o||{};if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
   const d=feedData(W,mins);d.prs=[...new Set(prIds)].filter(id=>/^[a-z][a-z0-9_]{0,39}$/.test(id)).slice(0,30);

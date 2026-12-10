@@ -649,3 +649,23 @@ test('zapomniany trening: zapis z dniem i godziną ostatniej serii', async () =>
   assert.equal(fresh, false);
   assert.deepEqual(errors, []);
 });
+
+test('zapomniany trening ze starej wersji: 1578 min nie liczy się, poprawka czasu w edycji', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    S.user.push({ d: dstr(Date.now()), t: '19:10', w: 'Trening 4', min: 1578, e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] });
+    save(); build();
+    const W = ALL[ALL.length - 1], blz = cats().find((c) => c.id === 'bz');
+    return { k: wkey(W), dur: dur(W), feed: feedData(W, W.min).min, blz: blz.val };
+  });
+  assert.equal(r.dur, 0); assert.equal(r.feed, 0); assert.equal(r.blz, 0);
+  await page.evaluate((k) => editWorkout(k), r.k);
+  assert.equal(await page.inputValue('#ew_m'), '');
+  await page.fill('#ew_m', '55');
+  await page.fill('#ew_d', await page.evaluate(() => dstr(Date.now() - 864e5)));
+  await page.click('[data-ew="save"]');
+  const w = await page.evaluate(() => S.user[S.user.length - 1]);
+  assert.equal(w.m, 55); assert.equal(w.min, 55);
+  assert.equal(w.d, await page.evaluate(() => dstr(Date.now() - 864e5)));
+  assert.deepEqual(errors, []);
+});
