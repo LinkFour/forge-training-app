@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Trening: program to jeden wiersz (dzisiejszy dzień, tydzień i przycisk Zacznij), lista ćwiczeń i opcje są pod „Ćwiczenia i opcje”. Moje treningi pokazują nazwę i liczbę ćwiczeń zamiast całej listy.
+- Przypomnienie o kopii zapasowej to krótka linijka i pokazuje się tylko bez konta. Z kontem treningi i tak zapisują się w chmurze.
 
 ## [4.6.0] - 2026-12-10
 ### Zmienione

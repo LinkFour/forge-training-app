@@ -509,3 +509,20 @@ test('kalendarz: miesiąc z dniami tygodnia, przełączanie i wybór miesiąca',
   assert.match(await page.textContent('#sheet'), /Dziś/);
   assert.deepEqual(errors, []);
 });
+
+test('trening: program i moje treningi w skrócie, kopia tylko bez konta', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    S.user = [{ d: dstr(Date.now() - 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }];
+    S.set.bk0 = Date.now() - 30 * 864e5; S.tpl = [{ n: 'Pull', ids: ['pulldown', 'bench'] }]; S.prog = { id: PROGS[0].id, done: 0, t0: Date.now() };
+    save(); build(); location.hash = '#trening'; renderTrening();
+  });
+  assert.ok(await page.isVisible('.bkl'), 'bez konta przypomnienie o kopii');
+  assert.match(await page.textContent('.tpr'), /2 ćwiczenia/);
+  assert.ok(!(await page.isVisible('.card .cvd .row')), 'opcje programu schowane');
+  await page.evaluate(() => { sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; renderTrening(); });
+  assert.equal(await page.$('.bkl'), null, 'z kontem dane są w chmurze, bez przypomnienia');
+  await page.click('.pgr [data-a="prog"]');
+  assert.ok(await page.evaluate(() => S.active && S.active.prog));
+  assert.deepEqual(errors.filter((e) => !/fetch|Failed|net::/i.test(e)), []);
+});

@@ -424,6 +424,10 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .mcal{max-width:236px;margin:0 auto}.mcal .mch,.mcal>.row{margin-left:-22px;margin-right:-22px}.mcal .row{max-width:none}
 .mcg>button{position:relative}.mcg>button em{position:absolute;left:3px;bottom:3px;display:flex;gap:2px}.mcg em i,.mcl i{width:5px;height:5px;border-radius:50%;display:block}
 .mcl{display:flex;flex-direction:column;gap:8px;font-size:var(--t4)}.mcl span{display:flex;align-items:center;gap:10px}.mcl i{width:8px!important;height:8px!important}
+.pgr{display:flex;align-items:center;gap:12px}.pgr b{display:block;font-size:var(--t5)}.pgr small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
+.pgb{display:flex;gap:4px;margin:10px 0 2px}.pgb i{flex:1;height:3px;background:var(--line)}.pgb i.d{background:var(--mu)}.pgb i.n{background:var(--ac)}
+.tpr b{display:block}.tpr small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
+.bkl{display:flex;align-items:center;gap:10px;font-size:var(--t2);color:var(--mu);margin:-4px 0 12px}.bkl span{flex:1}.bkl .lnk{margin:0;font-size:var(--t2);color:var(--ac);text-decoration:none;font-weight:600;white-space:nowrap}
 .tip,.box{border-radius:0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 .lgb{border:0;background:var(--s2);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
 #exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
@@ -1491,7 +1495,7 @@ function renderTrening(){
     v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${dlBanner()}
     <div class="row" style="gap:8px;margin:6px 0 12px"><button class="btn" style="flex:1" data-a="empty">+ Nowy trening</button>${ALL.length?`<button class="btn ghost" style="flex:1" data-a="repeat">Powtórz ostatni</button>`:''}</div>
     ${S.prog?progCard():''}
-    ${(S.tpl&&S.tpl.length)?`<div class="card"><h3>Moje treningi</h3>${S.tpl.map((t,i)=>`<div class="row" style="margin:6px 0"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><div class="sub">${t.ids.map(id=>LIB[id]?LIB[id].n:'').filter(Boolean).slice(0,4).join(', ')}${t.ids.length>4?' …':''}</div></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 2px;color:var(--mu)">✕</button></div>`).join('')}</div>`:''}
+    ${(S.tpl&&S.tpl.length)?`<div class="card"><h3>Moje treningi</h3><div class="list">${S.tpl.map((t,i)=>`<div class="li tpr"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.ids.length} ${plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 0;color:var(--mu)">✕</button></div>`).join('')}</div></div>`:''}
     <div class="card"><div class="row"><h3 style="flex:1">Historia</h3>${ALL.length>3?`<button class="lnk" data-a="allhist">Wszystkie (${ALL.length})</button>`:''}</div>
      ${hl?`<div class="list" id="hist">${hl}</div>`:'<div class="sub">Tu pojawią się Twoje treningi.</div>'}</div>
     ${S.prog?'':progCard()}
@@ -2676,8 +2680,8 @@ function snapshot(){try{if(!(S.user.length||S.body.length||(S.tpl||[]).length))r
 function snaps(){try{return JSON.parse(localStorage.getItem(SNAPK)||'[]')}catch(e){return[]}}
 if(!S.set.bk0){S.set.bk0=Date.now();save()}
 snapshot();
-function bkDue(){const has=S.user.length||S.body.length||(S.tpl||[]).length;const last=S.set.lastBk||S.set.bk0||Date.now();return has&&Date.now()-last>7*864e5}
-function bkBanner(){if(!bkDue())return '';const last=S.set.lastBk;return `<div class="tip" style="margin:0 0 12px;display:flex;gap:10px;align-items:center"><div style="flex:1"><b>Zrób kopię zapasową</b><div class="sub">${last?'Ostatnia '+Math.floor((Date.now()-last)/864e5)+' dni temu.':'Jeszcze nigdy.'} Dane są tylko w tej przeglądarce.</div></div><button class="btn sm" data-a="bkdl">Pobierz</button></div>`}
+function bkDue(){if(typeof sbS!=='undefined'&&sbS)return false;const has=S.user.length||S.body.length||(S.tpl||[]).length;const last=S.set.lastBk||S.set.bk0||Date.now();return has&&Date.now()-last>7*864e5}
+function bkBanner(){if(!bkDue())return '';const last=S.set.lastBk;return `<div class="bkl"><span>Treningi są tylko na tym telefonie. ${last?'Kopia sprzed '+Math.floor((Date.now()-last)/864e5)+' dni.':'Bez kopii.'}</span><button class="lnk" data-a="bkdl">Zapisz kopię</button></div>`}
 async function saveFile(name,data,type){
   try{const dl=window.claude&&await claude.use('downloads');if(dl){await dl.save({filename:name,data});return true}}catch(e){if(e&&e.code==='declined')return 'declined'}
   const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
@@ -2747,12 +2751,9 @@ function progCard(){
   const st=progState();
   if(!st)return `<button class="card lcard" data-a="progs"><span><b>Program wielotygodniowy</b><small>Plan na kilka tygodni, ciężary rosną stopniowo</small></span><i class="lch"></i></button>`;
   const {P,week,cyc,deload,inWeek,day}=st;
-  return `<div class="card"><div class="row"><div style="flex:1"><div class="sub">${esc(P.n)}, tydzień ${week} (cykl ${cyc}/4)</div><div class="big" style="color:var(--ac2);margin:2px 0">${esc(day.n)}</div></div>${deload?'<span class="dot p">deload</span>':''}</div>
-  <div class="row" style="gap:6px;margin:8px 0">${Array.from({length:P.pw},(_,k)=>`<i style="flex:1;height:8px;border-radius:5px;background:${k<inWeek?'var(--ok)':k===inWeek?'var(--ac)':'var(--line)'}"></i>`).join('')}</div>
-  <div class="sub" style="color:var(--tx);margin-bottom:10px">${day.ids.map(id=>esc(LIB[id].n)).join(', ')}</div>
-  ${deload?'<div class="tip ice" style="margin-bottom:10px">Tydzień deload: ciężary −10% i o jedną serię mniej. Regeneracja, żeby następny cykl poszedł mocniej.</div>':''}
-  <button class="btn" style="width:100%" data-a="prog">Zacznij: ${esc(day.n)}</button>
-  <details class="cvd" style="margin-top:8px"><summary>Opcje programu</summary><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn ghost sm" data-a="progskip">Pomiń dzień</button><button class="btn ghost sm" data-a="progedit">Edytuj dni</button><button class="btn ghost sm" data-a="progs">Zmień program</button><button class="btn ghost sm" data-a="progend">Zakończ</button></div></details></div>`}
+  return `<div class="card"><h3>Program</h3><div class="pgr"><div style="flex:1;min-width:0"><b>${esc(day.n)}</b><small>${esc(P.n)}, tydzień ${week}, dzień ${inWeek+1} z ${P.pw}${deload?', lżejszy tydzień':''}</small></div><button class="btn sm" data-a="prog">Zacznij</button></div>
+  <div class="pgb">${Array.from({length:P.pw},(_,k)=>`<i class="${k<inWeek?'d':k===inWeek?'n':''}"></i>`).join('')}</div>
+  <details class="cvd" style="margin-top:6px"><summary>Ćwiczenia i opcje</summary><div class="sub" style="color:var(--tx);margin:8px 0">${day.ids.map(id=>esc(LIB[id].n)).join(', ')}</div>${deload?'<div class="sub" style="margin-bottom:8px">Tydzień deload: ciężary −10% i o jedną serię mniej.</div>':''}<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn ghost sm" data-a="progskip">Pomiń dzień</button><button class="btn ghost sm" data-a="progedit">Edytuj dni</button><button class="btn ghost sm" data-a="progs">Zmień program</button><button class="btn ghost sm" data-a="progend">Zakończ</button></div></details></div>`}
 function progsSheet(){sheet(`<h2>Wybierz program</h2><div class="sub" style="margin-bottom:10px">Cykl trwa 4 tygodnie: trzy tygodnie stopniowego wzrostu i jeden lżejszy. Ciężary są dobrane na podstawie historii. Najpierw rosną powtórzenia, potem ciężar.</div>${PROGS.map(p=>`<div class="card"><b style="font-size:var(--t4)">${esc(p.n)}</b><div class="sub" style="margin:2px 0 8px">${esc(p.d)}</div><div class="sub" style="color:var(--tx);margin-bottom:10px">${p.days.slice(0,p.pw).map(d=>esc(d.n)).join(', ')}</div><button class="btn" style="width:100%" data-a="progpick:${p.id}">${S.prog&&S.prog.id===p.id?'Aktywny (zacznij od nowa)':'Wybierz'}</button></div>`).join('')}`)}
 function progStart(){
   const st=progState();if(!st)return;
