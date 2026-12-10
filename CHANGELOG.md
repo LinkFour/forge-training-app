@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.7.1] - 2026-12-10
+### Zmienione
+- Gotowość i objętość na sylwetce mają 4 wyraźne stopnie zamiast płynnego przejścia. Gotowość: wypoczęte, lekko zmęczone, zmęczone, bardzo zmęczone. Objętość: brak serii, 1-4, 5-9, 10 i więcej serii w tygodniu. Legenda pokazuje każdy stopień.
+
 ## [4.7.0] - 2026-12-10
 ### Zmienione
 - Nowa sylwetka na Postaci: anatomiczna, ciemne ciało i szare mięśnie, kolor tylko na partiach, które coś znaczą. Gotowość i objętość w odcieniach miedzi, rangi partii w stonowanych kolorach rang. Ta sama sylwetka na grafice „Pracowały” i w porównaniu ze znajomym.

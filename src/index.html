@@ -425,7 +425,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .mcg>button{position:relative}.mcg>button em{position:absolute;left:3px;bottom:3px;display:flex;gap:2px}.mcg em i,.mcl i{width:5px;height:5px;border-radius:50%;display:block}
 .mcl{display:flex;flex-direction:column;gap:8px;font-size:var(--t4)}.mcl span{display:flex;align-items:center;gap:10px}.mcl i{width:8px!important;height:8px!important}
 /* sylwetka (4.7): ciemne ciało, szare mięśnie, kolor tylko tam, gdzie coś znaczy */
-:root{--bdy:#22262e;--bdy2:#2a2f38;--bmu:#3a3f4a}html.lt{--bdy:#d3d7de;--bdy2:#c7ccd4;--bmu:#b6bcc6}
+:root{--bdy:#22262e;--bdy2:#2a2f38;--bmu:#3a3f4a;--bl1:#6f4a39;--bl2:#b8693f;--bl3:#f6a777}html.lt{--bdy:#d3d7de;--bdy2:#c7ccd4;--bmu:#b6bcc6;--bl1:#e9c4ad;--bl2:#d0804f;--bl3:#9a4520}
 .bodywrap{gap:0}.crest{display:block;margin:0 auto;width:72px;aspect-ratio:1}.crest img{width:100%;height:100%;display:block;object-fit:contain}
 .rkl .crest{width:44px;margin:0;flex:none}
 .frt{display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:0;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.frt img{width:18px;height:18px;margin-left:-3px}html.lt .frt{color:color-mix(in srgb,var(--c) 50%,#1b2331);background:color-mix(in srgb,var(--c) 22%,transparent)}html.lt .rkpc{color:color-mix(in srgb,var(--c) 50%,#1b2331)}html.lt .rkn{filter:brightness(.8)}
@@ -1079,12 +1079,17 @@ const TIERV=['#7f8a9c','#e46f2b','#d4dced','#ffc40d','#22e3c9','#10d978','#2f9bf
 function colFor(mode,m){
   if(BODYC)return BODYC[m]||'var(--bmu)';
   const M=A.mus[m];
-  const cu=v=>v>.03?`color-mix(in srgb,var(--ac) ${Math.round(28+72*Math.min(1,v))}%,var(--bmu))`:'var(--bmu)',tv=i=>`color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))`;
-  if(mode==='ready')return cu(M.fat/100);
+  const tv=i=>`color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))`;
+  if(mode==='ready'||mode==='vol')return BLV[bLvl(mode,M)];
   if(mode==='rank'){if(BODYX){const v=BODYX[m];return v!=null?tv(tierOf(Math.max(0,v)).i):'var(--bmu)'}return M.tier?tv(M.tier.i):'var(--bmu)'}
   if(mode==='grp'){return MC[m]}
-  return cu(Math.sqrt(Math.min(1,M.w7/14)));
+  return BLV[bLvl('vol',M)];
 }
+/* gotowość i objętość: 4 wyraźne stopnie zamiast płynnego przejścia (4.7.1) */
+const BLV=['var(--bmu)','var(--bl1)','var(--bl2)','var(--bl3)'];
+const BSTEP={ready:{k:M=>M.fat,th:[15,40,70],t:['wypoczęte','lekko zmęczone','zmęczone','bardzo zmęczone']},vol:{k:M=>M.w7,th:[.5,5,10],t:['brak serii','1-4 serie','5-9 serii','10 i więcej serii']}};
+function bLvl(mode,M){const S2=BSTEP[mode],v=S2.k(M);let i=0;while(i<3&&v>=S2.th[i])i++;return i}
+const bLeg=mode=>`<div class="lgl">${BSTEP[mode].t.map((t,i)=>`<div><i style="background:${BLV[i]}"></i>${t}</div>`).join('')}</div>`;
 function mood(){
   const ms=Object.keys(MU).map(m=>A.mus[m].ready), r=ms.reduce((a,b)=>a+b,0)/ms.length; return r<45?'tired':r<75?'ok':'happy';
 }
@@ -2389,8 +2394,8 @@ function coachTips(c=cstats()){
 }
 function bodyLegend(mode){
   const hint='<div class="sub" style="margin-top:12px">Dotknij mięśnia na postaci, żeby zobaczyć szczegóły.</div>';
-  if(mode==='ready')return `<div class="sub">Jak bardzo mięśnie odpoczęły po ostatnich treningach.</div><div class="lgg" style="background:linear-gradient(90deg,var(--bmu),var(--ac))"></div><div class="lgs"><span>wypoczęte</span><span>zmęczone</span></div><div class="sub" style="margin-top:10px">Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni.</div>${hint}`;
-  if(mode==='vol')return `<div class="sub">Liczba serii na partię w ostatnich 7 dniach.</div><div class="lgg" style="background:linear-gradient(90deg,var(--bmu),var(--ac))"></div><div class="lgs"><span>mało</span><span>dużo</span></div>${hint}`;
+  if(mode==='ready')return `<div class="sub">Jak bardzo mięśnie odpoczęły po ostatnich treningach.</div>${bLeg('ready')}<div class="sub" style="margin-top:10px">Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni.</div>${hint}`;
+  if(mode==='vol')return `<div class="sub">Liczba serii na partię w ostatnich 7 dniach.</div>${bLeg('vol')}<div class="sub" style="margin-top:10px">10 i więcej serii tygodniowo to zakres, w którym mięśnie zwykle rosną najlepiej.</div>${hint}`;
   if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga. Rośnie z każdym różnym ćwiczeniem na tę partię zrobionym na dobrym poziomie.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))"></i>${x[0]}</div>`).join('')}<div><i style="background:var(--bmu)"></i>brak rangi</div></div>${hint}`;
   return `<div class="lgl" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(MU).map(m=>`<div><i style="background:${MC[m]}"></i>${MU[m]}</div>`).join('')}</div>${hint}`;
 }
