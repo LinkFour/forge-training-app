@@ -1,9 +1,9 @@
 {
-  "v": "4.4.1",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.4.1/forge-v4.4.1.apk",
+  "v": "4.5.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.5.0/forge-v4.5.0.apk",
   "notes": [
-    "Kolejne aktualizacje pobiorą się i zainstalują prosto z aplikacji",
-    "Poziom i seria przy nicku, powiadomienia i odpowiedzi na komentarze",
-    "Osobne rekordy ciężaru i objętości, popularne nazwy, nowe animacje"
+    "Profile ze zdjęciem i opisem, zadania tygodniowe za XP",
+    "Grafiki z treningu do udostępnienia na Instagramie",
+    "Nowe logo, prostsze filtry ćwiczeń i polecane treningi"
   ]
 }
