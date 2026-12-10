@@ -3,10 +3,23 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.7.0] - 2026-12-10
 ### Zmienione
+- Nowa sylwetka na Postaci: anatomiczna, ciemne ciało i szare mięśnie, kolor tylko na partiach, które coś znaczą. Gotowość i objętość w odcieniach miedzi, rangi partii w stonowanych kolorach rang. Ta sama sylwetka na grafice „Pracowały” i w porównaniu ze znajomym.
+- Nowe emblematy rang (od Żelaza do Legendy), na Postaci z procentem drogi do następnej rangi, w rankingu znajomych i na grafice awansu. Spokojniejsze tło karty rangi.
+- Własne ikony w stylu Forge: dolny pasek, powiadomienia, ustawienia, odznaki, zadania, reakcje i komentarze zamiast emotek.
 - Trening: dzień programu wybierasz sam z przycisków (np. Full Body A, B, C), zrobione w tym tygodniu są wyszarzone. Program (Full Body, Push Pull Legs, Góra/Dół) zmieniasz z krótkiej listy po dotknięciu jego nazwy. Lista ćwiczeń i opcje są pod „Ćwiczenia i opcje”. Moje treningi pokazują nazwę i liczbę ćwiczeń zamiast całej listy.
-- Równe odstępy pod dużymi tytułami ekranów.
+- Równe odstępy pod dużymi tytułami ekranów: przełącznik zakładek stoi tuż pod tytułem, tak samo na Postaci, w Postępie i u Znajomych.
 - Przypomnienie o kopii zapasowej to krótka linijka i pokazuje się tylko bez konta. Z kontem treningi i tak zapisują się w chmurze.
+
+### Poprawione
+- Na wąskich telefonach (320 px) kolumna z odhaczaniem serii nie wychodzi już poza kartę ćwiczenia.
+- Rekordy jako lista z emblematem rangi zamiast kolorowych pudełek; nazwy rang czytelne także w jasnym motywie.
+- Profil: zamiast dwóch małych znaczków jedno zdanie „poziom 6, seria 8 tyg.”. Reakcje pod postem pokazują liczbę przy każdej ikonie.
+- Grafika „Pracowały” ma miedziane znaczniki partii, a znak Forge rysuje się zawsze.
+- Nick ma najwyżej 16 znaków (wcześniej 24), imię w apce też. Dłuższe nicki baza skraca przy aktualizacji (supabase/friends.sql), a gdy skrót jest zajęty, dodaje cyfrę.
+
 
 ## [4.6.0] - 2026-12-10
 ### Zmienione

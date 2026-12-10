@@ -29,6 +29,7 @@ select t.fails($q$insert into profiles (nick, share) values ('x''; drop table pr
 select t.fails($q$insert into profiles (nick, share) values ('<img src=x onerror=alert(1)>', false)$q$, 'profiles_nick_ok', 'nick z kodem HTML odrzucony');
 select t.fails($q$insert into profiles (nick, share) values (' Ania', false)$q$, 'profiles_nick_ok', 'nick ze spacją na początku odrzucony');
 select t.fails($q$insert into profiles (nick, share) values ('A', false)$q$, 'profiles_nick_ok', 'za krótki nick odrzucony');
+select t.fails($q$insert into profiles (nick, share) values ('Abcdefghijklmnopq', false)$q$, 'profiles_nick_ok', 'nick dłuższy niż 16 znaków odrzucony');
 insert into profiles (nick, share) values ('Łukasz Ż_1', false);
 select t.fails($q$insert into profiles (nick, share, lvl) values ('Poziomek', false, 999)$q$, 'profiles_lvl_ok', 'nierealny poziom odrzucony');
 select t.ok(true, 'polskie litery w nicku działają');
