@@ -439,7 +439,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .ico{width:1em;height:1em;fill:currentColor;fill-rule:evenodd;display:inline-block;vertical-align:-.14em;flex:none}
 nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24px}#nav .ico{display:block;margin:0 auto 3px}.frgear .ico{display:block}
 .ico.rx{width:20px;height:20px;vertical-align:-5px}.ico.cki{width:20px;height:20px;display:block;margin:auto}.ico.mo{width:20px;height:20px;display:block;color:var(--mu)}.rsm{display:inline-flex;align-items:center;gap:3px;margin-right:10px;font-variant-numeric:tabular-nums}.rsm .ico.rx{width:16px;height:16px}.ico.ih{width:20px;height:20px;color:var(--ac)}.ico.ii{width:16px;height:16px}
-.medal span .ico{width:52%;height:52%}.qi .ico{width:18px;height:18px;fill:var(--mu)}
+.medal span{display:grid;place-items:center}.medal span .ico{display:block;width:calc(var(--s)*.52);height:calc(var(--s)*.52)}.qi .ico{width:18px;height:18px;fill:var(--mu)}
 .bsil,.bbase,.bhead{pointer-events:none}.bsil path{fill:var(--bdy);stroke:var(--bdy);stroke-width:16;stroke-linejoin:round}.bbase path{fill:var(--bdy2);stroke:var(--bdy);stroke-width:4}
 .bhead path{fill:var(--bdy2);stroke:var(--bdy2);stroke-width:2}.m{cursor:pointer}.m path{stroke:var(--bdy);stroke-width:4;stroke-linejoin:round}
 .pgr{display:flex;align-items:center;gap:12px}.pgr b{display:block;font-size:var(--t5)}.pgr small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
@@ -1077,9 +1077,11 @@ const rngStart=()=>{const d=rngDays();return d?Date.now()-d*DAY:0};
 function lineChart(series,{h=200,goal=null,w=340,xmin=null,xmax=null}={}){
   const pts=series.flatMap(s=>s.p); if(!pts.length)return '<div class="sub" style="padding:18px 0">Brak danych w tym zakresie.</div>';
   const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y).concat(goal?goal.map(g=>g.y):[]);
-  let x0=xmin??Math.min(...xs),x1=xmax??Math.max(...xs); if(x1-x0<3*DAY)x1=x0+3*DAY; let y0=Math.min(...ys),y1=Math.max(...ys); const pad=(y1-y0||10)*.15; y0=Math.max(0,Math.floor((y0-pad)/5)*5); y1=Math.ceil((y1+pad)/5)*5; if(y1-y0<5)y1=y0+5;
+  let x0=xmin??Math.min(...xs),x1=xmax??Math.max(...xs); if(x1-x0<3*DAY)x1=x0+3*DAY; let y0=Math.min(...ys),y1=Math.max(...ys); const pad=(y1-y0||10)*.15; y0=Math.max(0,y0-pad); y1=y1+pad; if(y1-y0<5)y1=y0+5;
+  /* 4.9.1: równy krok osi (1, 2, 5, 10...) i oś domknięta na pełnym kroku, żeby żaden punkt nie wychodził nad górną linię */
+  const step=(r=>{const e=10**Math.floor(Math.log10(r)),f=r/e;return Math.max(1,(f<=1?1:f<=2?2:f<=5?5:10)*e)})((y1-y0)/4); y0=Math.max(0,Math.floor(y0/step)*step); y1=Math.ceil(y1/step)*step;
   const P=34,Q=14,B=24,T=10,W=w,H=h, X=x=>P+(x-x0)/(x1-x0)*(W-P-Q), Y=y=>T+(1-(y-y0)/(y1-y0))*(H-T-B);
-  let g=''; const step=Math.max(1,Math.ceil((y1-y0)/4));
+  let g='';
   for(let v=Math.ceil(y0/step)*step;v<=y1;v+=step)g+=`<line x1="${P}" x2="${W-Q}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-opacity=".8"/><text x="${P-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${v}</text>`;
   const span=(x1-x0)/DAY, ticks=[]; if(span>120){for(let d=new Date(x0);d<=new Date(x1);d=new Date(d.getFullYear(),d.getMonth()+1,1)){const t=new Date(d.getFullYear(),d.getMonth(),1).getTime();if(t>=x0)ticks.push([t,PLM[new Date(t).getMonth()]])}}
   else{const n=span>40?4:span>14?5:4;for(let i=0;i<=n;i++){const t=x0+(x1-x0)*i/n;ticks.push([t,dpl(t)])}}
@@ -1087,11 +1089,16 @@ function lineChart(series,{h=200,goal=null,w=340,xmin=null,xmax=null}={}){
   (goal||[]).forEach(o=>g+=`<line x1="${P}" x2="${W-Q}" y1="${Y(o.y)}" y2="${Y(o.y)}" stroke="${o.c||'#ffb36b'}" stroke-dasharray="4 4" opacity=".75"/><text x="${W-Q}" y="${Y(o.y)-4}" text-anchor="end" font-size="11" fill="${o.c||'#ffb36b'}">${o.t}</text>`);
   /* 4.8: linia wygładzona (ważona średnia sąsiednich treningów + krzywa), kropki tylko przy rekordach, raz rysowana bez migania */
   const lines=series.filter(s=>s.p.length).map(s=>{const P2=s.p,R=P2.length>=10?3:P2.length>=5?2:0,sm=P2.map((p,i)=>{let t=0,n=0;for(let j=Math.max(0,i-R);j<=Math.min(P2.length-1,i+R);j++){const w=R+1-Math.abs(j-i);t+=P2[j].y*w;n+=w}return {x:p.x,y:t/n}});
-    const q=sm.map(p=>[X(p.x),Y(p.y)]);let d='M'+q[0][0].toFixed(1)+' '+q[0][1].toFixed(1);
-    for(let i=1;i<q.length;i++){const p0=q[i-2]||q[i-1],p1=q[i-1],p2=q[i],p3=q[i+1]||p2,t=.18;d+=`C${(p1[0]+(p2[0]-p0[0])*t).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])*t).toFixed(1)},${(p2[0]-(p3[0]-p1[0])*t).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])*t).toFixed(1)},${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-    const last=P2[P2.length-1],lq=q[q.length-1];let mx=-Infinity;const prs=s.pr?P2.filter((p,i)=>{const r=p.y>mx&&i>0;if(p.y>mx)mx=p.y;return r}):[];
+    /* 4.9.1: krzywa monotoniczna w osi X (jak d3 monotoneX). Stara krzywa Catmulla-Roma przy nierównych odstępach (np. 1 dzień obok 4 miesięcy) zawijała się w lewo. Punkty z tym samym X łączymy w jeden. */
+    const q=[];sm.forEach(p=>{const x=X(p.x),y=Y(p.y),l=q[q.length-1];if(l&&x-l[0]<.01){l[1]=(l[1]*l[2]+y)/(l[2]+1);l[2]++}else q.push([x,y,1])});
+    const n=q.length,dx=[],sl=[],m=[];for(let i=0;i<n-1;i++){dx[i]=q[i+1][0]-q[i][0];sl[i]=(q[i+1][1]-q[i][1])/dx[i]}
+    for(let i=0;i<n;i++)m[i]=i===0?(sl[0]||0):i===n-1?sl[n-2]:sl[i-1]*sl[i]<=0?0:3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/sl[i-1]+(dx[i]+2*dx[i-1])/sl[i]);
+    let d='M'+q[0][0].toFixed(1)+' '+q[0][1].toFixed(1);
+    for(let i=0;i<n-1;i++){const h3=dx[i]/3;d+=`C${(q[i][0]+h3).toFixed(1)} ${(q[i][1]+m[i]*h3).toFixed(1)},${(q[i+1][0]-h3).toFixed(1)} ${(q[i+1][1]-m[i+1]*h3).toFixed(1)},${q[i+1][0].toFixed(1)} ${q[i+1][1].toFixed(1)}`}
+    /* podpis przy kropce końcowej pokazuje tę samą wartość, w której stoi kropka (koniec linii trendu), a nie surowy ostatni wynik */
+    const lq=q[n-1],lastY=y0+(1-(lq[1]-T)/(H-T-B))*(y1-y0);let mx=-Infinity;const prs=s.pr?P2.filter((p,i)=>{const r=p.y>mx&&i>0;if(p.y>mx)mx=p.y;return r}):[];
     const area=s.area?`<path d="${d}L${lq[0]} ${H-B}L${q[0][0]} ${H-B}Z" fill="${s.c}" opacity=".10"/>`:'';
-    return `${area}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${prs.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.6" fill="var(--s1)" stroke="${s.c}" stroke-width="2"/>`).join('')}<circle cx="${lq[0]}" cy="${lq[1]}" r="4.5" fill="${s.c}" stroke="var(--s1)" stroke-width="2"/><text x="${Math.min(lq[0],W-Q-2)}" y="${lq[1]-9}" text-anchor="end" font-size="11" font-weight="700" fill="${s.c}">${fmt(last.y)}</text>`}).join('');
+    return `${area}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${prs.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.6" fill="var(--s1)" stroke="${s.c}" stroke-width="2"/>`).join('')}<circle cx="${lq[0]}" cy="${lq[1]}" r="4.5" fill="${s.c}" stroke="var(--s1)" stroke-width="2"/><text x="${Math.min(lq[0],W-Q-2)}" y="${lq[1]-9}" text-anchor="end" font-size="11" font-weight="700" fill="${s.c}">${fmt(lastY)}</text>`}).join('');
   const meta=JSON.stringify({w:W,h:H,s:series.filter(s=>s.p.length).map(s=>({c:s.c,p:s.p.map(p=>[+X(p.x).toFixed(1),+Y(p.y).toFixed(1),p.x,p.y])}))});
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" data-lc='${meta}'><style>@keyframes dash{to{stroke-dashoffset:0}}</style>${g}${lines}</svg>`;
 }
