@@ -45,6 +45,7 @@ function build() {
   html = html.replace('/*ALIAS*/{}', () => fs.readFileSync(src('alias.json'), 'utf8').trim());
   html = html.replace('/*SYN*/{}', () => fs.readFileSync(src('syn.json'), 'utf8').trim());
   html = html.replace("'/*RANKS*/'", () => JSON.stringify(['zelazo','braz','srebro','zloto','platyna','szmaragd','diament','mistrz','arcymistrz','legenda'].map((n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'ranks', n + '.webp')).toString('base64'))));
+  html = html.replace("'/*RANKSM*/'", () => JSON.stringify(['zelazo','braz','srebro','zloto','platyna','szmaragd','diament','mistrz','arcymistrz','legenda'].map((n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'ranks', 'mini', n + '.webp')).toString('base64'))));
   html = html.replace("'/*LOGO*/'", () => JSON.stringify('data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', 'logo-mini.png')).toString('base64')));
   html = html.replace("'/*APPV*/dev'", () => JSON.stringify(pkg.version));
   if (native) {
