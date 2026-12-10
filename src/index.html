@@ -342,6 +342,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .pnick{display:inline-flex;align-items:center}.cmn{background:none;border:0;padding:0;color:var(--tx);font:inherit;display:inline-flex;align-items:center;cursor:pointer;margin-right:4px}.cmn .avt{margin-right:6px}
 .pfme{background:none;border:0;padding:0;cursor:pointer}.pfme .avt{margin:0}
 .pfh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.pfh .avt{margin-right:8px}.pfbio{margin:2px 0 8px;overflow-wrap:anywhere}.pfc{margin-top:10px}.pfbody{max-width:300px;margin:6px auto 0}.pfe{display:flex;align-items:center;gap:14px}.pfeb{display:flex;flex-direction:column;gap:8px}.pfeb .btn{text-align:center}
+.qr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.qr:last-of-type{border-bottom:0}.qi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--s2);font-size:15px}.qr.ok .qi{background:var(--ok);color:#0b1a12;font-weight:800}.qb{flex:1;min-width:0}.qt{font-size:var(--t3);margin-bottom:5px}.qr.ok .qt{color:var(--mu);text-decoration:line-through}.qr .bar i{background:var(--ac)}.qr.ok .bar i{background:var(--ok)}.qx{flex:none;text-align:right;font-size:var(--t1);color:var(--mu);display:flex;flex-direction:column;align-items:flex-end;gap:2px}.qx b{color:var(--ac2);font-size:var(--t2)}.qr.ok .qx b{color:var(--ok)}.qbn{margin-top:8px}.qbn.ok{color:var(--ok);font-weight:600}
 .rtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}.rtabs::-webkit-scrollbar{display:none}.rtabs button{flex:none;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:999px;padding:7px 13px;font:600 var(--t2) var(--fb);cursor:pointer}.rtabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .rcl{margin-top:6px}.rcr{border-bottom:1px solid var(--line)}.rcr:last-child{border-bottom:0}.rch{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px 0;color:var(--tx);text-align:left;font:inherit;cursor:pointer}.rch span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rch b{font-size:var(--t4)}.rch small{color:var(--mu);font-size:var(--t2)}.rcb{padding:0 0 12px}
 .pkbar{display:flex;gap:8px;align-items:center}.pkbar .search{flex:1;min-width:0;margin:0}.pkfb{flex:none;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:600 var(--t3) var(--fb);display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pkfb.on{border-color:var(--ac);color:var(--ac2)}.pkfb em{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:#fff;font-size:11px;display:grid;place-items:center}.pkfb em:empty{display:none}
@@ -829,6 +830,40 @@ function obCrunch(k,tm){ // widok z góry: tułów się unosi i skręca, łokie�
   s+=ln(R,eR,M,4)+ln(eR,hR,M,4)+`<circle cx="${f(hd[0])}" cy="${f(hd[1])}" r="8" fill="none" stroke="${M}" stroke-width="3"/>`+ln(L,eL,M,5)+ln(eL,hL,M,4);
   const tgt=side?[66,116]:[94,116];if(k>.6)s+=`<path d="M${f(eL[0])} ${f(eL[1])} L${tgt[0]} ${tgt[1]}" stroke="${E}" stroke-width="1" stroke-dasharray="2 3"/>`;
   return s+`<text x="8" y="148" font-size="9" font-family="sans-serif" fill="${E}">łokieć do przeciwnego kolana</text>`}
+/* zadania tygodniowe: liczone z historii (tak samo na każdym urządzeniu), od tygodnia 7.12.2026 */
+const QSTART='2026-12-07',QXP=80,QBON=120,WMS=7*864e5;
+const QDEF={
+ tr:{n:g=>`Zrób ${g} ${plN(g,'trening','treningi','treningów')}`,ic:'🏋️'},
+ sets:{n:g=>`Zrób ${g} serii roboczych`,ic:'📈'},
+ pr:{n:()=>'Pobij dowolny rekord',ic:'🏆'},
+ grp:{n:(g,p)=>`Zrób ${g} serii na ${({push:'push (klatka, barki, triceps)',pull:'pull (plecy, biceps)',legs:'nogi',core:'core (brzuch)'})[p]}`,ic:'🎯'},
+ nowe:{n:()=>'Zrób ćwiczenie, którego nie było od 4 tygodni',ic:'✨'},
+ big:{n:g=>`Jeden trening z co najmniej ${g} seriami`,ic:'💪'},
+ core2:{n:g=>`Ćwicz brzuch na ${g} różnych treningach`,ic:'🧱'}};
+function qRng(seed){let h=2166136261;for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return ((h>>>0)%10000)/10000}}
+function questsWeek(key,W,prev,ex,prs){const ws=Date.parse(key+'T00:00:00'),we=ws+WMS,r=qRng('forge-'+key);
+  const pw=prev.slice(-4),avgW=pw.length?pw.reduce((a,b)=>a+b.n,0)/pw.length:2,avgS=pw.length?pw.reduce((a,b)=>a+b.s,0)/pw.length:30;
+  const gT=Math.max(2,Math.min(5,Math.round(avgW)+(avgW>=4?0:1))),gS=Math.max(20,Math.min(120,Math.round(avgS*1.1/5)*5));
+  const grpP=['push','pull','legs','core'][Math.floor(r()*4)];
+  const pool=['sets','pr','grp','nowe','big','core2'],pick=[];while(pick.length<2){const k=pool[Math.floor(r()*pool.length)];if(!pick.includes(k))pick.push(k)}
+  const work=w=>w.e.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w'&&s[1]>0).length,0);
+  const gSets=p=>W.reduce((n,w)=>n+w.e.reduce((m,x)=>{const e=libOf(x.n);return m+(e&&e.pr.some(q=>GRP[p].includes(q))?x.s.filter(s=>s[2]!=='w'&&s[1]>0).length:0)},0),0);
+  const isCore=w=>w.e.some(x=>{const e=libOf(x.n);return e&&e.pr.some(q=>GRP.core.includes(q))&&x.s.some(s=>s[2]!=='w'&&s[1]>0)});
+  const val={tr:[gT,W.length],sets:[gS,W.reduce((n,w)=>n+work(w),0)],pr:[1,prs.filter(p=>p.ts>=ws&&p.ts<we).length],
+    grp:[grpP==='core'?8:12,gSets(grpP)],big:[20,W.reduce((m,w)=>Math.max(m,work(w)),0)],core2:[2,W.filter(isCore).length],
+    nowe:[1,(()=>{const names=new Set();W.forEach(w=>w.e.forEach(x=>names.add(x.n)));let n=0;names.forEach(k=>{const st=ex[k];if(st&&st.sess.some(z=>z.ts>=ws&&z.ts<we)&&!st.sess.some(z=>z.ts<ws&&z.ts>=ws-4*WMS))n++});return n})()]};
+  const L=['tr',...pick].map(k=>{const [g,v]=val[k];return {k,t:QDEF[k].n(g,grpP),ic:QDEF[k].ic,g,v:Math.min(v,g),done:v>=g,xp:QXP}});
+  const all=L.every(q=>q.done);return {key,L,all,xp:L.filter(q=>q.done).length*QXP+(all?QBON:0),end:we}}
+function questsAll(ex,prs){const byW={};ALL.forEach(w=>{const k=mondayKey(w.ts);(byW[k]=byW[k]||[]).push(w)});
+  const cur=mondayKey(Date.now()),keys=Object.keys(byW).concat(cur).filter((k,i,a)=>a.indexOf(k)===i).sort();
+  const prev=[];let xp=0,curQ=null,done=0;
+  for(const k of keys){const W=byW[k]||[];if(k>=QSTART){const q=questsWeek(k,W,prev,ex,prs);xp+=q.xp;done+=q.L.filter(x=>x.done).length;if(k===cur)curQ=q}
+    prev.push({n:W.length,s:W.reduce((n,w)=>n+w.e.reduce((m,x)=>m+x.s.filter(s=>s[2]!=='w'&&s[1]>0).length,0),0)})}
+  return {xp,cur:curQ,done}}
+function questCard(){const q=A.q&&A.q.cur;if(!q)return '';const days=Math.max(1,Math.ceil((q.end-Date.now())/864e5)),nd=q.L.filter(x=>x.done).length;
+  return `<div class="card qcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Zadania tygodnia</h3><span class="sub">${days===1?'ostatni dzień':'jeszcze '+days+' dni'}</span></div>
+  ${q.L.map(x=>`<div class="qr${x.done?' ok':''}"><span class="qi">${x.done?'✓':x.ic}</span><div class="qb"><div class="qt">${esc(x.t)}</div><div class="bar thin"><i style="width:${x.v/x.g*100}%"></i></div></div><span class="qx">${x.g>1?x.v+'/'+x.g:''}<b>+${x.xp} XP</b></span></div>`).join('')}
+  <div class="sub qbn${q.all?' ok':''}">${q.all?'Komplet! Bonus +'+QBON+' XP wpadł.':'Za wszystkie trzy bonus +'+QBON+' XP. Zrobione: '+nd+'/3.'}</div></div>`}
 function build(){
   const DEL=new Set(S.del||[]); ALL=HISTORY.concat(S.user).filter(w=>w.ed||!DEL.has(w.d+' '+(w.t||'')+' '+w.w)).map(w=>({...w,ts:Date.parse(w.d+'T'+(w.t||'12:00'))})).sort((a,b)=>a.ts-b.ts);
   const ex={}, mus={}, now=Date.now(); Object.keys(MU).forEach(m=>mus[m]={w7:0,w28:0,F:0,last:0,sc:[],vol7:0}); const gs={push:0,pull:0,legs:0,core:0};
@@ -882,8 +917,9 @@ function build(){
   // ranga całej postaci: średnia z ocenionych partii, ale główne partie liczą się zawsze (brak = 0), żeby trenowanie jednej partii nie dawało wysokiej rangi
   const sc=Object.values(mus).map(x=>x.score).filter(x=>x!=null), CORE=['chest','sdelt','lats','traps','biceps','triceps','quads','hams','glutes','abs'];
   const totL=sc.concat(CORE.filter(m=>mus[m].score==null).map(()=>0)), tot=sc.length?totL.reduce((a,b)=>a+b,0)/totL.length:0;
+  const Q=questsAll(ex,prs);xp+=Q.xp;
   const lvl=Math.floor(Math.sqrt(xp/120))+1, xl=120*(lvl-1)**2, xn=120*lvl**2;
-  A={gs,ex,mus,xp,prs,nr:sc.length,total:tot,tier:tierOf(tot),lvl,xpf:(xp-xl)/(xn-xl),xn};
+  A={gs,ex,mus,xp,prs,q:Q,nr:sc.length,total:tot,tier:tierOf(tot),lvl,xpf:(xp-xl)/(xn-xl),xn};
 }
 
 /* ================= SVG: postać komiksowa z anatomią mięśni ================= */
@@ -2062,6 +2098,7 @@ function finish(){
   const a=S.active; const prH=[...new Set(a.ex.filter(x=>x.s.some(q=>q.done&&q.pr)).map(x=>LIB[x.id].h))]; const ex=a.ex.map(x=>({n:LIB[x.id].h,...(x.ss?{ss:x.ss}:{}),s:x.s.filter(s=>s.done).map(s=>s.rir!=null&&s.k!=='w'?[+s.kg||0,+s.r||0,s.k,s.rir]:[+s.kg||0,+s.r||0,s.k])})).filter(x=>x.s.length);
   if(!ex.length){S.active=null;save();renderTrening();return}
   const before={tier:A.tier,lvl:A.lvl,best:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.best.e1])),bs:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.bs?v.bs.slice():null])),mkg:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mkg||0])),mvol:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mvol||0])),mus:Object.fromEntries(Object.entries(A.mus).map(([k,v])=>[k,v.tier?v.tier.i:-1]))};
+  const qb=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done).map(x=>x.k):[],qAll=!!(A.q&&A.q.cur&&A.q.cur.all);
   if(a.dl)S.set.dlLast=Date.now(); const d=new Date(); S.user.push({d:dstr(Date.now()),t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),w:a.title,e:ex}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){S.prog.done=(S.prog.done||0)+1;S.set.progTot=(S.set.progTot||0)+1} S.active=null; timer=null; save(); build();
   const recs=[];ex.forEach(x=>{const st=A.ex[x.n],e=libOf(x.n);if(!st||!e)return;
     if(e.cv==='tm'){if(prH.includes(x.n))recs.push({h:x.n,e,k:'t'});return}
@@ -2071,7 +2108,9 @@ function finish(){
   const newPR=[...new Set(recs.map(r=>r.h))];
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
-  const xp=sets*10+40+recs.length*60, mins=Math.max(1,Math.round((Date.now()-a.t0)/60000)), W=S.user[S.user.length-1];
+  const qNew=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done&&!qb.includes(x.k)):[],qBon=!!(A.q&&A.q.cur&&A.q.cur.all&&!qAll),qx=qNew.length*QXP+(qBon?QBON:0);
+  if(qx)setTimeout(()=>toast(esc((qNew.length?'Zadanie wykonane: '+qNew.map(x=>x.t).join(', ')+'. ':'')+(qBon?'Komplet zadań! ':'')+'+'+qx+' XP'),4500),900);
+  const xp=sets*10+40+recs.length*60+qx, mins=Math.max(1,Math.round((Date.now()-a.t0)/60000)), W=S.user[S.user.length-1];
   W.min=mins;save();const canPost=sbS&&!window.claude&&FR.me!==null,prIds=newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean);let pVis=feedVis();
   const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
   const volOf=w=>w.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0);
@@ -2187,7 +2226,7 @@ function renderPostac(mode=S._mode||'ready'){
   <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
    <div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,wk.thisWk/wk.goal*100)}%;background:${left?'var(--ac)':'var(--ok)'}"></i></div>
    <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' 🔥 '+wk.cur+' '+(wk.cur===1?'tydzień':wk.cur<5?'tygodnie':'tygodni')+' z celem z rzędu.':''}</div>
-   ${calendar(13)}</div>`;
+   ${calendar(13)}</div>${questCard()}`;
   $('#mctg').onclick=()=>{S._mcOpen=!S._mcOpen;renderPostac(mode)};
   $$('#modes .chip').forEach(c=>c.onclick=()=>renderPostac(c.dataset.mode));
   $$('.m',v).forEach(g=>g.onclick=()=>muscleSheet(g.dataset.m));$$('[data-mc]',v).forEach(b=>b.onclick=()=>muscleSheet(b.dataset.mc));

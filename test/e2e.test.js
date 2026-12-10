@@ -399,3 +399,21 @@ test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treni
   assert.ok(await page.evaluate(() => S.active && S.active.ex.length >= 5));
   assert.deepEqual(errors, []);
 });
+
+test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Postaci', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const day = (o) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + o); return dstr(d.getTime()); };
+    const xp0 = A.xp;
+    S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
+    save(); build();
+    const q = A.q.cur;
+    return { n: q.L.length, first: q.L[0].k, xp: A.xp - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+  });
+  assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
+  assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForSelector('.qcard');
+  assert.match(await page.textContent('.qcard'), /Zadania tygodnia/);
+  assert.deepEqual(errors, []);
+});
