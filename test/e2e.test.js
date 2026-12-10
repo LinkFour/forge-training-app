@@ -32,7 +32,7 @@ test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zak
     await page.waitForTimeout(150);
     assert.ok(await page.evaluate((h) => document.getElementById('v-' + h).innerHTML.length > 50, h), `pusta zakładka ${h}`);
   }
-  assert.match(await page.evaluate(() => document.querySelector('.appv').textContent), /^wersja \d+\.\d+\.\d+ · Zgłoś problem$/);
+  assert.match(await page.evaluate(() => document.querySelector('.appv').textContent), /^wersja \d+\.\d+\.\d+ Zgłoś problem$/);
   assert.deepEqual(errors, []);
 });
 
@@ -405,6 +405,8 @@ test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treni
   assert.deepEqual(await page.evaluate(() => S.active.ex.map((x) => x.id)), ['hexpress']);
   await page.evaluate(() => { S.active = null; save(); renderTrening(); });
   assert.equal(await page.$$eval('.rcard .rcb', (L) => L.length), 0, 'polecane zwinięte');
+  assert.equal(await page.$$eval('.rcard .rtabs', (L) => L.length), 0, 'polecane schowane pod nagłówkiem');
+  await page.click('.rcard [data-a="rco"]');
   await page.click('.rcard [data-a="rt:fbw"]');
   await page.click('.rcard [data-a="rx:fbw.0"]');
   assert.match(await page.textContent('.rcard .rcb'), /Zacznij/);
