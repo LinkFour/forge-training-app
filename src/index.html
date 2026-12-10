@@ -67,7 +67,7 @@ nav a.on{color:var(--ac2)}nav a.on svg{filter:drop-shadow(0 0 6px #e08a5e88)}
 .mdots{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .dot{font-size:var(--t1);padding:1px 7px;border-radius:99px;background:#ffffff10;color:var(--mu)}.dot.p{background:#e08a5e26;color:var(--ac2)}
 .conv{font-size:var(--t3);color:var(--ice);margin:8px 0 6px;display:flex;gap:6px;align-items:flex-start}
-.sets{display:grid;grid-template-columns:34px 1fr 72px 72px 44px;gap:6px;align-items:center}
+.sets{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(54px,72px) minmax(54px,72px) 44px;gap:6px;align-items:center}
 .sets .th{font-size:var(--t1);color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
 .sets input{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .sets .no{font-family:var(--fd);font-size:var(--t6);text-align:center;color:var(--mu)}.sets .no.w{color:var(--ice)}.no.f{color:var(--bad)}.no.d{color:var(--ac2)}
@@ -221,7 +221,7 @@ details.fold:not(:has(.sub))>summary .chev,details.fold>summary h3+.chev{margin-
 details.fold[open]>summary .chev{transform:rotate(-135deg);margin-top:3px}
 details.fold>.foldb{padding:0 16px 16px}
 
-.rrow{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px 14px 11px;margin:0 0 8px;cursor:pointer}
+.rrow{background:none;border:0;border-top:1px solid var(--line);padding:12px 2px;margin:0;cursor:pointer}.rrow:last-child{border-bottom:1px solid var(--line)}
 .rrow .rt{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
 .rrow .rt b{min-width:0;font-size:var(--t4);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rrow .rs{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:3px;color:var(--mu);font-size:var(--t3)}
@@ -428,7 +428,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 :root{--bdy:#22262e;--bdy2:#2a2f38;--bmu:#3a3f4a}html.lt{--bdy:#d3d7de;--bdy2:#c7ccd4;--bmu:#b6bcc6}
 .bodywrap{gap:0}.crest{display:block;margin:0 auto;width:72px;aspect-ratio:1}.crest img{width:100%;height:100%;display:block;object-fit:contain}
 .rkl .crest{width:44px;margin:0;flex:none}
-.frt{display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:0;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.frt img{width:18px;height:18px;margin-left:-3px}
+.frt{display:inline-flex;align-items:center;gap:5px;border:0;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:0;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.frt img{width:18px;height:18px;margin-left:-3px}html.lt .frt{color:color-mix(in srgb,var(--c) 50%,#1b2331);background:color-mix(in srgb,var(--c) 22%,transparent)}html.lt .rkpc{color:color-mix(in srgb,var(--c) 50%,#1b2331)}html.lt .rkn{filter:brightness(.8)}
 .crest.big{width:132px;margin:6px auto 2px}
 .rkn{font:800 var(--t9)/1 var(--fd);margin-top:6px}
 .rkp{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--mu);font-size:var(--t3)}
@@ -436,7 +436,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .rkb{height:4px;max-width:260px;margin:8px auto 0}
 .ico{width:1em;height:1em;fill:currentColor;fill-rule:evenodd;display:inline-block;vertical-align:-.14em;flex:none}
 nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24px}#nav .ico{display:block;margin:0 auto 3px}.frgear .ico{display:block}
-.ico.rx{width:20px;height:20px;vertical-align:-5px}.ico.ih{width:20px;height:20px;color:var(--ac)}.ico.ii{width:16px;height:16px}
+.ico.rx{width:20px;height:20px;vertical-align:-5px}.rsm{display:inline-flex;align-items:center;gap:3px;margin-right:10px;font-variant-numeric:tabular-nums}.rsm .ico.rx{width:16px;height:16px}.ico.ih{width:20px;height:20px;color:var(--ac)}.ico.ii{width:16px;height:16px}
 .medal span .ico{width:52%;height:52%}.qi .ico{width:18px;height:18px;fill:var(--mu)}
 .bsil,.bbase,.bhead{pointer-events:none}.bsil path{fill:var(--bdy);stroke:var(--bdy);stroke-width:16;stroke-linejoin:round}.bbase path{fill:var(--bdy2);stroke:var(--bdy);stroke-width:4}
 .bhead path{fill:var(--bdy2);stroke:var(--bdy2);stroke-width:2}.m{cursor:pointer}.m path{stroke:var(--bdy);stroke-width:4;stroke-linejoin:round}
@@ -1208,7 +1208,7 @@ const SHIELDS=SHSPEC.map(([t,P,B])=>{const f=n=>+n.toFixed(1),[dx,y]=P[P.length-
 const RANKI='/*RANKS*/';
 function crest(t,sc,big=true){return `<span class="crest${big?' big':''}" style="--tc:${t.c}"><img src="${RANKI[t.i]}" alt="${esc(t.n)}" draggable="false"></span>`}
 
-function badge(t,est){return `<span class="badge" style="background:${t.c}">${t.n}</span>${est==='est'?' <span class="pill" title="Orientacyjna drabinka">~</span>':''}`}
+function badge(t,est){const i=t.i!=null?t.i:TIERS.findIndex(x=>x[0]===t.n);return `<span class="frt" style="--c:${t.c}">${i>=0?`<img src="${RANKI[i]}" alt="">`:''}${t.n}</span>${est==='est'?' <span class="pill" title="Orientacyjna drabinka">~</span>':''}`}
 function count(el,to,d=1,ms=900){if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(to,d);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/ms);el.textContent=fmt(to*(1-Math.pow(1-k,3)),d);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function sheet(html){ $('#sheet').innerHTML='<div class="grab"></div>'+html; $('#bg').classList.add('on'); $('#sheet').classList.add('on'); }
 /* klawiatura na iOS zasłaniała dolny arkusz (np. wpisywanie kodu znajomego): podnosimy go nad klawiaturę */
@@ -1383,7 +1383,7 @@ function cardsFor(D){let z=1,pg=exPages(D,1);for(const zz of [.88,.78]){if(pg.le
 function cardsMe(){const me=typeof FR!=='undefined'&&FR.me,L=[];
   const top=Object.values(A.ex).filter(x=>x.e&&x.rank&&x.mkg>0&&x.e.cv!=='bw').sort((a,b)=>b.score-a.score).slice(0,5);
   if(top.length)L.push({k:'my',top});if(A.tier)L.push({k:'up',u:{t:A.tier,what:'Ranga postaci',me:1}});if(me&&me.code)L.push({k:'code',code:me.code});return L}
-async function cardDraw(C,D,story){const W=1080,H=story?1920:1080,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+async function cardDraw(C,D,story){if(!LOGOI)await logoImg();const W=1080,H=story?1920:1080,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#191e2b');bg.addColorStop(1,'#0c0f15');g.fillStyle=bg;g.fillRect(0,0,W,H);
   const oy=story?420:0,P=88;g.save();g.translate(0,oy);
   const T=(t,x,y,f,col,al='left')=>{g.font=f;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
@@ -1403,7 +1403,7 @@ async function cardDraw(C,D,story){const W=1080,H=story?1920:1080,c=document.cre
       y+=(r.last?66:46)*z})}
   if(C.k==='mus'){head('Pracowały',D.title);const ims=await cBody(D);const ih=560,iw=ih*480/960;ims.forEach((im,i)=>{try{g.drawImage(im,P-20+i*(iw-30),420,iw,ih)}catch(e){}});
     const top=Object.entries(D.musN).sort((a,b)=>b[1]-a[1]).slice(0,6);let y=470;const x0=P+2*iw-10;
-    const tmx=Math.max(1,...top.map(t=>t[1]));top.forEach(([m,n])=>{g.fillStyle=cHex(`color-mix(in srgb,#e08a5e ${Math.round(28+72*Math.max(.35,n/tmx))}%,#3a3f4a)`);g.fillRect(x0,y-26,14,30);T(MU[m],x0+30,y,`600 36px ${CF.t}`,CC.tx);T(fmt(n,n%1?1:0)+' '+plN(n,'seria','serie','serii'),x0+30,y+38,`500 27px ${CF.t}`,CC.mu);y+=84})}
+    const tmx=Math.max(1,...top.map(t=>t[1]));top.forEach(([m,n])=>{{const k=.28+.72*Math.max(.35,n/tmx),a=[58,63,74],c=[224,138,94];g.fillStyle='rgb('+a.map((x,i)=>Math.round(x+(c[i]-x)*k)).join(',')+')'}g.fillRect(x0,y-26,14,30);T(MU[m],x0+30,y,`600 36px ${CF.t}`,CC.tx);T(fmt(n,n%1?1:0)+' '+plN(n,'seria','serie','serii'),x0+30,y+38,`500 27px ${CF.t}`,CC.mu);y+=84})}
   if(C.k==='pr'){head(D.prs.length===1?'Nowy rekord':'Nowe rekordy',D.prs.length===1?D.prs[0].n:D.title);
     if(D.prs.length===1){const p=D.prs[0];cTrophy(g,P,470,64);T(p.val,P,690,`800 ${p.val.length>9?150:200}px ${CF.d}`,CC.gold);T(p.sub,P,760,`600 38px ${CF.t}`,CC.mu)}
     else{let y=470;D.prs.slice(0,6).forEach(p=>{cTrophy(g,P,y-36,40);T(fit(p.n,`600 38px ${CF.t}`,560),P+60,y,`600 38px ${CF.t}`,CC.tx);T(p.val,W-P,y+2,`800 50px ${CF.d}`,CC.gold,'right');T(p.sub,P+60,y+36,`500 27px ${CF.t}`,CC.mu);y+=92})}}
@@ -3216,7 +3216,7 @@ function frCmp(id){const f=(FR.list||[]).find(x=>x.user_id===id);if(!f)return;co
      <table class="frcmp">${hd}${Object.keys(GRP).map(g=>`<tr><td>${FRG[g]}</td>${cell(avg(m,g))}${cell(avg(o,g))}</tr>`).join('')}</table>
      <details class="cvd" style="margin-top:6px"><summary>Wszystkie partie</summary><table class="frcmp">${Object.keys(MU).filter(k=>m.mus[k]!=null||o.mus[k]!=null).map(k=>`<tr><td>${MU[k]}</td>${cell(m.mus[k])}${cell(o.mus[k])}</tr>`).join('')}</table></details>
      ${ex.length?`<h3 style="margin:16px 0 8px">Wspólne ćwiczenia</h3><table class="frcmp">${hd}${ex.slice(0,4).map(exRow).join('')}</table>${ex.length>4?`<details class="cvd" style="margin-top:6px"><summary>Pokaż wszystkie (${ex.length})</summary><table class="frcmp">${ex.slice(4).map(exRow).join('')}</table></details>`:''}`:''}`}
-  sheet(`<h2>${esc(f.nick)}${lvB(f.lvl)}${stB(f.strk)}</h2>${body}<button class="lnk" style="display:block;margin-top:22px;color:var(--mu)" data-fr="del" data-k="${f.user_id}">Usuń ze znajomych</button>`)}
+  sheet(`<h2>${esc(f.nick)}</h2>${whoM(f.lvl,f.strk)?`<div class="sub" style="margin:-4px 0 10px">${whoM(f.lvl,f.strk)}</div>`:''}${body}<button class="lnk" style="display:block;margin-top:22px;color:var(--mu)" data-fr="del" data-k="${f.user_id}">Usuń ze znajomych</button>`)}
 function frInvAfter(){if(!$('#sheet').classList.contains('on'))return;if(frInvs().length)frInvSheet(FR.invTab);else closeSheet()}
 function frErr(t,ok){const e=document.getElementById('fr_err');if(e){e.textContent=t;e.style.color=ok?'var(--ok)':'var(--bad)'}}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr]');if(!b)return;const a=b.dataset.fr,k=b.dataset.k;
@@ -3281,7 +3281,7 @@ function feedWhen(t){const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('p
 async function feedLoad(more){if(FD.busy)return;FD.busy=1;try{const before=more&&FD.list&&FD.list.length?FD.list[FD.list.length-1].at:null;
     const r=await sbRest('POST','rpc/feed_list',{p_before:before,p_user:null,p_limit:20})||[];FD.list=more?(FD.list||[]).concat(r):r;FD.end=r.length<20;FD.t=Date.now()}
   catch(e){FD.err=(e&&e.code)||String(e)}FD.busy=0;if(location.hash==='#znajomi'&&S._zt==='feed')renderZnajomi()}
-function reactSum(r){return Object.entries(r||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>REACT[k]?REACT[k]+(n>1?n:''):'').join(' ')}
+function reactSum(r){return Object.entries(r||{}).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>REACT[k]?`<span class="rsm">${REACT[k]}${n}</span>`:'').join('')}
 /* wspólny trening (4.4): posty znajomych, które nachodzą na siebie w czasie i mają co najmniej 3 te same ćwiczenia */
 function feedTog(p){const L=FD.list||[];if(!FD.tog||FD.togN!==L.length||FD.togL!==L){FD.tog={};FD.togN=L.length;FD.togL=L}if(p.id in FD.tog)return FD.tog[p.id];
   const span=q=>{const end=Date.parse(q.at),m=Math.min(240,Math.max(20,+((q.data||{}).min)||60));return [end-m*6e4,end]},ids=q=>((q.data||{}).ex||[]).map(x=>x.i).filter(i=>LIB[i]);
@@ -3425,7 +3425,7 @@ function profHtml(uid,P,posts,inView){const mine=sbS&&uid===sbS.id,lv=mine?A.lvl
     const ex=Object.entries(st.ex||{}).filter(([k,v])=>frLib(k)&&(v.e1||v.r)).sort((a,b)=>b[1].s-a[1].s).slice(0,6);
     if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?fmt(v.e1)+' kg':v.r+' powt.'}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
   else if(!mine)ranks=`<div class="sub pfc">${P.rel==='accepted'?(!(FR.me&&FR.me.share)?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć rangi i rekordy.':P.share?'Jeszcze bez rang.':'Ten znajomy nie udostępnia rang i rekordów.'):'Rangi i rekordy widzą tylko znajomi.'}</div>`;
-  return `<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><${inView?'h1':'h2'} style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</${inView?'h1':'h2'}><div class="chips" style="margin-top:4px">${lvB(lv)}${stB(sk)}</div></div></div>
+  return `<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><${inView?'h1':'h2'} style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</${inView?'h1':'h2'}>${whoM(lv,sk)?`<div class="sub" style="margin-top:4px">${whoM(lv,sk)}</div>`:''}</div></div>
    ${P.bio?`<div class="pfbio">${esc(P.bio)}</div>`:mine?'<div class="sub pfbio">Dodaj krótki opis, np. cel albo ulubione ćwiczenie.</div>':''}
    ${mine?`<div class="row" style="gap:8px;margin:6px 0 4px"><button class="btn ghost sm" style="flex:1" data-pf="edit">Edytuj profil</button><button class="btn ghost sm" style="flex:1" data-pf="brag">Pochwal się</button></div>`:P.rel==='accepted'?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" data-fr="vs" data-k="${uid}">Porównaj się</button>`:''}
    ${ranks}${recs}<h3 style="margin:16px 0 8px">${mine?'Twoje':'Ostatnie'} treningi</h3>${posts.length?posts.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}${mine?'':`<button class="lnk pfrep" data-pf="rep" data-k="${uid}">Zgłoś profil</button>`}`}

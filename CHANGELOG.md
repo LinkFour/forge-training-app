@@ -13,6 +13,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Równe odstępy pod dużymi tytułami ekranów: przełącznik zakładek stoi tuż pod tytułem, tak samo na Postaci, w Postępie i u Znajomych.
 - Przypomnienie o kopii zapasowej to krótka linijka i pokazuje się tylko bez konta. Z kontem treningi i tak zapisują się w chmurze.
 
+### Poprawione
+- Na wąskich telefonach (320 px) kolumna z odhaczaniem serii nie wychodzi już poza kartę ćwiczenia.
+- Rekordy jako lista z emblematem rangi zamiast kolorowych pudełek; nazwy rang czytelne także w jasnym motywie.
+- Profil: zamiast dwóch małych znaczków jedno zdanie „poziom 6, seria 8 tyg.”. Reakcje pod postem pokazują liczbę przy każdej ikonie.
+- Grafika „Pracowały” ma miedziane znaczniki partii, a znak Forge rysuje się zawsze.
+
+
 ## [4.6.0] - 2026-12-10
 ### Zmienione
 - Spokojniejszy wygląd według wytycznych Apple i Material oraz badań o przeciążeniu informacją: mniej kolorów, emotek i przycisków na wierzchu.
