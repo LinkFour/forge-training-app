@@ -4,6 +4,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 ### Zmienione
+- Nowe logo: napis FORGE w kształcie kowadła. Na ikonie aplikacji, ekranie startowym, ikonach strony i na grafikach do udostępniania.
 - Wybór ćwiczenia: zamiast dwóch rzędów filtrów jest wyszukiwarka i przycisk „Filtry” z licznikiem. W filtrach: sprzęt (kilka naraz), partie mięśni pogrupowane (Klatka, Plecy, Barki, Ręce, Nogi, Brzuch), „Pokaż tylko” (robione przeze mnie, z animacją, z rangą) i sortowanie (najczęściej, ostatnio, A–Z). Zakładki Wszystkie / Twoje, aktywne filtry jako znaczki do odklikania. To samo w Rekordach (Moje rekordy i Wszystkie ćwiczenia).
 - Polecane treningi: jedna zwarta karta wyżej na ekranie Treningu, z zakładkami Na dziś / Push / Pull / Nogi / Core / FBW. Każdy wariant to jeden wiersz (liczba ćwiczeń, czas, opis), a ćwiczenia z ciężarami i „Zacznij” pokazują się po dotknięciu.
 - Dolny pasek ma 4 przyciski: Postać, Trening, Postęp, Znajomi. W Postaci na górze trzy zakładki: Postać (bez zmian), Profil (zdjęcie, opis, rangi, rekordy i Twoje treningi) oraz Ustawienia (dawne „Więcej”).
