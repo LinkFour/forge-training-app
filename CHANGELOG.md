@@ -4,6 +4,24 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.8.0] - 2026-12-10
+### Dodane
+- 27 odznak zamiast 9, z nowymi nazwami (Stały bywalec, Nie odpuszczam, Ranny ptaszek, Nocny marek, Nogi to moje paliwo, Feniks, Blejz mode, Klub 100 i inne). Każdy poziom odznaki daje 50 XP razy numer poziomu, także za już zdobyte.
+- Odznakę można przypiąć do profilu: znajomi widzą ją pod Twoim nickiem.
+- Apka zapisuje czas trwania treningu (potrzebny m.in. do Blejz mode i Szybkiego strzału).
+- Własne ikony: kratka i ptaszek przy serii, menu, zamykanie.
+
+### Zmienione
+- Odznaki w Postępie jako zwarta siatka po 5, z kreskami poziomów; szczegóły i progi po dotknięciu.
+- Trening w trakcie: na dole stały pasek pod kciuk. Pokazuje następną serię z przyciskiem „Seria zrobiona”, a w przerwie odliczanie. Pola kg i powtórzeń są większe, krótka wibracja przy zaliczeniu serii (Android).
+- Wykres 1RM i historia ćwiczenia w miedzi: wygładzona linia trendu, kropki tylko przy nowych rekordach, bez migania przy otwieraniu.
+- Coach uporządkowany: na górze „Na dziś” z jednym przyciskiem, propozycja lżejszego tygodnia w kilku słowach (powody pod „Dlaczego”), tydzień w jednym zdaniu, w „Do poprawy” najwyżej 3 punkty, reszta pod „Pokaż jeszcze”. Mniej kolorów w seriach na partię.
+- Mniejsze tytuły ekranów (32 px), więcej miejsca na treść. Wszystkie duże tytuły mają ten sam rozmiar, także „Cześć” z długim imieniem i nazwa trwającego treningu.
+- Przy wczytywaniu Znajomych i Aktywności widać zarys listy i postów zamiast pustego ekranu.
+- Reakcja pod postem pokazuje się od razu, serwer potwierdza w tle. Przy błędzie wraca poprzedni stan.
+- Gotowość i objętość na sylwetce mają 4 wyraźne stopnie zamiast płynnego przejścia, każdy opisany w legendzie. Gotowość jak światła: zielone wypoczęte, żółtawe lekko zmęczone, pomarańczowe zmęczone, czerwone bardzo zmęczone. Objętość w miedzi: szare bez serii, potem 1-4, 5-9 i najmocniejsza miedź od 10 serii w tygodniu.
+- Dotknięcie barku z przodu sylwetki otwiera okienko z przełącznikiem Przód / Bok, więc obie partie są pod ręką, a bark na modelu zostaje w całości.
+
 ## [4.7.0] - 2026-12-10
 ### Zmienione
 - Nowa sylwetka na Postaci: anatomiczna, ciemne ciało i szare mięśnie, kolor tylko na partiach, które coś znaczą. Gotowość i objętość w odcieniach miedzi, rangi partii w stonowanych kolorach rang. Ta sama sylwetka na grafice „Pracowały” i w porównaniu ze znajomym.

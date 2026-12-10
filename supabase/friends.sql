@@ -62,6 +62,11 @@ alter table public.profiles add column if not exists strk smallint;
 alter table public.profiles drop constraint if exists profiles_strk_ok;
 alter table public.profiles add constraint profiles_strk_ok check (strk is null or strk between 0 and 520);
 
+-- Przypięta odznaka (4.8): widoczna na profilu dla każdego zalogowanego. Format: id kategorii i numer poziomu, np. 'tr.3'.
+alter table public.profiles add column if not exists pin text;
+alter table public.profiles drop constraint if exists profiles_pin_ok;
+alter table public.profiles add constraint profiles_pin_ok check (pin is null or pin ~ '^[a-z]{2}\.[0-9]{1,2}$');
+
 -- Nick: 2–16 znaków (od 4.7, wcześniej 24), litery (także polskie), cyfry, spacja, _ . -, bez spacji na końcach. Unikalny bez względu na wielkość liter.
 -- Dłuższe nicki z wcześniejszych wersji skracamy do 16 znaków; gdy skrót jest zajęty, na końcu dochodzi cyfra.
 alter table public.profiles drop constraint if exists profiles_nick_ok;
@@ -105,7 +110,7 @@ alter table public.profiles add constraint profiles_bio_ok check (bio is null or
 alter table public.profiles drop constraint if exists profiles_av_ok;
 alter table public.profiles add constraint profiles_av_ok check (av is null or av ~ '^[0-9a-f]{16}$');
 revoke insert, update on public.profiles from authenticated;
-grant insert (nick, share, stats, lvl, strk, bio, av), update (nick, share, stats, lvl, strk, bio, av) on public.profiles to authenticated;
+grant insert (nick, share, stats, lvl, strk, bio, av, pin), update (nick, share, stats, lvl, strk, bio, av, pin) on public.profiles to authenticated;
 
 -- Anti-cheat: punkt odniesienia dla każdego wyniku, niedostępny dla użytkownika.
 -- Wynik może urosnąć o 1 rangę od razu i o kolejne 0,3 rangi na każdy dzień od ostatniego wzrostu.
@@ -275,8 +280,9 @@ grant execute on function public.fr_code() to authenticated;
 
 -- Profil (4.5): podgląd profilu. Nick, poziom, seria, opis i zdjęcie widzi każdy zalogowany.
 -- Rangi i rekordy tylko znajomi, gdy obie strony udostępniają statystyki (jak w porównaniu).
+drop function if exists public.prof_view(uuid);
 create or replace function public.prof_view(p_user uuid)
-returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb)
+returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb, pin text)
 language sql stable security definer set search_path = '' as $$
   with me as (select p.share from public.profiles p where p.user_id = auth.uid()),
        f as (select fr.status from public.friendships fr where auth.uid() in (fr.a, fr.b) and p_user in (fr.a, fr.b) and p_user <> auth.uid())
@@ -284,7 +290,8 @@ language sql stable security definer set search_path = '' as $$
          case when o.user_id = auth.uid() then 'me' else (select status from f) end,
          o.share,
          case when o.user_id = auth.uid() then o.stats
-              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end
+              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end,
+         o.pin
   from public.profiles o
   where o.user_id = p_user and auth.uid() is not null;
 $$;
@@ -333,8 +340,9 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.prof_hidden(uuid) from public, anon;
 
+drop function if exists public.prof_view(uuid);
 create or replace function public.prof_view(p_user uuid)
-returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb)
+returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb, pin text)
 language sql stable security definer set search_path = '' as $$
   with me as (select p.share from public.profiles p where p.user_id = auth.uid()),
        f as (select fr.status from public.friendships fr where auth.uid() in (fr.a, fr.b) and p_user in (fr.a, fr.b) and p_user <> auth.uid()),
@@ -345,10 +353,13 @@ language sql stable security definer set search_path = '' as $$
          case when o.user_id = auth.uid() then 'me' else (select status from f) end,
          o.share,
          case when o.user_id = auth.uid() then o.stats
-              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end
+              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end,
+         o.pin
   from public.profiles o
   where o.user_id = p_user and auth.uid() is not null;
 $$;
+revoke all on function public.prof_view(uuid) from public, anon;
+grant execute on function public.prof_view(uuid) to authenticated;
 create or replace function public.prof_mini(p_ids uuid[])
 returns table (user_id uuid, av text)
 language sql stable security definer set search_path = '' as $$
