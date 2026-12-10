@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.5.2] - 2026-12-10
 ### Zmienione
 - Kolorystyka pasuje do logo: akcent aplikacji to miedź #E08A5E (przyciski, wybrane zakładki, wyróżnienia), w jasnym motywie ciemniejsza miedź #B5582A dla czytelności.
 
