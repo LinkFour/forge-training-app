@@ -279,6 +279,64 @@ $$;
 revoke all on function public.prof_view(uuid), public.prof_mini(uuid[]) from public, anon;
 grant execute on function public.prof_view(uuid), public.prof_mini(uuid[]) to authenticated;
 
+-- Zgłoszenia profili (4.5). Przeglądasz je w Table Editor (tabela reports). Po 3 zgłoszeniach od różnych osób
+-- zdjęcie i opis są ukrywane, dopóki nie usuniesz zgłoszeń tej osoby (wtedy wracają same).
+create table if not exists public.reports (
+  reporter uuid not null references auth.users on delete cascade,
+  target uuid not null references auth.users on delete cascade,
+  reason text not null check (reason in ('photo', 'text', 'spam', 'other')),
+  at timestamptz not null default now(),
+  primary key (reporter, target)
+);
+create index if not exists reports_target_idx on public.reports (target);
+alter table public.reports enable row level security;
+revoke all on public.reports from anon, authenticated;
+
+create or replace function public.prof_report(p_user uuid, p_reason text)
+returns text language plpgsql volatile security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'not_authenticated'; end if;
+  if p_user = auth.uid() then raise exception 'self'; end if;
+  if p_reason not in ('photo', 'text', 'spam', 'other') then raise exception 'bad_reason'; end if;
+  if not exists (select 1 from public.profiles where user_id = p_user) then raise exception 'not_found'; end if;
+  if (select count(*) from public.reports where reporter = auth.uid() and at > now() - interval '1 day') >= 10 then raise exception 'too_many'; end if;
+  insert into public.reports (reporter, target, reason) values (auth.uid(), p_user, p_reason)
+    on conflict (reporter, target) do update set reason = excluded.reason, at = now();
+  return 'ok';
+end $$;
+revoke all on function public.prof_report(uuid, text) from public, anon;
+grant execute on function public.prof_report(uuid, text) to authenticated;
+
+create or replace function public.prof_hidden(p_user uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select (select count(*) from public.reports r where r.target = p_user) >= 3;
+$$;
+revoke all on function public.prof_hidden(uuid) from public, anon;
+
+create or replace function public.prof_view(p_user uuid)
+returns table (user_id uuid, nick text, lvl smallint, strk smallint, bio text, av text, rel text, share boolean, stats jsonb)
+language sql stable security definer set search_path = '' as $$
+  with me as (select p.share from public.profiles p where p.user_id = auth.uid()),
+       f as (select fr.status from public.friendships fr where auth.uid() in (fr.a, fr.b) and p_user in (fr.a, fr.b) and p_user <> auth.uid()),
+       h as (select o.user_id <> auth.uid() and public.prof_hidden(o.user_id) as hid from public.profiles o where o.user_id = p_user)
+  select o.user_id, o.nick, o.lvl, o.strk,
+         case when (select hid from h) then null else o.bio end,
+         case when (select hid from h) then null else o.av end,
+         case when o.user_id = auth.uid() then 'me' else (select status from f) end,
+         o.share,
+         case when o.user_id = auth.uid() then o.stats
+              when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end
+  from public.profiles o
+  where o.user_id = p_user and auth.uid() is not null;
+$$;
+create or replace function public.prof_mini(p_ids uuid[])
+returns table (user_id uuid, av text)
+language sql stable security definer set search_path = '' as $$
+  select o.user_id, o.av from public.profiles o
+  where auth.uid() is not null and o.av is not null and o.user_id = any (p_ids[1:100])
+    and (o.user_id = auth.uid() or not public.prof_hidden(o.user_id));
+$$;
+
 -- Storage: publiczny kubełek na zdjęcia profilowe (JPEG do 100 KB). Każdy zapisuje i usuwa tylko pliki w swoim folderze.
 -- Na czystym PostgreSQL (testy) schematu storage nie ma, więc ten fragment się pomija.
 do $do$

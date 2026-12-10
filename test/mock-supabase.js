@@ -50,6 +50,7 @@ function createMock() {
       if (m === 'POST') { files[name] = req.postDataBuffer() ? req.postDataBuffer().length : 0; return ok({ Key: 'avatars/' + name }); }
       if (m === 'DELETE') { delete files[name]; return ok([]); }
     }
+    if (u.includes('/rpc/prof_report')) { if (body.p_user === me) return ok({ message: 'self' }, 400); (prof[body.p_user].rep = prof[body.p_user].rep || {})[me] = body.p_reason; return ok('ok'); }
     if (u.includes('/rpc/prof_mini')) return ok((body.p_ids || []).filter((id) => prof[id] && prof[id].av).map((id) => ({ user_id: id, av: prof[id].av })));
     if (u.includes('/rpc/prof_view')) {
       const o = prof[body.p_user]; if (!o) return ok([]);

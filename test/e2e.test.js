@@ -273,6 +273,11 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.match(await b.page.textContent('#sheet'), /Klata w poniedziałki/);
   assert.match(await b.page.textContent('#sheet'), /Ostatnie treningi/);
   assert.ok(await b.page.isVisible('#sheet [data-fr="vs"]'), 'znajomy może się porównać');
+  await b.page.click('#sheet [data-pf="rep"]');
+  await b.page.click('#sheet [data-rr="photo"]');
+  await b.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
+  assert.deepEqual(Object.values(mock.prof[meId].rep), ['photo'], 'zgłoszenie dotarło');
+  await b.page.click('.post .pnick'); await b.page.waitForSelector('.pfbio');
   assert.equal(await b.page.evaluate(() => AV[FD.profU]), mock.prof[meId].av, 'B zna zdjęcie A');
   await b.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
