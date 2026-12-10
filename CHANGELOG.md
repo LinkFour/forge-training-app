@@ -12,7 +12,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ekran Treningu: krótsza historia, program jako jeden wiersz, opcje programu schowane.
 - Postęp: zamiast trzech dużych liczb jedno zdanie podsumowania. Odznaki i zdjęcia sylwetki są zwinięte. Zmiana 1RM bez czerwonej plakietki.
 - Nowy styl Forge: listy i sekcje leżą wprost na tle, oddzielone cienkimi liniami, bez ramek dookoła każdej sekcji. Tło ze ściętymi rogami (jak w logo) mają tylko ważne bloki: ranga postaci, ćwiczenie w trakcie treningu, posty. Przyciski, przełączniki i pola też mają ścięte rogi.
-- Kalendarz na Postaci to zwykły miesiąc: litery dni tygodnia u góry, numery dni, nazwa miesiąca z dopiskiem „teraz”. Miesiąc zmieniasz strzałkami albo wybierasz z listy, dzień z treningiem otwiera ten trening. Kalendarz jest w szarościach, a kolorowe kropki w rogu dnia pokazują trenowane grupy mięśni.
+- Kalendarz na Postaci to zwykły miesiąc: litery dni tygodnia u góry, numery dni, nazwa miesiąca z dopiskiem „teraz”. Miesiąc zmieniasz strzałkami albo wybierasz z listy, dzień z treningiem otwiera ten trening. Kalendarz jest w szarościach, a kolorowe kropki w rogu dnia pokazują trenowane grupy (Push, Pull, Nogi, Core, a cały dzień FBW). Legenda pod przyciskiem.
 - Liczby w szczegółach treningu i podsumowaniach w jednej linii zamiast trzech kafelków.
 
 ### Poprawione
