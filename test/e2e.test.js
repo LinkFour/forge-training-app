@@ -27,7 +27,7 @@ test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zak
   await page.fill('[data-ewv="0.0.1"]', '12');
   await page.click('[data-ew="save"]');
   assert.equal(await page.evaluate(() => ALL[0].e[0].s[0][1]), 12);
-  for (const h of ['postac', 'postep', 'rekordy', 'coach', 'znajomi', 'wiecej']) {
+  for (const h of ['postac', 'profil', 'postep', 'rekordy', 'coach', 'znajomi', 'wiecej']) {
     await page.evaluate((h) => { location.hash = '#' + h; }, h);
     await page.waitForTimeout(150);
     assert.ok(await page.evaluate((h) => document.getElementById('v-' + h).innerHTML.length > 50, h), `pusta zakładka ${h}`);
@@ -243,6 +243,43 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.evaluate(async () => { closeSheet(); await ntLoad(); });
   assert.equal(await b.page.evaluate(() => NT.L.filter((n) => n.kind === 'reply' && n.unread).length), 1, 'odpowiedź trafia do powiadomień');
   await a.page.evaluate(() => closeSheet());
+  // profil: zdjęcie i opis u A, podgląd u B po dotknięciu nicku
+  await a.page.evaluate(() => { closeSheet(); profSheet(sbS.id); });
+  await a.page.click('#sheet [data-pf="edit"]');
+  const png = Buffer.from((await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#e46f2b'; g.fillRect(0, 0, 300, 200); return c.toDataURL('image/png'); })).split(',')[1], 'base64');
+  await a.page.setInputFiles('#pf_f', { name: 'a.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));
+  assert.match(await a.page.textContent('#pf_st'), /zmienione/);
+  const avKey = mock.prof[await a.page.evaluate(() => sbS.id)].av;
+  assert.match(avKey, /^[0-9a-f]{16}$/);
+  assert.equal(Object.keys(mock.files).length, 1, 'zdjęcie wysłane do Storage');
+  // stare pliki (np. po nieudanym usunięciu) są sprzątane przed wysłaniem nowego, limit 3 nie blokuje
+  const meId = await a.page.evaluate(() => sbS.id);
+  mock.files[meId + '/aaaaaaaaaaaaaaaa.jpg'] = 1; mock.files[meId + '/bbbbbbbbbbbbbbbb.jpg'] = 1;
+  await a.page.setInputFiles('#pf_f', { name: 'b.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));
+  assert.match(await a.page.textContent('#pf_st'), /zmienione/);
+  assert.equal(Object.keys(mock.files).length, 1, 'został tylko nowy plik');
+  const avKey2 = mock.prof[meId].av; assert.notEqual(avKey2, avKey);
+  await a.page.fill('#pf_bio', 'Klata\u0007 w poniedziałki');
+  await a.page.click('#pf_ok');
+  await a.page.waitForSelector('.pfbio');
+  assert.equal(mock.prof[await a.page.evaluate(() => sbS.id)].bio, 'Klata w poniedziałki');
+  await a.page.evaluate(() => closeSheet());
+  await b.page.evaluate(() => { FD.list = null; AV[Object.keys(AV)[0]] = undefined; location.hash = '#postac'; location.hash = '#znajomi'; });
+  await b.page.waitForSelector('.post .pnick');
+  await b.page.click('.post .pnick');
+  await b.page.waitForSelector('.pfbio');
+  assert.match(await b.page.textContent('#sheet'), /Klata w poniedziałki/);
+  assert.match(await b.page.textContent('#sheet'), /Ostatnie treningi/);
+  assert.ok(await b.page.isVisible('#sheet [data-fr="vs"]'), 'znajomy może się porównać');
+  await b.page.click('#sheet [data-pf="rep"]');
+  await b.page.click('#sheet [data-rr="photo"]');
+  await b.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
+  assert.deepEqual(Object.values(mock.prof[meId].rep), ['photo'], 'zgłoszenie dotarło');
+  await b.page.click('.post .pnick'); await b.page.waitForSelector('.pfbio');
+  assert.equal(await b.page.evaluate(() => AV[FD.profU]), mock.prof[meId].av, 'B zna zdjęcie A');
+  await b.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
   await a.page.waitForSelector('#sp_t');
@@ -342,5 +379,74 @@ test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiaj
   assert.equal(r.bc, 'bayesian'); assert.equal(r.old, 'skull');
   assert.equal(r.gone, false);
   assert.ok(r.found.includes('hexpress'));
+  assert.deepEqual(errors, []);
+});
+
+test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treningi zwinięte', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S._pf = null; location.hash = '#trening'; });
+  await page.click('[data-a="empty"]');
+  assert.ok(await page.isHidden('#pkp'), 'filtry schowane');
+  await page.click('#pkf');
+  await page.click('#pkp [data-g="eq"][data-k="db"]');
+  await page.click('#pkp [data-g="mu"][data-k="chest"]');
+  assert.match(await page.textContent('#pkok'), /Pokaż \d+ ćwicze/);
+  await page.click('#pkok');
+  assert.equal(await page.textContent('#pkn'), '2');
+  const ok = await page.$$eval('#pl .li', (L) => L.map((x) => { const e = LIB[x.dataset.id]; return eqOf(e) === 'db' && e.pr.includes('chest'); }));
+  assert.ok(ok.length > 3 && ok.every(Boolean), 'tylko hantle na klatkę');
+  await page.click('#pkact [data-x="all"]');
+  assert.equal(await page.textContent('#pkn'), '');
+  await page.click('#pkt [data-t="mine"]');
+  assert.match(await page.textContent('#pl'), /Jeszcze nic nie robiłeś/);
+  await page.click('#pkt [data-t="all"]');
+  await page.fill('#q', 'squeeze');
+  await page.click('#pl .li[data-id="hexpress"]');
+  assert.deepEqual(await page.evaluate(() => S.active.ex.map((x) => x.id)), ['hexpress']);
+  await page.evaluate(() => { S.active = null; save(); renderTrening(); });
+  assert.equal(await page.$$eval('.rcard .rcb', (L) => L.length), 0, 'polecane zwinięte');
+  await page.click('.rcard [data-a="rt:fbw"]');
+  await page.click('.rcard [data-a="rx:fbw.0"]');
+  assert.match(await page.textContent('.rcard .rcb'), /Zacznij/);
+  await page.click('.rcard .rcb [data-a="var:fbw.0"]');
+  assert.ok(await page.evaluate(() => S.active && S.active.ex.length >= 5));
+  assert.deepEqual(errors, []);
+});
+
+test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Postaci', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const day = (o) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + o); return dstr(d.getTime()); };
+    const xp0 = A.xp;
+    S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
+    save(); build();
+    const q = A.q.cur;
+    return { n: q.L.length, first: q.L[0].k, xp: A.xp - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+  });
+  assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
+  assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForSelector('.qcard');
+  assert.match(await page.textContent('.qcard'), /Zadania tygodnia/);
+  assert.deepEqual(errors, []);
+});
+
+test('grafiki: karty z treningu (ćwiczenia, mięśnie), kwadrat i relacja, karty z profilu', async () => {
+  const { page, errors } = await openApp(browser);
+  const k = await page.evaluate(() => {
+    S.user.push({ d: dstr(Date.now()), t: '18:00', w: 'Push A', min: 50, e: [{ n: LIB.bench.h, s: [[80, 8, 'n'], [80, 7, 'n'], [75, 9, 'n']] }] });
+    save(); build(); return wkey(ALL[ALL.length - 1]);
+  });
+  await page.evaluate((key) => workoutSheet(key), k);
+  await page.click('#sheet [data-a="wcard"]');
+  await page.waitForSelector('#wc_c');
+  assert.equal(await page.$$eval('#wc_t .wcti', (L) => L.length), 2, 'ćwiczenia i mięśnie');
+  assert.deepEqual(await page.$eval('#wc_c', (c) => [c.width, c.height]), [1080, 1080]);
+  await page.click('#wc_f [data-f="story"]');
+  await page.waitForFunction(() => document.getElementById('wc_c') && document.getElementById('wc_c').height === 1920);
+  await page.click('#wc_t .wcti:nth-child(2)');
+  assert.ok((await page.$eval('#wc_c', (c) => c.toDataURL('image/png').length)) > 50000, 'grafika nie jest pusta');
+  const kinds = await page.evaluate(() => cardsMe().map((c) => c.k));
+  assert.ok(kinds.includes('up'));
   assert.deepEqual(errors, []);
 });

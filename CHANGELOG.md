@@ -4,6 +4,22 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-10
+**Po aktualizacji uruchom ponownie `supabase/friends.sql`** (profile, zdjęcia, zgłoszenia).
+
+### Dodane
+- Zadania tygodniowe w Postaci: co tydzień 3 zadania (liczba treningów dopasowana do Twojego tempa plus dwa losowe: serie robocze, rekord, serie na wybraną partię, ćwiczenie nierobione od 4 tygodni, mocny trening, brzuch na 2 treningach). Każde +80 XP, komplet +120 XP. Liczone z historii (te same na każdym urządzeniu), od tygodnia 7.12.2026. Po treningu informacja o wykonanym zadaniu.
+- Grafiki do udostępniania, kwadratowe albo jako relacja: ćwiczenia ze wszystkimi seriami (seria rekordowa na złoto, pucharek), mięśnie, które pracowały, rekordy i awans, jeśli się wydarzył. Na profilu „Pochwal się” (moje rekordy, ranga, kod znajomego), w Znajomych grafika z kodem. Udostępnianie jednej albo wszystkich jako karuzeli, zapis w galerii. Rysowane na telefonie, nic nie idzie na serwer.
+- „Zgłoś profil” na cudzym profilu. Po 3 zgłoszeniach od różnych osób zdjęcie i opis są ukrywane do czasu sprawdzenia (tabela `reports` w Supabase).
+- Profile: zdjęcie profilowe i krótki opis (do 120 znaków). Profil otwiera się po dotknięciu nicku albo zdjęcia (aktywność, komentarze, ranking, znajomi, powiadomienia), a własny z Postaci. Na profilu: poziom, seria, opis, rangi partii na sylwetce, rekordy i ostatnie treningi. Zdjęcie, nick i opis widzi każdy zalogowany, rangi i rekordy tylko znajomi przy wzajemnej zgodzie. Zdjęcie jest zmniejszane na telefonie do 256×256 (ok. 20–30 KB), stare jest usuwane przy zmianie i przy usunięciu konta. Na serwerze: tylko JPEG do 100 KB, tylko we własnym folderze, najwyżej 3 pliki na osobę; stare pliki są sprzątane przed wysłaniem nowego, a zdjęcie zawsze przechodzi przez telefon (zmniejszenie, usunięcie danych EXIF, w tym lokalizacji). **Wymaga ponownego uruchomienia `supabase/friends.sql`** (kolumny bio i av, funkcje prof_view i prof_mini, kubełek avatars w Storage).
+
+### Zmienione
+- Nowe logo: napis FORGE w kształcie kowadła. Na ikonie aplikacji, ekranie startowym, ikonach strony i na grafikach do udostępniania.
+- Wybór ćwiczenia: zamiast dwóch rzędów filtrów jest wyszukiwarka i przycisk „Filtry” z licznikiem. W filtrach: sprzęt (kilka naraz), partie mięśni pogrupowane (Klatka, Plecy, Barki, Ręce, Nogi, Brzuch), „Pokaż tylko” (robione przeze mnie, z animacją, z rangą) i sortowanie (najczęściej, ostatnio, A–Z). Zakładki Wszystkie / Twoje, aktywne filtry jako znaczki do odklikania. To samo w Rekordach (Moje rekordy i Wszystkie ćwiczenia).
+- Polecane treningi: jedna zwarta karta wyżej na ekranie Treningu, z zakładkami Na dziś / Push / Pull / Nogi / Core / FBW. Każdy wariant to jeden wiersz (liczba ćwiczeń, czas, opis), a ćwiczenia z ciężarami i „Zacznij” pokazują się po dotknięciu.
+- Dolny pasek ma 4 przyciski: Postać, Trening, Postęp, Znajomi. W Postaci na górze trzy zakładki: Postać (bez zmian), Profil (zdjęcie, opis, rangi, rekordy i Twoje treningi) oraz Ustawienia (dawne „Więcej”).
+- Pobrany instalator aktualizacji jest usuwany po instalacji (przy następnym uruchomieniu aplikacji), więc nie zajmuje miejsca.
+
 ## [4.4.1] - 2026-12-09
 ### Dodane
 - Aktualizacja w aplikacji (Android): „Pobierz aktualizację” pobiera nową wersję w aplikacji z paskiem postępu, a potem od razu otwiera systemowe okno „Zainstaluj”. Za pierwszym razem Android poprosi o zgodę na instalowanie aplikacji z Forge.

@@ -58,7 +58,7 @@ const srcDir = path.join(root, 'native', 'android');
 for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.java'))) fs.copyFileSync(path.join(srcDir, f), path.join(javaDir, f));
 const mainPath = path.join(javaDir, 'MainActivity.java');
 let main = fs.readFileSync(mainPath, 'utf8');
-if (!main.includes('UpdaterPlugin')) {
+if (!main.includes('ShareImgPlugin')) {
   main = `package pl.forge.trening;
 
 import android.os.Bundle;
@@ -69,6 +69,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(UpdaterPlugin.class);
+        registerPlugin(ShareImgPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
