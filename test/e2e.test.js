@@ -562,3 +562,15 @@ test('nick: najwyżej 16 znaków', async () => {
   const { page } = await openApp(browser);
   assert.deepEqual(await page.evaluate(() => [frNickOk('Ab'), frNickOk('Łukasz_Ż 1234567'), frNickOk('Abcdefghijklmnopq'), NICKMAX]), [true, true, false, 16]);
 });
+
+test('bark z przodu: okienko z przełącznikiem przód i bok', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.user = [{ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB.ohpbb.h, s: [[40, 8, 'n']] }] }]; save(); build(); location.hash = '#postac'; renderPostac('vol'); });
+  await page.click('.bodywrap .m[data-ms] path');
+  assert.match(await page.textContent('#sheet h2'), /Barki (przód|bok)/);
+  await page.click('#sheet [data-msw="sdelt"]');
+  assert.equal(await page.textContent('#sheet h2'), 'Barki bok');
+  await page.click('#sheet [data-msw="fdelt"]');
+  assert.equal(await page.textContent('#sheet h2'), 'Barki przód');
+  assert.deepEqual(errors, []);
+});

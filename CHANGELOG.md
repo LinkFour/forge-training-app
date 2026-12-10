@@ -7,6 +7,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [4.7.1] - 2026-12-10
 ### Zmienione
 - Gotowość i objętość na sylwetce mają 4 wyraźne stopnie zamiast płynnego przejścia, każdy opisany w legendzie. Gotowość jak światła: zielone wypoczęte, żółtawe lekko zmęczone, pomarańczowe zmęczone, czerwone bardzo zmęczone. Objętość w miedzi: szare bez serii, potem 1-4, 5-9 i najmocniejsza miedź od 10 serii w tygodniu.
+- Dotknięcie barku z przodu sylwetki otwiera okienko z przełącznikiem Przód / Bok, więc obie partie są pod ręką, a bark na modelu zostaje w całości.
 
 ## [4.7.0] - 2026-12-10
 ### Zmienione

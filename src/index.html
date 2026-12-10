@@ -1111,7 +1111,7 @@ function bodySVG(mode){
   const one=k=>{const P=BODYP[k],vb=k==='f'?'0 0 724 1448':'724 0 724 1448',by={};
     P.forEach(([m,d])=>{(by[m]=by[m]||[]).push(d)});
     const keys=Object.keys(by).filter(m=>m&&m!=='_h');
-    const parts=keys.map(key=>{const ms=key.split('|'),m=ms.length>1?ms.reduce((a,b)=>mStr(mode,b)>mStr(mode,a)?b:a):key;return `<g class="m" data-m="${m}" style="fill:${colFor(mode,m)}">${by[key].map(d=>`<path d="${d}"/>`).join('')}</g>`}).join('');
+    const parts=keys.map(key=>{const ms=key.split('|'),m=ms.length>1?ms.reduce((a,b)=>mStr(mode,b)>mStr(mode,a)?b:a):key;return `<g class="m" data-m="${m}"${ms.length>1?` data-ms="${key}"`:''} style="fill:${colFor(mode,m)}">${by[key].map(d=>`<path d="${d}"/>`).join('')}</g>`}).join('');
     return `<svg viewBox="${vb}" role="img" aria-label="${k==='f'?'Przód':'Tył'}"><g class="bsil">${P.map(([m,d])=>`<path d="${d}"/>`).join('')}</g><g class="bbase">${(by['']||[]).map(d=>`<path d="${d}"/>`).join('')}</g><g class="bhead">${(by._h||[]).map(d=>`<path d="${d}"/>`).join('')}</g>${parts}</svg>`};
   return `<div class="bodywrap">${one('f')}${one('b')}</div>`;
 }
@@ -1185,6 +1185,7 @@ const MCOL={push:'rgb(106,170,240)',pull:'rgb(224,163,95)',legs:'rgb(143,207,122
 function calPick(){const now=new Date(),first=ALL.length?new Date(Math.min(...ALL.map(w=>w.ts))):now,minOff=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth(),L=[];
   for(let o=0;o>=Math.max(minOff,-35);o--){const b=new Date(now.getFullYear(),now.getMonth()+o,1),y=b.getFullYear(),m=b.getMonth(),c=new Set(ALL.filter(w=>{const d=new Date(w.ts);return d.getFullYear()===y&&d.getMonth()===m}).map(w=>w.d)).size;L.push(`<button class="li xmi${(S._calM||0)===o?' on':''}" data-calm="${o}"><span><b>${MSC[m]} ${y}</b><small>${c?c+' '+plN(c,'dzień','dni','dni')+' z treningiem':'bez treningów'}</small></span></button>`)}
   sheet(`<h2>Wybierz miesiąc</h2><div class="list">${L.join('')}</div>`)}
+document.addEventListener('click',ev=>{const w=ev.target.closest('[data-msw]');if(w){muscleSheet(w.dataset.msw,w.dataset.msg);return}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cal],[data-calm]');if(!b)return;
   if(b.dataset.calm!=null){S._calM=+b.dataset.calm;closeSheet()}else if(b.dataset.cal==='pick'){calPick();return}else S._calM=(S._calM||0)+(+b.dataset.cal);
   const el=document.getElementById('mcal');if(el)el.innerHTML=monthCal()});
@@ -2426,7 +2427,7 @@ function renderPostac(mode=S._mode||'ready'){
    <div id="mcal">${monthCal()}</div></div>${questCard()}`;
   $('#mctg').onclick=()=>{S._mcOpen=!S._mcOpen;renderPostac(mode)};
   $$('#modes .chip').forEach(c=>c.onclick=()=>renderPostac(c.dataset.mode));
-  $$('.m',v).forEach(g=>g.onclick=()=>muscleSheet(g.dataset.m));$$('[data-mc]',v).forEach(b=>b.onclick=()=>muscleSheet(b.dataset.mc));
+  $$('.m',v).forEach(g=>g.onclick=()=>muscleSheet(g.dataset.m,g.dataset.ms));$$('[data-mc]',v).forEach(b=>b.onclick=()=>muscleSheet(b.dataset.mc));
 }
 
 /* podpowiedź, gdy partia stoi na jednym ruchu (ranga partii wyraźnie niższa niż najlepsze ćwiczenie) */
@@ -2436,10 +2437,11 @@ function musHint(m){const M=A.mus[m];if(!M||M.mv!==1||M.best==null||M.best-M.sco
   const alt=Object.values(LIB).filter(e=>e.pr.includes(m)&&e.cls&&CLS[e.cls]&&e.p!==done.e.p&&!e.id.startsWith('c_')).sort((a,b)=>(CLS[a.cls][5]==='SL'?0:1)-(CLS[b.cls][5]==='SL'?0:1)).filter((e,i,L)=>L.findIndex(x=>x.p===e.p)===i).slice(0,2);
   if(!alt.length)return null;const lc=t=>{t=t.replace(/\s*\(.*?\)/g,'');return t.charAt(0).toLowerCase()+t.slice(1)};
   return {m,txt:'Ranga partii rośnie, gdy robisz na nią kilka różnych ćwiczeń, a nie tylko jedno.'}}
-function muscleSheet(m){
-  const M=A.mus[m]; const ex=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&(x.best.e1>0||x.bs)).sort((a,b)=>(b.score||0)-(a.score||0)||b.best.e1-a.best.e1).slice(0,6);
+/* bark z przodu to jeden kształt dla dwóch partii: w okienku przełącznik Przód / Bok */
+function muscleSheet(m,grp){
+  const M=A.mus[m],sw=grp?`<div class="seg mssw" style="margin-bottom:14px">${grp.split('|').map(k=>`<button class="${k===m?'on':''}" data-msw="${k}" data-msg="${grp}">${MU[k].replace(/^Barki /,'').replace(/^./,c=>c.toUpperCase())}</button>`).join('')}</div>`:''; const ex=Object.values(A.ex).filter(x=>x.e&&x.e.pr.includes(m)&&(x.best.e1>0||x.bs)).sort((a,b)=>(b.score||0)-(a.score||0)||b.best.e1-a.best.e1).slice(0,6);
   const sug=Object.values(LIB).filter(e=>e.pr.includes(m)).slice(0,6);
-  sheet(`<div class="row"><h2 style="margin:0">${MU[m]}</h2><span class="sp"></span>${M.tier?badge(M.tier,M.estOnly?'est':''):'<span class="pill">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'bez rangi':'brak danych')+'</span>'}</div>
+  sheet(`${sw}<div class="row"><h2 style="margin:0">${MU[m]}</h2><span class="sp"></span>${M.tier?badge(M.tier,M.estOnly?'est':''):'<span class="pill">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'bez rangi':'brak danych')+'</span>'}</div>
   <div class="grid3" style="margin:12px 0"><div class="tile"><b>${Math.round(M.ready)}%</b><span>gotowość</span></div><div class="tile"><b>${fmt(M.w7,1)}</b><span>serii / 7 dni</span></div><div class="tile"><b>${M.last?fmt((Date.now()-M.last)/DAY,0)+' d':'-'}</b><span>od ostatniej pracy</span></div></div>
   ${M.tier?`<div class="bar" style="margin-bottom:4px"><i style="width:${M.tier.f*100}%;background:${M.tier.c}"></i></div><div class="sub" style="margin-bottom:14px">Ranga ${fmt(M.score,1)} / 10</div>${musHint(m)?`<div class="mhint"><b>Wskazówka</b>${esc(musHint(m).txt)}</div>`:''}`:'<div class="sub" style="margin-bottom:12px">'+(Object.values(A.ex).some(x=>x.e&&x.e.pr.includes(m)&&x.cnt>0)?'Ćwiczenia na tę partię nie mają norm, więc nie ma rangi. Liczą się serie i gotowość.':'Jeszcze nie trenowałeś tej partii, więc nie ma z czego policzyć rangi.')+'</div>'}
   ${ex.length?`<h3>Najlepsze ćwiczenia</h3><table>${ex.map(x=>`<tr><td>${esc(x.e.n)}</td><td>${x.best.e1>0?fmt(x.best.e1)+' kg e1RM':setTxt(x.e,x.bs)}</td><td>${x.rank?badge(x.rank,x.est):'<span class=sub>bez rangi</span>'}</td></tr>`).join('')}</table>`:'<div class="tip">Ta partia nie była jeszcze trenowana.</div>'}
