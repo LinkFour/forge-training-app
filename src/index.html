@@ -1258,7 +1258,8 @@ function histList(n=8){
 }
 /* grafiki do udostępniania: kwadratowe karty (albo relacja 9:16) rysowane na telefonie, nic nie idzie na serwer.
    Rodzaje: ćwiczenia z treningu, mięśnie, rekordy, awans (postać albo partia), moje rekordy, kod znajomego. */
-let BODYC=null;
+let BODYC=null,LOGOI=null;const LOGO='/*LOGO*/';
+function logoImg(){if(LOGOI||!LOGO.startsWith('data:'))return Promise.resolve(LOGOI);return new Promise(r=>{const i=new Image();i.onload=()=>{LOGOI=i;r(i)};i.onerror=()=>r(null);i.src=LOGO})}
 const CF={d:"'Forge Display','Arial Narrow',Impact,sans-serif",t:"'Forge Text',system-ui,-apple-system,'Segoe UI',sans-serif"},CC={ac:'#e08a5e',ac2:'#e3b384',mu:'#8d96a8',tx:'#eef1f6',gold:'#f4c34f'};
 function cHex(c){const t=document.createElement('i');t.style.color=c;document.body.appendChild(t);const r=getComputedStyle(t).color;t.remove();const m=r.match(/\d+/g);return m?'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join(''):CC.ac}
 async function cBody(D){BODYC={};const mx=Math.max(1,...Object.values(D.musN));Object.entries(D.musN).forEach(([m,n])=>{const k=Math.max(.35,n/mx);BODYC[m]=`color-mix(in srgb,${MC[m]} ${Math.round(k*100)}%,#3a4152)`});
@@ -1294,10 +1295,10 @@ async function cardDraw(C,D,story){const W=1080,H=story?1920:1080,c=document.cre
   const fit=(t,f,max)=>{g.font=f;if(g.measureText(t).width<=max)return t;while(t.length>1&&g.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
   const rule=(y,col='rgba(255,255,255,.09)')=>{g.strokeStyle=col;g.lineWidth=2;g.beginPath();g.moveTo(P,y);g.lineTo(W-P,y);g.stroke()};
   // nagłówek: znak i data
-  g.fillStyle=CC.ac;g.fillRect(P,86,10,44);T('FORGE',P+26,128,`800 48px ${CF.d}`,CC.tx);
+  let lx=P;if(LOGOI){g.drawImage(LOGOI,P-6,74,106,60);lx=P+110}else{g.fillStyle=CC.ac;g.fillRect(P,86,10,44);lx=P+26}T('FORGE',lx,128,`800 48px ${CF.d}`,CC.tx);
   T(new Date(D.ts||Date.now()).toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}),W-P,124,`500 32px ${CF.t}`,CC.mu,'right');
   const FY=1080-84,foot=()=>{let nx=P;if(D.nick){const f=`800 44px ${CF.d}`,t=fit(D.nick,f,520);T(t,P,FY,f,CC.tx);g.font=f;nx=P+g.measureText(t).width+20}
-    T('LVL '+D.lvl,nx,FY,`700 32px ${CF.t}`,cHex(lvCol(D.lvl)));T('forge',W-P,FY,`800 40px ${CF.d}`,'#4b5366','right')};
+    T('LVL '+D.lvl,nx,FY,`700 32px ${CF.t}`,cHex(lvCol(D.lvl)))};
   const head=(kick,title)=>{T(kick,P,232,`600 34px ${CF.t}`,CC.ac2);let fs=96,f;const t=title.toUpperCase();do{f=`800 ${fs}px ${CF.d}`;g.font=f;if(g.measureText(t).width<=W-2*P)break;fs-=4}while(fs>58);T(fit(t,f,W-2*P),P,330,f,CC.tx);rule(380)};
   if(C.k==='ex'){head(C.pg?'Trening '+C.pg:'Trening',D.title);const z=C.z||1,nf=`700 ${Math.round(40*z)}px ${CF.t}`,sf=`700 ${Math.round(36*z)}px ${CF.d}`,gap=34*z;let y=446;
     C.rows.forEach(r=>{if(r.name){const nm=fit(r.x.n,nf,W-2*P-(r.x.pr?60:0));T(nm,P,y,nf,CC.tx);if(r.x.pr){g.font=nf;cTrophy(g,P+g.measureText(nm).width+16,y-34*z,36*z)}y+=50*z}
@@ -1329,7 +1330,7 @@ async function cardsSheet(D,L,title){let story=S._cfmt==='story',sel=0;const C=w
    <div class="row" style="gap:8px;margin-top:12px"><button class="btn" style="flex:2" id="wc_s">Udostępnij</button><button class="btn ghost" style="flex:1" id="wc_d">Zapisz</button></div>
    ${L.length>1?`<button class="lnk" style="display:block;margin:10px auto 0" id="wc_all">Udostępnij wszystkie (${L.length}) jako karuzelę</button>`:''}
    <div class="sub" style="margin-top:8px;text-align:center">Grafiki powstają na telefonie i nigdzie się nie wysyłają, dopóki ich nie udostępnisz.</div>`);
-  try{await Promise.all(['800 100px','700 40px','600 34px','500 34px'].map((w,i)=>document.fonts.load(w+(i?" 'Forge Text'":" 'Forge Display'"))))}catch(e){}
+  try{await Promise.all(['800 100px','700 40px','600 34px','500 34px'].map((w,i)=>document.fonts.load(w+(i?" 'Forge Text'":" 'Forge Display'"))).concat(logoImg()))}catch(e){}
   let cv=[];
   const draw=async()=>{cv=[];for(const C of L)cv.push(await cardDraw(C,D,story));$('#wc_t').innerHTML='';cv.forEach((c,i)=>{const t=document.createElement('button');t.className='wcti'+(i===sel?' on':'');const im=document.createElement('img');im.src=c.toDataURL('image/jpeg',.6);t.appendChild(im);t.onclick=()=>{sel=i;show()};$('#wc_t').appendChild(t)});show()};
   const show=()=>{const b=$('#wc_b');b.innerHTML='';const c=cv[sel];c.id='wc_c';c.style.cssText='width:100%;height:auto;border-radius:14px;display:block';b.appendChild(c);$$('#wc_t .wcti').forEach((t,i)=>t.classList.toggle('on',i===sel));$('#wc_t').style.display=cv.length>1?'':'none'};

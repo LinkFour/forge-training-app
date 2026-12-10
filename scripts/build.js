@@ -44,6 +44,7 @@ function build() {
   html = html.replace('/*FONTS*/', () => fontsCss());
   html = html.replace('/*ALIAS*/{}', () => fs.readFileSync(src('alias.json'), 'utf8').trim());
   html = html.replace('/*SYN*/{}', () => fs.readFileSync(src('syn.json'), 'utf8').trim());
+  html = html.replace("'/*LOGO*/'", () => JSON.stringify('data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', 'logo-mini.png')).toString('base64')));
   html = html.replace("'/*APPV*/dev'", () => JSON.stringify(pkg.version));
   if (native) {
     const layer = fs.readFileSync(src('native.js'), 'utf8').replace(/__VERSION__/g, pkg.version);
