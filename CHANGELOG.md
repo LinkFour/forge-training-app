@@ -11,6 +11,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Trening w trakcie: rzadziej używane narzędzia (zamiana, superseria, notatka, talerze, funty, kolejność, usuwanie) są w menu ⋯ przy ćwiczeniu. Podpowiedź ciężaru jest mniejsza.
 - Ekran Treningu: krótsza historia, program jako jeden wiersz, opcje programu schowane.
 - Postęp: zamiast trzech dużych liczb jedno zdanie podsumowania. Odznaki i zdjęcia sylwetki są zwinięte. Zmiana 1RM bez czerwonej plakietki.
+- Nowy styl Forge: listy i sekcje leżą wprost na tle, oddzielone cienkimi liniami, bez ramek dookoła każdej sekcji. Tło ze ściętymi rogami (jak w logo) mają tylko ważne bloki: ranga postaci, ćwiczenie w trakcie treningu, posty. Przyciski, przełączniki i pola też mają ścięte rogi.
 - Liczby w szczegółach treningu i podsumowaniach w jednej linii zamiast trzech kafelków.
 
 ### Poprawione

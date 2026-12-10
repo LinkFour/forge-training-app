@@ -390,6 +390,33 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .wlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:18px 0 6px}.wlinks .lnk{margin:0;font-size:var(--t3);color:var(--mu)}
 .xmi{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--tx);font:inherit;text-align:left;padding:12px 2px;cursor:pointer}.xmi:last-child{border-bottom:0}.xmi small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
 .sugg{flex-direction:row;align-items:center;gap:10px;background:var(--s2);border:0;padding:8px 12px;color:var(--mu)}.sugg span{flex:1;min-width:0}.sugg b{color:var(--tx)}.sugg em{font-style:normal;font-weight:700;color:var(--ac);font-size:var(--t2)}
+
+/* 4.6 styl Forge: listy bez kart, tło ze ściętymi rogami tylko pod ważnymi blokami */
+.card,html.lt .card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0 0 26px!important}
+.card.fold,html.lt .card.fold{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;margin:0 0 -1px!important}
+.card.fold+:not(.fold){margin-top:26px!important}
+.fold>summary{padding:0 2px!important}.fold>.foldb{padding:0 2px 16px!important}
+.lcard,html.lt .lcard,.card.rcard,html.lt .card.rcard{border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;padding:14px 2px!important;margin:0 0 -1px!important}
+.rcard+.fold,.lcard+.rcard,.rcard+.lcard{margin-top:0!important}
+.lcard+:not(.fold):not(.lcard):not(.rcard),.rcard+:not(.fold):not(.lcard){margin-top:26px!important}
+.card.ex,.card.post,.card.rankcard,.card.frinvb,html.lt .card.ex,html.lt .card.post,html.lt .card.frinvb{background:var(--s1)!important;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);padding:16px!important;margin:0 0 12px!important}
+.card.rankcard{background:radial-gradient(110% 70% at 50% 0%,color-mix(in srgb,var(--tc) 22%,var(--s1)),var(--s1) 72%)!important}
+.card.exfd{padding:0!important}.card.ex.ssx{border-left:4px solid var(--ssc)!important}
+.card.frinvb.on{box-shadow:inset 3px 0 0 var(--ac)!important}
+.frpick{border:0;border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.btn,.btn.sm{border-radius:0;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.btn.ghost{border:0;background:var(--s2)}html.lt .btn.ghost{background:var(--s2)}
+.seg{border-radius:0;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}.seg button{border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.sugg{border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.chip{border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.chips .chip:not(.on){border:0;background:var(--s2)}
+.sets input,.inp,.search{border-radius:0!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ck{border-radius:0!important;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.frpick:focus-visible,input:focus-visible{outline-offset:-3px}
+.frr.me{border-radius:0}
+.row+.card:not(.ex):not(.post):not(.fold):not(.lcard){margin-top:22px!important}
+.tip,.box{border-radius:0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.lgb{border:0;background:var(--s2);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+#exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
+.sheet{border-radius:0;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
 </style>
 </head>
 <body>
