@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.9.1] - 2026-12-10
+### Poprawione
+- Wykres siły przechodzi przez prawdziwe wyniki: kropki rekordów leżą na linii, a liczba przy końcu to ostatni wynik. Linia bez sztucznych górek, podziałka co równą wartość (np. co 5 kg).
+- Ikony w małych odznakach (lista kamieni milowych) są wyśrodkowane i nie wychodzą poza sześciokąt. Ikona „Ciągnę ziemię” ma taki sam rozmiar jak pozostałe.
+
 ## [4.9.0] - 2026-12-10
 ### Dodane
 - Przypomnienie o celu tygodnia (Android): gdy pod koniec tygodnia brakuje treningów, Forge przypomni o 18:00. Włączasz je w Ustawieniach. Gdy celu nie da się już zrobić, nie przypomina.
