@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Nowa sylwetka na Postaci: anatomiczna, ciemne ciało i szare mięśnie, kolor tylko na partiach, które coś znaczą. Gotowość i objętość w odcieniach miedzi, rangi partii w stonowanych kolorach rang. Ta sama sylwetka na grafice „Pracowały” i w porównaniu ze znajomym.
 
 ## [4.6.0] - 2026-12-10
 ### Zmienione

@@ -509,3 +509,16 @@ test('kalendarz: miesiąc z dniami tygodnia, przełączanie i wybór miesiąca',
   assert.match(await page.textContent('#sheet'), /Dziś/);
   assert.deepEqual(errors, []);
 });
+
+test('sylwetka: anatomiczne partie, kolor tylko tam gdzie trzeba, dotyk otwiera partię', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.user = [{ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] }]; save(); build(); location.hash = '#postac'; renderPostac('vol'); });
+  const ms = await page.$$eval('.bodywrap .m', (x) => [...new Set(x.map((g) => g.dataset.m))]);
+  const need = await page.evaluate(() => Object.keys(MU).filter((m) => m !== 'sdelt'));
+  assert.deepEqual(need.filter((m) => !ms.includes(m)), [], 'każda partia jest na sylwetce');
+  const fill = (m) => page.$eval(`.bodywrap .m[data-m="${m}"]`, (g) => getComputedStyle(g).fill);
+  assert.notEqual(await fill('chest'), await fill('calves'), 'trenowana partia ma inny kolor niż nietrenowana');
+  await page.click('.bodywrap .m[data-m="chest"] path');
+  assert.match(await page.textContent('#sheet'), /Klatka/);
+  assert.deepEqual(errors, []);
+});
