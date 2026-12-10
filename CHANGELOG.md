@@ -3,6 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Poprawione
+- Wykres 1RM: linia nie zawija się już w lewo przy dużych przerwach między treningami (np. w widoku „Cały czas”).
+- Wykres 1RM: liczba przy kropce na końcu linii pokazuje wartość, w której stoi kropka. Wcześniej pokazywała surowy ostatni wynik, np. 78 przy kropce na wysokości 84.
+- Wykresy: oś Y ma równy krok (1, 2, 5, 10, 20…) zamiast 9 czy 18 i zawsze obejmuje wszystkie punkty, więc kółko rekordu nie wychodzi nad górną linię.
+- Odznaki: ikonki w kamieniach milowych są znowu na środku sześciokąta, a nie przesunięte w lewo i ucięte.
 
 ## [4.9.0] - 2026-12-10
 ### Dodane
