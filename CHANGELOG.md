@@ -3,6 +3,10 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Trening: dzień programu wybierasz sam z przycisków (np. Full Body A, B, C), zrobione w tym tygodniu są wyszarzone. Program (Full Body, Push Pull Legs, Góra/Dół) zmieniasz z krótkiej listy po dotknięciu jego nazwy. Lista ćwiczeń i opcje są pod „Ćwiczenia i opcje”. Moje treningi pokazują nazwę i liczbę ćwiczeń zamiast całej listy.
+- Równe odstępy pod dużymi tytułami ekranów.
+- Przypomnienie o kopii zapasowej to krótka linijka i pokazuje się tylko bez konta. Z kontem treningi i tak zapisują się w chmurze.
 
 ## [4.6.0] - 2026-12-10
 ### Zmienione

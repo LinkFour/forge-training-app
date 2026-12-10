@@ -509,3 +509,38 @@ test('kalendarz: miesiąc z dniami tygodnia, przełączanie i wybór miesiąca',
   assert.match(await page.textContent('#sheet'), /Dziś/);
   assert.deepEqual(errors, []);
 });
+
+test('trening: program i moje treningi w skrócie, kopia tylko bez konta', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    S.user = [{ d: dstr(Date.now() - 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }];
+    S.set.bk0 = Date.now() - 30 * 864e5; S.tpl = [{ n: 'Pull', ids: ['pulldown', 'bench'] }]; S.prog = { id: PROGS[0].id, done: 0, t0: Date.now() };
+    save(); build(); location.hash = '#trening'; renderTrening();
+  });
+  assert.ok(await page.isVisible('.bkl'), 'bez konta przypomnienie o kopii');
+  assert.match(await page.textContent('.tpr'), /2 ćwiczenia/);
+  assert.ok(!(await page.isVisible('[data-a="progend"]')), 'opcje programu schowane');
+  await page.evaluate(() => { sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; renderTrening(); });
+  assert.equal(await page.$('.bkl'), null, 'z kontem dane są w chmurze, bez przypomnienia');
+  await page.click('[data-a="pday:2"]');
+  assert.match(await page.textContent('[data-a="prog"]'), new RegExp(await page.evaluate(() => PROGS[0].days[2].n)));
+  await page.click('[data-a="prog"]');
+  assert.deepEqual(await page.evaluate(() => [S.active.prog.id === PROGS[0].id, S.active.prog.k]), [true, 2]);
+  await page.evaluate(() => { progMark(2); S.active = null; save(); renderTrening(); });
+  assert.deepEqual(await page.evaluate(() => [S.prog.done, S.prog.wd]), [1, [2]]);
+  assert.ok(await page.isDisabled('[data-a="pday:2"]'), 'zrobiony dzień nie do wybrania');
+  assert.match(await page.textContent('[data-a="prog"]'), new RegExp(await page.evaluate(() => PROGS[0].days[0].n)));
+  assert.deepEqual(errors.filter((e) => !/fetch|Failed|net::/i.test(e)), []);
+});
+
+test('program: wybór programu z krótkiej listy', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.prog = { id: PROGS[0].id, done: 0, t0: Date.now() }; save(); build(); location.hash = '#trening'; renderTrening(); });
+  await page.click('.pgp');
+  assert.equal(await page.$$eval('#sheet [data-a^="progpick:"]', (x) => x.length), await page.evaluate(() => PROGS.length));
+  const id = await page.evaluate(() => PROGS[1].id);
+  await page.click(`#sheet [data-a="progpick:${id}"]`);
+  assert.equal(await page.evaluate(() => S.prog.id), id);
+  assert.match(await page.textContent('.pgp'), new RegExp(await page.evaluate(() => PROGS[1].n.replace(/[/×]/g, '.'))));
+  assert.deepEqual(errors, []);
+});
