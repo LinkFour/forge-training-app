@@ -9,7 +9,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ### Zmienione
 - Polecane treningi są schowane pod jednym wierszem na dole ekranu Treningu i rozwijają się po dotknięciu.
-- Logo w aplikacji: nad zakładkami Postaci i na dole Ustawień.
+- Nagłówek jak w typowych aplikacjach: u góry pasek z logo po lewej i Twoim zdjęciem po prawej (otwiera profil), pod nim duży tytuł, a dopiero pod tytułem przełącznik zakładek (Postać / Profil / Ustawienia oraz Wykresy / Rekordy / Coach). Logo także na dole Ustawień.
 - Jednolite odstępy: między kartami, nagłówkami w kartach i sekcjami w okienkach.
 - Mniej typografii „jak z automatu”: zamiast kropek w środku linii są przecinki, zamiast strzałek słowa („było Srebro, teraz Złoto”, „lb na kg”), zakresy pisane zwykłym myślnikiem (2-3), a na grafikach serie oddziela sam odstęp. Poprawione stare odwołania do „Więcej” (teraz Ustawienia).
 
