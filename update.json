@@ -1,10 +1,9 @@
 {
-  "v": "4.9.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.0/forge-v4.9.0.apk",
+  "v": "4.9.1",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.1/forge-v4.9.1.apk",
   "notes": [
-    "Widżet na ekran główny: plan na dziś i cel tygodnia",
-    "Przypomnienie, gdy pod koniec tygodnia brakuje treningów",
-    "Nowe ikony odznak i spokojne ilustracje pustych ekranów",
-    "Zapomniany trening zapisuje się z godziną ostatniej serii"
+    "Wykres siły przechodzi przez prawdziwe wyniki, kropki przy każdym treningu",
+    "Wyśrodkowane ikony w małych odznakach",
+    "Czytelny dolny pasek treningu w jasnym motywie"
   ]
 }
