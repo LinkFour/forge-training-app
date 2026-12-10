@@ -485,3 +485,27 @@ test('spokojniej: menu ćwiczenia, wybór rankingu i profil z posta', async () =
   assert.equal(await page.getAttribute('#sheet .pvh', 'data-fd'), 'prof', 'nick i awatar w poście prowadzą do profilu');
   assert.deepEqual(errors.filter((e) => !/fetch|Failed|net::/i.test(e)), []);
 });
+
+test('kalendarz: miesiąc z dniami tygodnia, przełączanie i wybór miesiąca', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    const t = new Date(), prev = new Date(t.getFullYear(), t.getMonth() - 1, 15, 12);
+    S.user = [{ d: dstr(t.getTime()), t: '10:00', w: 'Dziś', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }, { d: dstr(prev.getTime()), t: '10:00', w: 'Wcześniej', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }];
+    save(); build(); location.hash = '#postac';
+  });
+  const M = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+  const now = new Date();
+  assert.match(await page.textContent('.mct'), new RegExp(M[now.getMonth()] + ' ' + now.getFullYear() + 'teraz'));
+  assert.equal(await page.$$eval('.mcd b', (x) => x.map((b) => b.textContent).join('')), 'PWŚCPSN');
+  assert.equal(await page.$$eval('.mcg button.on', (x) => x.length), 1);
+  assert.ok(await page.isDisabled('[data-cal="1"]'), 'nie ma przyszłych miesięcy');
+  await page.click('[data-cal="-1"]');
+  assert.doesNotMatch(await page.textContent('.mct'), /teraz/);
+  assert.equal(await page.textContent('.mcg button.on'), '15');
+  await page.click('.mct');
+  await page.click('#sheet [data-calm="0"]');
+  assert.match(await page.textContent('.mct'), /teraz/);
+  await page.click('.mcg button.on');
+  assert.match(await page.textContent('#sheet'), /Dziś/);
+  assert.deepEqual(errors, []);
+});

@@ -413,6 +413,13 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,.frpick:focus-visible,input:focus-visible{outline-offset:-3px}
 .frr.me{border-radius:0}
 .row+.card:not(.ex):not(.post):not(.fold):not(.lcard){margin-top:22px!important}
+.mch{display:flex;align-items:center;gap:4px;margin:4px 0 10px}.mch .exfb{margin:0;color:var(--mu)}.mch .exfb:disabled{opacity:.25;cursor:default}
+.mct{flex:1;background:none;border:0;color:var(--tx);font:700 var(--t4) var(--fb);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:8px}.mct small{font:500 var(--t2) var(--fb);color:var(--ac)}
+.mcg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.mcd{margin-bottom:5px}.mcd b{text-align:center;font:600 var(--t1) var(--fb);color:var(--mu)}
+.chv{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.mcg>span,.mcg>button{height:38px;display:grid;place-items:center;font:500 var(--t3) var(--fb);color:var(--mu);background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
+.mcg>button.on{background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--tx);font-weight:700;cursor:pointer;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
+.mcg>.td{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--tx);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.mcg>.fu{opacity:.35}
 .tip,.box{border-radius:0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 .lgb{border:0;background:var(--s2);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
 #exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
@@ -1130,6 +1137,23 @@ function calendar(weeks=20){
     s+=`<rect x="${c*17}" y="${r*17}" width="14" height="14" rx="4" fill="${f}"><title>${k}${p?', '+p.s+' serii, '+esc(p.t):''}</title></rect>`}
   return `<svg viewBox="0 0 ${weeks*17} 119" width="100%">${s}</svg><div class="lgrow">${legBtn('cal','Kalendarz',grpLegend('Każdy kwadrat to jeden dzień. Kolor pokazuje grupę, która miała najwięcej serii, a jasność liczbę serii.'))}</div>`;
 }
+/* kalendarz miesięczny (4.6): tydzień od poniedziałku, numer dnia, wybór miesiąca */
+const MSC=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'],MSD=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+function monthCal(){const now=new Date(),off=S._calM||0,b=new Date(now.getFullYear(),now.getMonth()+off,1),y=b.getFullYear(),m=b.getMonth(),days=new Date(y,m+1,0).getDate(),lead=(b.getDay()+6)%7,tk=dstr(now.getTime());
+  const per={};ALL.forEach(w=>{(per[w.d]=per[w.d]||[]).push(w)});
+  let c='',n=0;for(let i=0;i<lead;i++)c+='<i></i>';
+  for(let d=1;d<=days;d++){const k=dstr(new Date(y,m,d,12).getTime()),L=per[k];if(L)n++;
+    c+=L?`<button class="on${k===tk?' td':''}" data-wk="${esc(wkey(L[0]))}" aria-label="${d} ${MSD[m]}, ${esc(L.map(w=>w.w).join(', '))}">${d}</button>`:`<span class="${k===tk?'td':k>tk?'fu':''}">${d}</span>`}
+  const first=ALL.length?new Date(Math.min(...ALL.map(w=>w.ts))):now,minOff=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth();
+  return `<div class="mcal"><div class="mch"><button class="exfb" data-cal="-1" aria-label="Poprzedni miesiąc"${off<=minOff?' disabled':''}><svg viewBox="0 0 24 24" class="chv"><path d="M15 5 8 12l7 7"/></svg></button><button class="mct" data-cal="pick">${MSC[m]} ${y}${off?'':'<small>teraz</small>'}</button><button class="exfb" data-cal="1" aria-label="Następny miesiąc"${off>=0?' disabled':''}><svg viewBox="0 0 24 24" class="chv"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="mcg mcd">${['P','W','Ś','C','P','S','N'].map(x=>`<b>${x}</b>`).join('')}</div><div class="mcg">${c}</div>
+   <div class="sub" style="margin-top:8px">${n?n+' '+plN(n,'dzień','dni','dni')+' z treningiem':'Brak treningów w tym miesiącu'}</div></div>`}
+function calPick(){const now=new Date(),first=ALL.length?new Date(Math.min(...ALL.map(w=>w.ts))):now,minOff=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth(),L=[];
+  for(let o=0;o>=Math.max(minOff,-35);o--){const b=new Date(now.getFullYear(),now.getMonth()+o,1),y=b.getFullYear(),m=b.getMonth(),c=new Set(ALL.filter(w=>{const d=new Date(w.ts);return d.getFullYear()===y&&d.getMonth()===m}).map(w=>w.d)).size;L.push(`<button class="li xmi${(S._calM||0)===o?' on':''}" data-calm="${o}"><span><b>${MSC[m]} ${y}</b><small>${c?c+' '+plN(c,'dzień','dni','dni')+' z treningiem':'bez treningów'}</small></span></button>`)}
+  sheet(`<h2>Wybierz miesiąc</h2><div class="list">${L.join('')}</div>`)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cal],[data-calm]');if(!b)return;
+  if(b.dataset.calm!=null){S._calM=+b.dataset.calm;closeSheet()}else if(b.dataset.cal==='pick'){calPick();return}else S._calM=(S._calM||0)+(+b.dataset.cal);
+  const el=document.getElementById('mcal');if(el)el.innerHTML=monthCal()});
 const weekStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
 function weeklySets(from){
   const m={}; ALL.forEach(w=>{ if(w.ts<from)return; const k=weekStart(w.ts); const o=m[k]||(m[k]={ts:k,push:0,pull:0,legs:0,core:0});
@@ -2386,8 +2410,8 @@ function renderPostac(mode=S._mode||'ready'){
    </div>
   <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
    <div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,wk.thisWk/wk.goal*100)}%;background:${left?'var(--ac)':'var(--ok)'}"></i></div>
-   <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' 🔥 '+wk.cur+' '+(wk.cur===1?'tydzień':wk.cur<5?'tygodnie':'tygodni')+' z celem z rzędu.':''}</div>
-   ${calendar(13)}</div>${questCard()}`;
+   <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' Cel trzymasz od '+wk.cur+' '+(wk.cur===1?'tygodnia':'tygodni')+'.':''}</div>
+   <div id="mcal">${monthCal()}</div></div>${questCard()}`;
   $('#mctg').onclick=()=>{S._mcOpen=!S._mcOpen;renderPostac(mode)};
   $$('#modes .chip').forEach(c=>c.onclick=()=>renderPostac(c.dataset.mode));
   $$('.m',v).forEach(g=>g.onclick=()=>muscleSheet(g.dataset.m));$$('[data-mc]',v).forEach(b=>b.onclick=()=>muscleSheet(b.dataset.mc));
