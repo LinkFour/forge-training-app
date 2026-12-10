@@ -417,9 +417,11 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .mct{flex:1;background:none;border:0;color:var(--tx);font:700 var(--t4) var(--fb);cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:8px}.mct small{font:500 var(--t2) var(--fb);color:var(--ac)}
 .mcg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.mcd{margin-bottom:5px}.mcd b{text-align:center;font:600 var(--t1) var(--fb);color:var(--mu)}
 .chv{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.mcg>span,.mcg>button{height:38px;display:grid;place-items:center;font:500 var(--t3) var(--fb);color:var(--mu);background:none;border:0;padding:0;font-variant-numeric:tabular-nums}
-.mcg>button.on{background:color-mix(in srgb,var(--ac) 22%,transparent);color:var(--tx);font-weight:700;cursor:pointer;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
-.mcg>.td{box-shadow:inset 0 0 0 1.5px var(--ac);color:var(--tx);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}.mcg>.fu{opacity:.35}
+.mcg{gap:4px}
+.mcg>span,.mcg>button{aspect-ratio:1;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 5px 3px 0;font:500 10px/1 var(--fb);color:var(--mu);background:var(--s2);border:0;font-variant-numeric:tabular-nums;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.mcg>button.on{background:color-mix(in srgb,var(--ac) 75%,var(--s2));color:var(--acd);font-weight:700;cursor:pointer}
+.mcg>.td{box-shadow:inset 0 0 0 1.5px var(--tx);color:var(--tx)}.mcg>button.on.td{color:var(--acd)}.mcg>.fu{background:none;opacity:.5}
+.mcal{max-width:300px;margin:0 auto}
 .tip,.box{border-radius:0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 .lgb{border:0;background:var(--s2);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
 #exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
