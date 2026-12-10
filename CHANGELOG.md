@@ -7,16 +7,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [4.5.2] - 2026-12-10
 ### Zmienione
 - Kolorystyka pasuje do logo: akcent aplikacji to miedź #E08A5E (przyciski, wybrane zakładki, wyróżnienia), w jasnym motywie ciemniejsza miedź #B5582A dla czytelności.
-
-### Poprawione
-- Grafiki: wszystkie grubości czcionek ładują się razem z polskimi znakami, zanim karta się narysuje (wcześniej część liter wychodziła czcionką zastępczą).
-- Ranking w Znajomych: stała szerokość kolumny wyników, więc przy przełączaniu Ranga / Treningi / Ćwiczenia nic nie skacze; miejsce na pasek przewijania jest stałe.
-
-### Zmienione
 - Polecane treningi są schowane pod jednym wierszem na dole ekranu Treningu i rozwijają się po dotknięciu.
 - Nagłówek jak w typowych aplikacjach: u góry pasek z logo po lewej i Twoim zdjęciem po prawej (otwiera profil), pod nim duży tytuł, a dopiero pod tytułem przełącznik zakładek (Postać / Profil / Ustawienia oraz Wykresy / Rekordy / Coach). Logo także na dole Ustawień.
 - Jednolite odstępy: między kartami, nagłówkami w kartach i sekcjami w okienkach.
 - Mniej typografii „jak z automatu”: zamiast kropek w środku linii są przecinki, zamiast strzałek słowa („było Srebro, teraz Złoto”, „lb na kg”), zakresy pisane zwykłym myślnikiem (2-3), a na grafikach serie oddziela sam odstęp. Poprawione stare odwołania do „Więcej” (teraz Ustawienia).
+
+### Poprawione
+- Grafiki: wszystkie grubości czcionek ładują się razem z polskimi znakami, zanim karta się narysuje (wcześniej część liter wychodziła czcionką zastępczą).
+- Ranking w Znajomych: stała szerokość kolumny wyników, więc przy przełączaniu Ranga / Treningi / Ćwiczenia nic nie skacze; miejsce na pasek przewijania jest stałe.
 
 ## [4.5.1] - 2026-12-10
 ### Poprawione
