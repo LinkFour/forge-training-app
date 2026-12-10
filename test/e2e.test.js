@@ -532,3 +532,15 @@ test('trening: program i moje treningi w skrócie, kopia tylko bez konta', async
   assert.match(await page.textContent('[data-a="prog"]'), new RegExp(await page.evaluate(() => PROGS[0].days[0].n)));
   assert.deepEqual(errors.filter((e) => !/fetch|Failed|net::/i.test(e)), []);
 });
+
+test('program: wybór programu z krótkiej listy', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.prog = { id: PROGS[0].id, done: 0, t0: Date.now() }; save(); build(); location.hash = '#trening'; renderTrening(); });
+  await page.click('.pgp');
+  assert.equal(await page.$$eval('#sheet [data-a^="progpick:"]', (x) => x.length), await page.evaluate(() => PROGS.length));
+  const id = await page.evaluate(() => PROGS[1].id);
+  await page.click(`#sheet [data-a="progpick:${id}"]`);
+  assert.equal(await page.evaluate(() => S.prog.id), id);
+  assert.match(await page.textContent('.pgp'), new RegExp(await page.evaluate(() => PROGS[1].n.replace(/[/×]/g, '.'))));
+  assert.deepEqual(errors, []);
+});

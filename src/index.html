@@ -425,10 +425,13 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .mcg>button{position:relative}.mcg>button em{position:absolute;left:3px;bottom:3px;display:flex;gap:2px}.mcg em i,.mcl i{width:5px;height:5px;border-radius:50%;display:block}
 .mcl{display:flex;flex-direction:column;gap:8px;font-size:var(--t4)}.mcl span{display:flex;align-items:center;gap:10px}.mcl i{width:8px!important;height:8px!important}
 .pgr{display:flex;align-items:center;gap:12px}.pgr b{display:block;font-size:var(--t5)}.pgr small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
+.h1s{margin:2px 0 16px!important}
+.chips+.card:not(.ex):not(.post){margin-top:10px!important}
+.pgp{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--mu);font:500 var(--t3) var(--fb);cursor:pointer;padding:6px 0}.pgp .chv{width:16px;height:16px}
 .pgd{display:flex;gap:6px}.pgd button{flex:1;min-width:0;min-height:48px;background:var(--s2);border:0;color:var(--mu);font:600 var(--t3) var(--fb);padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
 .pgd button.on{background:color-mix(in srgb,var(--ac) 20%,var(--s2));color:var(--tx);box-shadow:inset 0 -2px 0 var(--ac)}.pgd button.dn{opacity:.55;cursor:default}.pgd small{font-size:var(--t1);font-weight:500;text-decoration:none}
 .tpr b{display:block}.tpr small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}
-.bkl{display:flex;align-items:center;gap:10px;font-size:var(--t2);color:var(--mu);margin:-4px 0 12px}.bkl span{flex:1}.bkl .lnk{margin:0;font-size:var(--t2);color:var(--ac);text-decoration:none;font-weight:600;white-space:nowrap}
+.bkl{display:flex;align-items:center;gap:10px;font-size:var(--t2);color:var(--mu);margin:2px 0 6px}.bkl+.h1s{margin-top:0!important}.bkl span{flex:1}.bkl .lnk{margin:0;font-size:var(--t2);color:var(--ac);text-decoration:none;font-weight:600;white-space:nowrap}
 .tip,.box{border-radius:0!important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 .lgb{border:0;background:var(--s2);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
 #exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
@@ -2460,7 +2463,7 @@ function renderPostep(){
   const bm=S._bm||'kg'; const BM=[['kg','Masa ciała'],['arm','Ramię'],['chest','Klatka'],['waist','Talia'],['thigh','Udo'],['calf','Łydka'],['sh','Barki']];
   const bpts=S.body.filter(b=>b[bm]&&Date.parse(b.d)>=st0).map(b=>({x:Date.parse(b.d),y:b[bm]}));
   const nS=Object.values(A.ex).reduce((n,x)=>n+x.cnt,0);
-  v.innerHTML=`<h1>Postęp</h1><div class="sub" style="margin:-4px 0 12px">Razem ${ALL.length} ${plN(ALL.length,'trening','treningi','treningów')}, ${nS} ${plN(nS,'seria robocza','serie robocze','serii roboczych')} i ${A.prs.length} ${plN(A.prs.length,'rekord','rekordy','rekordów')}</div>${rangeChips()}
+  v.innerHTML=`<h1>Postęp</h1><div class="sub h1s">Razem ${ALL.length} ${plN(ALL.length,'trening','treningi','treningów')}, ${nS} ${plN(nS,'seria robocza','serie robocze','serii roboczych')} i ${A.prs.length} ${plN(A.prs.length,'rekord','rekordy','rekordów')}</div>${rangeChips()}
   <div class="card"><div class="row"><h3>Szacowany 1RM</h3><span class="sp"></span>${trend?`<span class="sub">${trend[1]} w tym okresie</span>`:''}</div>
   <details class="pk" id="exp" ${S._pk?'open':''}><summary><b>Ćwiczenia</b><span class="sub">${sel.length} z 5</span><i class="chev"></i></summary>
    <input type="search" id="exps" placeholder="Szukaj ćwiczenia…" autocomplete="off" value="${esc(S._pq||'')}">
@@ -2492,7 +2495,7 @@ function renderCoach(){
   const o=sg.out[sg.pick], dv=W.p.v>0?Math.round((W.c.v/W.p.v-1)*100):null;
   const tip=([k,h,b])=>`<details class="ctip ${k}"><summary><i class="cdot"></i><span>${h}</span><i class="chev"></i></summary><div class="ctb">${b}</div></details>`;
   const pg=c.prog, plist=(arr,fn)=>arr.length?arr.map(fn).join(''):'<div class="sub">Brak.</div>';
-  v.innerHTML=`<h1>Coach</h1><div class="sub" style="margin:4px 0 12px">Wskazówki na podstawie Twoich treningów.</div>
+  v.innerHTML=`<h1>Coach</h1><div class="sub h1s">Wskazówki na podstawie Twoich treningów.</div>
   ${dlCard()}
   <div class="card"><div class="row"><h3>Ten tydzień</h3><span class="sp"></span><span class="sub">cel: ${nT(goal)}</span></div>
    <div class="grid3" style="margin:8px 0"><div class="tile"><b>${W.c.t}</b><span>z ${goal} treningów</span></div><div class="tile"><b>${W.c.s}</b><span>${plN(W.c.s,'seria robocza','serie robocze','serii roboczych')}</span></div><div class="tile"><b>${fmt(W.c.v/1000,W.c.v>=1e5?0:1)}<small> t</small></b><span>tonaż${dv!=null?` (${dv>0?'+':''}${dv}%)`:''}</span></div></div>
@@ -2758,11 +2761,11 @@ function progCard(){
   const st=progState();
   if(!st)return `<button class="card lcard" data-a="progs"><span><b>Program wielotygodniowy</b><small>Plan na kilka tygodni, ciężary rosną stopniowo</small></span><i class="lch"></i></button>`;
   const {P,week,cyc,deload,inWeek,day,days,k}=st;
-  return `<div class="card"><div class="row"><h3 style="flex:1">Program</h3><span class="sub">${esc(P.n)}, tydzień ${week}${deload?', lżejszy':''}</span></div>
+  return `<div class="card"><div class="row"><h3 style="flex:1">Program</h3><button class="pgp" data-a="progs">${esc(P.n)}, tydz. ${week}${deload?', lżejszy':''}<svg viewBox="0 0 24 24" class="chv"><path d="M6 9l6 6 6-6"/></svg></button></div>
   <div class="pgd">${days.map(d=>`<button class="${d.k===k?'on':''}${d.done?' dn':''}" data-a="pday:${d.k}"${d.done?' disabled':''} aria-pressed="${d.k===k}">${esc(d.n)}${d.done?'<small>zrobione</small>':''}</button>`).join('')}</div>
   <button class="btn" style="width:100%;margin-top:10px" data-a="prog">Zacznij: ${esc(day.n)}</button>
-  <details class="cvd" style="margin-top:6px"><summary>Ćwiczenia i opcje</summary><div class="sub" style="color:var(--tx);margin:8px 0">${day.ids.map(id=>esc(LIB[id].n)).join(', ')}</div>${deload?'<div class="sub" style="margin-bottom:8px">Tydzień deload: ciężary −10% i o jedną serię mniej.</div>':''}<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn ghost sm" data-a="progskip">Pomiń dzień</button><button class="btn ghost sm" data-a="progedit">Edytuj dni</button><button class="btn ghost sm" data-a="progs">Zmień program</button><button class="btn ghost sm" data-a="progend">Zakończ</button></div></details></div>`}
-function progsSheet(){sheet(`<h2>Wybierz program</h2><div class="sub" style="margin-bottom:10px">Cykl trwa 4 tygodnie: trzy tygodnie stopniowego wzrostu i jeden lżejszy. Ciężary są dobrane na podstawie historii. Najpierw rosną powtórzenia, potem ciężar.</div>${PROGS.map(p=>`<div class="card"><b style="font-size:var(--t4)">${esc(p.n)}</b><div class="sub" style="margin:2px 0 8px">${esc(p.d)}</div><div class="sub" style="color:var(--tx);margin-bottom:10px">${p.days.slice(0,p.pw).map(d=>esc(d.n)).join(', ')}</div><button class="btn" style="width:100%" data-a="progpick:${p.id}">${S.prog&&S.prog.id===p.id?'Aktywny (zacznij od nowa)':'Wybierz'}</button></div>`).join('')}`)}
+  <details class="cvd" style="margin-top:6px"><summary>Ćwiczenia i opcje</summary><div class="sub" style="color:var(--tx);margin:8px 0">${day.ids.map(id=>esc(LIB[id].n)).join(', ')}</div>${deload?'<div class="sub" style="margin-bottom:8px">Tydzień deload: ciężary −10% i o jedną serię mniej.</div>':''}<div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn ghost sm" data-a="progskip">Pomiń dzień</button><button class="btn ghost sm" data-a="progedit">Edytuj dni</button></div></details></div>`}
+function progsSheet(){const cur=S.prog&&S.prog.id;sheet(`<h2>Program</h2><div class="sub" style="margin-bottom:6px">Cykl 4 tygodnie: trzy coraz cięższe i jeden lżejszy. Ciężary z Twojej historii.</div><div class="list">${PROGS.map(p=>`<button class="li xmi${cur===p.id?' on':''}" data-a="progpick:${p.id}"><span><b>${esc(p.n)}${cur===p.id?' <small style="display:inline;color:var(--ac)">teraz</small>':''}</b><small>${p.days.slice(0,p.pw).map(d=>esc(d.n)).join(', ')}</small></span></button>`).join('')}</div>${cur?`<button class="lnk" style="display:block;margin:16px auto 0;color:var(--mu)" data-a="progend">Zakończ program</button>`:''}`)}
 function progStart(){
   const st=progState();if(!st)return;
   startWorkout(st.day.n+(st.deload?', deload':''),st.day.ids);
@@ -2842,7 +2845,7 @@ function extrasPostep(v){
   $$('[data-ph]',v).forEach(el=>el.onclick=()=>{const p=phLoad().find(x=>String(x.id)===el.dataset.ph);if(!p)return;sheet(`<h2>${p.d}, ${fmt(p.kg,1)} kg</h2><img src="${p.img}" style="width:100%;border-radius:14px;margin:8px 0"><button class="btn ghost" style="width:100%;color:var(--bad)" id="phd">Usuń zdjęcie</button>`);$('#phd').onclick=()=>{if(twoTap('phd',$('#phd'),'Na pewno? Dotknij jeszcze raz')){phSave(phLoad().filter(x=>x.id!==p.id));closeSheet();renderPostep()}}});
   $$('[data-cat]',v).forEach(el=>el.onclick=()=>catSheet(el.dataset.cat));
 }
-function streakChip(){const s=streaks();return s.cur?`<div class="sub" style="margin:-6px 0 12px">W tym tygodniu ${s.thisWk}/${s.goal}, cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub" style="margin:-6px 0 12px">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
+function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
 /* ================= animacja awansu na pełnym ekranie ================= */
 function showRankUps(before,rankups){
   const it=[];
@@ -2866,7 +2869,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
     progSetDay(+i,ids);progEdit()}
   else if(a==='progskip'){const st=progState();if(st){withUndo('Pominięto dzień',()=>{progMark(st.k);save();renderTrening()})}}
   else if(a==='pday'){S._pk=+arg;renderTrening()}
-  else if(a==='progend'){if(twoTap('progend',b,'Na pewno? Dotknij jeszcze raz'))withUndo('Program zakończony',()=>{S.prog=null;save();renderTrening()})}
+  else if(a==='progend'){if(twoTap('progend',b,'Na pewno? Dotknij jeszcze raz')){closeSheet();withUndo('Program zakończony',()=>{S.prog=null;save();renderTrening()})}}
 });
 
 
