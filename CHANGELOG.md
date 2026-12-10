@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Kolorystyka pasuje do logo: akcent aplikacji to miedź #E08A5E (przyciski, wybrane zakładki, wyróżnienia), w jasnym motywie ciemniejsza miedź #B5582A dla czytelności.
+
 ### Poprawione
 - Grafiki: wszystkie grubości czcionek ładują się razem z polskimi znakami, zanim karta się narysuje (wcześniej część liter wychodziła czcionką zastępczą).
 - Ranking w Znajomych: stała szerokość kolumny wyników, więc przy przełączaniu Ranga / Treningi / Ćwiczenia nic nie skacze; miejsce na pasek przewijania jest stałe.
