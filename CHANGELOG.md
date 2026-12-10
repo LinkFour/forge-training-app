@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.6.0] - 2026-12-10
 ### Zmienione
 - Spokojniejszy wygląd według wytycznych Apple i Material oraz badań o przeciążeniu informacją: mniej kolorów, emotek i przycisków na wierzchu.
 - Znajomi: dwie zakładki (Ranking i Aktywność). Rodzaj rankingu (ranga, treningi w tygodniu, ćwiczenie) wybierasz z listy zamiast z trzech przełączników.
