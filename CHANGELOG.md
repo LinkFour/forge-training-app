@@ -5,6 +5,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [Unreleased]
 ### Zmienione
 - Nowa sylwetka na Postaci: anatomiczna, ciemne ciało i szare mięśnie, kolor tylko na partiach, które coś znaczą. Gotowość i objętość w odcieniach miedzi, rangi partii w stonowanych kolorach rang. Ta sama sylwetka na grafice „Pracowały” i w porównaniu ze znajomym.
+- Nowe emblematy rang (od Żelaza do Legendy), na Postaci z procentem drogi do następnej rangi, w rankingu znajomych i na grafice awansu. Spokojniejsze tło karty rangi.
+- Własne ikony w stylu Forge: dolny pasek, powiadomienia, ustawienia, odznaki, zadania, reakcje i komentarze zamiast emotek.
 
 ## [4.6.0] - 2026-12-10
 ### Zmienione
