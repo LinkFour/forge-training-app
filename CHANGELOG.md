@@ -10,7 +10,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Nowe emblematy rang (od Żelaza do Legendy), na Postaci z procentem drogi do następnej rangi, w rankingu znajomych i na grafice awansu. Spokojniejsze tło karty rangi.
 - Własne ikony w stylu Forge: dolny pasek, powiadomienia, ustawienia, odznaki, zadania, reakcje i komentarze zamiast emotek.
 - Trening: dzień programu wybierasz sam z przycisków (np. Full Body A, B, C), zrobione w tym tygodniu są wyszarzone. Program (Full Body, Push Pull Legs, Góra/Dół) zmieniasz z krótkiej listy po dotknięciu jego nazwy. Lista ćwiczeń i opcje są pod „Ćwiczenia i opcje”. Moje treningi pokazują nazwę i liczbę ćwiczeń zamiast całej listy.
-- Równe odstępy pod dużymi tytułami ekranów.
+- Równe odstępy pod dużymi tytułami ekranów: przełącznik zakładek stoi tuż pod tytułem, tak samo na Postaci, w Postępie i u Znajomych.
 - Przypomnienie o kopii zapasowej to krótka linijka i pokazuje się tylko bez konta. Z kontem treningi i tak zapisują się w chmurze.
 
 ## [4.6.0] - 2026-12-10
