@@ -419,11 +419,11 @@ test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Po
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
     const day = (o) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + o); return dstr(d.getTime()); };
-    const xp0 = A.xp;
+    const xp0 = A.xp - (A.axp || 0);
     S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
     save(); build();
     const q = A.q.cur;
-    return { n: q.L.length, first: q.L[0].k, xp: A.xp - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+    return { n: q.L.length, first: q.L[0].k, xp: A.xp - (A.axp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
   });
   assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
   assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
@@ -610,5 +610,22 @@ test('coach: na dziś na górze, do poprawy najwyżej 3 widoczne', async () => {
   assert.ok(await page.$('#v-coach .cday'), 'blok Na dziś');
   const vis = await page.$$eval('#v-coach .ctip', (x) => x.filter((d) => d.getBoundingClientRect().height > 0 && !d.closest('.cmore:not([open])')).length);
   assert.ok(vis <= 3 + 5, 'porady schowane');
+  assert.deepEqual(errors, []);
+});
+
+test('odznaki: 27 kategorii, XP za poziomy, przypinanie do profilu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { for (let i = 0; i < 12; i++) S.user.push({ d: dstr(Date.now() - i * 2 * 864e5), t: '08:30', m: 40, w: 'Nogi', e: [{ n: LIB.squat.h, s: [[100, 5, 'n'], [100, 5, 'n'], [100, 5, 'n']] }] }); save(); build(); });
+  const r = await page.evaluate(() => { const C = cats(); const L = (id) => lvlOf(C.find((c) => c.id === id)); return { n: C.length, axp: A.axp, ea: L('ea'), lg: L('lg'), sq: L('sq') }; });
+  assert.equal(r.n, 27);
+  assert.ok(r.ea >= 2 && r.lg >= 2 && r.sq >= 2, JSON.stringify(r));
+  assert.ok(r.axp > 0, 'XP za odznaki doliczone');
+  await page.evaluate(() => { sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'A' }; window.__pin = null; window.sbRest = async (m, q, b) => { if (m === 'PATCH') window.__pin = b.pin; return null; }; location.hash = '#postep'; });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => catSheet('ea'));
+  await page.click('#sheet [data-pin="ea"]');
+  await page.waitForTimeout(100);
+  assert.match(await page.evaluate(() => window.__pin), /^ea\.\d$/);
+  assert.match(await page.evaluate(() => pinChip(S.set.pin)), /Ranny ptaszek/);
   assert.deepEqual(errors, []);
 });

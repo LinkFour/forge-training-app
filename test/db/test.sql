@@ -30,6 +30,7 @@ select t.fails($q$insert into profiles (nick, share) values ('<img src=x onerror
 select t.fails($q$insert into profiles (nick, share) values (' Ania', false)$q$, 'profiles_nick_ok', 'nick ze spacją na początku odrzucony');
 select t.fails($q$insert into profiles (nick, share) values ('A', false)$q$, 'profiles_nick_ok', 'za krótki nick odrzucony');
 select t.fails($q$insert into profiles (nick, share) values ('Abcdefghijklmnopq', false)$q$, 'profiles_nick_ok', 'nick dłuższy niż 16 znaków odrzucony');
+select t.fails($q$insert into profiles (nick, share, pin) values ('Pinek', false, '<b>')$q$, 'profiles_pin_ok', 'przypięta odznaka w złym formacie odrzucona');
 insert into profiles (nick, share) values ('Łukasz Ż_1', false);
 select t.fails($q$insert into profiles (nick, share, lvl) values ('Poziomek', false, 999)$q$, 'profiles_lvl_ok', 'nierealny poziom odrzucony');
 select t.ok(true, 'polskie litery w nicku działają');
@@ -91,6 +92,7 @@ select t.ok((select rel = 'accepted' and bio = 'Siłownia 4x w tygodniu' and av 
 select t.ok((select rel = 'me' and stats is not null from prof_view(:'a')), 'własny profil ze statystykami');
 select set_config('request.uid', :'b', false) \gset
 select t.ok((select coalesce(rel, '') not in ('accepted', 'me') and nick = 'Zosia' and av = '0123456789abcdef' and stats is null from prof_view(:'c')), 'obcy widzi nick, opis i zdjęcie, bez statystyk');
+select t.ok((select pin is null from prof_view(:'c')), 'profil zwraca przypiętą odznakę (pustą, gdy brak)');
 select t.ok((select count(*) = 1 from prof_mini(array[:'c', :'a']::uuid[])), 'lista zdjęć zwraca tylko osoby ze zdjęciem');
 select t.ok((select count(*) = 1 from prof_mini(array(select :'c'::uuid from generate_series(1, 150)))), 'lista zdjęć działa przy wielu id');
 
