@@ -431,18 +431,22 @@ test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Po
   assert.deepEqual(errors, []);
 });
 
-test('grafika treningu: rysuje się w obu formatach, bez wysyłania na serwer', async () => {
+test('grafiki: karty z treningu (ćwiczenia, mięśnie), kwadrat i relacja, karty z profilu', async () => {
   const { page, errors } = await openApp(browser);
   const k = await page.evaluate(() => {
-    S.user.push({ d: dstr(Date.now()), t: '18:00', w: 'Push A', min: 50, e: [{ n: LIB.bench.h, s: [[80, 8, 'n'], [80, 7, 'n']] }] });
+    S.user.push({ d: dstr(Date.now()), t: '18:00', w: 'Push A', min: 50, e: [{ n: LIB.bench.h, s: [[80, 8, 'n'], [80, 7, 'n'], [75, 9, 'n']] }] });
     save(); build(); return wkey(ALL[ALL.length - 1]);
   });
   await page.evaluate((key) => workoutSheet(key), k);
   await page.click('#sheet [data-a="wcard"]');
   await page.waitForSelector('#wc_c');
-  assert.deepEqual(await page.$eval('#wc_c', (c) => [c.width, c.height]), [1080, 1920]);
-  await page.click('#wc_f [data-f="post"]');
-  assert.deepEqual(await page.$eval('#wc_c', (c) => [c.width, c.height]), [1080, 1350]);
+  assert.equal(await page.$$eval('#wc_t .wcti', (L) => L.length), 2, 'ćwiczenia i mięśnie');
+  assert.deepEqual(await page.$eval('#wc_c', (c) => [c.width, c.height]), [1080, 1080]);
+  await page.click('#wc_f [data-f="story"]');
+  await page.waitForFunction(() => document.getElementById('wc_c') && document.getElementById('wc_c').height === 1920);
+  await page.click('#wc_t .wcti:nth-child(2)');
   assert.ok((await page.$eval('#wc_c', (c) => c.toDataURL('image/png').length)) > 50000, 'grafika nie jest pusta');
+  const kinds = await page.evaluate(() => cardsMe().map((c) => c.k));
+  assert.ok(kinds.includes('up'));
   assert.deepEqual(errors, []);
 });
