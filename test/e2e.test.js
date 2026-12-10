@@ -599,7 +599,8 @@ test('reakcja widoczna od razu, cofa się przy błędzie', async () => {
   await page.evaluate(() => { feedReact(5, 'heart'); });
   assert.equal(await page.evaluate(() => [fdFind(5).my_react, fdFind(5).reacts.heart].join()), 'heart,1');
   assert.ok(await page.$('.preact.on'), 'serce zaznaczone od razu');
-  await page.evaluate(async () => { window.__rel({ code: 'x' }); await new Promise((r) => setTimeout(r, 50)); });
+  await page.evaluate(() => { window.__rel({ code: 'x' }); });
+  await page.waitForFunction(() => !fdFind(5).my_react, null, { timeout: 3000 }).catch(() => {});
   assert.equal(await page.evaluate(() => fdFind(5).my_react || 'brak'), 'brak');
 });
 
@@ -667,5 +668,36 @@ test('zapomniany trening ze starej wersji: 1578 min nie liczy się, poprawka cza
   const w = await page.evaluate(() => S.user[S.user.length - 1]);
   assert.equal(w.m, 55); assert.equal(w.min, 55);
   assert.equal(w.d, await page.evaluate(() => dstr(Date.now() - 864e5)));
+  assert.deepEqual(errors, []);
+});
+
+test('przypomnienie o celu tygodnia: dzień i treść, tylko w aplikacji natywnej', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const mon = new Date(); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7)); mon.setHours(10, 0, 0, 0);
+    S.set.goal = 3; S.user = [{ d: dstr(mon.getTime()), t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
+    const p = remindPlan(mon.getTime()); const at = p && new Date(p.at);
+    const late = remindPlan(mon.getTime() + 6 * 864e5 + 10 * 3600e3);
+    const thu = remindPlan(mon.getTime() + 3 * 864e5 + 9 * 3600e3), thuAt = thu && new Date(thu.at);
+    S.user.push({ d: dstr(mon.getTime()), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n']] }] }, { d: dstr(mon.getTime()), t: '11:00', w: 'C', e: [{ n: LIB.squat.h, s: [[80, 8, 'n']] }] }); save(); build();
+    return { thu: thuAt && [(thuAt.getDay() + 6) % 7, thuAt.getHours()], dow: at && (at.getDay() + 6) % 7, h: at && at.getHours(), need: p && p.need, body: p && p.body, late, done: remindPlan(mon.getTime()) };
+  });
+  assert.equal(r.need, 2); assert.equal(r.dow, 4); assert.equal(r.h, 18); assert.match(r.body, /Brakuje 2 treningów do celu tygodnia \(1\/3\)/);
+  assert.equal(r.late, null); assert.equal(r.done, null);
+  assert.deepEqual(r.thu, [4, 18], 'czwartek 19:00: przypomnienie w piątek');
+  await page.evaluate(() => { location.hash = '#wiecej'; renderWiecej(); });
+  assert.equal(await page.locator('[data-a="tg:rem"]').count(), 0, 'w przeglądarce bez przełącznika');
+  assert.deepEqual(errors, []);
+});
+
+test('widżet: plan na dziś i cel tygodnia', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    S.set.goal = 3; S.user = [{ d: dstr(Date.now()), t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
+    const a = widgetData(); startCopy('Push A', [['bench', 1, 80, 8]]); const b = widgetData(); S.active = null; save();
+    return { a, b };
+  });
+  assert.match(r.a.big, /^(Na dziś|Dziś): /); assert.match(r.a.sub, /W tym tygodniu 1 z 3/);
+  assert.equal(r.b.big, 'Trwa trening: Push A');
   assert.deepEqual(errors, []);
 });

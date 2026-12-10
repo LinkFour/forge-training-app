@@ -56,6 +56,9 @@ console.log(`Android: uprawnienia i wersja ustawione (${pkg.version}, kod ${code
 const javaDir = path.join(androidDir, 'app', 'src', 'main', 'java', 'pl', 'forge', 'trening');
 const srcDir = path.join(root, 'native', 'android');
 for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.java'))) fs.copyFileSync(path.join(srcDir, f), path.join(javaDir, f));
+// zasoby widżetu (layout, tło, opis) -> app/src/main/res
+const resSrc = path.join(srcDir, 'res'), resDst = path.join(androidDir, 'app', 'src', 'main', 'res');
+if (fs.existsSync(resSrc)) fs.cpSync(resSrc, resDst, { recursive: true });
 const mainPath = path.join(javaDir, 'MainActivity.java');
 let main = fs.readFileSync(mainPath, 'utf8');
 if (!main.includes('ShareImgPlugin')) {
@@ -70,6 +73,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(UpdaterPlugin.class);
         registerPlugin(ShareImgPlugin.class);
+        registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }
@@ -81,4 +85,12 @@ if (!manifest.includes('.RestReceiver')) {
   manifest = manifest.replace('</application>', '        <receiver android:name=".RestReceiver" android:exported="false" />\n    </application>');
   fs.writeFileSync(manifestPath, manifest);
 }
-console.log('Android: minutnik przerwy (RestTimer) dodany');
+if (!manifest.includes('.ForgeWidget')) {
+  manifest = manifest.replace('</application>', `        <receiver android:name=".ForgeWidget" android:exported="false" android:label="Forge">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/forge_widget_info" />
+        </receiver>
+    </application>`);
+  fs.writeFileSync(manifestPath, manifest);
+}
+console.log('Android: minutnik przerwy (RestTimer) i widżet dodane');

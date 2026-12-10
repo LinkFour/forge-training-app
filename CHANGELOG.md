@@ -2,10 +2,13 @@
 
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
-## 4.8.1
+## [Unreleased]
 
+## [4.9.0] - 2026-12-10
 ### Dodane
-- Nowe ikony dla 18 odznak (Ranny ptaszek, Nocny marek, Feniks, Blejz mode i reszta) w tym samym stylu co pozostałe.
+- Przypomnienie o celu tygodnia (Android): gdy pod koniec tygodnia brakuje treningów, Forge przypomni o 18:00. Włączasz je w Ustawieniach. Gdy celu nie da się już zrobić, nie przypomina.
+- Widżet na ekran główny (Android): plan na dziś, a w trakcie treningu jego nazwa, plus ile treningów w tym tygodniu i od ilu tygodni trzymasz cel. Dotknięcie otwiera Forge.
+- Nowe ikony dla 18 odznak (Ranny ptaszek, Nocny marek, Feniks, Blejz mode, Ciągnę ziemię i reszta) w tym samym stylu co pozostałe.
 - Spokojne ilustracje na pustych ekranach: brak treningów, znajomych, aktywności, rekordów i zdjęć sylwetki. Kolory dopasowane do jasnego i ciemnego motywu.
 - Małe emblematy rang w listach i rankingu, czytelne w małym rozmiarze.
 - Tło grafik do udostępniania: ścięte sześciokąty w kolorze Twojej rangi. Leżą tylko tam, gdzie nie ma napisów; w relacji w pasach u góry i u dołu, które Instagram i tak zakrywa.
@@ -14,8 +17,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Pasek przerwy: na wąskich telefonach czas nie chowa się już pod przyciskami, a podpis „Przerwa” nie jest ucięty.
 - Zapomniany trening: jeśli od ostatniej odhaczonej serii minęły ponad 3 godziny, Trening pokazuje, kiedy była ostatnia seria, i podpowiada, żeby go zakończyć. Po kliknięciu Zakończ trening zapisuje się z dniem i godziną ostatniej serii, a czas trwania liczy się tylko do niej (bez fałszywych 1500 minut i bez odznaki Blejz mode za darmo).
 - Jeśli ktoś już kliknął Zakończ w starszej wersji: tysiące minut nie liczą się do odznak ani do posta, a w Edytuj trening można poprawić datę, godzinę i nowe pole Czas trwania.
-
-## [Unreleased]
+- Aplikacja jest lżejsza: usunięty kod starej, rysunkowej sylwetki.
 
 ## [4.8.0] - 2026-12-10
 ### Dodane

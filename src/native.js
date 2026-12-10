@@ -90,3 +90,33 @@
     if(document.querySelector('#sheet.on'))return;
     show(u)}).catch(()=>{})},2500);
 })();
+
+/* ===== przypomnienie o celu tygodnia (4.9): lokalne powiadomienie, bez serwera ===== */
+(function(){
+  const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+  const LN=C.Plugins&&C.Plugins.LocalNotifications; if(!LN)return;
+  const ID=4300;let last='';
+  async function run(ask){
+    try{
+      if(!S.set.rem){if(last!=='off'){last='off';await LN.cancel({notifications:[{id:ID}]})}return}
+      if(ask){const p=await LN.checkPermissions();if(p.display!=='granted'){const r=await LN.requestPermissions();if(r.display!=='granted'){S.set.rem=0;save();if(typeof renderWiecej==='function')renderWiecej();toast('Bez zgody na powiadomienia przypomnienie nie zadziała.');return}}
+        try{await LN.createChannel({id:'remind',name:'Przypomnienia',description:'Przypomnienie, gdy pod koniec tygodnia brakuje treningów do celu',importance:3})}catch(e){}}
+      const p=remindPlan(),key=p?p.at+'|'+p.body:'none';if(key===last)return;last=key;
+      await LN.cancel({notifications:[{id:ID}]});
+      if(p)await LN.schedule({notifications:[{id:ID,title:'Forge',body:p.body,schedule:{at:new Date(p.at),allowWhileIdle:true},channelId:'remind'}]});
+    }catch(e){}
+  }
+  window.forgeRemind=run;
+  setTimeout(()=>run(false),3000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
+})();
+
+/* ===== widżet na ekranie głównym (4.9): teksty odświeżane przy wyjściu z aplikacji i po zmianach ===== */
+(function(){
+  const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+  const W=C.Plugins&&C.Plugins.Widget; if(!W)return;
+  let last='';
+  const push=()=>{try{const d=widgetData(),k=d.big+'|'+d.sub;if(k===last)return;last=k;W.set(d).catch(()=>{})}catch(e){}};
+  setTimeout(push,2000);setInterval(push,60000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
+})();
