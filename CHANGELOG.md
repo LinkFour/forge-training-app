@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Mniej typografii „jak z automatu”: zamiast kropek w środku linii są przecinki, zamiast strzałek słowa („było Srebro, teraz Złoto”, „lb na kg”), zakresy pisane zwykłym myślnikiem (2-3), a na grafikach serie oddziela sam odstęp. Poprawione stare odwołania do „Więcej” (teraz Ustawienia).
 
 ## [4.5.1] - 2026-12-10
 ### Poprawione
