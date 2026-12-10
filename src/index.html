@@ -469,6 +469,7 @@ nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24
 :root{--ilf:#202736;--ild:#181d28;--ilh:#2f384a;--ilo:#465068}html.lt{--ilf:#c5ccd9;--ild:#9aa3b5;--ilh:#e6eaf2;--ilo:#3a4256}.illw{display:flex;justify-content:center;margin:14px 0 10px}.ill{max-width:55%;height:auto;display:block;opacity:.9}.frempty .illw{margin-top:4px}
 #rest .rtx{flex:none}#rest .rtx .sub{white-space:nowrap}#rest .btn.sm{flex:none;padding-left:12px;padding-right:12px;min-width:0}@media(max-width:360px){#rest{gap:8px;padding:10px}#rest [data-a="r-30"]{display:none}#rest>svg{width:38px;height:38px}}
 .medal span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.medal span .ico{width:var(--is,52%);height:var(--is,52%);flex:none}
+html.lt #rest{background:#fffffff2;border-color:var(--line);box-shadow:0 4px 18px #1d243322}
 </style>
 </head>
 <body>
@@ -1096,7 +1097,7 @@ function lineChart(series,{h=200,goal=null,w=340,xmin=null,xmax=null}={}){
     const last=P2[P2.length-1],lq=q[q.length-1],prev=q[q.length-2];let mx=-Infinity;const prs=s.pr?P2.filter((p,i)=>{const r=p.y>mx&&i>0;if(p.y>mx)mx=p.y;return r}):[];
     const area=s.area?`<path d="${d}L${lq[0]} ${H-B}L${q[0][0]} ${H-B}Z" fill="${s.c}" opacity=".10"/>`:'';
     const ly=prev&&prev[1]<lq[1]?lq[1]+17:lq[1]-9;
-    return `${area}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${prs.filter(p=>p!==last).map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.6" fill="var(--s1)" stroke="${s.c}" stroke-width="2"/>`).join('')}<circle cx="${lq[0]}" cy="${lq[1]}" r="4.5" fill="${s.c}" stroke="var(--s1)" stroke-width="2"/><text x="${Math.min(lq[0],W-Q-2)}" y="${Math.max(T+10,Math.min(H-B-4,ly))}" text-anchor="end" font-size="11" font-weight="700" fill="${s.c}" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${fmt(last.y)}</text>`}).join('');
+    return `${area}<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${q.length<=40?q.slice(0,-1).map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="${s.c}"/>`).join(''):''}${prs.filter(p=>p!==last).map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="3.6" fill="var(--s1)" stroke="${s.c}" stroke-width="2"/>`).join('')}<circle cx="${lq[0]}" cy="${lq[1]}" r="4.5" fill="${s.c}" stroke="var(--s1)" stroke-width="2"/><text x="${Math.min(lq[0],W-Q-2)}" y="${Math.max(T+10,Math.min(H-B-4,ly))}" text-anchor="end" font-size="11" font-weight="700" fill="${s.c}" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${fmt(last.y)}</text>`}).join('');
   const meta=JSON.stringify({w:W,h:H,s:series.filter(s=>s.p.length).map(s=>({c:s.c,p:s.p.map(p=>[+X(p.x).toFixed(1),+Y(p.y).toFixed(1),p.x,p.y])}))});
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" data-lc='${meta}'><style>@keyframes dash{to{stroke-dashoffset:0}}</style>${g}${lines}</svg>`;
 }

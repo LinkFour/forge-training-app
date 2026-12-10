@@ -7,6 +7,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [4.9.1] - 2026-12-10
 ### Poprawione
 - Wykres siły przechodzi przez prawdziwe wyniki: kropki rekordów leżą na linii, a liczba przy końcu to ostatni wynik. Linia bez sztucznych górek, podziałka co równą wartość (np. co 5 kg).
+- Na wykresie siły małe kropki pokazują każdy trening, więc widać, skąd linia spada albo rośnie.
+- Jasny motyw: dolny pasek treningu (następna seria i przerwa) jest jasny, tekst znów czytelny.
 - Ikony w małych odznakach (lista kamieni milowych) są wyśrodkowane i nie wychodzą poza sześciokąt. Ikona „Ciągnę ziemię” ma taki sam rozmiar jak pozostałe.
 
 ## [4.9.0] - 2026-12-10
