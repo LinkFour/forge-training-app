@@ -1,10 +1,10 @@
 {
-  "v": "4.7.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.7.0/forge-v4.7.0.apk",
+  "v": "4.8.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.8.0/forge-v4.8.0.apk",
   "notes": [
-    "Nowa sylwetka i emblematy rang z procentem do następnej",
-    "Własne ikony zamiast emotek",
-    "Sam wybierasz dzień i program treningowy",
-    "Poprawki wyglądu na małych ekranach"
+    "27 odznak z zabawnymi nazwami, dają XP i można przypiąć jedną do profilu",
+    "Trening pod kciuk: pasek Następna seria i większe pola",
+    "Czytelniejsze kolory gotowości i objętości na sylwetce",
+    "Spokojniejszy Coach i gładszy wykres siły"
   ]
 }
