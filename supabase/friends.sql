@@ -62,9 +62,29 @@ alter table public.profiles add column if not exists strk smallint;
 alter table public.profiles drop constraint if exists profiles_strk_ok;
 alter table public.profiles add constraint profiles_strk_ok check (strk is null or strk between 0 and 520);
 
--- Nick: 2–24 znaki, litery (także polskie), cyfry, spacja, _ . -, bez spacji na końcach. Unikalny bez względu na wielkość liter.
+-- Nick: 2–16 znaków (od 4.7, wcześniej 24), litery (także polskie), cyfry, spacja, _ . -, bez spacji na końcach. Unikalny bez względu na wielkość liter.
+-- Dłuższe nicki z wcześniejszych wersji skracamy do 16 znaków; gdy skrót jest zajęty, na końcu dochodzi cyfra.
 alter table public.profiles drop constraint if exists profiles_nick_ok;
-alter table public.profiles add constraint profiles_nick_ok check (nick = btrim(nick) and nick ~ '^[[:alnum:]_ .-]{2,24}$');
+do $$
+declare r record; cand text; i int;
+begin
+  -- skrócenie nicku to nie zmiana użytkownika: bez limitu zmian i bez przeliczania statystyk
+  alter table public.profiles disable trigger user;
+  for r in select user_id, nick from public.profiles where char_length(nick) > 16 loop
+    cand := btrim(left(r.nick, 16)); i := 1;
+    while char_length(cand) < 2 or cand !~ '^[[:alnum:]_ .-]+$' or cand <> btrim(cand)
+      or exists (select 1 from public.profiles p where lower(p.nick) = lower(cand) and p.user_id <> r.user_id) loop
+      cand := btrim(left(r.nick, 16 - char_length(i::text))) || i; i := i + 1;
+    end loop;
+    begin
+      update public.profiles set nick = cand where user_id = r.user_id;
+    exception when others then raise notice 'nie skrócono nicku %: %', r.nick, sqlerrm;
+    end;
+  end loop;
+  alter table public.profiles enable trigger user;
+end $$;
+alter table public.profiles add constraint profiles_nick_ok check (nick = btrim(nick) and nick ~ '^[[:alnum:]_ .-]{2,16}$') not valid;
+alter table public.profiles validate constraint profiles_nick_ok;
 create unique index if not exists profiles_nick_uq on public.profiles (lower(nick));
 alter table public.profiles drop constraint if exists profiles_stats_ok;
 alter table public.profiles add constraint profiles_stats_ok check (stats is null or (octet_length(stats::text) < 20000 and public.fr_valid(stats)));

@@ -2620,7 +2620,7 @@ function renderWiecej(){
    <div class="sub" style="margin-top:8px">Zapisują się tylko zmienione wartości, z dzisiejszą datą.</div>
    ${hist.length?`<div class="bks">Historia pomiarów</div>${hist.slice(0,showAll?hist.length:5).map(({b,i})=>`<div class="bmh"><b>${dfull(b.d)}</b><span>${fields.filter(([k])=>b[k]!=null).map(([k,n,u])=>(k==='kg'?'':n.toLowerCase()+' ')+fmt(b[k])+' '+u).join(', ')}</span><button class="lgb" style="padding:4px 10px;min-height:30px" data-a="bdel:${i}" aria-label="Usuń pomiar">Usuń</button></div>`).join('')}${hist.length>5?`<button class="lnk" data-a="bmall">${showAll?'Pokaż mniej':'Pokaż wszystkie ('+hist.length+')'}</button>`:''}`:''}${foldE}
   ${foldS('look','Ustawienia','',0)}
-   <div class="row" style="margin:4px 0 8px;min-height:44px"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="20" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
+   <div class="row" style="margin:4px 0 8px;min-height:44px"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="16" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
    <div style="margin:4px 0 10px"><div style="margin-bottom:6px">Domyślna przerwa</div><div class="seg" style="margin:0">${[[0,'Auto'],[60,'1:00'],[90,'1:30'],[120,'2:00'],[180,'3:00']].map(([t,n])=>`<button class="${(S.set.restDef||0)===t?'on':''}" data-a="rdef:${t}">${n}</button>`).join('')}</div><div class="sub" style="margin-top:6px">Auto dobiera przerwę do ćwiczenia: 3:00 przy ciężkich wielostawowych, 1:15 przy izolacji. Dla pojedynczego ćwiczenia zmienisz ją w treningu (⏱).</div></div>
    ${sw('theme','Jasny motyw',!!S.set.lt)}
    ${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
@@ -2643,7 +2643,7 @@ function renderWiecej(){
   $('#bk').onclick=async()=>{const j=JSON.stringify({user:S.user,body:S.body,set:S.set,custom:S.custom||[],del:S.del||[],tpl:S.tpl||[],ren:S.ren||{},prog:S.prog||null});$('#bkt').style.display='block';$('#bkt').value=j;try{await navigator.clipboard.writeText(j);$('#bkm').textContent='Skopiowano do schowka.'}catch(e){$('#bkt').select();$('#bkm').textContent='Zaznacz tekst i skopiuj go ręcznie.'}};
   $('#rs').onclick=()=>{const t=$('#bkt');if(t.style.display==='none'){t.style.display='block';t.value='';$('#bkm').textContent='Wklej kopię w pole i dotknij „Wklej z tekstu” jeszcze raz.';return}
     try{const o=JSON.parse(t.value);if(!Array.isArray(o.user))throw 0;withUndo('Wczytano kopię',()=>applyBk(o));route()}catch(e){$('#bkm').textContent='To nie wygląda na kopię z Forge.'}};
-  let nmT;$('#nm').oninput=e=>{S.set.name=e.target.value.trim().slice(0,20);clearTimeout(nmT);nmT=setTimeout(save,400)};
+  let nmT;$('#nm').oninput=e=>{S.set.name=e.target.value.trim().slice(0,16);clearTimeout(nmT);nmT=setTimeout(save,400)};
   $('#rm').onclick=()=>{if($('#rm').dataset.s){withUndo('Usunięto wszystkie dane',()=>{S.user=[];S.body=[];S.active=null;save();build();route()})}else{$('#rm').dataset.s=1;$('#rm').textContent='Na pewno? Dotknij jeszcze raz'}};
   $('#bkf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.user))throw 0;withUndo('Wczytano kopię',()=>applyBk(o));route()}catch(e){$('#bkm').textContent='To nie wygląda na plik kopii z Forge.'}};r.readAsText(f)};
   $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
@@ -3002,7 +3002,7 @@ const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtB
 const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
 const sbOn=()=>!!(SB.url&&SB.key);
 function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
-function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/profiles_nick_uq/.test(m))return 'Ten nick jest już zajęty. Wybierz inny.';if(/profiles_nick_ok/.test(m))return 'Nick może mieć 2-24 znaki: litery, cyfry, spację, _ . -';if(/too_fast/.test(m))return 'Za szybko. Spróbuj za chwilę.';if(/stats_invalid/.test(m))return 'Serwer odrzucił statystyki.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
+function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/profiles_nick_uq/.test(m))return 'Ten nick jest już zajęty. Wybierz inny.';if(/profiles_nick_ok/.test(m))return 'Nick może mieć 2-16 znaków: litery, cyfry, spację, _ . -';if(/too_fast/.test(m))return 'Za szybko. Spróbuj za chwilę.';if(/stats_invalid/.test(m))return 'Serwer odrzucił statystyki.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
 async function sbAuth(path,body,tok,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})})}catch(e){throw {code:'Brak połączenia z internetem.'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:sbErr(j)};return j}
 function sbSess(j){return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),id:j.user&&j.user.id,email:j.user&&j.user.email}}
 async function sbToken(){if(!sbS)throw {code:'Nie zalogowano.'};if(Date.now()>sbS.exp-60000){const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:sbS.rt});const n=sbSess(j);sbSave(Object.assign({},sbS,{at:n.at,rt:n.rt,exp:n.exp}))}return sbS.at}
@@ -3140,7 +3140,7 @@ function frEntries(){const L=[];if(FR.me&&FR.me.share)L.push({me:1,nick:FR.me.ni
   (FR.list||[]).forEach(f=>{if(f.status==='accepted'&&f.stats)L.push({id:f.user_id,nick:f.nick,st:f.stats})});return L}
 const frMax=(L,id)=>Math.max(...L.map(x=>x.st.ex&&x.st.ex[id]?x.st.ex[id].s:0));
 const frLib=id=>Object.prototype.hasOwnProperty.call(LIB,id)?LIB[id]:null;
-const frNickOk=n=>/^[\p{L}\p{N}_ .-]{2,24}$/u.test(n)&&n.trim()===n;
+const NICKMAX=16,frNickOk=n=>/^[\p{L}\p{N}_ .-]{2,16}$/u.test(n)&&n.trim()===n;
 const frExList=L=>{const cnt={};L.forEach(x=>Object.keys(x.st.ex||{}).forEach(id=>{if(frLib(id))cnt[id]=(cnt[id]||0)+1}));
   return Object.keys(cnt).filter(id=>cnt[id]>1).sort((a,b)=>cnt[b]-cnt[a]||frMax(L,b)-frMax(L,a))};
 const frWk=x=>String(x).replace('.',',');
@@ -3169,7 +3169,7 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(!sbS){v.innerHTML=H+frIntro()+`<div class="card"><h3>Potrzebne konto</h3><div class="sub" style="margin:4px 0 10px">Znajomi działają na koncie Forge. Konto przy okazji zabezpiecza Twoje treningi w chmurze.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;return}
   if(FR.me===undefined){v.innerHTML=H+(FR.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać znajomych (${esc(FR.err)}).</div><button class="btn" data-fr="reload">Spróbuj ponownie</button></div>`:'<div class="card" aria-busy="true" aria-label="Wczytuję znajomych"><div class="skel knurl h"></div><div class="skel knurl"></div><div class="skel knurl w6"></div></div>');if(!FR.err)frLoad();return}
   if(FR.me===null){const nm=(S.set.name||'').trim().slice(0,24);
-    v.innerHTML=H+frIntro()+frConsent()+`<div class="card"><h3>Twój nick</h3><div class="sub" style="margin:2px 0 8px">Tak zobaczą Cię znajomi. Zmienisz go później.</div><input class="inp" id="fr_nick" maxlength="24" autocomplete="nickname" placeholder="np. Kuba z siłki" value="${esc(nm)}" style="width:100%">
+    v.innerHTML=H+frIntro()+frConsent()+`<div class="card"><h3>Twój nick</h3><div class="sub" style="margin:2px 0 8px">Tak zobaczą Cię znajomi. Zmienisz go później.</div><input class="inp" id="fr_nick" maxlength="16" autocomplete="nickname" placeholder="np. Kuba z siłki" value="${esc(nm)}" style="width:100%">
      <div class="sub" id="fr_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div>
      <button class="btn" style="width:100%" data-fr="join" data-k="1">Dołączam i pokazuję statystyki</button>
      <button class="btn ghost" style="width:100%;margin-top:8px" data-fr="join" data-k="0">Dołączam bez porównań</button>
@@ -3196,7 +3196,7 @@ function frInvSheet(tab){const I=frInvs(),inc=I.filter(f=>f.incoming),out=I.filt
   const rows=tab==='in'?(inc.length?inc.map(f=>`<div class="frinvr"><div class="frn">${esc(f.nick)}${lvB(f.lvl||(f.card&&f.card.lvl))}${stB(f.strk)}</div>${card(f)}<div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" style="flex:1" data-fr="yes" data-k="${f.user_id}">Przyjmij</button><button class="btn ghost sm" style="flex:1" data-fr="no" data-k="${f.user_id}">Odrzuć</button></div></div>`).join(''):'<div class="sub frinv0">Nikt na razie nie czeka na Twoją odpowiedź.</div>')
     :(out.length?out.map(f=>`<div class="li"><div style="flex:1;min-width:0"><div class="frn">${esc(f.nick)}${lvB(f.lvl)}</div><span class="sub">czeka na odpowiedź${f.at?', wysłane '+feedWhen(f.at):''}</span></div><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join(''):'<div class="sub frinv0">Nie masz wysłanych zaproszeń. Dodaj kogoś jego kodem.</div>');
   sheet(`<h2>Zaproszenia</h2><div class="seg" style="margin-bottom:6px"><button class="${tab==='in'?'on':''}" data-fr="inv" data-k="in">Do Ciebie${inc.length?' ('+inc.length+')':''}</button><button class="${tab==='out'?'on':''}" data-fr="inv" data-k="out">Od Ciebie${out.length?' ('+out.length+')':''}</button></div><div class="list">${rows}</div>`)}
-function frSetSheet(){const me=FR.me;sheet(`<h2>Ustawienia Znajomych</h2><div class="sub" style="margin-bottom:4px">Nick</div><div class="row" style="gap:8px"><input class="inp" id="fr_nick" maxlength="24" value="${esc(me.nick)}" style="flex:1;min-width:0"><button class="btn ghost sm" data-fr="nick">Zapisz</button></div>
+function frSetSheet(){const me=FR.me;sheet(`<h2>Ustawienia Znajomych</h2><div class="sub" style="margin-bottom:4px">Nick</div><div class="row" style="gap:8px"><input class="inp" id="fr_nick" maxlength="16" value="${esc(me.nick)}" style="flex:1;min-width:0"><button class="btn ghost sm" data-fr="nick">Zapisz</button></div>
   <div class="sub" style="margin:16px 0 4px">Pokazuj moje statystyki znajomym</div><div class="seg"><button class="${me.share?'on':''}" data-fr="share" data-k="1">Tak</button><button class="${me.share?'':'on'}" data-fr="share" data-k="0">Nie</button></div>
   <div class="sub" style="margin:16px 0 4px">Moje treningi po zakończeniu</div><div class="seg"><button class="${feedVis()==='friends'?'on':''}" data-fr="fvis" data-k="friends">Widzą znajomi</button><button class="${feedVis()==='me'?'on':''}" data-fr="fvis" data-k="me">Tylko ja</button></div>
   <details class="cvd" style="margin-top:8px"><summary>Co dokładnie widzą znajomi?</summary>${frConsent().replace('<div class="card"><h3>Co widzą znajomi</h3>','<div>')}</details>`)}
@@ -3243,7 +3243,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
   if(a==='del'&&!twoTap('frdel'+k,b,'Na pewno? Dotknij jeszcze raz'))return;
   b.disabled=true;
   try{
-    if(a==='join'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){frErr('Nick może mieć 2-24 znaki: litery, cyfry, spację, _ . -');return}const sh=k==='1';
+    if(a==='join'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){frErr('Nick może mieć 2-16 znaków: litery, cyfry, spację, _ . -');return}const sh=k==='1';
       const r=await sbRest('POST','profiles',{nick:n,share:sh,stats:sh?frStats():null},{Prefer:'return=representation'});FR.me=r[0];FR.list=[];FR.t=Date.now();frLastSt=sh?JSON.stringify(frStats()):'';
       toast(sh?'<b>Witaj w Znajomych!</b><br>Wyślij swój kod komuś, z kim trenujesz.':'<b>Dołączyłeś</b><br>Porównania włączysz w każdej chwili.');renderZnajomi()}
     else if(a==='add'){const c=($('#fr_code').value||'').trim().toUpperCase();if(c.length!==6){frErr('Kod ma 6 znaków.');return}
@@ -3252,7 +3252,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
     else if(a==='del'){const inv=!!b.closest('.sheet')&&frInvs().some(f=>f.user_id===k);await sbRest('POST','rpc/fr_remove',{p_other:k});FR.t=0;await frLoad();if(inv)frInvAfter();else closeSheet()}
     else if(a==='share'){const sh=k==='1';if(sh===FR.me.share)return;await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{share:sh,stats:sh?frStats():null},{Prefer:'return=minimal'});FR.me.share=sh;frLastSt=sh?JSON.stringify(frStats()):'';
       closeSheet();toast(sh?'<b>Porównania włączone</b>':'<b>Porównania wyłączone</b><br>Twoje statystyki zostały usunięte z serwera.');FR.t=0;await frLoad()}
-    else if(a==='nick'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){toast('Nick może mieć 2-24 znaki: litery, cyfry, spację, _ . -');return}await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{nick:n},{Prefer:'return=minimal'});FR.me.nick=n;closeSheet();toast('<b>Zapisano nick</b>');renderZnajomi()}
+    else if(a==='nick'){const n=($('#fr_nick').value||'').trim();if(!frNickOk(n)){toast('Nick może mieć 2-16 znaków: litery, cyfry, spację, _ . -');return}await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{nick:n},{Prefer:'return=minimal'});FR.me.nick=n;closeSheet();toast('<b>Zapisano nick</b>');renderZnajomi()}
   }catch(e){const m=(e&&e.code)||String(e);if(document.getElementById('fr_err'))frErr('Nie udało się: '+m);else toast('<b>Nie udało się</b><br>'+esc(m))}
   finally{b.disabled=false}
 });
@@ -3552,7 +3552,7 @@ function showOnb(){
   function s1(){
     sheet(`<div class="obw">${dots(0)}<h2>Witaj w Forge</h2><div class="sub" style="margin-bottom:14px">Zapisuj treningi, a Forge pokaże rangi, rekordy i wskazówki. Rangi liczymy względem masy ciała, dlatego o nią pytamy.</div>
     <div class="grid2"><label class="sub">Masa ciała (kg)<input id="ob_kg" class="inp" inputmode="decimal" placeholder="np. 75" value="${esc(O.kg)}" style="width:100%;margin-top:4px"></label>
-    <label class="sub">Nick<input id="ob_nm" class="inp" maxlength="20" autocomplete="nickname" placeholder="np. Kuba" value="${esc(O.nm)}" style="width:100%;margin-top:4px"></label></div>
+    <label class="sub">Nick<input id="ob_nm" class="inp" maxlength="16" autocomplete="nickname" placeholder="np. Kuba" value="${esc(O.nm)}" style="width:100%;margin-top:4px"></label></div>
     <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin:4px 0"></div>
     <div class="obend"><button class="btn" id="ob_go" style="width:100%">Dalej</button>
     <div class="obft"><span>Masz konto albo chcesz mieć treningi na każdym telefonie? <button class="lnk" id="ob_acc">Zaloguj się lub załóż konto</button></span></div></div></div>`);

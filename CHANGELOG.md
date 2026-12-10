@@ -18,6 +18,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Rekordy jako lista z emblematem rangi zamiast kolorowych pudełek; nazwy rang czytelne także w jasnym motywie.
 - Profil: zamiast dwóch małych znaczków jedno zdanie „poziom 6, seria 8 tyg.”. Reakcje pod postem pokazują liczbę przy każdej ikonie.
 - Grafika „Pracowały” ma miedziane znaczniki partii, a znak Forge rysuje się zawsze.
+- Nick ma najwyżej 16 znaków (wcześniej 24), imię w apce też. Dłuższe nicki baza skraca przy aktualizacji (supabase/friends.sql), a gdy skrót jest zajęty, dodaje cyfrę.
 
 
 ## [4.6.0] - 2026-12-10

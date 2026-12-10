@@ -557,3 +557,8 @@ test('program: wybór programu z krótkiej listy', async () => {
   assert.match(await page.textContent('.pgp'), new RegExp(await page.evaluate(() => PROGS[1].n.replace(/[/×]/g, '.'))));
   assert.deepEqual(errors, []);
 });
+
+test('nick: najwyżej 16 znaków', async () => {
+  const { page } = await openApp(browser);
+  assert.deepEqual(await page.evaluate(() => [frNickOk('Ab'), frNickOk('Łukasz_Ż 1234567'), frNickOk('Abcdefghijklmnopq'), NICKMAX]), [true, true, false, 16]);
+});
