@@ -291,8 +291,15 @@ begin
     drop policy if exists "avatars_sel" on storage.objects;
     drop policy if exists "avatars_upd" on storage.objects;
     drop policy if exists "avatars_del" on storage.objects;
+    -- najwyżej 3 pliki na osobę (bieżące zdjęcie + zapas na wymianę), żeby nikt nie zapchał miejsca
+    create or replace function public.av_count(p_user uuid) returns int
+      language sql stable security definer set search_path = '' as $f$
+        select count(*)::int from storage.objects where bucket_id = 'avatars' and name like p_user::text || '/%';
+      $f$;
+    revoke all on function public.av_count(uuid) from public, anon;
+    grant execute on function public.av_count(uuid) to authenticated;
     create policy "avatars_ins" on storage.objects for insert to authenticated
-      with check (bucket_id = 'avatars' and name ~ ('^' || auth.uid()::text || '/[0-9a-f]{16}\.jpg$'));
+      with check (bucket_id = 'avatars' and name ~ ('^' || auth.uid()::text || '/[0-9a-f]{16}\.jpg$') and public.av_count(auth.uid()) < 3);
     create policy "avatars_sel" on storage.objects for select to authenticated
       using (bucket_id = 'avatars' and name like auth.uid()::text || '/%');
     create policy "avatars_upd" on storage.objects for update to authenticated

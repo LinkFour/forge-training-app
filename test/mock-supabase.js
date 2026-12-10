@@ -41,7 +41,10 @@ function createMock() {
       }
       if (m === 'PATCH') { Object.assign(prof[me], body); if (!prof[me].share) prof[me].stats = null; return ok(null, 204); }
     }
+    if (u.includes('/storage/v1/object/list/avatars')) return ok(Object.keys(files).filter((n) => n.startsWith(body.prefix + '/')).map((n) => ({ name: n.split('/')[1] })));
+    if (m === 'DELETE' && /\/storage\/v1\/object\/avatars$/.test(u.split('?')[0])) { (body.prefixes || []).filter((n) => n.startsWith(me + '/')).forEach((n) => delete files[n]); return ok([]); }
     if (u.includes('/storage/v1/object/avatars/')) {
+      if (m === 'POST' && Object.keys(files).filter((n) => n.startsWith(me + '/')).length >= 3) return ok({ message: 'new row violates row-level security policy' }, 403);
       const name = decodeURIComponent(u.split('/storage/v1/object/avatars/')[1]);
       if (!new RegExp('^' + me + '/[0-9a-f]{16}\\.jpg$').test(name)) return ok({ message: 'new row violates row-level security policy' }, 403);
       if (m === 'POST') { files[name] = req.postDataBuffer() ? req.postDataBuffer().length : 0; return ok({ Key: 'avatars/' + name }); }

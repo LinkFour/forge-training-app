@@ -3183,10 +3183,15 @@ async function avUpload(file){
   c.getContext('2d').drawImage(bmp,(bmp.width-m)/2,(bmp.height-m)/2,m,m,0,0,256,256);
   let q=.86,bl;do{bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.12}while(bl&&bl.size>90000&&q>.3);
   if(!bl)throw {code:'nie udało się odczytać zdjęcia'};
+  await avTidy(FR.me.av);
   const key=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join(''),t=await sbToken();
   const r=await fetch(SB.url+'/storage/v1/object/avatars/'+sbS.id+'/'+key+'.jpg',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:bl}).catch(()=>null);
   if(!r||!r.ok)throw {code:r?'serwer odrzucił zdjęcie ('+r.status+')':'brak internetu'};
   const old=FR.me.av;await profPatch({av:key});AV[sbS.id]=key;if(old)avDel(old)}
+async function avTidy(keep){try{const t=await sbToken(),h={apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'};
+  const r=await fetch(SB.url+'/storage/v1/object/list/avatars',{method:'POST',headers:h,body:JSON.stringify({prefix:sbS.id,limit:20})});if(!r.ok)return;
+  const old=(await r.json()||[]).map(x=>x.name).filter(n=>/^[0-9a-f]{16}\.jpg$/.test(n)&&n!==keep+'.jpg').map(n=>sbS.id+'/'+n);
+  if(old.length)await fetch(SB.url+'/storage/v1/object/avatars',{method:'DELETE',headers:h,body:JSON.stringify({prefixes:old})})}catch(e){}}
 async function avDel(k){try{const t=await sbToken();await fetch(SB.url+'/storage/v1/object/avatars/'+sbS.id+'/'+k+'.jpg',{method:'DELETE',headers:{apikey:SB.key,Authorization:'Bearer '+t}})}catch(e){}}
 function profEdit(){if(!sbS||!FR.me)return;avMine();const me=FR.me;
   sheet(`<h2>Edytuj profil</h2><div class="pfe"><div id="pf_av">${avI(sbS.id,me.nick,88,A.lvl)}</div><div class="pfeb"><label class="btn ghost sm" for="pf_f">Zmień zdjęcie</label><input type="file" id="pf_f" accept="image/*" hidden>${me.av?'<button class="btn ghost sm" id="pf_rm">Usuń zdjęcie</button>':''}</div></div>

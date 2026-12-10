@@ -253,6 +253,14 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   const avKey = mock.prof[await a.page.evaluate(() => sbS.id)].av;
   assert.match(avKey, /^[0-9a-f]{16}$/);
   assert.equal(Object.keys(mock.files).length, 1, 'zdjęcie wysłane do Storage');
+  // stare pliki (np. po nieudanym usunięciu) są sprzątane przed wysłaniem nowego, limit 3 nie blokuje
+  const meId = await a.page.evaluate(() => sbS.id);
+  mock.files[meId + '/aaaaaaaaaaaaaaaa.jpg'] = 1; mock.files[meId + '/bbbbbbbbbbbbbbbb.jpg'] = 1;
+  await a.page.setInputFiles('#pf_f', { name: 'b.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));
+  assert.match(await a.page.textContent('#pf_st'), /zmienione/);
+  assert.equal(Object.keys(mock.files).length, 1, 'został tylko nowy plik');
+  const avKey2 = mock.prof[meId].av; assert.notEqual(avKey2, avKey);
   await a.page.fill('#pf_bio', 'Klata\u0007 w poniedziałki');
   await a.page.click('#pf_ok');
   await a.page.waitForSelector('.pfbio');
@@ -265,7 +273,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.match(await b.page.textContent('#sheet'), /Klata w poniedziałki/);
   assert.match(await b.page.textContent('#sheet'), /Ostatnie treningi/);
   assert.ok(await b.page.isVisible('#sheet [data-fr="vs"]'), 'znajomy może się porównać');
-  assert.equal(await b.page.evaluate(() => AV[FD.profU]), avKey, 'B zna zdjęcie A');
+  assert.equal(await b.page.evaluate(() => AV[FD.profU]), mock.prof[meId].av, 'B zna zdjęcie A');
   await b.page.evaluate(() => closeSheet());
   // „tylko ja” nie trafia do znajomych
   await a.page.evaluate(() => { S.set.feedVis = 'me'; startWorkout('Pull', ['pulldown']); S.active.ex[0].s.forEach((q) => { q.kg = 60; q.r = 10; q.done = true; }); save(); finish(); });
