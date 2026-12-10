@@ -4,6 +4,22 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.6.0] - 2026-12-10
+### Zmienione
+- Spokojniejszy wygląd według wytycznych Apple i Material oraz badań o przeciążeniu informacją: mniej kolorów, emotek i przycisków na wierzchu.
+- Znajomi: dwie zakładki (Ranking i Aktywność). Rodzaj rankingu (ranga, treningi w tygodniu, ćwiczenie) wybierasz z listy zamiast z trzech przełączników.
+- Ranking: nick w pierwszej linii, poziom i seria pod spodem, więc seria już się nie ucina. Miejsca i wyniki bez jaskrawych kolorów.
+- Post: dotknięcie zdjęcia lub nicku w szczegółach treningu otwiera profil autora. Karty postów mają strzałkę, że da się je otworzyć, a z profilu wracasz przyciskiem.
+- Trening w trakcie: rzadziej używane narzędzia (zamiana, superseria, notatka, talerze, funty, kolejność, usuwanie) są w menu ⋯ przy ćwiczeniu. Podpowiedź ciężaru jest mniejsza.
+- Ekran Treningu: krótsza historia, program jako jeden wiersz, opcje programu schowane.
+- Postęp: zamiast trzech dużych liczb jedno zdanie podsumowania. Odznaki i zdjęcia sylwetki są zwinięte. Zmiana 1RM bez czerwonej plakietki.
+- Nowy styl Forge: listy i sekcje leżą wprost na tle, oddzielone cienkimi liniami, bez ramek dookoła każdej sekcji. Tło ze ściętymi rogami (jak w logo) mają tylko ważne bloki: ranga postaci, ćwiczenie w trakcie treningu, posty. Przyciski, przełączniki i pola też mają ścięte rogi.
+- Kalendarz na Postaci to zwykły miesiąc: litery dni tygodnia u góry, numery dni, nazwa miesiąca z dopiskiem „teraz”. Miesiąc zmieniasz strzałkami albo wybierasz z listy, dzień z treningiem otwiera ten trening. Kalendarz jest w szarościach, a kolorowe kropki w rogu dnia pokazują trenowane grupy (Push, Pull, Nogi, Core, a cały dzień FBW). Legenda pod przyciskiem.
+- Liczby w szczegółach treningu i podsumowaniach w jednej linii zamiast trzech kafelków.
+
+### Poprawione
+- Twoje zdjęcie w prawym górnym rogu nie rozjeżdża się po wgraniu własnego.
+
 ## [4.5.2] - 2026-12-10
 ### Zmienione
 - Kolorystyka pasuje do logo: akcent aplikacji to miedź #E08A5E (przyciski, wybrane zakładki, wyróżnienia), w jasnym motywie ciemniejsza miedź #B5582A dla czytelności.
