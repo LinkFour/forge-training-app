@@ -701,3 +701,20 @@ test('widżet: plan na dziś i cel tygodnia', async () => {
   assert.equal(r.b.big, 'Trwa trening: Push A');
   assert.deepEqual(errors, []);
 });
+
+test('czas treningu: 600 min i 5 min przy 14 seriach to brak czasu, także w postach', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const mk = (n) => [{ n: LIB.bench.h, s: Array.from({ length: n }, () => [80, 8, 'n']) }];
+    const a = dur({ m: 600, e: mk(13) }), b = dur({ m: 5, e: mk(14) }), c = dur({ m: 62, e: mk(16) }), d = dur({ m: 30, e: mk(12) });
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'A' }; FR.t = Date.now(); FR.list = [];
+    const post = (id, min, sets) => ({ id, user_id: 'u2', nick: 'Ola', at: new Date().toISOString(), title: 'T' + id, vis: 'friends', reacts: {}, comments: 0, data: { min, sets, vol: 900, ex: [] } });
+    FD.t = Date.now(); FD.end = 1; FD.list = [post(1, 600, 13), post(2, 5, 14), post(3, 62, 16)];
+    location.hash = '#znajomi'; S._zt = 'feed'; renderZnajomi();
+    const txt = document.querySelector('#v-znajomi').textContent;
+    return { a, b, c, d, t600: /600 min/.test(txt), t5: /5 min/.test(txt), t62: /62 min/.test(txt) };
+  });
+  assert.equal(r.a, 0); assert.equal(r.b, 0); assert.equal(r.c, 62); assert.equal(r.d, 30);
+  assert.ok(!r.t600 && !r.t5, 'w postach bez fałszywego czasu'); assert.ok(r.t62);
+  assert.deepEqual(errors, []);
+});
