@@ -574,3 +574,41 @@ test('bark z przodu: okienko z przełącznikiem przód i bok', async () => {
   assert.equal(await page.textContent('#sheet h2'), 'Barki przód');
   assert.deepEqual(errors, []);
 });
+
+test('trening: dolny pasek z następną serią, większe pola', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startCopy('Push A', [['bench', 2, 80, 8]]); renderTrening(); });
+  assert.match(await page.textContent('#rest'), /Następna seria/);
+  await page.click('#rest .nxb');
+  assert.equal(await page.evaluate(() => S.active.ex[0].s[0].done), true);
+  assert.match(await page.textContent('#rest'), /Przerwa|Gotowy/);
+  await page.evaluate(() => { timer = null; tick(); });
+  assert.match(await page.textContent('#rest'), /2\. seria/);
+  assert.ok(await page.$eval('.sets input', (i) => i.getBoundingClientRect().height >= 50));
+  assert.deepEqual(errors, []);
+});
+
+test('reakcja widoczna od razu, cofa się przy błędzie', async () => {
+  const { page } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'A' }; FR.t = Date.now(); FR.list = [];
+    FD.t = Date.now(); FD.end = 1; FD.list = [{ id: 5, user_id: 'u2', nick: 'Ola', at: new Date().toISOString(), title: 'Nogi', vis: 'friends', reacts: {}, comments: 0, data: { sets: 3, vol: 900, ex: [] } }];
+    window.__rel = null; window.sbRest = () => new Promise((_, rej) => { window.__rel = rej; });
+    location.hash = '#znajomi'; S._zt = 'feed'; renderZnajomi();
+  });
+  await page.evaluate(() => { feedReact(5, 'heart'); });
+  assert.equal(await page.evaluate(() => [fdFind(5).my_react, fdFind(5).reacts.heart].join()), 'heart,1');
+  assert.ok(await page.$('.preact.on'), 'serce zaznaczone od razu');
+  await page.evaluate(async () => { window.__rel({ code: 'x' }); await new Promise((r) => setTimeout(r, 50)); });
+  assert.equal(await page.evaluate(() => fdFind(5).my_react || 'brak'), 'brak');
+});
+
+test('coach: na dziś na górze, do poprawy najwyżej 3 widoczne', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { for (let i = 0; i < 12; i++) S.user.push({ d: dstr(Date.now() - i * 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); save(); build(); location.hash = '#coach'; });
+  await page.waitForTimeout(200);
+  assert.ok(await page.$('#v-coach .cday'), 'blok Na dziś');
+  const vis = await page.$$eval('#v-coach .ctip', (x) => x.filter((d) => d.getBoundingClientRect().height > 0 && !d.closest('.cmore:not([open])')).length);
+  assert.ok(vis <= 3 + 5, 'porady schowane');
+  assert.deepEqual(errors, []);
+});

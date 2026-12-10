@@ -4,8 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
-## [4.7.1] - 2026-12-10
+## [4.8.0] - 2026-12-10
 ### Zmienione
+- Trening w trakcie: na dole stały pasek pod kciuk. Pokazuje następną serię z przyciskiem „Seria zrobiona”, a w przerwie odliczanie. Pola kg i powtórzeń są większe, krótka wibracja przy zaliczeniu serii (Android).
+- Wykres 1RM i historia ćwiczenia w miedzi: wygładzona linia trendu, kropki tylko przy nowych rekordach, bez migania przy otwieraniu.
+- Coach uporządkowany: na górze „Na dziś” z jednym przyciskiem, propozycja lżejszego tygodnia w kilku słowach (powody pod „Dlaczego”), tydzień w jednym zdaniu, w „Do poprawy” najwyżej 3 punkty, reszta pod „Pokaż jeszcze”. Mniej kolorów w seriach na partię.
+- Mniejsze tytuły ekranów (32 px), więcej miejsca na treść.
+- Przy wczytywaniu Znajomych i Aktywności widać zarys listy i postów zamiast pustego ekranu.
+- Reakcja pod postem pokazuje się od razu, serwer potwierdza w tle. Przy błędzie wraca poprzedni stan.
 - Gotowość i objętość na sylwetce mają 4 wyraźne stopnie zamiast płynnego przejścia, każdy opisany w legendzie. Gotowość jak światła: zielone wypoczęte, żółtawe lekko zmęczone, pomarańczowe zmęczone, czerwone bardzo zmęczone. Objętość w miedzi: szare bez serii, potem 1-4, 5-9 i najmocniejsza miedź od 10 serii w tygodniu.
 - Dotknięcie barku z przodu sylwetki otwiera okienko z przełącznikiem Przód / Bok, więc obie partie są pod ręką, a bark na modelu zostaje w całości.
 
