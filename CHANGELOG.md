@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.5.1] - 2026-12-10
+### Poprawione
+- Ikona na Androidzie: widać cały napis FORGE na granatowym tle (wcześniej launcher przycinał logo do „OR” na białym tle).
+
 ## [4.5.0] - 2026-12-10
 **Po aktualizacji uruchom ponownie `supabase/friends.sql`** (profile, zdjęcia, zgłoszenia).
 
