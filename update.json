@@ -1,9 +1,9 @@
 {
-  "v": "4.5.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.5.0/forge-v4.5.0.apk",
+  "v": "4.5.1",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.5.1/forge-v4.5.1.apk",
   "notes": [
+    "Poprawiona ikona aplikacji: widać cały napis FORGE",
     "Profile ze zdjęciem i opisem, zadania tygodniowe za XP",
-    "Grafiki z treningu do udostępnienia na Instagramie",
-    "Nowe logo, prostsze filtry ćwiczeń i polecane treningi"
+    "Grafiki z treningu do udostępnienia na Instagramie"
   ]
 }
