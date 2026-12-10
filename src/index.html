@@ -1532,6 +1532,7 @@ function renderTrening(){
   }
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
   v.innerHTML=`<div class="row"><div><h1 data-a="ren" style="cursor:pointer">${esc(a.title)} <span style="color:var(--mu)">${ic('edytuj','ii')}</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn sm" data-a="finish">Zakończ</button></div>
+  ${actStale(a)?`<div class="tip" style="margin-top:10px">Ten trening chyba się skończył, tylko nikt nie kliknął Zakończ. Po zakończeniu zapiszemy go z dniem i godziną ostatniej serii, a nie z dzisiejszą.</div>`:''}
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>
   ${a.ex.map((x,xi)=>{const e=LIB[x.id];const cv=cvOf(e);
     const ssA=x.ss?`style="--ssc:${SSC[x.ss.charCodeAt(0)%SSC.length]}"`:'';
@@ -1549,7 +1550,7 @@ function renderTrening(){
     ${(S.set.notes&&S.set.notes[x.id])||S._ntx===x.id?`<input class="search" data-nt="${xi}" value="${esc((S.set.notes&&S.set.notes[x.id])||'')}" placeholder="Notatka do ćwiczenia (np. ustawienie siedzenia)" style="margin:8px 0 0;font-size:var(--t3)">`:''}<button class="btn ghost sm addset" data-a="add:${xi}">+ seria</button></div>`}).join('')}
   <button class="btn ghost" style="width:100%" data-a="pick">+ Dodaj ćwiczenie</button><div class="wlinks">${a.ex.length?`<button class="lnk" data-a="savetpl">Zapisz jako mój trening</button><button class="lnk" data-a="corefin">Dodaj core na koniec</button>`:''}<button class="lnk" style="color:var(--bad)" data-a="drop">Odrzuć trening</button></div>
   <div id="rest"></div>`;
-  const clk=()=>{const c=$('#clock');if(c&&S.active){const m=Math.floor((Date.now()-S.active.t0)/60000);c.textContent=m+' min'}}; clk(); tick();
+  const clk=()=>{const c=$('#clock');if(c&&S.active){if(actStale(S.active)){const l=actLast(S.active);c.textContent='Ostatnia seria '+(dstr(l)===dstr(Date.now())?'dziś':dstr(l)===dstr(Date.now()-864e5)?'wczoraj':new Date(l).toLocaleDateString('pl-PL',{day:'numeric',month:'long'}))+' o '+hm(l);return}const m=Math.floor((Date.now()-S.active.t0)/60000);c.textContent=m+' min'}}; clk(); tick();
 }
 function customForm(cb){
   const mo=Object.entries(MU).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
@@ -2317,12 +2318,19 @@ function exInfo(id){const e=LIB[id];if(!e)return;const a=ANOF[id];
  <div class="conv" style="margin-top:10px">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div><button class="btn ghost" style="width:100%;margin-top:12px" data-lib1="${id}">Rekordy i historia</button>`);anStart()}
 
 /* ================= zakończenie treningu ================= */
+/* Trening bez ruchu ponad 3 godziny uznajemy za zapomniany: koniec to ostatnia odhaczona seria
+   (starsze wersje nie zapisywały jej godziny, wtedy szacujemy ok. 3 min na serię, najwyżej 2,5 h). */
+const STALE=3*3600e3;
+function actLast(a){const n=a.ex.reduce((k,x)=>k+x.s.filter(s=>s.done).length,0);return a.tl||a.t0+Math.min(150,10+n*3)*60000}
+function actStale(a){return !!(a&&a.t0&&Date.now()-actLast(a)>STALE)}
+function actEnd(a){return actStale(a)?Math.max(a.t0+60000,actLast(a)):Date.now()}
+function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function finish(){
   const a=S.active; const prH=[...new Set(a.ex.filter(x=>x.s.some(q=>q.done&&q.pr)).map(x=>LIB[x.id].h))]; const ex=a.ex.map(x=>({n:LIB[x.id].h,...(x.ss?{ss:x.ss}:{}),s:x.s.filter(s=>s.done).map(s=>s.rir!=null&&s.k!=='w'?[+s.kg||0,+s.r||0,s.k,s.rir]:[+s.kg||0,+s.r||0,s.k])})).filter(x=>x.s.length);
   if(!ex.length){S.active=null;save();renderTrening();return}
   const before={tier:A.tier,lvl:A.lvl,best:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.best.e1])),bs:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.bs?v.bs.slice():null])),mkg:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mkg||0])),mvol:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mvol||0])),mus:Object.fromEntries(Object.entries(A.mus).map(([k,v])=>[k,v.tier?v.tier.i:-1]))};
   const qb=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done).map(x=>x.k):[],qAll=!!(A.q&&A.q.cur&&A.q.cur.all);
-  if(a.dl)S.set.dlLast=Date.now(); const d=new Date(); S.user.push({d:dstr(Date.now()),t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),w:a.title,e:ex,...(a.t0?{m:Math.max(1,Math.round((Date.now()-a.t0)/60000))}:{})}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){progMark(a.prog.k!=null?a.prog.k:progState().k);S.set.progTot=(S.set.progTot||0)+1} S.active=null; timer=null; save(); build();
+  if(a.dl)S.set.dlLast=Date.now(); const te=a.t0?actEnd(a):Date.now(); S.user.push({d:dstr(te),t:hm(te),w:a.title,e:ex,...(a.t0?{m:Math.max(1,Math.round((te-a.t0)/60000))}:{})}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){progMark(a.prog.k!=null?a.prog.k:progState().k);S.set.progTot=(S.set.progTot||0)+1} S.active=null; timer=null; save(); build();
   const recs=[];ex.forEach(x=>{const st=A.ex[x.n],e=libOf(x.n);if(!st||!e)return;
     if(e.cv==='tm'){if(prH.includes(x.n))recs.push({h:x.n,e,k:'t'});return}
     const ok=before.mkg[x.n]||0,ov=before.mvol[x.n]||0;
@@ -2333,7 +2341,7 @@ function finish(){
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
   const qNew=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done&&!qb.includes(x.k)):[],qBon=!!(A.q&&A.q.cur&&A.q.cur.all&&!qAll),qx=qNew.length*QXP+(qBon?QBON:0);
   if(qx)setTimeout(()=>toast(esc((qNew.length?'Zadanie wykonane: '+qNew.map(x=>x.t).join(', ')+'. ':'')+(qBon?'Komplet zadań! ':'')+'+'+qx+' XP'),4500),900);
-  const xp=sets*10+40+recs.length*60+qx, mins=Math.max(1,Math.round((Date.now()-a.t0)/60000)), W=S.user[S.user.length-1];
+  const xp=sets*10+40+recs.length*60+qx, mins=Math.max(1,Math.round((te-a.t0)/60000)), W=S.user[S.user.length-1];
   W.min=mins;save();const canPost=sbS&&!window.claude&&FR.me!==null,prIds=newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean);let pVis=feedVis();
   const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
   const volOf=w=>w.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0);
@@ -2344,7 +2352,7 @@ function finish(){
     return {e,lab:'Najdłuższa seria',set:'',val:st.bs?st.bs[1]+tmU(e):'',diff:ob&&st.bs?'+'+(st.bs[1]-ob[1])+tmU(e):''}});
   const tierUp=A.tier.i>before.tier.i;
   const pages=[];
-  pages.push(`<div class="sub" style="letter-spacing:.18em">TRENING ZAPISANY</div><div class="big" style="font-size:var(--t7);margin:6px 0 2px;line-height:1.1">${esc(a.title)}</div><div class="sub">${new Date().toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</div>
+  pages.push(`<div class="sub" style="letter-spacing:.18em">TRENING ZAPISANY</div><div class="big" style="font-size:var(--t7);margin:6px 0 2px;line-height:1.1">${esc(a.title)}</div><div class="sub">${new Date(te).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</div>
    <div class="big" style="font-size:var(--t10);color:var(--ac2);margin:14px 0 4px">+${xp} XP</div>${A.lvl>before.lvl?`<div class="pill" style="color:var(--ac)">Nowy poziom: ${A.lvl}</div>`:`<div class="sub">Poziom ${A.lvl}</div>`}
    <div class="grid3" style="margin:16px 0 4px"><div class="tile"><b>${mins}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${fmt(vol/1000,vol>=1e5?0:1)}<small> t</small></b><span>objętość</span></div></div>
    ${dv!=null?`<div class="sub" style="margin-top:8px">Objętość ${dv>=0?'wyższa':'niższa'} o ${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”.</div>`:''}`);
@@ -3575,7 +3583,7 @@ document.addEventListener('click',ev=>{
       if(!(+s.r>0))return;
       {const r=+s.r,kg=+s.kg||0,mr=e.cv==='tm'?3600:e.cv==='bw'||e.asst?100:e.t==='i'?50:30,odd=r>mr||kg>500,key=kg+'x'+r; // literówka? drugie dotknięcie zalicza
        if(odd&&s.chk!==key){s.chk=key;save();toast(`<b>Na pewno ${kg>500?fmt(kg)+' kg':r+(e.cv==='tm'?' s':' '+plN(r,'powtórzenie','powtórzenia','powtórzeń'))}?</b><br>Popraw wartość albo dotknij ✓ jeszcze raz, żeby zaliczyć.`);const inp=$(`[data-i="${i}.${j}.${kg>500?'kg':'r'}"]`);inp&&inp.focus();return}}
-      s.done=true; if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr; if(pr){toast(`<b>Nowy rekord!</b><br>${esc(e.n)}<br>${pr.t}${pr.old?'<br><span class="sub" style="color:#fff9">'+pr.old+'</span>':''}`);confetti();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}}
+      s.done=true; S.active.tl=Date.now(); if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr; if(pr){toast(`<b>Nowy rekord!</b><br>${esc(e.n)}<br>${pr.t}${pr.old?'<br><span class="sub" style="color:#fff9">'+pr.old+'</span>':''}`);confetti();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}}
       if(s.k==='n'&&e.cv!=='tm'&&e.cv!=='bw'){const nx=x.s.slice(j+1).find(q=>!q.done&&q.auto&&q.k==='n');
         if(nx){const e1=e1rm(+s.kg,+s.r,e),nw=rnd(e1/(1+(+nx.r||e.r[0])/30),e.inc);if(e1>0&&Math.abs(nw-(+nx.kg||0))>=e.inc*.99){nx.kg=nw;x.note='Następna seria dopasowana do tej: '+fmt(nw)+' kg.'}}}
       const nx=ssNext(ac,i);if(nx){timer=null;toast('<b>Superseria</b><br>Teraz: '+esc(LIB[ac.ex[nx].id].n));save()}else{const f=x.ss?ac.ex[ssFirst(ac,i)]:x;save();startRest(restFor(LIB[f.id]||e,s),x.ss?'superseria '+x.ss:e.n)}}else{s.done=false;s.pr=false} save();renderTrening()}

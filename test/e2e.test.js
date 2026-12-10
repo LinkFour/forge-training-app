@@ -629,3 +629,23 @@ test('odznaki: 27 kategorii, XP za poziomy, przypinanie do profilu', async () =>
   assert.match(await page.evaluate(() => pinChip(S.set.pin)), /Ranny ptaszek/);
   assert.deepEqual(errors, []);
 });
+
+test('zapomniany trening: zapis z dniem i godziną ostatniej serii', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const H = 3600e3, t0 = Date.now() - 26 * H, tl = t0 + 50 * 60000;
+    location.hash = '#trening'; startCopy('Push A', [['bench', 2, 80, 8]]);
+    S.active.t0 = t0; S.active.ex[0].s.forEach((s) => { s.done = true; }); S.active.tl = tl; save(); renderTrening();
+    const tip = /chyba się skończył/.test(document.querySelector('#v-trening').textContent);
+    const clock = document.querySelector('#clock').textContent;
+    finish();
+    const W = S.user[S.user.length - 1];
+    return { tip, clock, d: W.d, want: dstr(tl), m: W.m, t: W.t, wt: hm(tl) };
+  });
+  assert.ok(r.tip, 'podpowiedź o zapomnianym treningu');
+  assert.match(r.clock, /Ostatnia seria/);
+  assert.equal(r.d, r.want); assert.equal(r.t, r.wt); assert.equal(r.m, 50);
+  const fresh = await page.evaluate(() => { startCopy('B', [['bench', 1, 80, 8]]); S.active.ex[0].s[0].done = true; S.active.tl = Date.now(); return actStale(S.active); });
+  assert.equal(fresh, false);
+  assert.deepEqual(errors, []);
+});
