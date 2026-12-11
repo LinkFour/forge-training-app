@@ -1,7 +1,7 @@
 {
-  "v": "4.9.5",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.5/forge-v4.9.5.apk",
+  "v": "4.9.6",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.6/forge-v4.9.6.apk",
   "notes": [
-    "Progi rang maszyn i wyciągów sprawdzone ze Strength Level: uczciwsze rangi"
+    "Zdobyta ranga nie spada po przytyciu, a progi kolejnych rang rosną z masą ciała"
   ]
 }
