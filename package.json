@@ -1,6 +1,6 @@
 {
   "name": "forge-training-app",
-  "version": "4.9.4",
+  "version": "4.9.5",
   "private": true,
   "description": "Forge: dziennik treningowy z rangami siły, rekordami i podpowiedziami dla siłowni.",
   "license": "MIT",
