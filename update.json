@@ -1,8 +1,7 @@
 {
-  "v": "4.9.4",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.4/forge-v4.9.4.apk",
+  "v": "4.9.5",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.5/forge-v4.9.5.apk",
   "notes": [
-    "Odblokowane rangi ćwiczeń: ranga zawsze odpowiada osiągniętemu progowi",
-    "Podpowiedzi progów (kg × 8) zaokrąglone w górę, zrobienie ich zawsze daje rangę"
+    "Progi rang maszyn i wyciągów sprawdzone ze Strength Level: uczciwsze rangi"
   ]
 }
