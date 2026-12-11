@@ -2506,7 +2506,7 @@ function ladderRows(e){
   const cl=e.cls&&CLS[e.cls]; if(!cl)return null; const rows=[],bw=e.cv==='bw',f=bwF();
   for(let i=1;i<=9;i++){const r=invScore(cl,i);
     if(bw){const q=1+(r-1)/f,reps=30*(q-1);rows.push({i,t:reps<1?'z dociążeniem lub asystą':Math.round(reps)+'×MC'+(reps<6?'':''),x:q>1.2?'MC +'+fmt(Math.max(0,BW()*(q/(1+5/30)-1)),0)+' kg × 5':''})}
-    else{const e1=r*BW()/f;rows.push({i,t:fmt(e1,0)+' kg e1RM'+(e.cv==='db'?' ('+fmt(e1/2,0)+' kg na rękę)':''),x:'ok. '+fmt(rnd(e1/(1+8/30),e.inc))+' kg × 8'})}}
+    else{const e1=r*BW()/f;rows.push({i,t:fmt(e1,0)+' kg e1RM'+(e.cv==='db'?' ('+fmt(e1/2,0)+' kg na rękę)':''),x:fmt(Math.max(e.inc,Math.ceil(e1/(1+8/30)/e.inc-1e-9)*e.inc))+' kg × 8'})}}
   return rows}
 function libSheet(id){
   const e=LIB[id]; if(!e)return; const st=A.ex[e.h]; const cl=e.cls&&CLS[e.cls]; const rows=ladderRows(e);

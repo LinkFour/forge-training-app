@@ -752,5 +752,9 @@ test('ranga za próg także przy drabince orientacyjnej (bez blokady na Szmaragd
     return { rows: rows.length, tier: A.ex[e.h].rank.i };
   });
   assert.equal(r.rows, 9); assert.ok(r.tier >= 8, 'ranga powyżej Szmaragdu: ' + r.tier);
+  // podpowiedź „kg × 8” zaokrąglona w górę: zrobienie jej zawsze daje próg
+  const ok = await page.evaluate(() => Object.values(LIB).filter((e) => e.cls && CLS[e.cls] && e.cv !== 'bw' && e.cv !== 'tm' && !e.asst).slice(0, 40).every((e) => ladderRows(e).every((row, i) => {
+    const kg = parseFloat(row.x.replace(',', '.')); return e1rm(kg, 8, e) * bwF() / BW() >= invScore(CLS[e.cls], i + 1) - 1e-9; })));
+  assert.ok(ok, 'każda podpowiedź × 8 osiąga swój próg');
   assert.deepEqual(errors, []);
 });
