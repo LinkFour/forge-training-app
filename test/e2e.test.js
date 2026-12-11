@@ -593,7 +593,7 @@ test('reakcja widoczna od razu, cofa się przy błędzie', async () => {
   await page.evaluate(() => {
     sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'A' }; FR.t = Date.now(); FR.list = [];
     FD.t = Date.now(); FD.end = 1; FD.list = [{ id: 5, user_id: 'u2', nick: 'Ola', at: new Date().toISOString(), title: 'Nogi', vis: 'friends', reacts: {}, comments: 0, data: { sets: 3, vol: 900, ex: [] } }];
-    window.__rel = null; window.sbRest = () => new Promise((_, rej) => { window.__rel = rej; });
+    window.__rel = null; window.sbRest = (m, path) => (path === 'rpc/feed_like' ? new Promise((_, rej) => { window.__rel = rej; }) : new Promise(() => {}));
     location.hash = '#znajomi'; S._zt = 'feed'; renderZnajomi();
   });
   await page.evaluate(() => { feedReact(5, 'heart'); });
