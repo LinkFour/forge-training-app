@@ -742,3 +742,15 @@ test('Wstecz zamyka arkusz zamiast wychodzić z aplikacji', async () => {
   assert.equal(await open(), false); assert.equal(await page.evaluate(() => location.hash), '#trening');
   assert.deepEqual(errors, []);
 });
+
+test('ranga za próg także przy drabince orientacyjnej (bez blokady na Szmaragdzie)', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const e = Object.values(LIB).find((x) => x.cls && CLS[x.cls] && CLS[x.cls][5] === 'est' && x.cv !== 'bw' && x.cv !== 'tm' && !x.asst);
+    const rows = ladderRows(e), top = rows[7]; const kg = parseFloat(top.t.replace(',', '.')) * 1.05;
+    S.user = [{ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: e.h, s: [[Math.round(kg), 1, 'n']] }] }]; save(); build();
+    return { rows: rows.length, tier: A.ex[e.h].rank.i };
+  });
+  assert.equal(r.rows, 9); assert.ok(r.tier >= 8, 'ranga powyżej Szmaragdu: ' + r.tier);
+  assert.deepEqual(errors, []);
+});
