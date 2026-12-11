@@ -1,7 +1,8 @@
 {
-  "v": "4.9.3",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.3/forge-v4.9.3.apk",
+  "v": "4.9.4",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.4/forge-v4.9.4.apk",
   "notes": [
-    "Przycisk Wstecz zamyka otwarty panel zamiast wychodzić z aplikacji"
+    "Odblokowane rangi ćwiczeń: ranga zawsze odpowiada osiągniętemu progowi",
+    "Podpowiedzi progów (kg × 8) zaokrąglone w górę, zrobienie ich zawsze daje rangę"
   ]
 }
