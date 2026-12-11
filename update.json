@@ -1,7 +1,7 @@
 {
-  "v": "4.9.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.2/forge-v4.9.2.apk",
+  "v": "4.9.3",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.3/forge-v4.9.3.apk",
   "notes": [
-    "Czas treningu tylko wtedy, gdy ma sens: bez 600 min i bez 5 min na 14 serii"
+    "Przycisk Wstecz zamyka otwarty panel zamiast wychodzić z aplikacji"
   ]
 }
