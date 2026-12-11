@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.9.4] - 2026-12-11
+### Poprawione
+- Odblokowane rangi ćwiczeń z orientacyjną drabinką: były zatrzymane na Szmaragdzie, choć drabinka pokazywała wyższe progi. Teraz ranga zawsze odpowiada osiągniętemu progowi.
+- Progi rang: podpowiedź „kg × 8” jest zaokrąglana w górę, więc zrobienie jej zawsze daje próg (wcześniej np. 75 kg × 8 nie wystarczało na Diament).
+
 ## [4.9.3] - 2026-12-11
 ### Poprawione
 - Przycisk Wstecz na telefonie zamyka otwarty panel (np. podgląd treningu, profil znajomego, odznakę) zamiast wychodzić z aplikacji. Kolejne Wstecz wraca do poprzedniej zakładki, a z pierwszego ekranu wychodzi z aplikacji.

@@ -1025,7 +1025,6 @@ function build(){
       if(e.cv==='tm'){if(st.bsv>0){st.score=score(e.cls,st.bsv);st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(e.cv==='bw'||e.asst){if(st.mr>0){st.score=score(e.cls,1+(st.mr-1)*Math.pow(BW()/80,.33));st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(st.best.e1>0){const ratio=st.best.e1/BW(); st.score=score(e.cls,ratio*Math.pow(BW()/80,.33)); st.ratio=ratio; st.rank=tierOf(st.score); st.est=CLS[e.cls][5]}}
-    if(e&&st.score!=null&&st.est==='est'&&st.score>5.99){st.score=5.99;st.rank=tierOf(5.99)}
     if(e&&st.score!=null)e.pr.forEach(m=>{const L=st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc,o=L.find(x=>x.p===e.p);if(o)o.s=Math.max(o.s,st.score);else L.push({p:e.p,s:st.score})});
   });
   Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc.concat(mus[m].sce||[]):(mus[m].sce||[])).map(x=>x.s).sort((a,b)=>b-a); mus[m].mv=s.length; mus[m].best=s.length?s[0]:null; mus[m].score=s.length?Math.min(10,Math.max(0,Math.log2(s.reduce((t,x,i)=>t+Math.pow(2,x)*Math.pow(.775,i),0)/2))):null; /* XP partii: każde ćwiczenie (inny ruch) dokłada punkty 2^ranga, kolejne z wagą 0,775^n (coraz mniej, z sufitem). Jedno ćwiczenie = ranga −1, 2 równe ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, sufit ≈ +1,15 */ mus[m].tier=s.length?tierOf(mus[m].score):null;
@@ -2507,7 +2506,7 @@ function ladderRows(e){
   const cl=e.cls&&CLS[e.cls]; if(!cl)return null; const rows=[],bw=e.cv==='bw',f=bwF();
   for(let i=1;i<=9;i++){const r=invScore(cl,i);
     if(bw){const q=1+(r-1)/f,reps=30*(q-1);rows.push({i,t:reps<1?'z dociążeniem lub asystą':Math.round(reps)+'×MC'+(reps<6?'':''),x:q>1.2?'MC +'+fmt(Math.max(0,BW()*(q/(1+5/30)-1)),0)+' kg × 5':''})}
-    else{const e1=r*BW()/f;rows.push({i,t:fmt(e1,0)+' kg e1RM'+(e.cv==='db'?' ('+fmt(e1/2,0)+' kg na rękę)':''),x:'ok. '+fmt(rnd(e1/(1+8/30),e.inc))+' kg × 8'})}}
+    else{const e1=r*BW()/f;rows.push({i,t:fmt(e1,0)+' kg e1RM'+(e.cv==='db'?' ('+fmt(e1/2,0)+' kg na rękę)':''),x:fmt(Math.max(e.inc,Math.ceil(e1/(1+8/30)/e.inc-1e-9)*e.inc))+' kg × 8'})}}
   return rows}
 function libSheet(id){
   const e=LIB[id]; if(!e)return; const st=A.ex[e.h]; const cl=e.cls&&CLS[e.cls]; const rows=ladderRows(e);
