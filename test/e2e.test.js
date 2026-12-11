@@ -758,3 +758,20 @@ test('ranga za próg także przy drabince orientacyjnej (bez blokady na Szmaragd
   assert.ok(ok, 'każda podpowiedź × 8 osiąga swój próg');
   assert.deepEqual(errors, []);
 });
+
+test('ranga nie spada po przytyciu, ale znika po usunięciu treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const day = (n) => dstr(Date.now() - n * 864e5);
+    S.set.bw = 70; S.body = [{ d: day(30), kg: 70 }];
+    S.user = [{ d: day(20), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[100, 5, 'n']] }] }]; save(); build();
+    const before = A.ex[LIB.bench.h].rank.i;
+    S.body.push({ d: day(1), kg: 95 }); save(); build();
+    const after = A.ex[LIB.bench.h].rank.i;
+    S.user = []; save(); build();
+    return { before, after, gone: A.ex[LIB.bench.h] ? A.ex[LIB.bench.h].rank : null };
+  });
+  assert.equal(r.after, r.before, 'przytycie nie obniża rangi');
+  assert.equal(r.gone, null);
+  assert.deepEqual(errors, []);
+});
