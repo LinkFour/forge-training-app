@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.9.3] - 2026-12-11
+### Poprawione
+- Przycisk Wstecz na telefonie zamyka otwarty panel (np. podgląd treningu, profil znajomego, odznakę) zamiast wychodzić z aplikacji. Kolejne Wstecz wraca do poprzedniej zakładki, a z pierwszego ekranu wychodzi z aplikacji.
+
 ## [4.9.2] - 2026-12-10
 ### Poprawione
 - Czas treningu pokazuje się tylko, gdy jest wiarygodny. Ponad 300 minut (zapomniane Zakończ) albo mniej niż minuta na serię (trening wpisany po fakcie, np. 14 serii w 5 minut) to brak czasu: w postach, w podsumowaniu i w odznakach. Dotyczy też starych postów, np. z „600 min”.

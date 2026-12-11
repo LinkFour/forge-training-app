@@ -718,3 +718,27 @@ test('czas treningu: 600 min i 5 min przy 14 seriach to brak czasu, także w pos
   assert.ok(!r.t600 && !r.t5, 'w postach bez fałszywego czasu'); assert.ok(r.t62);
   assert.deepEqual(errors, []);
 });
+
+test('Wstecz zamyka arkusz zamiast wychodzić z aplikacji', async () => {
+  const { page, errors } = await openApp(browser);
+  const open = () => page.evaluate(() => document.querySelector('#sheet').classList.contains('on'));
+  await page.evaluate(() => { location.hash = '#postep'; });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => sheet('<p>podgląd</p>'));
+  await page.goBack(); await page.waitForTimeout(200);
+  assert.equal(await open(), false, 'arkusz zamknięty');
+  assert.equal(await page.evaluate(() => location.hash), '#trening', 'dalej w tej samej zakładce');
+  // zamknięcie ręczne zdejmuje wpis z historii: kolejne Wstecz wraca do poprzedniej zakładki
+  await page.evaluate(() => sheet('<p>a</p>')); await page.evaluate(() => closeSheet()); await page.waitForTimeout(200);
+  await page.goBack(); await page.waitForTimeout(200);
+  assert.equal(await page.evaluate(() => location.hash), '#postep');
+  // arkusz za arkuszem: jeden wpis, Wstecz zamyka drugi
+  await page.evaluate(() => { location.hash = '#trening'; }); await page.waitForTimeout(200);
+  await page.evaluate(() => { sheet('<p>1</p>'); closeSheet(); sheet('<p>2</p>'); }); await page.waitForTimeout(200);
+  assert.equal(await open(), true);
+  await page.goBack(); await page.waitForTimeout(200);
+  assert.equal(await open(), false); assert.equal(await page.evaluate(() => location.hash), '#trening');
+  assert.deepEqual(errors, []);
+});
