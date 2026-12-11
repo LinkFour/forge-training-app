@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.9.5] - 2026-12-11
+### Poprawione
+- Progi rang sprawdzone ze Strength Level dla maszyn i wyciągów. Wiosłowanie na maszynie, uginanie na wyciągu i maszynie, Bayesian curl, brzuszki na wyciągu i maszynie, szrugsy na maszynie, odwodzenie i przywodzenie nóg, wznosy i odwrotne rozpiętki na wyciągu, ściąganie jednorącz, pull through, pullover, wiosłowanie z podparciem, hex press, przysiad na Smithie, prostowanie grzbietu na maszynie i suwnica jednonóż mają teraz właściwe, zwykle wyższe progi. Wcześniej część z nich korzystała z norm sztangi albo była szacowana, przez co łatwo było o Legendę.
+
 ## [4.9.4] - 2026-12-11
 ### Poprawione
 - Odblokowane rangi ćwiczeń z orientacyjną drabinką: były zatrzymane na Szmaragdzie, choć drabinka pokazywała wyższe progi. Teraz ranga zawsze odpowiada osiągniętemu progowi.

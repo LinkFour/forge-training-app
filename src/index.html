@@ -911,6 +911,33 @@ Object.assign(CLSMAP,{rdl:'rdl',sldl:'rdl',dbrdl:'dbrdl',smithbench:'smithbench'
  Object.assign(CLS,{climb:[...RP(10,20,35,50,70),'est'],htaps:[...RP(10,20,30,40,60),'est'],sman:[...RP(8,15,25,35,50),'est'],tgu:[...K(8,12,16,24,32),'est'],thruster:[...K(30,45,65,85,110),'est'],pclean:[...K(43,62,84,111,140),'est'],kbcl:[...K(12,16,24,32,40),'est'],burpee:[...RP(5,10,18,28,40),'est'],boxj:[...RP(5,10,15,20,30),'est'],sled:[...K(40,80,120,180,250),'est'],wallb:[...RP(10,20,30,45,60),'est'],ropes:[20,30,45,60,90,'est'],slam:[...RP(8,15,22,30,40),'est']});
  Object.assign(CLSMAP,{lylegraise:'kneer',scissors:'abeasy',climbers:'climb',oblcrunch:'abfloor',heeltaps:'htaps',superman:'sman',tgu:'tgu',shtaps:'htaps',thruster:'thruster',powerclean:'pclean',kbclean:'kbcl',kbsnatch:'kbcl',burpee:'burpee',boxjump:'boxj',sledpush:'sled',wallball:'wallb',battleropes:'ropes',ballslam:'slam'});
 
+ /* 4.9.5: normy sprawdzone ze Strength Level (mężczyźni, średnia społeczności, kg) dla maszyn i wyciągów,
+    które wcześniej korzystały z norm sztangi albo były szacowane. Maszyny i wyciągi mają własne tabele, bo ciężary ze stosu są inne niż sztangi. */
+ Object.assign(CLS,{
+  rowm:[...K(38,65,101,144,193),'SL'],          // Machine Row
+  ccurl:[...K(13,29,51,81,115),'SL'],           // Cable Bicep Curl
+  curl1c:[...K(3,13,33,61,95),'SL'],            // One Arm Cable Bicep Curl (Bayesian)
+  curlmach:[...K(17,33,57,81,109),'SL'],        // Machine Bicep Curl (początkujący i nowicjusz szacowani)
+  cabcr:[...K(18,42,77,122,175),'SL'],          // Cable Crunch
+  abs:[...K(23,44,74,110,152),'est'],           // Machine Seated Crunch: średnia 74 kg (pozostałe progi przeskalowane)
+  trim:[...K(25,46,71,105,141),'est'],          // Machine Tricep Extension: średnia 71 kg (pozostałe progi przeskalowane)
+  shrugm:[...K(34,59,92,132,177),'SL'],         // Machine Shrug
+  hipabd:[...K(30,59,101,153,213),'SL'],        // Hip Abduction
+  hipadd:[...K(30,59,101,153,213),'est'],       // jak odwodzenie
+  latcab:[...K(1,7,18,36,58),'SL'],             // Cable Lateral Raise
+  rdcab:[...K(2,9,21,38,59),'SL'],              // Cable Reverse Fly
+  rdmach:[...K(23,40,64,93,126),'SL'],          // Machine Reverse Fly
+  sapd:[...K(12,23,39,59,82),'SL'],             // One Arm Lat Pulldown
+  pullth:[...K(13,32,60,97,140),'SL'],          // Cable Pull Through
+  pulldb:[...K(12,22,35,51,70),'SL'],           // Dumbbell Pullover (jedna hantla)
+  pullm:[...K(42,60,82,107,134),'est'],         // Pullover maszyna: brak danych, normy ściągania drążka
+  dbrow2:[...K(18,40,74,118,168),'SL'],         // Chest Supported Dumbbell Row (2 hantle)
+  hexp:[...K(24,36,53,74,97),'est'],            // hex press: ok. 70% wyciskania hantli
+  smithsq:[...K(48,79,120,170,225),'SL'],       // Smith Machine Squat
+  bextm:[...K(30,67,120,188,268),'SL'],         // Machine Back Extension
+  lp1:[...K(33,77,142,228,328),'SL']            // Single Leg Press
+ });
+ Object.assign(CLSMAP,{rowmach:'rowm',isorowpl:'rowm',highrowpl:'rowm',highrow:'rowm',lowrowm:'rowm',chestsuprow:'rowm',cablecurl:'ccurl',bayesian:'curl1c',curlm:'curlmach',preacherm:'curlmach',cablecrunch:'cabcr',cablecrunchkn:'cabcr',shrugm:'shrugm'});
  ['assistdip','assistpu'].forEach(id=>{if(LIB[id])LIB[id].asst=1});}
 Object.entries(CLSMAP).forEach(([id,c])=>{if(LIB[id])LIB[id].cls=c});
 const TIERS=[['Żelazo','#8a93a3'],['Brąz','#cf8553'],['Srebro','#c9d0dc'],['Złoto','#f4c34f'],['Platyna','#6fe3d3'],['Szmaragd','#3fd592'],['Diament','#6cbcff'],['Mistrz','#b88aff'],['Arcymistrz','#ff6fae'],['Legenda','#ff8a3d']];
