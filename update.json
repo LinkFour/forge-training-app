@@ -1,9 +1,7 @@
 {
-  "v": "4.9.1",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.1/forge-v4.9.1.apk",
+  "v": "4.9.2",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.2/forge-v4.9.2.apk",
   "notes": [
-    "Wykres siły przechodzi przez prawdziwe wyniki, kropki przy każdym treningu",
-    "Wyśrodkowane ikony w małych odznakach",
-    "Czytelny dolny pasek treningu w jasnym motywie"
+    "Czas treningu tylko wtedy, gdy ma sens: bez 600 min i bez 5 min na 14 serii"
   ]
 }
