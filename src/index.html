@@ -1011,6 +1011,10 @@ function build(){
   const DEL=new Set(S.del||[]); ALL=HISTORY.concat(S.user).filter(w=>w.ed||!DEL.has(w.d+' '+(w.t||'')+' '+w.w)).map(w=>({...w,ts:Date.parse(w.d+'T'+(w.t||'12:00'))})).sort((a,b)=>a.ts-b.ts);
   const ex={}, mus={}, now=Date.now(); Object.keys(MU).forEach(m=>mus[m]={w7:0,w28:0,F:0,last:0,sc:[],vol7:0}); const gs={push:0,pull:0,legs:0,core:0};
   let xp=0, prs=[]; const best={};
+  /* 4.9.6: ranga nie spada po przytyciu. Każdą serię oceniamy przy masie ciała z dnia treningu,
+     a ranga to najlepszy taki wynik (usunięcie błędnego treningu nadal ją obniża) */
+  const BL=(S.body||[]).filter(b=>b.kg&&b.d).map(b=>[new Date(b.d+'T12:00').getTime(),+b.kg]).sort((a,b)=>a[0]-b[0]);
+  const bwAt=ts=>{let v=null;for(const b of BL){if(b[0]<=ts+864e5)v=b[1];else break}return v||(BL[0]&&BL[0][1])||BW()};
   ALL.forEach(w=>{
     xp+=40;
     w.e.forEach(x=>{
@@ -1025,6 +1029,11 @@ function build(){
           if(e&&e.asst&&s[1]>0){const q=Math.max(0,BW()-s[0])*(1+Math.min(s[1],30)/30)/BW(); if(q>(st.mr||0))st.mr=q}
           [1,3,5,8,10].forEach(k=>{if(s[1]>=k&&(!(st.rp[k])||s[0]>st.rp[k].kg))st.rp[k]={kg:s[0],reps:s[1],ts:w.ts}});
           if(r>st.best.e1){st.best={e1:r,kg:s[0],reps:s[1],ts:w.ts}}
+          if(e&&e.cls&&CLS[e.cls]&&e.cv!=='tm'){const b=bwAt(w.ts),f=Math.pow(b/80,.33);let sc=0;
+            if(e.cv==='bw'){const q=(b+s[0])*(1+Math.min(s[1],30)/30)/b;sc=score(e.cls,1+(q-1)*f)}
+            else if(e.asst){const q=Math.max(0,b-s[0])*(1+Math.min(s[1],30)/30)/b;if(q>0)sc=score(e.cls,1+(q-1)*f)}
+            else if(r>0)sc=score(e.cls,r/b*f);
+            if(sc>(st.scH||0))st.scH=sc}
         }
       });
       if(e&&e.cv==='tm'){if(sbest>0){if(st.pb>0&&sbest>st.pb+.01){prs.push({n:x.n,ts:w.ts,k:'t'});xp+=60} st.pb=Math.max(st.pb||0,sbest)}}
@@ -1052,6 +1061,7 @@ function build(){
       if(e.cv==='tm'){if(st.bsv>0){st.score=score(e.cls,st.bsv);st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(e.cv==='bw'||e.asst){if(st.mr>0){st.score=score(e.cls,1+(st.mr-1)*Math.pow(BW()/80,.33));st.rank=tierOf(st.score);st.est=CLS[e.cls][5]}}
       else if(st.best.e1>0){const ratio=st.best.e1/BW(); st.score=score(e.cls,ratio*Math.pow(BW()/80,.33)); st.ratio=ratio; st.rank=tierOf(st.score); st.est=CLS[e.cls][5]}}
+    if(e&&st.scH>(st.score||0)&&st.rank){st.score=st.scH;st.rank=tierOf(st.scH)}
     if(e&&st.score!=null)e.pr.forEach(m=>{const L=st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc,o=L.find(x=>x.p===e.p);if(o)o.s=Math.max(o.s,st.score);else L.push({p:e.p,s:st.score})});
   });
   Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc.concat(mus[m].sce||[]):(mus[m].sce||[])).map(x=>x.s).sort((a,b)=>b-a); mus[m].mv=s.length; mus[m].best=s.length?s[0]:null; mus[m].score=s.length?Math.min(10,Math.max(0,Math.log2(s.reduce((t,x,i)=>t+Math.pow(2,x)*Math.pow(.775,i),0)/2))):null; /* XP partii: każde ćwiczenie (inny ruch) dokłada punkty 2^ranga, kolejne z wagą 0,775^n (coraz mniej, z sufitem). Jedno ćwiczenie = ranga −1, 2 równe ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, sufit ≈ +1,15 */ mus[m].tier=s.length?tierOf(mus[m].score):null;
