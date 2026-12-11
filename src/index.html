@@ -1159,11 +1159,17 @@ const RANKI='/*RANKS*/',RANKM='/*RANKSM*/';
 function crest(t,sc,big=true){return `<span class="crest${big?' big':''}" style="--tc:${t.c}"><img src="${RANKI[t.i]}" alt="${esc(t.n)}" draggable="false"></span>`}
 
 function badge(t,est){const i=t.i!=null?t.i:TIERS.findIndex(x=>x[0]===t.n);return `<span class="frt" style="--c:${t.c}">${i>=0?`<img src="${RANKM[i]}" alt="">`:''}${t.n}</span>${est==='est'?' <span class="pill" title="Orientacyjna drabinka">~</span>':''}`}
-function sheet(html){ $('#sheet').innerHTML='<div class="grab"></div>'+html; $('#bg').classList.add('on'); $('#sheet').classList.add('on'); }
+/* przycisk Wstecz (Android i przeglądarka): otwarty arkusz dostaje wpis w historii, więc Wstecz zamyka arkusz zamiast wychodzić z aplikacji */
+let SH_H=null,SH_IGN=false;
+function sheet(html){ $('#sheet').innerHTML='<div class="grab"></div>'+html; $('#bg').classList.add('on'); $('#sheet').classList.add('on');
+  if(!SH_H){try{history.pushState({sh:1},'',location.href);SH_H=location.href}catch(e){}} }
 /* klawiatura na iOS zasłaniała dolny arkusz (np. wpisywanie kodu znajomego): podnosimy go nad klawiaturę */
 if(window.visualViewport){const vv=window.visualViewport,kbFit=()=>{const kb=Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop));document.documentElement.style.setProperty('--kb',kb+'px')};vv.addEventListener('resize',kbFit);vv.addEventListener('scroll',kbFit)}
 document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sheet')&&/^(INPUT|TEXTAREA)$/.test(t.tagName))setTimeout(()=>{try{t.scrollIntoView({block:'nearest'})}catch(_){}},350)});
-function closeSheet(){ $('#bg').classList.remove('on'); $('#sheet').classList.remove('on'); try{FD.profU=null}catch(e){} }
+function closeSheet(fromPop){ $('#bg').classList.remove('on'); $('#sheet').classList.remove('on'); try{FD.profU=null}catch(e){}
+  if(fromPop===true){SH_H=null;return}
+  if(SH_H)setTimeout(()=>{if(!SH_H||$('#sheet').classList.contains('on'))return;const u=SH_H;SH_H=null;if(location.href===u&&history.state&&history.state.sh){SH_IGN=true;history.back()}},0) }
+window.addEventListener('popstate',()=>{if(SH_IGN){SH_IGN=false;return}if($('#sheet').classList.contains('on'))closeSheet(true);else SH_H=null});
 $('#bg').onclick=closeSheet;
 function confetti(){const cs=['#e08a5e','#6cd4ff','#f4c34f','#b88aff','#3ecf8e'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDuration=1.6+Math.random()*1.6+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
 
