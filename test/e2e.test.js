@@ -775,3 +775,20 @@ test('ranga nie spada po przytyciu, ale znika po usunięciu treningu', async () 
   assert.equal(r.gone, null);
   assert.deepEqual(errors, []);
 });
+
+test('tryb w funtach: wpisywanie, zapis w kg, wyświetlanie; usuwanie serii', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.unit = 'lb'; save(); location.hash = '#trening'; startCopy('A', [['bench', 3, 60, 8]]); renderTrening(); });
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '132.3');
+  await page.fill('[data-i="0.0.kg"]', '135');
+  const kg = await page.evaluate(() => S.active.ex[0].s[0].kg);
+  assert.ok(Math.abs(kg - 61.235) < 0.01, 'zapis w kg: ' + kg);
+  assert.equal(await page.evaluate(() => setTxt(LIB.bench, [S.active.ex[0].s[0].kg, 5])), '135×5');
+  // usuwanie serii z menu rodzaju serii
+  await page.evaluate(() => { const b = document.querySelector('[data-a^="stype:0.1"]'); b.click(); });
+  await page.click('#sheet [data-sdel]');
+  assert.equal(await page.evaluate(() => S.active.ex[0].s.length), 2);
+  await page.evaluate(() => { S.set.unit = 'kg'; save(); renderTrening(); });
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '61.2');
+  assert.deepEqual(errors, []);
+});
