@@ -1,10 +1,7 @@
 {
-  "v": "4.11.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.0/forge-v4.11.0.apk",
+  "v": "4.11.1",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.1/forge-v4.11.1.apk",
   "notes": [
-    "Cele siłowe z prognozą, czy zdążysz",
-    "Wyzwania sezonowe co miesiąc, z odznakami i XP",
-    "Trening na żywo: znajomi widzą, że ćwiczysz, i mogą dać Dawaj!",
-    "Tryb w funtach i usuwanie serii w trakcie treningu"
+    "Profil znajomego: powtórzenia zamiast dziwnych ułamków przy podciąganiu i ćwiczeniach z masą ciała"
   ]
 }
