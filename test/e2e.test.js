@@ -465,6 +465,7 @@ test('spokojniej: menu ćwiczenia, wybór rankingu i profil z posta', async () =
   await page.click('[data-a="exm:0"]');
   await page.click('#sheet [data-a="note:0"]');
   assert.ok(await page.isVisible('[data-nt="0"]'), 'notatka pojawia się po wyborze z menu');
+  await page.waitForTimeout(150); // zamknięcie arkusza cofa wpis w historii, poczekaj zanim zmienimy zakładkę
   await page.evaluate(() => {
     S.active = null; save();
     S.user = [{ d: dstr(Date.now() - 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
@@ -773,5 +774,77 @@ test('ranga nie spada po przytyciu, ale znika po usunięciu treningu', async () 
   });
   assert.equal(r.after, r.before, 'przytycie nie obniża rangi');
   assert.equal(r.gone, null);
+  assert.deepEqual(errors, []);
+});
+
+test('tryb w funtach: wpisywanie, zapis w kg, wyświetlanie; usuwanie serii', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.unit = 'lb'; save(); location.hash = '#trening'; startCopy('A', [['bench', 3, 60, 8]]); renderTrening(); });
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '132.3');
+  await page.fill('[data-i="0.0.kg"]', '135');
+  const kg = await page.evaluate(() => S.active.ex[0].s[0].kg);
+  assert.ok(Math.abs(kg - 61.235) < 0.01, 'zapis w kg: ' + kg);
+  assert.equal(await page.evaluate(() => setTxt(LIB.bench, [S.active.ex[0].s[0].kg, 5])), '135×5');
+  // usuwanie serii z menu rodzaju serii
+  await page.evaluate(() => { const b = document.querySelector('[data-a^="stype:0.1"]'); b.click(); });
+  await page.click('#sheet [data-sdel]');
+  assert.equal(await page.evaluate(() => S.active.ex[0].s.length), 2);
+  await page.evaluate(() => { S.set.unit = 'kg'; save(); renderTrening(); });
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '61.2');
+  assert.deepEqual(errors, []);
+});
+
+test('cele siłowe: postęp, prognoza, XP po osiągnięciu, linia na wykresie', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const U = []; for (let i = 0; i < 8; i++) U.push({ d: dstr(Date.now() - (49 - i * 7) * 864e5), t: '18:00', w: 'A', e: [{ n: LIB.bench.h, s: [[70 + i * 2.5, 5, 'n']] }] });
+    S.user = U; S.set.goals = []; save(); build(); const xp0 = A.xp;
+    S.set.goals.push({ id: 1, h: LIB.bench.h, kg: 120, r: 1, by: dstr(Date.now() + 120 * 864e5), t0: Date.now(), done: 0 }); save(); build();
+    const i1 = goalInfo(S.set.goals[0]);
+    S.set.goals.push({ id: 2, h: LIB.bench.h, kg: 60, r: 1, by: dstr(Date.now() + 30 * 864e5), t0: Date.now(), done: 0 }); save(); build();
+    location.hash = '#postep'; renderPostep && renderPostep();
+    return { pct: i1.pct, msg: i1.msg, done2: goalInfo(S.set.goals[1]).done, dxp: A.xp - xp0, html: document.querySelector('#v-postep').textContent };
+  });
+  assert.ok(r.pct > 0.7 && r.pct < 1, 'pct ' + r.pct); assert.match(r.msg, /zdążysz|tygodniowo/);
+  assert.ok(r.done2, 'done2'); assert.equal(r.dxp, 100, 'dxp');
+  assert.ok(r.done2); assert.equal(r.dxp, 100);
+  assert.match(r.html, /Cele/); assert.match(r.html, /Cel osiągnięty/);
+  assert.deepEqual(errors, []);
+});
+
+test('wyzwania sezonowe: postęp w tym miesiącu, odznaka i XP', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const now = new Date(), m = now.getMonth(), d = SEAS[m];
+    S.user = []; save(); build(); const xp0 = A.xp;
+    const U = []; const first = new Date(now.getFullYear(), m, 1).getTime();
+    for (let i = 0; i < 40; i++) U.push({ d: dstr(first + Math.floor(i / 3) * 864e5), t: String(8 + (i % 3) * 4).padStart(2, '0') + ':00', w: 'A' + i, e: [{ n: LIB.bench.h, s: [[60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n']] }, { n: LIB.curlbb.h, s: [[30, 10, 'n'], [30, 10, 'n']] }, { n: LIB.squat.h, s: [[80, 5, 'n'], [80, 5, 'n']] }, { n: LIB.pulldown.h, s: [[50, 10, 'n'], [50, 10, 'n']] }, { n: LIB.pushdown.h, s: [[30, 10, 'n'], [30, 10, 'n']] }] });
+    S.user = U.filter((w) => new Date(w.d + 'T12:00').getTime() <= Date.now()); save(); build();
+    location.hash = '#postac'; route();
+    return { n: d.n, v: seasVal(now.getFullYear(), m), t: d.t, earned: seasEarned().length, txt: document.querySelector('#v-postac').textContent, sx: A.sxp };
+  });
+  assert.match(r.txt, new RegExp(r.n));
+  if (r.v >= r.t) { assert.equal(r.earned, 1); assert.equal(r.sx, 150); } else assert.equal(r.earned, 0);
+  assert.deepEqual(errors, []);
+});
+
+test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    window.__calls = []; let cheers = 0;
+    window.sbRest = async (m, path, body) => { __calls.push(path); if (path === 'rpc/live_list') return [{ user_id: 'u2', nick: 'Igor', title: 'Nogi', ex: 'Przysiad', setno: 3, at: new Date().toISOString() }];
+      if (path === 'rpc/live_set') return cheers; if (path === 'rpc/live_cheer') return 'ok'; return []; };
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; FR.t = Date.now(); FR.list = [];
+    await liveLoad(); location.hash = '#znajomi'; S._zt = 'rank'; renderZnajomi();
+    const txt = document.querySelector('#v-znajomi').textContent;
+    document.querySelector('[data-fr="cheer"]').click(); await new Promise((r) => setTimeout(r, 50));
+    startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); cheers = 2; await livePush(true);
+    const toastTxt = (document.getElementById('toast') || {}).textContent || '';
+    await liveEnd();
+    return { txt, calls: __calls, toastTxt };
+  });
+  assert.match(r.txt, /Teraz na siłowni/); assert.match(r.txt, /Igor/); assert.match(r.txt, /Przysiad, seria 3/);
+  assert.ok(r.calls.includes('rpc/live_cheer')); assert.ok(r.calls.includes('rpc/live_set')); assert.ok(r.calls.includes('rpc/live_end'));
+  assert.match(r.toastTxt, /Dawaj/);
   assert.deepEqual(errors, []);
 });

@@ -4,6 +4,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.0] - 2026-12-12
+### Dodane
+- Cele siłowe: przy ćwiczeniu „Ustaw cel” (np. 100 kg × 1 do czerwca). W Postępie pasek, prognoza z tempa z ostatnich 8 tygodni („zdążysz” albo ile trzeba dokładać tygodniowo) i linia celu na wykresie. Osiągnięty cel daje 100 XP.
+- Wyzwania sezonowe: co miesiąc inne (np. grudzień: Świąteczny bulk, 15 treningów). Postęp na ekranie Postać, odznaki z miesiącem i rokiem, 150 XP za każde. Liczą się też miesiące z historii.
+- Trening na żywo: znajomi widzą, że ćwiczysz (nazwa treningu, ćwiczenie, seria) i mogą dać „Dawaj!”, który dostajesz w trakcie treningu. Wyłączysz w Ustawieniach. Wymaga uruchomienia supabase/live.sql.
+- Tryb w funtach (Ustawienia, „Ciężary w funtach (lb)”): serie, podpowiedzi, rekordy, progi rang, wykresy, posty, objętość i masa ciała w lb. Dane zapisują się dalej w kg, więc przełączanie niczego nie psuje. Podpowiedzi ciężaru zaokrąglają się do 5 lb.
+- Usuwanie serii w trakcie treningu: dotknij numeru serii, tam gdzie wybierasz rodzaj (robocza, rozgrzewkowa, drop set), i wybierz „Usuń serię”. Można cofnąć.
+
 ## [4.9.6] - 2026-12-11
 ### Zmienione
 - Zdobyta ranga nie spada po przytyciu. Każdy wynik liczy się przy masie ciała z dnia treningu, a progi do kolejnych rang rosną razem z Twoją obecną masą. Usunięcie błędnie wpisanego treningu nadal zabiera rangę, którą dawał.
