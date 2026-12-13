@@ -1,7 +1,10 @@
 {
-  "v": "4.9.6",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.9.6/forge-v4.9.6.apk",
+  "v": "4.11.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.0/forge-v4.11.0.apk",
   "notes": [
-    "Zdobyta ranga nie spada po przytyciu, a progi kolejnych rang rosną z masą ciała"
+    "Cele siłowe z prognozą, czy zdążysz",
+    "Wyzwania sezonowe co miesiąc, z odznakami i XP",
+    "Trening na żywo: znajomi widzą, że ćwiczysz, i mogą dać Dawaj!",
+    "Tryb w funtach i usuwanie serii w trakcie treningu"
   ]
 }
