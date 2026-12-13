@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.1] - 2026-12-13
+### Poprawione
+- Profil znajomego: rekordy w ćwiczeniach z masą ciała (podciąganie, V-up, dead bug) pokazywały wewnętrzny wskaźnik zamiast powtórzeń, np. 1.4848 powt. Teraz widać najlepszą liczbę powtórzeń. U znajomych na starszej wersji do czasu ich aktualizacji przy takich ćwiczeniach widać samą rangę.
+
 ## [4.11.0] - 2026-12-12
 ### Dodane
 - Cele siłowe: przy ćwiczeniu „Ustaw cel” (np. 100 kg × 1 do czerwca). W Postępie pasek, prognoza z tempa z ostatnich 8 tygodni („zdążysz” albo ile trzeba dokładać tygodniowo) i linia celu na wykresie. Osiągnięty cel daje 100 XP.
