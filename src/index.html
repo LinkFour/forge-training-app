@@ -3261,7 +3261,7 @@ function frReset(){FR.me=undefined;FR.list=null;FR.err='';FR.t=0;frLastSt=''}
 const FRMSG={notfound:'Nie ma nikogo z takim kodem. Sprawdź, czy dobrze przepisałeś.',self:'To Twój własny kod.',already:'Już jesteście znajomymi.',pending:'Zaproszenie już czeka na akceptację.',limit:'Za dużo zaproszeń naraz. Poczekaj, aż ktoś odpowie.',slow:'Za dużo prób w ciągu godziny. Spróbuj później.',noprofile:'Najpierw dołącz do Znajomych.',auth:'Zaloguj się ponownie.'};
 function frStats(){
   const ex={};Object.values(A.ex||{}).forEach(st=>{if(!st.e||st.score==null)return;const id=st.e.id,c=ex[id];
-    if(!c||st.score>c.s)ex[id]={s:+st.score.toFixed(2),e1:st.best.e1?Math.round(st.best.e1*2)/2:0,r:st.e.cv==='bw'?st.mr:0}});
+    if(!c||st.score>c.s)ex[id]={s:+st.score.toFixed(2),e1:st.best.e1?Math.round(st.best.e1*2)/2:0,r:st.e.cv==='bw'&&st.bs?Math.round(+st.bs[1]||0):0}});
   const top=Object.entries(ex).sort((a,b)=>b[1].s-a[1].s).slice(0,40);
   const mus={};Object.keys(A.mus||{}).forEach(m=>{if(A.mus[m].score!=null)mus[m]=+A.mus[m].score.toFixed(2)});
   const now=Date.now(),wk=ALL.filter(w=>now-w.ts<28*DAY).length/4;
@@ -3588,7 +3588,7 @@ function profHtml(uid,P,posts,inView){const mine=sbS&&uid===sbS.id,lv=mine?A.lvl
     BODYX=mine?null:(st.mus||{});const body=bodySVG('rank');BODYX=null;
     ranks=`<div class="card pfc"><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">Rangi partii</h3>${frBadge(frTier(st.t))}</div><div class="pfbody">${body}</div></div>`;
     const ex=Object.entries(st.ex||{}).filter(([k,v])=>frLib(k)&&(v.e1||v.r)).sort((a,b)=>b[1].s-a[1].s).slice(0,6);
-    if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?wf(v.e1)+' '+UK():v.r+' powt.'}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
+    if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?wf(v.e1)+' '+UK():Number.isInteger(v.r)?v.r+' powt.':''}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
   else if(!mine)ranks=`<div class="sub pfc">${P.rel==='accepted'?(!(FR.me&&FR.me.share)?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć rangi i rekordy.':P.share?'Jeszcze bez rang.':'Ten znajomy nie udostępnia rang i rekordów.'):'Rangi i rekordy widzą tylko znajomi.'}</div>`;
   return `<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><${inView?'h1':'h2'} style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</${inView?'h1':'h2'}>${whoM(lv,sk)?`<div class="sub" style="margin-top:4px">${whoM(lv,sk)}</div>`:''}${pinChip(mine?S.set.pin:P.pin)}</div></div>
    ${P.bio?`<div class="pfbio">${esc(P.bio)}</div>`:mine?'<div class="sub pfbio">Dodaj krótki opis, np. cel albo ulubione ćwiczenie.</div>':''}

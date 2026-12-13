@@ -848,3 +848,14 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
   assert.match(r.toastTxt, /Dawaj/);
   assert.deepEqual(errors, []);
 });
+
+test('profil: rekord w podciąganiu pokazuje powtórzenia, nie ułamek', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const id = Object.keys(LIB).find((k) => LIB[k].cv === 'bw' && LIB[k].cls && /Podciąganie/.test(LIB[k].n));
+    S.user = [{ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB[id].h, s: [[0, 12, 'n'], [0, 10, 'n']] }] }]; save(); build();
+    return frStats().ex[id];
+  });
+  assert.equal(r.r, 12);
+  assert.deepEqual(errors, []);
+});
