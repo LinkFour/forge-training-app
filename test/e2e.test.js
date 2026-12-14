@@ -897,3 +897,23 @@ test('profil: 3 ostatnie treningi i „Pokaż więcej”; nazwy ćwiczeń bez ch
   assert.equal(r.pull, 'Podciąganie na drążku nachwytem');
   assert.deepEqual(errors, []);
 });
+
+test('maszyny: wersja ze stosem i na talerze mają wspólną rangę, każda pokazuje własną', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+    S.user = [
+      { d: d(10), t: '10:00', w: 'A', e: [{ n: LIB.chestpress.h, s: [[60, 8]] }, { n: LIB.rowmach.h, s: [[50, 10]] }] },
+      { d: d(3), t: '10:00', w: 'B', e: [{ n: LIB.chestpresspl.h, s: [[110, 8]] }, { n: LIB.isorowpl.h, s: [[30, 10]] }] },
+    ];
+    build();
+    const cs = A.ex[LIB.chestpress.h], cp = A.ex[LIB.chestpresspl.h], rm = A.ex[LIB.rowmach.h], ir = A.ex[LIB.isorowpl.h];
+    libSheet('chestpress');
+    const html = document.querySelector('#sheet').innerHTML;
+    return { same: cs.rank.i === cp.rank.i, own: cs.own.rank.i < cp.own.rank.i, row: rm.rank.i === ir.rank.i && rm.own.rank.i >= ir.own.rank.i, twn: document.querySelectorAll('#sheet .twr').length, txt: /wspólną rangę/.test(html) };
+  });
+  assert.ok(r.same && r.own && r.row, JSON.stringify(r));
+  assert.equal(r.twn, 3);
+  assert.ok(r.txt);
+  assert.deepEqual(errors, []);
+});

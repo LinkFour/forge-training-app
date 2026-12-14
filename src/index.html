@@ -473,6 +473,7 @@ html.lt #rest{background:#fffffff2;border-color:var(--line);box-shadow:0 4px 18p
 .seas{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 14px;cursor:pointer}.seasl{flex:1;font-weight:700}.gl{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.gl:last-of-type{border-bottom:0}.livec{padding:10px 14px}.livd{width:10px;height:10px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 3px #3fbf7f33;flex:none}
 .lvb{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto;flex:none;align-self:flex-start;vertical-align:middle;margin-left:6px;font-size:var(--t1,11px);line-height:1.3;clip-path:none;border-radius:6px}.frn .stb{align-self:flex-start}
 .rkfold{margin-top:14px}.rkfold>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:8px 0}.rkfold>summary::-webkit-details-marker{display:none}.rkfold[open]>summary .chev{transform:rotate(-135deg);margin-top:3px}
+.twn{margin:12px 0 0;padding:10px 12px;background:var(--s1);border-radius:10px}.twn>.sub{margin-bottom:6px}.twr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln,rgba(255,255,255,.06));cursor:pointer}.twr>span:first-child{flex:1;min-width:0;font-size:var(--t4)}.twr.on>span:first-child{font-weight:700}
 </style>
 </head>
 <body>
@@ -1015,6 +1016,11 @@ function questCard(){const q=A.q&&A.q.cur;if(!q)return '';const days=Math.max(1,
   return `<div class="card qcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Zadania tygodnia</h3><span class="sub">${days===1?'ostatni dzień':'jeszcze '+days+' dni'}</span></div>
   ${q.L.map(x=>`<div class="qr${x.done?' ok':''}"><span class="qi">${x.done?ic('check'):ic(x.ic)}</span><div class="qb"><div class="qt">${esc(x.t)}</div><div class="bar thin"><i style="width:${x.v/x.g*100}%"></i></div></div><span class="qx">${x.g>1?x.v+'/'+x.g:''}<b>+${x.xp} XP</b></span></div>`).join('')}
   <div class="sub qbn${q.all?' ok':''}">${q.all?'Komplet! Bonus +'+QBON+' XP wpadł.':'Za wszystkie trzy bonus +'+QBON+' XP. Zrobione: '+nd+'/3.'}</div></div>`}
+const TWINS=[['chestpress','chestpresspl','isochest'],['incpressm','incpresspl'],['shpress','shpresspl'],['pulldownm','isopulldownpl'],['rowmach','isorowpl'],['highrow','highrowpl'],['pulloverm','pulloverpl'],['lylegcurl','legcurlpl']];
+const twinOf=id=>TWINS.find(g=>g.includes(id));
+function twinHtml(id){const g=twinOf(id);if(!g)return '';
+  return `<div class="twn"><div class="sub">Wersje na stosie i na talerze mają wspólną rangę. Liczy się lepsza.</div>${g.map(i=>{const e=LIB[i];if(!e)return '';const st=A.ex[e.h],o=st&&st.own;
+    return `<div class="twr${i===id?' on':''}" data-lib1="${i}"><span>${esc(e.n)}</span>${o?badge(o.rank,o.est):`<span class="sub">${st?'bez normy':'brak serii'}</span>`}</div>`}).join('')}</div>`}
 function build(){
   const DEL=new Set(S.del||[]); ALL=HISTORY.concat(S.user).filter(w=>w.ed||!DEL.has(w.d+' '+(w.t||'')+' '+w.w)).map(w=>({...w,ts:Date.parse(w.d+'T'+(w.t||'12:00'))})).sort((a,b)=>a.ts-b.ts);
   const ex={}, mus={}, now=Date.now(); Object.keys(MU).forEach(m=>mus[m]={w7:0,w28:0,F:0,last:0,sc:[],vol7:0}); const gs={push:0,pull:0,legs:0,core:0};
@@ -1072,6 +1078,11 @@ function build(){
     if(e&&st.scH>(st.score||0)&&st.rank){st.score=st.scH;st.rank=tierOf(st.scH)}
     if(e&&st.score!=null)e.pr.forEach(m=>{const L=st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc,o=L.find(x=>x.p===e.p);if(o)o.s=Math.max(o.s,st.score);else L.push({p:e.p,s:st.score})});
   });
+  /* 4.11.3: maszyny w wersji ze stosem i na talerze mają wspólną rangę (liczy się lepsza), a każda zachowuje własny wynik w st.own */
+  TWINS.forEach(g=>{const L=g.map(i=>LIB[i]&&ex[LIB[i].h]).filter(Boolean);const R=L.filter(st=>st.rank);if(L.length<2||!R.length)return;
+    const top=R.reduce((b,x)=>x.score>b.score?x:b);
+    L.forEach(st=>{st.own=st.rank?{score:st.score,rank:st.rank,est:st.est}:null;st.tw=1;if(!st.rank||top.score>st.score){st.score=top.score;st.rank=top.rank;st.est=top.est;st.twFrom=top.n}});
+    L.forEach(st=>{const e=st.e;if(e&&!st.own)e.pr.forEach(m=>{const Lm=st.est==='est'?(mus[m].sce=mus[m].sce||[]):mus[m].sc,o=Lm.find(x=>x.p===e.p);if(o)o.s=Math.max(o.s,st.score);else Lm.push({p:e.p,s:st.score})})})});
   Object.keys(mus).forEach(m=>{mus[m].estOnly=!mus[m].sc.length&&!!(mus[m].sce&&mus[m].sce.length); const s=(mus[m].sc.length?mus[m].sc.concat(mus[m].sce||[]):(mus[m].sce||[])).map(x=>x.s).sort((a,b)=>b-a); mus[m].mv=s.length; mus[m].best=s.length?s[0]:null; mus[m].score=s.length?Math.min(10,Math.max(0,Math.log2(s.reduce((t,x,i)=>t+Math.pow(2,x)*Math.pow(.775,i),0)/2))):null; /* XP partii: każde ćwiczenie (inny ruch) dokłada punkty 2^ranga, kolejne z wagą 0,775^n (coraz mniej, z sufitem). Jedno ćwiczenie = ranga −1, 2 równe ≈ −0,2, 4 ≈ +0,5, 10 ≈ +1,0, sufit ≈ +1,15 */ mus[m].tier=s.length?tierOf(mus[m].score):null;
     mus[m].fat=Math.min(100,mus[m].F/7*100); mus[m].ready=100-mus[m].fat});
   // ranga całej postaci: średnia z ocenionych partii, ale główne partie liczą się zawsze (brak = 0), żeby trenowanie jednej partii nie dawało wysokiej rangi
@@ -2643,7 +2654,7 @@ function libSheet(id){
   const srcN=cl?(cl[5]==='SL'?'Strength Level (wyniki użytkowników)':cl[5]==='ex'?'ExRx i FitnessVolt':'orientacyjnie, dane mniej wiarygodne'):'';
   sheet(`<div class="row"><h2 style="margin:0;flex:1">${esc(e.n)}${e.d?`<span class="exd2">${esc(e.d)}</span>`:''}</h2>${st&&st.rank?badge(st.rank,st.est):cl?'<span class="pill">norma jest</span>':'<span class="pill">bez rangi</span>'}</div>
   <div class="sub" style="margin:4px 0 8px">${e.pr.map(m=>MU[m]).join(', ')}${e.se.length?', pomocniczo: '+e.se.map(m=>MU[m]).join(', '):''}</div>
-  ${ANOF[e.id]?`<div class="anbox">${anSvg(e.id)}</div>`:''}<div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>
+  ${ANOF[e.id]?`<div class="anbox">${anSvg(e.id)}</div>`:''}<div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>${twinHtml(e.id)}
   <div class="grid3" style="margin:12px 0">${e.cv==='tm'||!st||!(st.mkg>0||st.mvol>0)?`<div class="tile"><b>${mine?esc(mine.split(' (')[0]):'-'}</b><span>${mine?'Twój rekord':'jeszcze nie robiłeś'}</span></div><div class="tile"><b>${st&&st.sess?st.sess.length:0}</b><span>${plN(st&&st.sess?st.sess.length:0,'trening','treningi','treningów')}</span></div>`
    :`<div class="tile"><b>${st.mkg>0?wf(st.mkg)+'<small> '+UK()+'</small>':'-'}</b><span>${st.mkg>0?'max ciężar, '+st.mkgS[1]+' powt.':e.asst?'z asystą':'bez obciążenia'}</span></div><div class="tile"><b>${volTxt(e,st.mvol).replace(/ (\S+)$/,'<small> $1</small>')}</b><span>max objętość</span></div>`}<div class="tile"><b>${st&&st.score!=null?fmt(st.score,1):'-'}</b><span>wynik / 10</span></div></div>
   ${rows?`<h3>Progi rang dla ${wf(BW(),0)} ${UK()} masy ciała</h3><div class="sub" style="margin-bottom:6px">Źródło: ${srcN}. Przeliczone na Twoją masę ciała.</div><table class="ladder">${rows.map(r=>`<tr class="${st&&st.rank&&st.rank.i===r.i?'cur':''}"><td><i style="background:${TIERS[r.i][1]}"></i>${TIERS[r.i][0]}</td><td>${r.t}</td><td class="sub">${r.x}</td></tr>`).join('')}</table>`:`<div class="tip">${why}</div>`}

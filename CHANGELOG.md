@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.3] - 2026-12-14
+### Zmienione
+- Maszyny w wersji ze stosem i na talerze (np. wyciskanie na klatkę, ściąganie, wiosłowanie, pullover, uginanie nóg) mają wspólną rangę: liczy się lepszy wynik. W szczegółach ćwiczenia widać własną rangę każdej wersji.
+
 ## [4.11.2] - 2026-12-14
 ### Dodane
 - Panele wysuwane od dołu zamkniesz też ruchem palca w dół (gdy panel jest przewinięty do góry). Mały ruch nic nie robi.
