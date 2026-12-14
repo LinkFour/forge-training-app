@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.5] - 2026-12-14
+### Zmienione
+- Poziomy mają kolory ze spokojnej palety, nowy co 5 poziomów: od szarości przez zielenie i błękity do fioletu, różu i złota. Kolor widać przy poziomie na ekranie Postać, u znajomych, w rankingu i na pasku XP.
+
 ## [4.11.4] - 2026-12-14
 ### Dodane
 - Nowe maszyny na talerze: low row, wyciskanie na ławce ujemnej, prostowanie nóg, szrugsy i hip thrust. Każda ma wspólną rangę ze swoją wersją ze stosem.
