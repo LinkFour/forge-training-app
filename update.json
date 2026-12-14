@@ -1,7 +1,9 @@
 {
-  "v": "4.11.3",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.3/forge-v4.11.3.apk",
+  "v": "4.11.4",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.4/forge-v4.11.4.apk",
   "notes": [
-    "Maszyny ze stosem i na talerze mają wspólną rangę, liczy się lepszy wynik"
+    "Dawaj! dochodzi od razu, z imieniem kibica",
+    "Osiągnięcie Kibic za wysłane Dawaj!",
+    "Nowe maszyny na talerze, bez powtórzeń ćwiczeń"
   ]
 }
