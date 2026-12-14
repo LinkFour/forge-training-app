@@ -5,6 +5,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [Unreleased]
 
 ## [4.11.5] - 2026-12-14
+### Dodane
+- Po treningu nowy panel „Nowe rangi w ćwiczeniach”: które ćwiczenia wskoczyły na wyższą rangę, z małymi ikonkami rang.
+- Historia treningów i własne treningi na profilu pokazują przy każdym ćwiczeniu jego rangę. Dotknięcie ćwiczenia otwiera jego kartę.
+
 ### Zmienione
 - Poziomy mają kolory ze spokojnej palety, nowy co 5 poziomów: od szarości przez zielenie i błękity do fioletu, różu i złota. Kolor widać przy poziomie na ekranie Postać, u znajomych, w rankingu i na pasku XP.
 

@@ -923,3 +923,25 @@ test('maszyny: wersja ze stosem i na talerze mają wspólną rangę, każda poka
   assert.ok(r.txt);
   assert.deepEqual(errors, []);
 });
+
+test('po treningu: panel nowych rang w ćwiczeniach; historia i własny post pokazują rangę i otwierają ćwiczenie', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening';
+    startWorkout('Push A', ['bench', 'pushdown']); S.active.ex.forEach((x) => x.s.forEach((q) => { q.kg = x.id === 'bench' ? 100 : 40; q.r = 8; q.done = true; })); save(); finish();
+    await new Promise((res) => setTimeout(res, 300));
+    const all = document.body.innerHTML; const ups = /NOWE RANGI W ĆWICZENIACH/.test(all) && document.querySelectorAll('.exups .li .frt img').length;
+    document.querySelectorAll('#ru').forEach((o) => o.classList.remove('on'));
+    const W = ALL[ALL.length - 1]; workoutSheet(wkey(W));
+    const hb = document.querySelectorAll('#sheet .wsx .frt').length; document.querySelector('#sheet .wsx[data-lib1="bench"]').click();
+    const lib = /Progi rang/.test(document.querySelector('#sheet').textContent);
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' };
+    FD.list = [{ id: 501, user_id: 'u1', nick: 'Ja', at: new Date().toISOString(), title: 'Push A', vis: 'friends', reacts: {}, comments: 0, data: { min: 50, sets: 6, vol: 3000, ex: [{ i: 'bench', n: 3, kg: 100, r: 8 }] } }];
+    let pv = 0; try { postView(501); pv = document.querySelectorAll('#sheet [data-lib1="bench"] .frt').length; } catch (e) { pv = String(e); }
+    return { ups, hb, lib, pv };
+  });
+  assert.ok(r.ups >= 1, 'panel nowych rang z ikonkami: ' + r.ups);
+  assert.equal(r.hb, 2); assert.ok(r.lib);
+  assert.equal(r.pv, 1);
+  assert.deepEqual(errors, []);
+});
