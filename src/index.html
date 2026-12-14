@@ -1181,6 +1181,12 @@ function calPick(){const now=new Date(),first=ALL.length?new Date(Math.min(...AL
   sheet(`<h2>Wybierz miesiąc</h2><div class="list">${L.join('')}</div>`)}
 document.addEventListener('click',ev=>{const p=ev.target.closest('[data-pin]');if(p){pinSet(p.dataset.pin||null);return}});
 document.addEventListener('click',ev=>{const w=ev.target.closest('[data-msw]');if(w){muscleSheet(w.dataset.msw,w.dataset.msg);return}});
+/* 4.11.2: mięśnie na postaci w profilu też da się dotknąć: u siebie pełne szczegóły, u znajomego jego ranga obok Twojej */
+document.addEventListener('click',ev=>{const g=ev.target.closest('.pfbody .m');if(!g)return;const box=g.closest('.pfbody'),pm=box.dataset.pm,m=g.dataset.m,ms=g.dataset.ms;if(!m)return;
+  if(pm==='1'){muscleSheet(m,ms);return}
+  let o={};try{o=JSON.parse(pm)}catch(e){}const keys=ms?ms.split('|'):[m];
+  sheet(`<h2>${esc(keys.map(k=>MU[k]).join(', ').replace(/^./,c=>c.toUpperCase()))}</h2><div class="list">${keys.map(k=>{const fs=o.m&&o.m[k],my=A.mus&&A.mus[k]&&A.mus[k].score;
+    return `<div class="li" style="cursor:default;flex-wrap:wrap;gap:6px"><b style="flex:1;min-width:120px">${esc(MU[k].replace(/^./,c=>c.toUpperCase()))}</b><span class="sub">${esc(o.n||'Znajomy')}</span>${fs!=null?frBadge(frTier(fs)):'<span class="sub">brak</span>'}<span class="sub">Ty</span>${my!=null?frBadge(frTier(my)):'<span class="sub">brak</span>'}</div>`}).join('')}</div><div class="sub" style="margin-top:8px">Ranga partii z najlepszych ćwiczeń na ten mięsień.</div>`)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cal],[data-calm]');if(!b)return;
   if(b.dataset.calm!=null){S._calM=+b.dataset.calm;closeSheet()}else if(b.dataset.cal==='pick'){calPick();return}else S._calM=(S._calM||0)+(+b.dataset.cal);
   const el=document.getElementById('mcal');if(el)el.innerHTML=monthCal()});
@@ -1212,6 +1218,16 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.clos
 function closeSheet(fromPop){ $('#bg').classList.remove('on'); $('#sheet').classList.remove('on'); try{FD.profU=null}catch(e){}
   if(fromPop===true){SH_H=null;return}
   if(SH_H)setTimeout(()=>{if(!SH_H||$('#sheet').classList.contains('on'))return;const u=SH_H;SH_H=null;if(location.href===u&&history.state&&history.state.sh){SH_IGN=true;history.back()}},0) }
+/* 4.11.2: arkusz zamyka się też ruchem palca w dół (gdy jest przewinięty do góry) */
+(()=>{const sh=$('#sheet');let y0=null,x0=0,dy=0,t0=0,on=false;
+  sh.addEventListener('touchstart',e=>{if(!sh.classList.contains('on')||e.touches.length>1)return;const t=e.touches[0];
+    if(sh.scrollTop>0&&!e.target.closest('.grab'))return;y0=t.clientY;x0=t.clientX;dy=0;t0=Date.now();on=false},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0],d=t.clientY-y0,dx=Math.abs(t.clientX-x0);
+    if(!on){if(d>10&&d>dx*1.2&&sh.scrollTop<=0){on=true;sh.style.transition='none'}else if(Math.abs(d)>10||dx>10){y0=null;return}else return}
+    dy=Math.max(0,d);sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+  const end=()=>{if(y0==null)return;y0=null;if(!on)return;on=false;const v=dy/Math.max(1,Date.now()-t0);sh.style.transition='';
+    sh.style.transform='';if(dy>110||(dy>40&&v>.6))closeSheet()};
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
 window.addEventListener('popstate',()=>{if(SH_IGN){SH_IGN=false;return}if($('#sheet').classList.contains('on'))closeSheet(true);else SH_H=null});
 $('#bg').onclick=closeSheet;
 function confetti(){const cs=['#e08a5e','#6cd4ff','#f4c34f','#b88aff','#3ecf8e'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDuration=1.6+Math.random()*1.6+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
@@ -3586,7 +3602,7 @@ function profHtml(uid,P,posts,inView){const mine=sbS&&uid===sbS.id,lv=mine?A.lvl
   let ranks='',recs='';
   if(st&&st.nr){
     BODYX=mine?null:(st.mus||{});const body=bodySVG('rank');BODYX=null;
-    ranks=`<div class="card pfc"><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">Rangi partii</h3>${frBadge(frTier(st.t))}</div><div class="pfbody">${body}</div></div>`;
+    ranks=`<div class="card pfc"><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">Rangi partii</h3>${frBadge(frTier(st.t))}</div><div class="pfbody" data-pm="${mine?'1':esc(JSON.stringify({n:P.nick||'',m:st.mus||{}}))}">${body}</div></div>`;
     const ex=Object.entries(st.ex||{}).filter(([k,v])=>frLib(k)&&(v.e1||v.r)).sort((a,b)=>b[1].s-a[1].s).slice(0,6);
     if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?wf(v.e1)+' '+UK():Number.isInteger(v.r)?v.r+' powt.':''}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
   else if(!mine)ranks=`<div class="sub pfc">${P.rel==='accepted'?(!(FR.me&&FR.me.share)?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć rangi i rekordy.':P.share?'Jeszcze bez rang.':'Ten znajomy nie udostępnia rang i rekordów.'):'Rangi i rekordy widzą tylko znajomi.'}</div>`;

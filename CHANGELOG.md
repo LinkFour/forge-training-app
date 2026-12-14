@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.2] - 2026-12-14
+### Dodane
+- Panele wysuwane od dołu zamkniesz też ruchem palca w dół (gdy panel jest przewinięty do góry). Mały ruch nic nie robi.
+- Profil: mięśnie na postaci można dotknąć. U siebie otwierają pełne szczegóły partii, u znajomego pokazują jego rangę obok Twojej.
+
 ## [4.11.1] - 2026-12-13
 ### Poprawione
 - Profil znajomego: rekordy w ćwiczeniach z masą ciała (podciąganie, V-up, dead bug) pokazywały wewnętrzny wskaźnik zamiast powtórzeń, np. 1.4848 powt. Teraz widać najlepszą liczbę powtórzeń. U znajomych na starszej wersji do czasu ich aktualizacji przy takich ćwiczeniach widać samą rangę.

@@ -859,3 +859,26 @@ test('profil: rekord w podciąganiu pokazuje powtórzenia, nie ułamek', async (
   assert.equal(r.r, 12);
   assert.deepEqual(errors, []);
 });
+
+test('arkusz: ruch palca w dół zamyka, mały ruch nie; mięśnie w profilu się klikają', async () => {
+  const { page, errors } = await openApp(browser);
+  const swipe = (d) => page.evaluate((d) => {
+    const sh = document.getElementById('sheet'); const mk = (y) => new Touch({ identifier: 1, target: sh, clientX: 200, clientY: y });
+    sh.dispatchEvent(new TouchEvent('touchstart', { touches: [mk(300)], bubbles: true }));
+    for (let y = 300; y <= 300 + d; y += 10) sh.dispatchEvent(new TouchEvent('touchmove', { touches: [mk(y)], bubbles: true, cancelable: true }));
+    sh.dispatchEvent(new TouchEvent('touchend', { touches: [], bubbles: true }));
+    return sh.classList.contains('on');
+  }, d);
+  await page.evaluate(() => sheet('<p>test</p>'));
+  assert.equal(await swipe(30), true, 'mały ruch nie zamyka');
+  assert.equal(await swipe(200), false, 'duży ruch w dół zamyka');
+  // własny profil: dotknięcie mięśnia otwiera szczegóły
+  const opened = await page.evaluate(() => {
+    S.user = [{ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
+    document.body.insertAdjacentHTML('beforeend', `<div class="pfbody" data-pm="1">${bodySVG('rank')}</div>`);
+    document.querySelector('.pfbody .m[data-m="chest"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return document.getElementById('sheet').classList.contains('on') && /Klatka|klatka/.test(document.getElementById('sheet').textContent);
+  });
+  assert.ok(opened, 'szczegóły mięśnia z profilu');
+  assert.deepEqual(errors, []);
+});
