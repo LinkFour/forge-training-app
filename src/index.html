@@ -471,6 +471,8 @@ nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24
 .medal span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.medal span .ico{width:var(--is,52%);height:var(--is,52%);flex:none}
 html.lt #rest{background:#fffffff2;border-color:var(--line);box-shadow:0 4px 18px #1d243322}
 .seas{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 14px;cursor:pointer}.seasl{flex:1;font-weight:700}.gl{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.gl:last-of-type{border-bottom:0}.livec{padding:10px 14px}.livd{width:10px;height:10px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 3px #3fbf7f33;flex:none}
+.lvb{display:inline-flex;align-items:center;justify-content:center;width:auto!important;height:auto;flex:none;align-self:flex-start;vertical-align:middle;margin-left:6px;font-size:var(--t1,11px);line-height:1.3;clip-path:none;border-radius:6px}.frn .stb{align-self:flex-start}
+.rkfold{margin-top:14px}.rkfold>summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:8px 0}.rkfold>summary::-webkit-details-marker{display:none}.rkfold[open]>summary .chev{transform:rotate(-135deg);margin-top:3px}
 </style>
 </head>
 <body>
@@ -553,12 +555,12 @@ L('chestpress','Wyciskanie na klatkę (maszyna)','Chest Press (Machine)','st',['
 L('isochest','Wyciskanie izolateralne na klatkę (maszyna na talerze)','Iso-Lateral Chest Press (Machine)','st',['chest'],['triceps','fdelt'],{eq:'plate',p:'hpress',r:[8,12],inc:5,cls:'pressm',t:'c'});
 L('hexpress','Hex press (hantle)','Hex Press (Dumbbell)','db',['chest'],['triceps'],{p:'hpress',r:[8,12],inc:2,cls:'pressm'});
 L('chestdip','Dipy na klatkę (poręcze)','Chest Dip','bw',['chest'],['triceps','fdelt'],{p:'dip',r:[6,12],inc:2.5,t:'c'});
-L('pecdeck','Rozpiętki na maszynie (pec deck)','Pec Deck (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
-L('butterfly','Rozpiętki na maszynie (butterfly)','Chest Fly (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
-L('cablefly','Rozpiętki na wyciągu (bramownica)','Cable Fly Crossovers','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'fly'});
+L('pecdeck','Rozpiętki pec deck (maszyna)','Pec Deck (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
+L('butterfly','Butterfly (maszyna)','Chest Fly (Machine)','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'pecdeck'});
+L('cablefly','Rozpiętki na bramownicy (wyciąg)','Cable Fly Crossovers','st',['chest'],[],{p:'fly',r:[10,15],inc:2.5,cls:'fly'});
 L('lowfly','Rozpiętki na wyciągu od dołu','Low Cable Fly Crossovers','st',['chest'],['fdelt'],{p:'fly',r:[10,15],inc:2.5,cls:'fly'});
 L('shpress','Wyciskanie nad głowę (maszyna)','Seated Shoulder Press (Machine)','st',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[8,12],inc:5,t:'c'});
-L('ohpbb','Wyciskanie żołnierskie (sztanga, stojąc)','Overhead Press (Barbell)','bb',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[4,8],inc:2.5,cls:'ohp',t:'c'});
+L('ohpbb','Wyciskanie żołnierskie stojąc (sztanga)','Overhead Press (Barbell)','bb',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[4,8],inc:2.5,cls:'ohp',t:'c'});
 L('dbohp','Wyciskanie nad głowę (hantle)','Shoulder Press (Dumbbell)','db',['fdelt','sdelt'],['triceps'],{p:'vpress',r:[6,10],inc:2,cls:'ohp',t:'c'});
 L('latdb','Wznosy bokiem (hantle)','Lateral Raise (Dumbbell)','db',['sdelt'],[],{p:'lat',r:[10,15],inc:1,cls:'lat'});
 L('latmach','Wznosy bokiem (maszyna)','Lateral Raise (Machine)','st',['sdelt'],[],{p:'lat',r:[10,15],inc:2.5,cls:'lat'});
@@ -576,7 +578,7 @@ L('trisusp','Prostowanie ramion (TRX)','Triceps Extension (Suspension)','bw',['t
 L('kickback','Prostowanie ramienia w opadzie (hantla)','Triceps Kickback (Dumbbell)','db',['triceps'],[],{p:'tri',r:[10,15],inc:1});
 L('tridip','Dipy na triceps (poręcze)','Triceps Dip','bw',['triceps'],['chest'],{p:'dip',r:[6,12],inc:2.5,t:'c'});
 L('skull','Wyciskanie francuskie leżąc (sztanga łamana)','Skullcrusher (Barbell)','bb',['triceps'],[],{p:'tri_oh',r:[8,12],inc:2.5,cls:'tri'});
-L('pullup','Podciąganie na drążku (nachwyt)','Pull Up','bw',['lats'],['biceps','traps','forearm'],{p:'vpull',r:[5,10],inc:2.5,cls:'pullup',t:'c'});
+L('pullup','Podciąganie na drążku nachwytem','Pull Up','bw',['lats'],['biceps','traps','forearm'],{p:'vpull',r:[5,10],inc:2.5,cls:'pullup',t:'c'});
 L('pulldown','Ściąganie drążka (wyciąg)','Lat Pulldown (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('pulldownm','Ściąganie drążka (maszyna)','Lat Pulldown (Machine)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
 L('pulldowncg','Ściąganie drążka wąskim nachwytem (wyciąg)','Lat Pulldown - Close Grip (Cable)','st',['lats'],['biceps','traps'],{p:'vpull',r:[8,12],inc:5,cls:'pulldown',t:'c'});
@@ -599,8 +601,8 @@ L('hammer','Uginanie młotkowe (hantle)','Hammer Curl (Dumbbell)','db',['biceps'
 L('preacherbb','Uginanie na modlitewniku (sztanga)','Preacher Curl (Barbell)','bb',['biceps'],[],{p:'curl',r:[8,12],inc:2.5,cls:'curl'});
 L('preacherm','Uginanie na modlitewniku (maszyna)','Preacher Curl (Machine)','st',['biceps'],[],{p:'curl',r:[8,12],inc:5,cls:'curl'});
 L('inccurl','Uginanie ramion na ławce skośnej (hantle)','Incline Curl (Dumbbell)','db',['biceps'],[],{p:'curl',r:[8,12],inc:2,cls:'curl'});
-L('legpress','Wypychanie nóg (suwnica skośna)','Leg Press (Machine)','st',['quads'],['glutes','hams'],{eq:'plate',p:'squat',r:[8,12],inc:10,cls:'legpress',t:'l'});
-L('legpressh','Wypychanie nóg (suwnica pozioma)','Leg Press Horizontal (Machine)','st',['quads'],['glutes','hams'],{p:'squat',r:[8,12],inc:10,cls:'legpressh',t:'l'});
+L('legpress','Wypychanie nóg na suwnicy skośnej (maszyna)','Leg Press (Machine)','st',['quads'],['glutes','hams'],{eq:'plate',p:'squat',r:[8,12],inc:10,cls:'legpress',t:'l'});
+L('legpressh','Wypychanie nóg na suwnicy poziomej (maszyna)','Leg Press Horizontal (Machine)','st',['quads'],['glutes','hams'],{p:'squat',r:[8,12],inc:10,cls:'legpressh',t:'l'});
 L('squat','Przysiad (sztanga)','Squat (Barbell)','bb',['quads','glutes'],['hams','lback'],{p:'squat',r:[4,8],inc:2.5,cls:'squat',t:'l'});
 L('hack','Hack squat (maszyna)','Hack Squat (Machine)','st',['quads'],['glutes'],{eq:'plate',p:'squat',r:[6,10],inc:10,cls:'legpress',t:'l'});
 L('splitsq','Przysiad bułgarski (hantle)','Bulgarian Split Squat (Dumbbell)','db',['quads','glutes'],['hams'],{p:'squat',r:[8,12],inc:2,t:'l'});
@@ -612,11 +614,11 @@ L('hipabd','Odwodzenie nóg (maszyna)','Hip Abduction (Machine)','st',['glutes']
 L('calfst','Wspięcia na palce stojąc (maszyna)','Standing Calf Raise (Machine)','st',['calves'],[],{p:'calf',r:[10,15],inc:5,cls:'calf'});
 L('calfseat','Wspięcia na palce siedząc (maszyna)','Seated Calf Raise (Machine)','st',['calves'],[],{p:'calf',r:[10,15],inc:5,cls:'calf'});
 L('crunchm','Brzuszki (maszyna)','Crunch (Machine)','st',['abs'],[],{p:'crunch',r:[10,15],inc:2.5,cls:'abs'});
-L('cablecrunch','Brzuszki na wyciągu (klęcząc)','Cable Crunch','st',['abs'],[],{p:'crunch',r:[10,15],inc:2.5,cls:'abs'});
-L('declinecr','Brzuszki na ławce skośnej (z obciążeniem)','Decline Crunch (Weighted)','bw',['abs'],[],{p:'crunch',r:[10,15],inc:2.5});
+L('cablecrunch','Brzuszki klęcząc (wyciąg)','Cable Crunch','st',['abs'],[],{p:'crunch',r:[10,15],inc:2.5,cls:'abs'});
+L('declinecr','Brzuszki na ławce skośnej z obciążeniem','Decline Crunch (Weighted)','bw',['abs'],[],{p:'crunch',r:[10,15],inc:2.5});
 L('kneeraise','Unoszenie kolan (poręcze)','Knee Raise Parallel Bars','bw',['abs'],['forearm'],{p:'legraise',r:[8,15],inc:2.5});
 L('lykneeraise','Unoszenie kolan leżąc','Lying Knee Raise','bw',['abs'],[],{p:'legraise',r:[10,15],inc:2.5});
-L('russian','Skręty rosyjskie (z obciążeniem)','Russian Twist (Weighted)','bw',['abs'],[],{p:'twist',r:[12,20],inc:2.5});
+L('russian','Skręty rosyjskie z obciążeniem','Russian Twist (Weighted)','bw',['abs'],[],{p:'twist',r:[12,20],inc:2.5});
 L('plank','Deska','Plank','tm',['abs'],['lback'],{p:'plank',r:[30,90],inc:5});
 // --- rozszerzona baza ---
 L('dbincline','Wyciskanie na ławce skośnej (hantle)','Incline Bench Press (Dumbbell)','db',['chest','fdelt'],['triceps'],{p:'hpress',r:[6,10],inc:2,cls:'pressm',t:'c'});
@@ -626,7 +628,7 @@ L('smithinc','Wyciskanie na ławce skośnej (suwnica Smitha)','Incline Bench Pre
 L('cgbench','Wyciskanie leżąc wąskim chwytem (sztanga)','Close Grip Bench Press (Barbell)','bb',['triceps','chest'],['fdelt'],{p:'hpress',r:[5,10],inc:2.5,t:'c'});
 L('floorpress','Wyciskanie z podłogi (sztanga)','Floor Press (Barbell)','bb',['chest','triceps'],[],{p:'hpress',r:[5,10],inc:2.5,t:'c'});
 L('incpressm','Wyciskanie na skosie (maszyna)','Incline Chest Press (Machine)','st',['chest','fdelt'],['triceps'],{p:'hpress',r:[8,12],inc:5,t:'c'});
-L('landmine','Wyciskanie landmine (jednorącz)','Landmine Press','bb',['fdelt','chest'],['triceps'],{p:'vpress',r:[8,12],inc:2.5,t:'c'});
+L('landmine','Wyciskanie landmine jednorącz (sztanga)','Landmine Press','bb',['fdelt','chest'],['triceps'],{p:'vpress',r:[8,12],inc:2.5,t:'c'});
 L('svend','Svend press (talerz)','Svend Press','db',['chest'],['fdelt'],{p:'fly',r:[12,20],inc:2.5});
 L('pushup','Pompki','Push Up','bw',['chest'],['triceps','fdelt','abs'],{p:'pushup',r:[10,25],inc:2.5});
 L('declpushup','Pompki z nogami na podwyższeniu','Decline Push Up','bw',['chest','fdelt'],['triceps'],{p:'pushup',r:[8,20],inc:2.5});
@@ -688,7 +690,7 @@ L('cablerow1','Wiosłowanie jednorącz (wyciąg)','Single Arm Cable Row','st',['
 L('bbshrug','Szrugsy (sztanga)','Shrug (Barbell)','bb',['traps'],['forearm'],{p:'shrug',r:[8,12],inc:5});
 L('cableshrug','Szrugsy (wyciąg)','Shrug (Cable)','st',['traps'],[],{p:'shrug',r:[10,15],inc:5});
 L('goodmorning','Skłony good morning (sztanga)','Good Morning (Barbell)','bb',['hams','lback'],['glutes'],{p:'hinge',r:[6,10],inc:2.5,t:'l'});
-L('rackpull','Martwy ciąg z podwyższenia (rack pull)','Rack Pull (Barbell)','bb',['traps','lback','glutes'],['hams','forearm'],{p:'hinge',r:[3,6],inc:5,t:'l'});
+L('rackpull','Martwy ciąg z podwyższenia (sztanga)','Rack Pull (Barbell)','bb',['traps','lback','glutes'],['hams','forearm'],{p:'hinge',r:[3,6],inc:5,t:'l'});
 L('sumodl','Martwy ciąg sumo (sztanga)','Sumo Deadlift (Barbell)','bb',['glutes','quads','hams'],['lback','traps'],{p:'hinge',r:[3,6],inc:5,cls:'dead',t:'l'});
 L('trapbar','Martwy ciąg (trap bar)','Trap Bar Deadlift','bb',['quads','glutes','hams'],['lback','traps'],{p:'hinge',r:[4,8],inc:5,cls:'dead',t:'l'});
 L('dbrdl','Rumuński martwy ciąg (hantle)','Romanian Deadlift (Dumbbell)','db',['hams','glutes'],['lback'],{p:'hinge',r:[8,12],inc:2,t:'l'});
@@ -764,7 +766,7 @@ L('wristdb','Uginanie nadgarstków (hantle)','Wrist Curl (Dumbbell)','db',['fore
 L('wristroller','Zwijanie linki z ciężarem','Wrist Roller','st',['forearm'],[],{p:'wroll',r:[2,5],inc:1.25});
 L('lylegraise','Unoszenie nóg prostych leżąc','Lying Leg Raise','bw',['abs'],[],{p:'legraise',r:[10,20],inc:2.5});
 L('scissors','Nożyce','Ab Scissors','bw',['abs'],[],{p:'legraise',r:[20,40],inc:2.5});
-L('climbers','Wspinaczka (mountain climbers)','Mountain Climber','bw',['abs'],['quads','fdelt'],{p:'plank',r:[20,40],inc:2.5});
+L('climbers','Wspinaczka, mountain climbers','Mountain Climber','bw',['abs'],['quads','fdelt'],{p:'plank',r:[20,40],inc:2.5});
 L('oblcrunch','Brzuszki skośne','Oblique Crunch','bw',['obl','abs'],[],{p:'twist',r:[12,20],inc:2.5});
 L('heeltaps','Dotykanie pięt','Heel Taps','bw',['obl'],['abs'],{p:'twist',r:[20,40],inc:2.5});
 L('superman','Superman','Superman','bw',['lback'],['glutes'],{p:'backext',r:[10,20],inc:2.5});
@@ -786,17 +788,17 @@ L('elliptical','Orbitrek','Elliptical Trainer','tm',[],[],{eq:'machine',p:'cardi
 L('rowerg','Wioślarz','Rowing Machine','tm',[],[],{eq:'machine',p:'cardio',r:[10,30],inc:5,u:'min',nr:1,mt:'Cardio'});
 L('stairs','Schody (stepper)','Stair Machine (Steps)','tm',[],[],{eq:'machine',p:'cardio',r:[10,30],inc:5,u:'min',nr:1,mt:'Cardio'});
 L('jumprope','Skakanka','Jump Rope','tm',[],[],{p:'cardio',r:[3,10],inc:1,u:'min',nr:1,mt:'Cardio'});
-L('neckflex','Uginanie szyi leżąc (z obciążeniem)','Lying Neck Curls (Weighted)','bw',[],[],{p:'neck',r:[12,20],inc:1.25,nr:1,mt:'Szyja (przód)'});
-L('neckext','Prostowanie szyi leżąc (z obciążeniem)','Lying Neck Extension (Weighted)','bw',[],[],{p:'neck',r:[12,20],inc:1.25,nr:1,mt:'Szyja (tył)'});
+L('neckflex','Uginanie szyi leżąc z obciążeniem','Lying Neck Curls (Weighted)','bw',[],[],{p:'neck',r:[12,20],inc:1.25,nr:1,mt:'Szyja (przód)'});
+L('neckext','Prostowanie szyi leżąc z obciążeniem','Lying Neck Extension (Weighted)','bw',[],[],{p:'neck',r:[12,20],inc:1.25,nr:1,mt:'Szyja (tył)'});
 L('calfpress','Wspięcia na palce na suwnicy','Calf Press (Leg Press)','st',['calves'],[],{eq:'plate',p:'calf',r:[10,20],inc:10});
-L('donkey','Wspięcia na palce w skłonie (donkey)','Donkey Calf Raise','st',['calves'],[],{p:'calf',r:[10,20],inc:5});
+L('donkey','Wspięcia na palce w skłonie, donkey','Donkey Calf Raise','st',['calves'],[],{p:'calf',r:[10,20],inc:5});
 L('hanglr','Unoszenie nóg w zwisie','Hanging Leg Raise','bw',['abs'],['forearm'],{p:'legraise',r:[6,15],inc:2.5});
-L('t2b','Nogi do drążka (toes to bar)','Toes to Bar','bw',['abs'],['lats','forearm'],{p:'legraise',r:[4,12],inc:2.5});
+L('t2b','Nogi do drążka, toes to bar','Toes to Bar','bw',['abs'],['lats','forearm'],{p:'legraise',r:[4,12],inc:2.5});
 L('abwheel','Wałek do brzucha (ab wheel)','Ab Wheel Rollout','bw',['abs'],['lats'],{p:'abwheel',r:[6,15],inc:2.5});
 L('sidebend','Skłony boczne (hantla)','Side Bend (Dumbbell)','db',['abs'],[],{p:'twist',r:[10,15],inc:2});
 L('woodchop','Drwal (wyciąg)','Cable Woodchop','st',['abs'],[],{p:'twist',r:[10,15],inc:2.5});
 L('pallof','Pallof press (wyciąg)','Pallof Press','st',['abs'],['lback'],{p:'plank',r:[10,15],inc:2.5});
-L('situp','Brzuszki pełne (sit up)','Sit Up','bw',['abs'],[],{p:'crunch',r:[10,25],inc:2.5});
+L('situp','Brzuszki pełne, sit-up','Sit Up','bw',['abs'],[],{p:'crunch',r:[10,25],inc:2.5});
 L('crunchbw','Brzuszki','Crunch','bw',['abs'],[],{p:'crunch',r:[12,25],inc:2.5});
 L('bicycle','Rowerek','Bicycle Crunch','bw',['abs'],[],{p:'twist',r:[15,40],inc:2.5});
 L('deadbug','Dead bug','Dead Bug','bw',['abs'],[],{p:'plank',r:[8,20],inc:2.5});
@@ -820,7 +822,7 @@ registerCustom();
 L('copenhagen','Deska Copenhagen','Copenhagen Plank','tm',['obl'],['abs'],{p:'plank',r:[15,45],inc:5});
 L('suitcase','Marsz z walizką (hantla)','Suitcase Carry','db',['obl'],['forearm','abs'],{p:'carry',r:[20,40],inc:2});
 L('hangobl','Unoszenie kolan w zwisie na skos','Hanging Oblique Knee Raise','bw',['obl'],['abs','forearm'],{p:'legraise',r:[6,15],inc:2.5});
-L('vup','Scyzoryki (V-up)','V Up','bw',['abs'],['obl'],{p:'crunch',r:[8,20],inc:2.5});
+L('vup','Scyzoryki, V-up','V Up','bw',['abs'],['obl'],{p:'crunch',r:[8,20],inc:2.5});
 L('revcrunch','Brzuszki odwrotne','Reverse Crunch','bw',['abs'],[],{p:'crunch',r:[10,20],inc:2.5});
 L('dragon','Dragon flag','Dragon Flag','bw',['abs'],['obl','lback'],{p:'legraise',r:[3,8],inc:2.5});
 L('rotary','Skręty tułowia (maszyna)','Torso Rotation (Machine)','st',['obl'],['abs'],{p:'twist',r:[10,15],inc:2.5});
@@ -1179,8 +1181,15 @@ const MCOL={push:'rgb(106,170,240)',pull:'rgb(224,163,95)',legs:'rgb(143,207,122
 function calPick(){const now=new Date(),first=ALL.length?new Date(Math.min(...ALL.map(w=>w.ts))):now,minOff=(first.getFullYear()-now.getFullYear())*12+first.getMonth()-now.getMonth(),L=[];
   for(let o=0;o>=Math.max(minOff,-35);o--){const b=new Date(now.getFullYear(),now.getMonth()+o,1),y=b.getFullYear(),m=b.getMonth(),c=new Set(ALL.filter(w=>{const d=new Date(w.ts);return d.getFullYear()===y&&d.getMonth()===m}).map(w=>w.d)).size;L.push(`<button class="li xmi${(S._calM||0)===o?' on':''}" data-calm="${o}"><span><b>${MSC[m]} ${y}</b><small>${c?c+' '+plN(c,'dzień','dni','dni')+' z treningiem':'bez treningów'}</small></span></button>`)}
   sheet(`<h2>Wybierz miesiąc</h2><div class="list">${L.join('')}</div>`)}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pfmore]');if(!b)return;const m=b.previousElementSibling;if(m&&m.classList.contains('pfmore')){m.hidden=false;b.remove()}});
 document.addEventListener('click',ev=>{const p=ev.target.closest('[data-pin]');if(p){pinSet(p.dataset.pin||null);return}});
 document.addEventListener('click',ev=>{const w=ev.target.closest('[data-msw]');if(w){muscleSheet(w.dataset.msw,w.dataset.msg);return}});
+/* 4.11.2: mięśnie na postaci w profilu też da się dotknąć: u siebie pełne szczegóły, u znajomego jego ranga obok Twojej */
+document.addEventListener('click',ev=>{const g=ev.target.closest('.pfbody .m');if(!g)return;const box=g.closest('.pfbody'),pm=box.dataset.pm,m=g.dataset.m,ms=g.dataset.ms;if(!m)return;
+  if(pm==='1'){muscleSheet(m,ms);return}
+  let o={};try{o=JSON.parse(pm)}catch(e){}const keys=ms?ms.split('|'):[m];
+  sheet(`<h2>${esc(keys.map(k=>MU[k]).join(', ').replace(/^./,c=>c.toUpperCase()))}</h2><div class="list">${keys.map(k=>{const fs=o.m&&o.m[k],my=A.mus&&A.mus[k]&&A.mus[k].score;
+    return `<div class="li" style="cursor:default;flex-wrap:wrap;gap:6px"><b style="flex:1;min-width:120px">${esc(MU[k].replace(/^./,c=>c.toUpperCase()))}</b><span class="sub">${esc(o.n||'Znajomy')}</span>${fs!=null?frBadge(frTier(fs)):'<span class="sub">brak</span>'}<span class="sub">Ty</span>${my!=null?frBadge(frTier(my)):'<span class="sub">brak</span>'}</div>`}).join('')}</div><div class="sub" style="margin-top:8px">Ranga partii z najlepszych ćwiczeń na ten mięsień.</div>`)});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-cal],[data-calm]');if(!b)return;
   if(b.dataset.calm!=null){S._calM=+b.dataset.calm;closeSheet()}else if(b.dataset.cal==='pick'){calPick();return}else S._calM=(S._calM||0)+(+b.dataset.cal);
   const el=document.getElementById('mcal');if(el)el.innerHTML=monthCal()});
@@ -1212,6 +1221,16 @@ document.addEventListener('focusin',e=>{const t=e.target;if(t&&t.closest&&t.clos
 function closeSheet(fromPop){ $('#bg').classList.remove('on'); $('#sheet').classList.remove('on'); try{FD.profU=null}catch(e){}
   if(fromPop===true){SH_H=null;return}
   if(SH_H)setTimeout(()=>{if(!SH_H||$('#sheet').classList.contains('on'))return;const u=SH_H;SH_H=null;if(location.href===u&&history.state&&history.state.sh){SH_IGN=true;history.back()}},0) }
+/* 4.11.2: arkusz zamyka się też ruchem palca w dół (gdy jest przewinięty do góry) */
+(()=>{const sh=$('#sheet');let y0=null,x0=0,dy=0,t0=0,on=false;
+  sh.addEventListener('touchstart',e=>{if(!sh.classList.contains('on')||e.touches.length>1)return;const t=e.touches[0];
+    if(sh.scrollTop>0&&!e.target.closest('.grab'))return;y0=t.clientY;x0=t.clientX;dy=0;t0=Date.now();on=false},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;const t=e.touches[0],d=t.clientY-y0,dx=Math.abs(t.clientX-x0);
+    if(!on){if(d>10&&d>dx*1.2&&sh.scrollTop<=0){on=true;sh.style.transition='none'}else if(Math.abs(d)>10||dx>10){y0=null;return}else return}
+    dy=Math.max(0,d);sh.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault()},{passive:false});
+  const end=()=>{if(y0==null)return;y0=null;if(!on)return;on=false;const v=dy/Math.max(1,Date.now()-t0);sh.style.transition='';
+    sh.style.transform='';if(dy>110||(dy>40&&v>.6))closeSheet()};
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)})();
 window.addEventListener('popstate',()=>{if(SH_IGN){SH_IGN=false;return}if($('#sheet').classList.contains('on'))closeSheet(true);else SH_H=null});
 $('#bg').onclick=closeSheet;
 function confetti(){const cs=['#e08a5e','#6cd4ff','#f4c34f','#b88aff','#3ecf8e'];for(let i=0;i<46;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=cs[i%5];e.style.animationDuration=1.6+Math.random()*1.6+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}}
@@ -1513,13 +1532,12 @@ function renderTrening(){
     const hl=histList(3);
     v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${dlBanner()}
     <div class="row" style="gap:8px;margin:6px 0 12px"><button class="btn${S.prog&&progOf()?' ghost':''}" style="flex:1" data-a="empty">+ Nowy trening</button>${ALL.length?`<button class="btn ghost" style="flex:1" data-a="repeat">Powtórz ostatni</button>`:''}</div>
-    ${S.prog?progCard():''}
-    ${(S.tpl&&S.tpl.length)?`<div class="card"><h3>Moje treningi</h3><div class="list">${S.tpl.map((t,i)=>`<div class="li tpr"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.ids.length} ${plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 0;color:var(--mu)">${ic('zamknij','ii')}</button></div>`).join('')}</div></div>`:''}
-    <div class="card"><div class="row"><h3 style="flex:1">Historia</h3>${ALL.length>3?`<button class="lnk" data-a="allhist">Wszystkie (${ALL.length})</button>`:''}</div>
-     ${hl?`<div class="list" id="hist">${hl}</div>`:ill('empty')+'<div class="sub" style="text-align:center">Tu pojawią się Twoje treningi.</div>'}</div>
-    ${S.prog?'':progCard()}
+    ${(S.tpl&&S.tpl.length)?`${foldS('t_tpl','Moje treningi',S.tpl.length+'',1)}<div class="list">${S.tpl.map((t,i)=>`<div class="li tpr"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.ids.length} ${plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 0;color:var(--mu)">${ic('zamknij','ii')}</button></div>`).join('')}</div>${foldE}`:''}
+    ${foldS('t_hist','Historia',ALL.length?ALL.length+'':'',1)}
+     ${hl?`<div class="list" id="hist">${hl}</div>${ALL.length>3?`<button class="lnk" style="margin-top:8px" data-a="allhist">Wszystkie (${ALL.length})</button>`:''}`:ill('empty')+'<div class="sub" style="text-align:center">Tu pojawią się Twoje treningi.</div>'}${foldE}
     ${recCard(sg,best,why)}
-    ${foldS('t_ready','Gotowość partii','',0)}${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Gotowość jest szacowana z ostatnich serii. Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni. </div>${foldE}`;
+    ${foldS('t_ready','Gotowość partii','',0)}${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Gotowość jest szacowana z ostatnich serii. Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni. </div>${foldE}
+    ${progCard()}`;
     return;
   }
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
@@ -2660,7 +2678,7 @@ function renderRekordy(){
   let body='';
   if(mode==='mine'){
     const list=Object.values(A.ex).filter(x=>x.e&&(x.best.e1>0||x.bs)&&inG(x.e)).sort((a,b)=>cmp(a.e,b.e)||(b.bs?b.bs[1]:0)-(a.bs?a.bs[1]:0));
-    body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',bsTxt=bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]),val=bw?x.bs[1]:wf(x.best.e1,1),unit=bw?(x.e.cv==='tm'?tmU(x.e).trim():'powt.'):UK()+' e1RM';
+    body=list.map(x=>{const r=x.rank,bw=x.e.cv==='bw'||x.e.cv==='tm',isB=x.e.cv==='bw',bsTxt=isB?(x.bs[2]?dpl(x.bs[2]):'najlepsza seria'):bw?setTxt(x.e,x.bs):setTxt(x.e,[x.best.kg,x.best.reps]),val=bw?x.bs[1]:wf(x.best.e1,1),unit=isB?'× MC'+(x.bs[0]>0?' +'+wk(x.bs[0]):''):bw?tmU(x.e).trim():UK()+' e1RM';
       return `<div class="rrow" data-open="${x.e.id}"><div class="rt"><b>${esc(x.e.n)}</b>${r?badge(r,x.est):'<span class="pill" data-nonorm="1">bez rangi</span>'}</div><div class="rs"><span>${bsTxt}${x.ratio?', '+fmt(x.ratio,2)+'× MC':''}</span><span class="rv"><b>${val}</b> ${unit}</span></div>${r?`<div class="bar thin"><i style="width:${r.f*100}%;background:${r.c}"></i></div>`:''}</div>`}).join('')||((A.prs||[]).length?'':ill('podium'))+'<div class="tip">Brak rekordów w tej kategorii.</div>';
   }else{
     const list=Object.values(LIB).filter(e=>inG(e)).sort((a,b)=>sortK==='rank'?(((A.ex[b.h]&&A.ex[b.h].score)||-1)-((A.ex[a.h]&&A.ex[a.h].score)||-1)||a.n.localeCompare(b.n,'pl')):cmp(a,b));
@@ -3313,7 +3331,7 @@ function frRanking(){const L=frEntries();if(L.length<2)return '';
    <div class="list">${rows.map((r,i)=>{const lv=r.x.me?A.lvl:lvlFor(r.x.id),sk=r.x.me?myStrk():strkFor(r.x.id),m=whoM(lv,sk);return `<div class="li frr${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><b class="frp">${i+1}</b>${r.x.me?avI(sbS&&sbS.id,r.x.nick,32,A.lvl):avI(r.x.id,r.x.nick,32)}<span class="frn"><span>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</span>${m?`<small>${m}</small>`:''}</span><span class="frvc">${r.val}</span></div>`}).join('')}</div>
    <div class="sub" style="margin-top:8px">${mode==='wk'?'Średnia z ostatnich 4 tygodni.':mode==='all'?'Dotknij znajomego, żeby zobaczyć jego profil.':'Kolejność według rangi z masą ciała, obok szacowany 1RM.'}</div></div>`}
 function frRkSheet(){const L=frEntries(),exs=frExList(L),cur=FR.rk||'all',it=(a,k,t,d)=>`<button class="li xmi${cur===k?' on':''}" data-fr="${a}" data-k="${esc(k)}"><span><b>${esc(t)}</b>${d?`<small>${d}</small>`:''}</span></button>`;
-  sheet(`<h2>Ranking według</h2><div class="list">${it('rk','all','Ranga','ogólna ranga postaci')}${it('rk','wk','Treningi w tygodniu','średnia z 4 tygodni')}</div>${exs.length?`<h3 style="margin:16px 0 4px">Ćwiczenia</h3><div class="list">${exs.map(id=>it('rkex',id,LIB[id].n,L.filter(x=>x.st.ex&&x.st.ex[id]).length+' os.')).join('')}</div>`:''}`)}
+  sheet(`<h2>Ranking według</h2><div class="list">${it('rk','all','Ranga','ogólna ranga postaci')}${it('rk','wk','Treningi w tygodniu','średnia z 4 tygodni')}</div>${exs.length?`<details class="rkfold"${exs.includes(cur)?' open':''}><summary><h3 style="margin:0;flex:1">Ćwiczenia</h3><span class="sub">${exs.length}</span><i class="chev"></i></summary><div class="list">${exs.map(id=>it('rkex',id,LIB[id].n,L.filter(x=>x.st.ex&&x.st.ex[id]).length+' os.')).join('')}</div></details>`:''}`)}
 function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2><div class="sub">Zaproś ludzi, z którymi trenujesz. Porównujcie rangi, ścigajcie się w rankingach ćwiczeń i pilnujcie się nawzajem. Trudniej odpuścić trening, kiedy kumpel właśnie wbił nowy rekord.</div>
   <div class="frl"><div><b>Ranking w ćwiczeniach</b><span>przysiad, wyciskanie, martwy ciąg i każde inne, które robicie oboje</span></div><div><b>Rangi obok siebie</b><span>ogólna i dla każdej partii mięśni</span></div><div><b>Regularność</b><span>kto ile trenuje w tygodniu</span></div></div></div>`}
 function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
@@ -3346,7 +3364,7 @@ function frAddSheet(){sheet(`<h2>Dodaj znajomego</h2><div class="sub" style="mar
   <div class="row" style="gap:8px;margin-top:16px"><input class="inp" id="fr_code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Kod znajomego" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em"><button class="btn" data-fr="add">Dodaj</button></div>
   <div class="sub" id="fr_err" style="min-height:18px;margin-top:6px"></div>`)}
 function frListSheet(){const L=FR.list||[],acc=L.filter(f=>f.status==='accepted'),out=[];
-  sheet(`<h2>Twoi znajomi</h2>${acc.length?`<div class="list">${acc.map(f=>`<div class="li frr" data-fr="cmp" data-k="${f.user_id}">${avI(f.user_id,f.nick,30,f.lvl)}<span class="frn">${esc(f.nick)}${lvB(f.lvl)}${stB(f.strk)}</span>${f.stats&&f.stats.nr?frBadge(frTier(f.stats.t)):`<span class="sub">${f.share?'bez rangi':'nie udostępnia'}</span>`}<i class="lch"></i></div>`).join('')}${out.map(f=>`<div class="li"><span class="frn">${esc(f.nick)}</span><span class="sub">czeka</span><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join('')}</div>`:'<div class="sub">Na razie pusto. Zaproszenia, które czekają, znajdziesz w Zaproszeniach.</div>'}`)}
+  sheet(`<h2>Twoi znajomi</h2>${acc.length?`<div class="list">${acc.map(f=>`<div class="li frr" data-fr="cmp" data-k="${f.user_id}">${avI(f.user_id,f.nick,32)}<span class="frn"><span>${esc(f.nick)}</span>${whoM(f.lvl,f.strk)?`<small>${whoM(f.lvl,f.strk)}</small>`:''}</span>${f.stats&&f.stats.nr?frBadge(frTier(f.stats.t)):`<span class="sub">${f.share?'bez rangi':'nie udostępnia'}</span>`}<i class="lch"></i></div>`).join('')}${out.map(f=>`<div class="li"><span class="frn">${esc(f.nick)}</span><span class="sub">czeka</span><button class="rstb" data-fr="del" data-k="${f.user_id}">Anuluj</button></div>`).join('')}</div>`:'<div class="sub">Na razie pusto. Zaproszenia, które czekają, znajdziesz w Zaproszeniach.</div>'}`)}
 /* panel zaproszeń (4.3.2): do Ciebie / od Ciebie, z krótką wizytówką zapraszającego */
 function frInvSheet(tab){const I=frInvs(),inc=I.filter(f=>f.incoming),out=I.filter(f=>!f.incoming);FR.invTab=tab=tab||FR.invTab||(inc.length?'in':'out');
   const card=f=>{const c=f.card;if(!c)return `<span class="sub">${FR.me.share?(FR.inv?'nie udostępnia statystyk':''):'włącz porównania, żeby zobaczyć rangę'}</span>`;
@@ -3461,7 +3479,7 @@ function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} $
 /* krótki, spokojny opis osoby: poziom i seria */
 function whoM(l,w){l=+l||0;w=+w||0;return [l?'poziom '+l:'',w?'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
-  const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?(x.kg?'+'+wf(x.kg)+' '+UK()+' × ':'')+x.r:wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
+  const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?x.r+' × MC'+(x.kg?' +'+wk(x.kg):''):wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
    <div class="ptl"><h3>${esc(p.title)}</h3><i class="lch"></i></div><div class="sub">${durOk(d.min,d.sets)?d.min+' min, ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')}, ${volS(d.vol||0)}</div>${(t=>t.length||prs.length?`<div class="pmeta">${prs.length?`<div><span>${prs.length===1?'Rekord':'Rekordy'}</span> ${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}${t.length?`<div><span>Razem z</span> ${t.map(esc).join(', ')}</div>`:''}</div>`:'')(feedTog(p))}
    ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
@@ -3586,14 +3604,14 @@ function profHtml(uid,P,posts,inView){const mine=sbS&&uid===sbS.id,lv=mine?A.lvl
   let ranks='',recs='';
   if(st&&st.nr){
     BODYX=mine?null:(st.mus||{});const body=bodySVG('rank');BODYX=null;
-    ranks=`<div class="card pfc"><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">Rangi partii</h3>${frBadge(frTier(st.t))}</div><div class="pfbody">${body}</div></div>`;
+    ranks=`<div class="card pfc"><div class="row" style="align-items:center"><h3 style="flex:1;margin:0">Rangi partii</h3>${frBadge(frTier(st.t))}</div><div class="pfbody" data-pm="${mine?'1':esc(JSON.stringify({n:P.nick||'',m:st.mus||{}}))}">${body}</div></div>`;
     const ex=Object.entries(st.ex||{}).filter(([k,v])=>frLib(k)&&(v.e1||v.r)).sort((a,b)=>b[1].s-a[1].s).slice(0,6);
-    if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?wf(v.e1)+' '+UK():Number.isInteger(v.r)?v.r+' powt.':''}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
+    if(ex.length)recs=`<div class="card pfc"><h3>Rekordy</h3><div class="list">${ex.map(([k,v])=>`<div class="li" style="padding:8px 2px"><span style="flex:1;min-width:0">${esc(LIB[k].n)}</span><b style="margin:0 8px">${v.e1?wf(v.e1)+' '+UK():Number.isInteger(v.r)?v.r+' × MC':''}</b>${frBadge(frTier(v.s))}</div>`).join('')}</div><div class="sub" style="margin-top:4px">Szacowany 1RM z najlepszej serii.</div></div>`}
   else if(!mine)ranks=`<div class="sub pfc">${P.rel==='accepted'?(!(FR.me&&FR.me.share)?'Włącz porównania w ustawieniach Znajomych, żeby zobaczyć rangi i rekordy.':P.share?'Jeszcze bez rang.':'Ten znajomy nie udostępnia rang i rekordów.'):'Rangi i rekordy widzą tylko znajomi.'}</div>`;
   return `<div class="pfh">${avI(uid,P.nick,72,lv)}<div style="min-width:0"><${inView?'h1':'h2'} style="margin:0;overflow-wrap:anywhere">${esc(P.nick||'')}</${inView?'h1':'h2'}>${whoM(lv,sk)?`<div class="sub" style="margin-top:4px">${whoM(lv,sk)}</div>`:''}${pinChip(mine?S.set.pin:P.pin)}</div></div>
    ${P.bio?`<div class="pfbio">${esc(P.bio)}</div>`:mine?'<div class="sub pfbio">Dodaj krótki opis, np. cel albo ulubione ćwiczenie.</div>':''}
    ${mine?`<div class="row" style="gap:8px;margin:6px 0 4px"><button class="btn ghost sm" style="flex:1" data-pf="edit">Edytuj profil</button><button class="btn ghost sm" style="flex:1" data-pf="brag">Pochwal się</button></div>`:P.rel==='accepted'?`<button class="btn ghost sm" style="width:100%;margin:6px 0 4px" data-fr="vs" data-k="${uid}">Porównaj się</button>`:''}
-   ${ranks}${recs}<h3 style="margin:16px 0 8px">${mine?'Twoje':'Ostatnie'} treningi</h3>${posts.length?posts.map(postCard).join(''):'<div class="sub">Brak treningów do pokazania.</div>'}${mine?'':`<button class="lnk pfrep" data-pf="rep" data-k="${uid}">Zgłoś profil</button>`}`}
+   ${ranks}${recs}<h3 style="margin:16px 0 8px">${mine?'Twoje':'Ostatnie'} treningi</h3>${posts.length?posts.slice(0,3).map(postCard).join('')+(posts.length>3?`<div class="pfmore" hidden>${posts.slice(3).map(postCard).join('')}</div><button class="btn ghost" style="width:100%;margin-top:4px" data-pfmore>Pokaż więcej (${posts.length-3})</button>`:''):'<div class="sub">Brak treningów do pokazania.</div>'}${mine?'':`<button class="lnk pfrep" data-pf="rep" data-k="${uid}">Zgłoś profil</button>`}`}
 async function profSheet(uid){if(!sbS)return;if(uid===sbS.id&&location.hash==='#profil'){closeSheet();renderProfil();return}
   FD.profU=uid;const f=(FR.list||[]).find(x=>x.user_id===uid),nick0=uid===sbS.id?(FR.me&&FR.me.nick):f?f.nick:'';
   sheet(`<div class="pfh">${avI(uid,nick0,72)}<div><h2 style="margin:0">${esc(nick0||'')}</h2></div></div><div class="skel knurl h"></div><div class="skel knurl"></div>`);
