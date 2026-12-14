@@ -4,6 +4,19 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.11.4] - 2026-12-14
+### Dodane
+- Nowe maszyny na talerze: low row, wyciskanie na ławce ujemnej, prostowanie nóg, szrugsy i hip thrust. Każda ma wspólną rangę ze swoją wersją ze stosem.
+- „Dawaj!” dochodzi od razu: ćwiczący widzi powiadomienie z imieniem kibica w ciągu kilkunastu sekund, a na górze treningu listę osób, które mu kibicują. Wymaga uruchomienia nowej części supabase/live.sql.
+- Osiągnięcie „Kibic” liczy wysłane „Dawaj!” zamiast reakcji pod postami.
+
+### Poprawione
+- „Dawaj!” docierało dopiero po wyjściu i powrocie do aplikacji.
+- Wysyłający dostaje informację, czy doping doszedł, albo że znajomy już skończył trening.
+- Usunięte powtórzenie: „Wyciskanie na klatkę (maszyna na talerze)” było tym samym co wersja izolateralna. Stare treningi liczą się teraz do wersji izolateralnej, szablony i plan przełączają się same.
+- „Prostowanie ramion siedząc (maszyna)” to teraz „Dipy siedząc (maszyna)”, żeby nie myliło się z prostowaniem ramion.
+- Landmine press i russian twist: wariant w nazwie, w nawiasie tylko sprzęt.
+
 ## [4.11.3] - 2026-12-14
 ### Zmienione
 - Maszyny w wersji ze stosem i na talerze (np. wyciskanie na klatkę, ściąganie, wiosłowanie, pullover, uginanie nóg) mają wspólną rangę: liczy się lepszy wynik. W szczegółach ćwiczenia widać własną rangę każdej wersji.

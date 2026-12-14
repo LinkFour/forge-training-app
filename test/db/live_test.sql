@@ -33,6 +33,11 @@ select t.ok(live_cheer(:'h') = 'no', 'obcy nie kibicuje');
 
 select set_config('request.uid', :'h', false) \gset
 select t.ok(live_set('Push A', 'Rozpiętki', 1) = 1, 'ćwiczący dostaje liczbę dopingów');
+select t.ok((select count(*) = 1 and min(nick) = 'Igor' from live_cheers(null)), 'ćwiczący widzi, kto kibicował');
+select t.ok((select count(*) = 0 from live_cheers(now() + interval '1 minute')), 'tylko nowe dopingi');
+select set_config('request.uid', :'i', false) \gset
+select t.ok((select count(*) = 0 from live_cheers(null)), 'cudzych dopingów nie widać');
+select set_config('request.uid', :'h', false) \gset
 select live_end();
 select set_config('request.uid', :'i', false) \gset
 select t.ok((select count(*) = 0 from live_list()), 'po zakończeniu treningu status znika');
@@ -49,4 +54,6 @@ update live set at = now() - interval '4 hours';
 set role anon;
 select t.fails('select * from live_list()', 'permission denied', 'anon nie widzi, kto ćwiczy');
 select t.fails($q$select live_cheer('00000000-0000-0000-0000-000000000011')$q$, 'permission denied', 'anon nie kibicuje');
+select t.fails('select * from live_cheers(null)', 'permission denied', 'anon nie czyta dopingów');
+select t.fails('select * from live_cheer_ev', 'permission denied', 'tabela dopingów niedostępna');
 reset role;

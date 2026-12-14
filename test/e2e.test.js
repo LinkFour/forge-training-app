@@ -833,19 +833,25 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
   const r = await page.evaluate(async () => {
     window.__calls = []; let cheers = 0;
     window.sbRest = async (m, path, body) => { __calls.push(path); if (path === 'rpc/live_list') return [{ user_id: 'u2', nick: 'Igor', title: 'Nogi', ex: 'Przysiad', setno: 3, at: new Date().toISOString() }];
-      if (path === 'rpc/live_set') return cheers; if (path === 'rpc/live_cheer') return 'ok'; return []; };
+      if (path === 'rpc/live_set') return cheers; if (path === 'rpc/live_cheer') return 'ok';
+      if (path === 'rpc/live_cheers') { if (window.__noev) throw { code: 'Could not find the function (404)' }; return cheers ? [{ id: 7, nick: 'Igor', at: new Date().toISOString() }] : []; } return []; };
     sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; FR.t = Date.now(); FR.list = [];
     await liveLoad(); location.hash = '#znajomi'; S._zt = 'rank'; renderZnajomi();
     const txt = document.querySelector('#v-znajomi').textContent;
     document.querySelector('[data-fr="cheer"]').click(); await new Promise((r) => setTimeout(r, 50));
-    startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); cheers = 2; await livePush(true);
+    const chN = S.set.chN;
+    startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
+    cheers = 2; await liveCheersPoll(); renderTrening();
     const toastTxt = (document.getElementById('toast') || {}).textContent || '';
-    await liveEnd();
-    return { txt, calls: __calls, toastTxt };
+    const from = $('#livefrom') && !$('#livefrom').hidden ? $('#livefrom').textContent : '';
+    const kb = cats().find((c) => c.id === 'dw');
+    await liveEnd(); window.__noev = 1; LIVE.noEv = 0; startCopy('Push B', [['bench', 2, 60, 8]]); await liveCheersPoll(); const noEv = LIVE.noEv; await liveEnd();
+    return { txt, calls: __calls, toastTxt, chN, quiet, from, kb: kb && kb.val, noEv };
   });
   assert.match(r.txt, /Teraz na siłowni/); assert.match(r.txt, /Igor/); assert.match(r.txt, /Przysiad, seria 3/);
   assert.ok(r.calls.includes('rpc/live_cheer')); assert.ok(r.calls.includes('rpc/live_set')); assert.ok(r.calls.includes('rpc/live_end'));
-  assert.match(r.toastTxt, /Dawaj/);
+  assert.match(r.toastTxt, /Igor kibicuje Ci/);
+  assert.equal(r.chN, 1); assert.equal(r.kb, 1); assert.ok(r.quiet); assert.match(r.from, /Kibicują Ci: Igor/); assert.equal(r.noEv, 1);
   assert.deepEqual(errors, []);
 });
 
@@ -904,16 +910,16 @@ test('maszyny: wersja ze stosem i na talerze mają wspólną rangę, każda poka
     const d = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
     S.user = [
       { d: d(10), t: '10:00', w: 'A', e: [{ n: LIB.chestpress.h, s: [[60, 8]] }, { n: LIB.rowmach.h, s: [[50, 10]] }] },
-      { d: d(3), t: '10:00', w: 'B', e: [{ n: LIB.chestpresspl.h, s: [[110, 8]] }, { n: LIB.isorowpl.h, s: [[30, 10]] }] },
+      { d: d(3), t: '10:00', w: 'B', e: [{ n: 'Chest Press (Plate Loaded)', s: [[110, 8]] }, { n: LIB.isorowpl.h, s: [[30, 10]] }] },
     ];
     build();
-    const cs = A.ex[LIB.chestpress.h], cp = A.ex[LIB.chestpresspl.h], rm = A.ex[LIB.rowmach.h], ir = A.ex[LIB.isorowpl.h];
+    const cs = A.ex[LIB.chestpress.h], cp = A.ex[LIB.isochest.h], rm = A.ex[LIB.rowmach.h], ir = A.ex[LIB.isorowpl.h];
     libSheet('chestpress');
     const html = document.querySelector('#sheet').innerHTML;
     return { same: cs.rank.i === cp.rank.i, own: cs.own.rank.i < cp.own.rank.i, row: rm.rank.i === ir.rank.i && rm.own.rank.i >= ir.own.rank.i, twn: document.querySelectorAll('#sheet .twr').length, txt: /wspólną rangę/.test(html) };
   });
   assert.ok(r.same && r.own && r.row, JSON.stringify(r));
-  assert.equal(r.twn, 3);
+  assert.equal(r.twn, 2);
   assert.ok(r.txt);
   assert.deepEqual(errors, []);
 });
