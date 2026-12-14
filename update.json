@@ -1,7 +1,10 @@
 {
-  "v": "4.11.1",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.1/forge-v4.11.1.apk",
+  "v": "4.11.2",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.2/forge-v4.11.2.apk",
   "notes": [
-    "Profil znajomego: powtórzenia zamiast dziwnych ułamków przy podciąganiu i ćwiczeniach z masą ciała"
+    "Panele zamkniesz ruchem palca w dół",
+    "Mięśnie na profilu można kliknąć",
+    "Zwijane sekcje w Treningu i Rankingu, Program na dole",
+    "Czytelniejsze nazwy ćwiczeń i rekordy z masą ciała"
   ]
 }
