@@ -98,3 +98,44 @@ grant execute on function public.live_set(text, text, int) to authenticated;
 grant execute on function public.live_end() to authenticated;
 grant execute on function public.live_list() to authenticated;
 grant execute on function public.live_cheer(uuid) to authenticated;
+
+-- 4.11.4: kto kibicował. Ćwiczący widzi imiona osób, które wysłały mu „Dawaj!”.
+create table if not exists public.live_cheer_ev (
+  id  bigserial   primary key,
+  src uuid        not null references auth.users (id) on delete cascade,
+  dst uuid        not null references auth.users (id) on delete cascade,
+  at  timestamptz not null default now()
+);
+create index if not exists live_cheer_ev_dst on public.live_cheer_ev (dst, at);
+alter table public.live_cheer_ev enable row level security;
+revoke all on public.live_cheer_ev from anon, authenticated;
+
+create or replace function public.live_cheer(p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if me is null or p_user is null or p_user = me then return 'no'; end if;
+  if not public.live_ok(me, p_user) then return 'no'; end if;
+  if not exists (select 1 from public.live where user_id = p_user and at > now() - interval '3 hours') then return 'no'; end if;
+  if exists (select 1 from public.live_cheer_log where src = me and dst = p_user and at > now() - interval '30 seconds') then return 'slow'; end if;
+  insert into public.live_cheer_log (src, dst, at) values (me, p_user, now())
+    on conflict (src, dst) do update set at = now();
+  update public.live set cheers = least(cheers + 1, 100000) where user_id = p_user;
+  insert into public.live_cheer_ev (src, dst) values (me, p_user);
+  delete from public.live_cheer_ev where at < now() - interval '1 day';
+  return 'ok';
+end $$;
+
+-- Dopingi dla mnie od podanego momentu (najwyżej z ostatnich 3 godzin).
+create or replace function public.live_cheers(p_since timestamptz) returns table (id bigint, nick text, at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select e.id, p.nick, e.at
+  from public.live_cheer_ev e
+  join public.profiles p on p.user_id = e.src
+  where e.dst = auth.uid()
+    and e.at > greatest(coalesce(p_since, now() - interval '3 hours'), now() - interval '3 hours')
+  order by e.at
+  limit 30;
+$$;
+revoke all on function public.live_cheers(timestamptz) from public, anon;
+grant execute on function public.live_cheers(timestamptz) to authenticated;
