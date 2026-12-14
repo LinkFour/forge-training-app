@@ -1,10 +1,7 @@
 {
-  "v": "4.11.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.2/forge-v4.11.2.apk",
+  "v": "4.11.3",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.3/forge-v4.11.3.apk",
   "notes": [
-    "Panele zamkniesz ruchem palca w dół",
-    "Mięśnie na profilu można kliknąć",
-    "Zwijane sekcje w Treningu i Rankingu, Program na dole",
-    "Czytelniejsze nazwy ćwiczeń i rekordy z masą ciała"
+    "Maszyny ze stosem i na talerze mają wspólną rangę, liczy się lepszy wynik"
   ]
 }
