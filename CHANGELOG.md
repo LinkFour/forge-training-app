@@ -9,6 +9,16 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Panele wysuwane od dołu zamkniesz też ruchem palca w dół (gdy panel jest przewinięty do góry). Mały ruch nic nie robi.
 - Profil: mięśnie na postaci można dotknąć. U siebie otwierają pełne szczegóły partii, u znajomego pokazują jego rangę obok Twojej.
 
+### Zmienione
+- Trening: Program jest teraz na samym dole. Historia i Moje treningi są zwijane.
+- Ranking według: lista ćwiczeń jest zwijana.
+- Profil: widać 3 ostatnie treningi, reszta pod przyciskiem „Pokaż więcej”.
+- Nazwy ćwiczeń: chwyt i wariant są w nazwie, w nawiasie zostaje tylko sprzęt (np. „Podciąganie na drążku nachwytem”, „Wyciskanie żołnierskie stojąc (sztanga)”).
+
+### Poprawione
+- Twoi znajomi: poziom wyświetlał się jako rozciągnięty pasek.
+- Rekordy przy ćwiczeniach z masą ciała pokazują powtórzenia i ewentualny dodatkowy ciężar, np. „8 × MC +22,5 kg”.
+
 ## [4.11.1] - 2026-12-13
 ### Poprawione
 - Profil znajomego: rekordy w ćwiczeniach z masą ciała (podciąganie, V-up, dead bug) pokazywały wewnętrzny wskaźnik zamiast powtórzeń, np. 1.4848 powt. Teraz widać najlepszą liczbę powtórzeń. U znajomych na starszej wersji do czasu ich aktualizacji przy takich ćwiczeniach widać samą rangę.

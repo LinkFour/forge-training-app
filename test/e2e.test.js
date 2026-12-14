@@ -882,3 +882,18 @@ test('arkusz: ruch palca w dół zamyka, mały ruch nie; mięśnie w profilu si�
   assert.ok(opened, 'szczegóły mięśnia z profilu');
   assert.deepEqual(errors, []);
 });
+
+test('profil: 3 ostatnie treningi i „Pokaż więcej”; nazwy ćwiczeń bez chwytu w nawiasie', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const posts = Array.from({ length: 6 }, (_, i) => ({ id: 100 + i, user_id: 'u2', nick: 'Ola', at: new Date(Date.now() - i * 864e5).toISOString(), title: 'T' + i, vis: 'friends', reacts: {}, comments: 0, data: { min: 50, sets: 12, vol: 5000, ex: [] } }));
+    document.body.insertAdjacentHTML('beforeend', `<div id="pft">${profHtml('u2', { user_id: 'u2', nick: 'Ola', stats: null }, posts, true)}</div>`);
+    const before = [...document.querySelectorAll('#pft .post, #pft [data-fd="open"]')].filter((e) => e.offsetParent).length;
+    document.querySelector('#pft [data-pfmore]').click();
+    const after = [...document.querySelectorAll('#pft .post, #pft [data-fd="open"]')].filter((e) => e.offsetParent).length;
+    return { before, after, pull: LIB.pullup.n };
+  });
+  assert.ok(r.after > r.before, `więcej po kliknięciu: ${r.before} -> ${r.after}`);
+  assert.equal(r.pull, 'Podciąganie na drążku nachwytem');
+  assert.deepEqual(errors, []);
+});
