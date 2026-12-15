@@ -570,6 +570,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 #actbar .abm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ac2)}#actbar .abg{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--ac);color:#1a0d05}
 .seasl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seasm{display:block;font-size:11px;font-weight:700;color:var(--ac2)}
 .ladder td .lri{width:24px;height:24px;vertical-align:-7px;margin-right:8px}.ladder td b{font-weight:600}.lgr>div{gap:12px}.lgr img{width:28px;height:28px;flex:none}.lgr b{font-weight:600}.lgr .lgnone{width:28px;height:28px;flex:none}
+.flm{display:inline-block;vertical-align:-2px;margin-right:3px}.flm svg{width:100%;height:100%;fill:var(--fc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 45%,transparent))}.flm .fi{fill:#ffe7b0;opacity:.85}.flm.hot svg{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes flk{50%{transform:scale(1.06) rotate(-2deg)}}.flc{font-size:var(--t3);font-weight:700;color:var(--mu);margin-left:6px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.flm.hot svg{animation:none}}
 </style>
 </head>
 <body>
@@ -2523,7 +2525,7 @@ ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total
    ${!tU&&A.tier.i<9?`<div class="lvbox tbox" style="--cc:${A.tier.c}"><div class="row"><img class="tim" src="${RANKM[A.tier.i]}" alt=""><span>Postać: <b style="color:${A.tier.c}">${A.tier.n}</b></span><span class="sp"></span>${!tU&&A.total>(before.tot||0)+.005?`<span class="tup">+${fmt(Math.max(1,Math.round((A.total-(before.tot||0))*100)),0)}%</span>`:''}</div>
     <div class="bar lvbar"><i data-to="${Math.round(tf1*100)}" style="width:${Math.round(tf0*100)}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(tf1*100)}% drogi do rangi ${TIERS[A.tier.i+1][0]}</div></div>`:''}
    ${wRec.map(t=>`<div class="wrec">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span>${t}</span></div>`).join('')}
-   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>`:''}
+   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>${wkS.cur>=2?`<div class="sub" style="margin-top:6px">${flame(wkS.cur)}Cel trzymasz od ${wkS.cur} tygodni</div>`:''}`:''}
 
    
    ${prs.length?`<h3 class="sh3">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:ic('rekord','ih')} ${prs.length===1?'Nowy rekord':'Nowe rekordy'}</h3><div class="list prl" style="text-align:left">${Object.values(prs.reduce((g,p)=>{(g[p.e.n]=g[p.e.n]||[]).push(p);return g},{})).map(L=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(L[0].e.n)}</b>${L.map(p=>`<div class="prr"><span>${p.lab}</span><b>${p.val}</b>${p.diff?`<em>${p.diff}</em>`:''}</div>`).join('')}</div></div>`).join('')}</div>`:''}
@@ -2626,7 +2628,7 @@ function renderPostac(mode=S._mode||'ready'){
   <div class="chips" id="modes">${[['ready','Gotowość'],['rank','Rangi'],['vol','Objętość']].map(([k,n])=>`<span class="chip ${mode===k?'on':''}" data-mode="${k}">${n}</span>`).join('')}</div>
   <div class="card" style="padding:8px">${bodySVG(mode)}<div class="lgrow" style="justify-content:center;margin:6px 0 4px"><button class="lgb" id="mctg" aria-expanded="${S._mcOpen?'true':'false'}">${S._mcOpen?'Ukryj partie':'Partie ('+Object.keys(MU).length+')'}</button>${legBtn('body',{ready:'Gotowość',rank:'Rangi partii',vol:'Objętość, 7 dni',grp:'Kolory partii'}[mode],bodyLegend(mode))}</div>${S._mcOpen?`<div class="mchips">${Object.keys(MU).map(m=>`<button class="mchip" data-mc="${m}" style="--c:${colFor(mode,m)}"><i></i>${MU[m]}</button>`).join('')}</div>`:''}
    </div>
-  <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
+  <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień${wk.cur>=2?` <span class="flc">${flame(wk.cur,1.15)}${wk.cur} tyg.</span>`:''}</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
    <div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,wk.thisWk/wk.goal*100)}%;background:${left?'var(--ac)':'var(--ok)'}"></i></div>
    <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' Cel trzymasz od '+wk.cur+' '+(wk.cur===1?'tygodnia':'tygodni')+'.':''}</div>
    <div id="mcal">${monthCal()}</div></div>${questCard()}`;
@@ -2948,7 +2950,7 @@ function renderWiecej(){
    <div class="bkh" style="margin-top:12px"><button class="btn" data-a="bkdl">Pobierz kopię</button><label class="btn ghost">Przywróć z pliku<input type="file" id="bkf" hidden></label></div>
    <div class="sub" style="margin-top:8px">${S.set.lastBk?'Ostatnia kopia: '+dfull(dstr(S.set.lastBk))+'.':'Nie masz jeszcze kopii.'} Aplikacja robi też codzienną kopię automatyczną. <button class="lnk" data-a="snaps">Kopie automatyczne</button></div>
    <div class="bks">Hevy</div>
-   <div class="bkh"><label class="btn ghost">Importuj z Hevy (CSV)<input type="file" id="csv" hidden></label><button class="btn ghost" data-a="csvx">Eksportuj do CSV</button></div>
+   <div class="bkh"><label class="btn ghost">Importuj z Hevy lub Stronga (CSV)<input type="file" id="csv" hidden></label><button class="btn ghost" data-a="csvx">Eksportuj do CSV</button></div>
    <div class="sub" id="bkm" style="margin-top:6px"></div><div id="imps">${impList()}</div>
    <details class="ctip" style="margin-top:8px;border-top:1px solid var(--line)"><summary><span>Zaawansowane</span><i class="chev"></i></summary><div class="ctb" style="padding-left:0">
     <div class="row" style="flex-wrap:wrap"><button class="btn ghost sm" id="bk">Kopiuj jako tekst</button><button class="btn ghost sm" id="rs">Wklej z tekstu</button></div>
@@ -2962,11 +2964,20 @@ function renderWiecej(){
   let nmT;$('#nm').oninput=e=>{S.set.name=e.target.value.trim().slice(0,16);clearTimeout(nmT);nmT=setTimeout(save,400)};
   $('#rm').onclick=()=>{if($('#rm').dataset.s){withUndo('Usunięto wszystkie dane',()=>{S.user=[];S.body=[];S.active=null;save();build();route()})}else{$('#rm').dataset.s=1;$('#rm').textContent='Na pewno? Dotknij jeszcze raz'}};
   $('#bkf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.user))throw 0;withUndo('Wczytano kopię',()=>applyBk(o));route()}catch(e){$('#bkm').textContent='To nie wygląda na plik kopii z Forge.'}};r.readAsText(f)};
-  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
+  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy albo Stronga?'}};r.readAsText(f)};
 }
-function csvRows(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+function csvRows(t,sep){sep=sep||',';const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===sep){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+/* 4.13: eksport ze Stronga zamieniamy na układ Hevy i dalej idzie tą samą drogą (duplikaty, nazwy ćwiczeń, serie) */
+function strongRows(t){t=t.replace(/^\uFEFF/,'');const first=t.split('\n')[0],sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+  const R=csvRows(t,sep),H=R[0].map(h=>h.trim()),ix=k=>H.findIndex(h=>h.toLowerCase()===k.toLowerCase()),fx=re=>H.findIndex(h=>re.test(h));
+  const iD=ix('Date'),iW=ix('Workout Name'),iE=ix('Exercise Name'),iO=ix('Set Order'),iKg=fx(/^weight/i),iR=ix('Reps'),lbs=iKg>=0&&/lb/i.test(H[iKg]);
+  const out=[['title','start_time','exercise_title','set_type','weight_kg','reps','superset_id']];
+  R.slice(1).forEach(r=>{if(r.length<5||!r[iE])return;const o=String(r[iO]||'').trim().toUpperCase();if(!/^(\d+|W|D|F)$/.test(o))return;
+    let kg=parseFloat(String(r[iKg]||'0').replace(',','.'))||0;if(lbs)kg=Math.round(kg*0.45359237*100)/100;
+    out.push([r[iW]||'Trening',String(r[iD]||'').replace('T',' ').slice(0,16),r[iE],o==='W'?'warmup':o==='D'?'dropset':o==='F'?'failure':'normal',String(kg),String(parseInt(r[iR])||0),''])});
+  return out}
 function importCSV(t){
-  const R=csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={},skipK=new Set();
+  const R=/(^|[;,"])Exercise Name([;,"]|$)/m.test(t.split('\n')[0])?strongRows(t):csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={},skipK=new Set();
   R.slice(1).filter(r=>r.length>5).forEach(r=>{
     const m=r[ix('start_time')].toLowerCase().replace(',','').split(/\s+/); let d,tm=m[3]||'12:00';
     const mi=PLM.findIndex(x=>x===m[1].slice(0,3)); if(mi<0){const dt=new Date(r[ix('start_time')]);d=dstr(dt.getTime());tm=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')}else d=m[2]+'-'+String(mi+1).padStart(2,'0')+'-'+m[0].padStart(2,'0');
@@ -3239,7 +3250,11 @@ function extrasPostep(v){
   $$('[data-cat]',v).forEach(el=>el.onclick=()=>catSheet(el.dataset.cat));
   $$('[data-bt]',v).forEach(b=>b.onclick=()=>{S._bt=b.dataset.bt;route()});
 }
-function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
+/* 4.13: płomień serii tygodni z celem. Od 2 tygodni, rośnie i zmienia kolor co kilka tygodni, bez fajerwerków. */
+const FLT=[[2,'#e9a35b',14],[4,'#f0873a',15],[8,'#ef6a3a',16],[16,'#6aa8ff',17],[26,'#b98aff',18]];
+function flame(w,k){w=+w||0;if(w<2)return '';let t=FLT[0];FLT.forEach(x=>{if(w>=x[0])t=x});const z=Math.round(t[2]*(k||1));
+  return `<span class="flm${w>=8?' hot':''}" style="--fc:${t[1]};width:${z}px;height:${z}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c1.2 3.6 5.4 5.6 5.4 10.6A5.4 5.4 0 0 1 6.6 12.6c0-2.1 1-3.8 2.5-4.9.2 1.8 1.1 3 2.1 3.4C11 8.6 11.3 5 12 2z"/><path class="fi" d="M12 13.2c.6 1.4 2.2 2.2 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .5-1.7 1.1-2.2.1.6.4 1 .8 1.2-.1-1.1.1-2 .3-3z"/></svg></span>`}
+function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, ${flame(s.cur)}cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
 /* 4.12: rozkład pracy na mięśnie (jak „muscle distribution”): serie robocze, mięśnie pomocnicze liczą się w połowie */
 function musOf(exs){const ms={};exs.forEach(x=>{const e=x.e;if(!e)return;const n=x.n;e.pr.forEach(m=>ms[m]=(ms[m]||0)+n);(e.se||[]).forEach(m=>ms[m]=(ms[m]||0)+n/2)});return ms}
 function musFig(ms){const mx=Math.max(1,...Object.values(ms));BODYC={};Object.entries(ms).forEach(([m,n])=>{const k=Math.max(.3,n/mx);BODYC[m]=`color-mix(in srgb,#f0965f ${Math.round(40+60*k)}%,var(--bmu))`});let h='';try{h=bodySVG('rank')}finally{BODYC=null}return `<div class="musfig">${h}</div>`}
@@ -3728,7 +3743,7 @@ const myStrk=()=>streaks(3).cur;
 function strkFor(uid,v){if(sbS&&uid===sbS.id)return myStrk();const f=(FR.list||[]).find(x=>x.user_id===uid);return (f&&f.strk)||v||0}
 function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} ${plN(w,'tydzień','tygodnie','tygodni')} z rzędu po co najmniej 3 treningi">${w} tyg.</span>`}
 /* krótki, spokojny opis osoby: poziom i seria */
-function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
+function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?(w>=2?flame(w,.9):'')+'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?x.r+' × MC'+(x.kg?' +'+wk(x.kg):''):wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
@@ -4022,7 +4037,7 @@ function showOnb(){
     sheet(`<div class="obw">${dots(2)}${obImg(1)}<h2>Pierwszy trening</h2><div class="sub" style="margin-bottom:14px">Jak chcesz zacząć?</div>
     <div class="obopts"><button class="obo" id="ob_plan"><b>Rozpocznij plan na dziś</b><span>${esc(bv.n)}: gotowe ćwiczenia i ciężary do dobrania</span></button>
     <button class="obo" id="ob_empty"><b>Pusty trening</b><span>Sam wybierasz ćwiczenia</span></button>
-    <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
+    <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy lub Stronga albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
     <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
     <div class="obend"><div class="obft"><button class="lnk" id="ob_back">Wstecz</button><button class="lnk" id="ob_later">Pomiń, rozejrzę się sam</button></div></div></div>`);
     skip();$('#ob_later').onclick=$('#ob_skip').onclick;$('#ob_back').onclick=s2;
@@ -4031,7 +4046,7 @@ function showOnb(){
     $('#ob_file').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
         const t=String(r.result);if(/^\s*\{/.test(t)){const o=JSON.parse(t);if(!Array.isArray(o.user))throw 0;fin();applyBk(o);S.set.ob=1;save();build();closeSheet();route();toast('<b>Wczytano kopię zapasową</b>');return}
         fin();const n=importCSV(t);save();build();closeSheet();route();toast('<b>'+impMsg(n)+'</b>')}
-      catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Wybierz eksport CSV z Hevy albo kopię zapasową Forge (JSON).'}};r.readAsText(f)};
+      catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Wybierz eksport CSV z Hevy lub Stronga albo kopię zapasową Forge (JSON).'}};r.readAsText(f)};
   }
   s1();
 }

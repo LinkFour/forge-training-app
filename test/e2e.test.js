@@ -47,6 +47,13 @@ async function signup(page, email, nick, share) {
   await page.waitForSelector('#fr_nick');
   await page.fill('#fr_nick', nick);
   await page.click(`[data-fr="join"][data-k="${share ? 1 : 0}"]`);
+  await page.waitForFunction(() => FR.me && FR.me.nick);
+  // ekran Znajomych odświeża się po dołączeniu; przy obciążeniu wymuszamy ponowne narysowanie zamiast czekać na wyścig
+  for (let i = 0; i < 3; i++) {
+    if (await page.locator('[data-fr="addsheet"]').isVisible()) break;
+    await page.evaluate(() => { try { closeSheet(); } catch (e) {} location.hash = '#znajomi'; renderZnajomi(); });
+    await page.waitForTimeout(400);
+  }
   await page.waitForSelector('[data-fr="addsheet"]');
 }
 
@@ -1046,4 +1053,56 @@ test('trening na żywo: „koniec” wysyła się ponownie, gdy za pierwszym raz
   });
   assert.ok(r.hasT0); assert.equal(r.pending, 1); assert.equal(r.after, undefined); assert.equal(r.ends, 2);
   assert.deepEqual(errors, []);
+});
+
+test('import ze Stronga: średniki, rozgrzewki, funty i nazwy ćwiczeń', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const csv = ['Date;Workout Name;Duration;Exercise Name;Set Order;Weight (lbs);Reps;Distance;Seconds;Notes;Workout Notes;RPE',
+      '"2026-11-03 18:00:00";"Push";"1h 5m";"Bench Press (Barbell)";"W";"95";"10";"0";"0";"";"";""',
+      '"2026-11-03 18:00:00";"Push";"1h 5m";"Bench Press (Barbell)";"1";"225";"5";"0";"0";"";"";""',
+      '"2026-11-03 18:00:00";"Push";"1h 5m";"Bench Press (Barbell)";"Rest Timer";"0";"0";"0";"90";"";"";""',
+      '"2026-11-03 18:00:00";"Push";"1h 5m";"Bench Press (Barbell)";"2";"225";"4";"0";"0";"";"";""'].join('\n');
+    const n = importCSV(csv); build();
+    const w = S.user.find((x) => x.d === '2026-11-03');
+    return { n, w, lib: !!libOf(w && w.e[0].n) };
+  });
+  assert.ok(r.w, 'trening zaimportowany');
+  assert.equal(r.w.e[0].s.length, 3);
+  assert.equal(r.w.e[0].s[0][2], 'w');
+  assert.ok(Math.abs(r.w.e[0].s[1][0] - 102.06) < 0.1, 'funty na kilogramy: ' + r.w.e[0].s[1][0]);
+  assert.ok(r.lib, 'ćwiczenie rozpoznane');
+  assert.deepEqual(errors, []);
+});
+
+test('płomień serii: od 2 tygodni z celem, bez niego przy pierwszym', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => [flame(1), flame(2), flame(9), flame(30)].map((h) => (h.match(/--fc:([^;]+)/) || [])[1] || ''));
+  assert.equal(r[0], ''); assert.ok(r[1] && r[2] && r[3]); assert.notEqual(r[1], r[3]);
+  assert.deepEqual(errors, []);
+});
+
+test('strona „Usuń konto”: logowanie, potwierdzenie i usunięcie', async () => {
+  const path = require('path');
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message));
+  const calls = [];
+  await page.route('https://rkwvcngoovbiexqkknyd.supabase.co/**', (route) => {
+    const u = route.request().url(); calls.push(u.replace(/^https:\/\/[^/]+/, ''));
+    if (u.includes('/auth/v1/token')) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: 't', user: { id: 'u1', email: 'a@b.pl' } }) });
+    if (u.includes('/storage/v1/object/list')) return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+    return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
+  });
+  await page.goto('file://' + path.join(__dirname, '..', 'src', 'usun-konto.html'));
+  await page.fill('#em', 'a@b.pl'); await page.fill('#pw', 'x'); await page.click('#login');
+  await page.waitForSelector('#s2:not([hidden])');
+  assert.equal(await page.isDisabled('#del'), true);
+  await page.check('#ok1'); assert.equal(await page.isDisabled('#del'), true, 'bez wpisania USUŃ nie da się');
+  await page.fill('#conf', 'usuń'); assert.equal(await page.isDisabled('#del'), false);
+  await page.click('#del');
+  await page.waitForSelector('#s3:not([hidden])');
+  assert.ok(calls.some((c) => c.includes('/rest/v1/rpc/delete_my_account')));
+  assert.deepEqual(errors, []);
+  await ctx.close();
 });

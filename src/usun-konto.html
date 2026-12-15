@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1017">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://rkwvcngoovbiexqkknyd.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Usuń konto Forge</title>
+<script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}</script>
+<style>
+:root{--bg:#0d1017;--s1:#161a22;--s2:#1d222c;--line:#2a303b;--tx:#eef0f4;--mu:#9aa3b2;--ac:#e08a5e;--bad:#ef6b6b;--ok:#5fc48a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+h2{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 10px;color:var(--mu)}
+ul{margin:0 0 10px;padding-left:20px;color:var(--mu)}li{margin:3px 0}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input[type=email],input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:inherit}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#1a0d05}
+button.bad{background:var(--bad);color:#fff}button.ghost{background:var(--s2);color:var(--tx)}
+button:disabled{opacity:.5;cursor:default}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;color:var(--tx);font-size:15px}.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+.msg{margin-top:12px;font-size:14px;min-height:1em}.msg.err{color:var(--bad)}.msg.ok{color:var(--ok)}
+.who{font-weight:600;color:var(--tx)}
+[hidden]{display:none!important}
+a{color:var(--ac)}
+</style>
+</head>
+<body>
+<main>
+<h1>Usuń konto Forge</h1>
+<p>Tutaj usuniesz konto w aplikacji Forge bez instalowania jej. To samo zrobisz w aplikacji: Postać, Ustawienia, „Usuń konto i dane z chmury”.</p>
+
+<h2>Co zostanie usunięte, na zawsze</h2>
+<ul>
+<li>konto i adres e-mail, którym się logujesz,</li>
+<li>kopia treningów, pomiarów i ustawień w chmurze,</li>
+<li>profil: nick, opis, zdjęcie profilowe, przypięta odznaka i statystyki,</li>
+<li>znajomości i zaproszenia,</li>
+<li>Twoje treningi w aktywności znajomych, komentarze, reakcje i dopingi,</li>
+<li>status „ćwiczy teraz” i zgłoszenia, które wysłałeś.</li>
+</ul>
+<h2>Co zostaje</h2>
+<ul>
+<li>treningi zapisane na Twoim telefonie, dopóki nie usuniesz aplikacji albo jej danych. Aplikacja działa dalej bez konta.</li>
+</ul>
+<p>Tego nie da się cofnąć. Po usunięciu możesz założyć nowe konto na ten sam e-mail, ale zacznie się od zera.</p>
+
+<div class="card" id="s1">
+<h2 style="margin-top:0">1. Zaloguj się</h2>
+<p>Żeby nikt nie usunął cudzego konta, najpierw potwierdź, że to Twoje.</p>
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="email">
+<label for="pw">Hasło</label><input id="pw" type="password" autocomplete="current-password">
+<button id="login">Zaloguj</button>
+<button id="reset" class="ghost">Nie pamiętam hasła</button>
+<div class="msg" id="m1" role="status"></div>
+</div>
+
+<div class="card" id="s2" hidden>
+<h2 style="margin-top:0">2. Potwierdź usunięcie</h2>
+<p>Zalogowano jako <span class="who" id="who"></span>.</p>
+<label class="chk"><input type="checkbox" id="ok1"> Rozumiem, że konto i wszystkie dane z listy powyżej zostaną usunięte na zawsze i nie da się ich odzyskać.</label>
+<label for="conf">Wpisz USUŃ, żeby potwierdzić</label><input id="conf" type="text" autocomplete="off">
+<button id="del" class="bad" disabled>Usuń konto na zawsze</button>
+<button id="out" class="ghost">Anuluj i wyloguj</button>
+<div class="msg" id="m2" role="status"></div>
+</div>
+
+<div class="card" id="s3" hidden>
+<h2 style="margin-top:0">Konto usunięte</h2>
+<p>Twoje konto i dane w chmurze zostały skasowane. Jeśli masz aplikację na telefonie, treningi zapisane w niej zostają, dopóki jej nie usuniesz.</p>
+</div>
+</main>
+<script>
+const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim'};
+let tok=null,uid=null;const $=id=>document.getElementById(id);
+const msg=(id,t,cls)=>{const m=$(id);m.textContent=t||'';m.className='msg'+(cls?' '+cls:'')};
+async function api(path,opt){const r=await fetch(SB.url+path,Object.assign({headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{})},opt||{}));
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((j&&(j.error_description||j.msg||j.message))||('błąd '+r.status));return j}
+const pl=m=>/Invalid login/.test(m)?'Zły e-mail albo hasło.':/Email not confirmed/.test(m)?'Najpierw potwierdź e-mail linkiem z wiadomości.':/rate limit/i.test(m)?'Za dużo prób. Spróbuj za kilka minut.':m;
+$('login').onclick=async()=>{const b=$('login');b.disabled=true;msg('m1','Loguję…');
+  try{const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});
+    tok=j.access_token;uid=j.user&&j.user.id;$('who').textContent=(j.user&&j.user.email)||'';$('s1').hidden=true;$('s2').hidden=false;msg('m1','')}
+  catch(e){msg('m1',pl(e.message),'err')}b.disabled=false};
+$('reset').onclick=async()=>{const em=$('em').value.trim();if(!em){msg('m1','Wpisz najpierw e-mail.','err');return}
+  try{await api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:em})});msg('m1','Wysłaliśmy link do zmiany hasła. Ustaw nowe hasło i wróć tutaj.','ok')}catch(e){msg('m1',pl(e.message),'err')}};
+const upd=()=>{$('del').disabled=!($('ok1').checked&&$('conf').value.trim().toUpperCase()==='USUŃ')};$('ok1').onchange=upd;$('conf').oninput=upd;
+$('out').onclick=async()=>{try{await api('/auth/v1/logout',{method:'POST'})}catch(e){}tok=null;uid=null;$('s2').hidden=true;$('s1').hidden=false;$('pw').value=''};
+$('del').onclick=async()=>{const b=$('del');b.disabled=true;msg('m2','Usuwam…');
+  try{
+    try{const L=await api('/storage/v1/object/list/avatars',{method:'POST',body:JSON.stringify({prefix:uid,limit:100})})||[];
+      const names=L.map(o=>uid+'/'+o.name);if(names.length)await api('/storage/v1/object/avatars',{method:'DELETE',body:JSON.stringify({prefixes:names})})}catch(e){}
+    await api('/rest/v1/rpc/delete_my_account',{method:'POST',body:'{}'});
+    tok=null;uid=null;$('s2').hidden=true;$('s3').hidden=false}
+  catch(e){msg('m2','Nie udało się usunąć konta: '+pl(e.message)+'. Spróbuj ponownie.','err');upd()}};
+</script>
+</body>
+</html>

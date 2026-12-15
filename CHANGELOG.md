@@ -4,6 +4,15 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.13.0] - 2026-12-15
+### Dodane
+- Import treningów ze Stronga (eksport CSV): rozgrzewki, dropsety, funty przeliczane na kilogramy, nazwy ćwiczeń rozpoznawane jak przy Hevy.
+- Płomień przy serii tygodni z celem: pojawia się od 2 tygodni, rośnie i zmienia kolor co kilka tygodni (Trening, Postać, znajomi, podsumowanie).
+- Strona do usuwania konta bez aplikacji (wymóg Google Play): linkfour.github.io/forge-training-app/usun-konto.html. Wymaga zalogowania, zaznaczenia zgody i wpisania „USUŃ”, a przed usunięciem wyjaśnia, co znika, a co zostaje na telefonie.
+
+### Poprawione
+- Testy znajomych nie wywracają się już przy obciążeniu komputera.
+
 ## [4.12.3] - 2026-12-15
 ### Poprawione
 - Znajomy, który skończył trening, przestaje być widoczny jako „ćwiczy”, gdy tylko jego trening trafi do aktywności, nawet jeśli w chwili zakończenia nie miał internetu. Aplikacja ponawia też wysłanie końca treningu, aż się uda.
