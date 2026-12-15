@@ -89,7 +89,7 @@ function buildPwa(html) {
   };
   fs.writeFileSync(path.join(dir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
   // strona do usuwania konta bez aplikacji (wymóg Google Play)
-  fs.copyFileSync(src('usun-konto.html'), path.join(dir, 'usun-konto.html'));
+  fs.writeFileSync(path.join(dir, 'usun-konto.html'), fs.readFileSync(src('usun-konto.html'), 'utf8').replace('/*FONTS*/', () => fontsCss()));
   fs.writeFileSync(path.join(dir, 'sw.js'), fs.readFileSync(src('sw.js'), 'utf8').replace('__VERSION__', pkg.version));
   // update.json: zmieniany ręcznie tylko przy wydaniach, o których aplikacja ma powiadomić (patrz docs/RELEASING.md)
   const upd = JSON.parse(fs.readFileSync(path.join(root, 'update.json'), 'utf8'));

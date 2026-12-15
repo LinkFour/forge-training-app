@@ -572,6 +572,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .ladder td .lri{width:24px;height:24px;vertical-align:-7px;margin-right:8px}.ladder td b{font-weight:600}.lgr>div{gap:12px}.lgr img{width:28px;height:28px;flex:none}.lgr b{font-weight:600}.lgr .lgnone{width:28px;height:28px;flex:none}
 .flm{display:inline-block;vertical-align:-2px;margin-right:3px}.flm svg{width:100%;height:100%;fill:var(--fc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 45%,transparent))}.flm .fi{fill:#ffe7b0;opacity:.85}.flm.hot svg{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes flk{50%{transform:scale(1.06) rotate(-2deg)}}.flc{font-size:var(--t3);font-weight:700;color:var(--mu);margin-left:6px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.flm.hot svg{animation:none}}
+.dlist{margin:0 0 6px;padding-left:20px;color:var(--mu);font-size:var(--t3)}.dlist li{margin:3px 0}.chk{display:flex;gap:10px;align-items:flex-start;font-size:var(--t3)}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
 </style>
 </head>
 <body>
@@ -3476,8 +3477,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
     else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
-    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
-  }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
+    else if(a==='accdel'){delSheet()}
+    else if(a==='accdel2'){busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;closeSheet();cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+  }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel2'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
 });
 window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
 async function cloudMeta(){const s=await CL.db.doc(CL.base+'/meta').get();return s.exists?s.data():null}
@@ -3848,6 +3850,16 @@ async function avUpload(file){
   const r=await fetch(SB.url+'/storage/v1/object/avatars/'+sbS.id+'/'+key+'.jpg',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:bl}).catch(()=>null);
   if(!r||!r.ok)throw {code:r?'serwer odrzucił zdjęcie ('+r.status+')':'brak internetu'};
   const old=FR.me.av;await profPatch({av:key});AV[sbS.id]=key;if(old)avDel(old)}
+/* 4.13: usuwanie konta: ten sam ekran co na stronie usun-konto.html. Najpierw co znika i co zostaje, potem zgoda i wpisanie USUŃ. */
+function delSheet(){sheet(`<h2>Usuń konto</h2><div class="sub" style="margin-bottom:10px">${esc(sbS&&sbS.email||'')}</div>
+  <h3 style="margin:10px 0 6px">Co zostanie usunięte, na zawsze</h3><ul class="dlist"><li>konto i adres e-mail, którym się logujesz,</li><li>kopia treningów, pomiarów i ustawień w chmurze,</li><li>profil: nick, opis, zdjęcie, przypięta odznaka i statystyki,</li><li>znajomości i zaproszenia,</li><li>Twoje treningi w aktywności znajomych, komentarze, reakcje i dopingi.</li></ul>
+  <h3 style="margin:12px 0 6px">Co zostaje</h3><ul class="dlist"><li>treningi zapisane na tym telefonie. Aplikacja działa dalej bez konta.</li></ul>
+  <div class="sub" style="margin:8px 0 12px">Tego nie da się cofnąć. Na ten sam e-mail możesz potem założyć nowe konto, ale zacznie się od zera.</div>
+  <label class="chk"><input type="checkbox" id="dl_ok"> Rozumiem, że konto i dane z listy zostaną usunięte na zawsze.</label>
+  <input class="search" id="dl_c" placeholder="Wpisz USUŃ, żeby potwierdzić" autocomplete="off" style="margin-top:12px">
+  <button class="btn" id="dl_go" data-a="accdel2" style="width:100%;margin-top:12px;background:var(--bad);color:#fff" disabled>Usuń konto na zawsze</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeSheet()">Anuluj</button><div class="sub" id="acc_err" style="margin-top:8px"></div>`);
+  const u=()=>{$('#dl_go').disabled=!($('#dl_ok').checked&&$('#dl_c').value.trim().toUpperCase()==='USUŃ')};$('#dl_ok').onchange=u;$('#dl_c').oninput=u}
 async function avTidy(keep){try{const t=await sbToken(),h={apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'};
   const r=await fetch(SB.url+'/storage/v1/object/list/avatars',{method:'POST',headers:h,body:JSON.stringify({prefix:sbS.id,limit:20})});if(!r.ok)return;
   const old=(await r.json()||[]).map(x=>x.name).filter(n=>/^[0-9a-f]{16}\.jpg$/.test(n)&&n!==keep+'.jpg').map(n=>sbS.id+'/'+n);

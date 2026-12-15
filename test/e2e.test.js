@@ -1106,3 +1106,17 @@ test('strona „Usuń konto”: logowanie, potwierdzenie i usunięcie', async ()
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('usuń konto w aplikacji: ekran z opisem, zgoda i wpisanie USUŃ', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { sbS = { id: 'u1', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; window.__del = 0; window.sbRest = async (m, p) => { if (p === 'rpc/delete_my_account') window.__del++; return null; }; location.hash = '#wiecej'; });
+  await page.waitForSelector('[data-a="accdel"]');
+  await page.click('[data-a="accdel"]');
+  await page.waitForSelector('#dl_go');
+  assert.match(await page.textContent('#sheet'), /Co zostaje/);
+  assert.equal(await page.isDisabled('#dl_go'), true);
+  await page.check('#dl_ok'); await page.fill('#dl_c', 'USUŃ');
+  await page.click('#dl_go');
+  await page.waitForFunction(() => window.__del === 1 && !sbS);
+  assert.deepEqual(errors, []);
+});

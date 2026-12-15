@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d1017">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://rkwvcngoovbiexqkknyd.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://rkwvcngoovbiexqkknyd.supabase.co; img-src 'self' data:; font-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Usuń konto Forge</title>
 <script>if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}</script>
 <style>
+/*FONTS*/
 :root{--bg:#0d1017;--s1:#161a22;--s2:#1d222c;--line:#2a303b;--tx:#eef0f4;--mu:#9aa3b2;--ac:#e08a5e;--bad:#ef6b6b;--ok:#5fc48a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 'Forge Text',system-ui,-apple-system,sans-serif}
 main{max-width:520px;margin:0 auto;padding:28px 18px 48px}
-h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+h1{font:800 34px/1.05 'Forge Display','Arial Narrow',sans-serif;margin:0 0 10px;letter-spacing:.01em}
 h2{font-size:17px;margin:22px 0 8px}
 p{margin:0 0 10px;color:var(--mu)}
 ul{margin:0 0 10px;padding-left:20px;color:var(--mu)}li{margin:3px 0}
 .card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:16px}
 label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
 input[type=email],input[type=password],input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:inherit}
-button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#1a0d05}
+button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;font:600 16px 'Forge Text',system-ui,sans-serif;cursor:pointer;background:var(--ac);color:#1a0d05}
 button.bad{background:var(--bad);color:#fff}button.ghost{background:var(--s2);color:var(--tx)}
 button:disabled{opacity:.5;cursor:default}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;color:var(--tx);font-size:15px}.chk input{margin-top:4px;width:18px;height:18px;flex:none}
