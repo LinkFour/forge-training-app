@@ -555,6 +555,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 @keyframes rpart{to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
 .preact.on{animation:rpop .35s cubic-bezier(.2,1.8,.4,1)}@keyframes rpop{0%{transform:scale(.7)}100%{transform:none}}
 .sh1 .sumt{display:flex;justify-content:center;gap:22px}.sh1 .sumt .tile{flex:none;text-align:center}
+.seasi{background:linear-gradient(90deg,rgba(16,19,26,.92) 0,rgba(16,19,26,.55) 60%,rgba(16,19,26,.15)),var(--sbg) right center/cover no-repeat;border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
+.bodywrap{position:relative}.bodywrap .hat{position:absolute;pointer-events:none;width:13%;top:-1.5%}.bodywrap .hf{left:18.5%}.bodywrap .hb{left:68.5%}
 </style>
 </head>
 <body>
@@ -1207,7 +1209,7 @@ function bodySVG(mode){
     const keys=Object.keys(by).filter(m=>m&&m!=='_h');
     const parts=keys.map(key=>{const ms=key.split('|'),m=ms.length>1?ms.reduce((a,b)=>mStr(mode,b)>mStr(mode,a)?b:a):key;return `<g class="m" data-m="${m}"${ms.length>1?` data-ms="${key}"`:''} style="fill:${colFor(mode,m)}">${by[key].map(d=>`<path d="${d}"/>`).join('')}</g>`}).join('');
     return `<svg viewBox="${vb}" role="img" aria-label="${k==='f'?'Przód':'Tył'}"><g class="bsil">${P.map(([m,d])=>`<path d="${d}"/>`).join('')}</g><g class="bbase">${(by['']||[]).map(d=>`<path d="${d}"/>`).join('')}</g><g class="bhead">${(by._h||[]).map(d=>`<path d="${d}"/>`).join('')}</g>${parts}</svg>`};
-  return `<div class="bodywrap">${one('f')}${one('b')}</div>`;
+  return `<div class="bodywrap${XMAS()&&UI.hat_f?' xmas':''}">${one('f')}${one('b')}${XMAS()&&UI.hat_f?`<img class="hat hf" src="${UI.hat_f}" alt=""><img class="hat hb" src="${UI.hat_b||UI.hat_f}" alt="">`:''}</div>`;
 }
 
 /* ================= wykresy (SVG) ================= */
@@ -1475,7 +1477,9 @@ function histList(n=8){
 }
 /* grafiki do udostępniania: kwadratowe karty (albo relacja 9:16) rysowane na telefonie, nic nie idzie na serwer.
    Rodzaje: ćwiczenia z treningu, mięśnie, rekordy, awans (postać albo partia), moje rekordy, kod znajomego. */
-let BODYC=null,LOGOI=null;const LOGO='/*LOGO*/';
+const UI=(x=>typeof x==='object'&&x?x:{})('/*UI*/');
+let BODYC=null,LOGOI=null;const LOGO0='/*LOGO*/';const XMAS=()=>new Date().getMonth()===11;
+const LOGO=(XMAS()&&UI.logo_xmas)||LOGO0;
 function rankImg(i){return new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.onerror=()=>r(null);m.src=RANKI[i]})}
 function logoImg(){if(LOGOI||!LOGO.startsWith('data:'))return Promise.resolve(LOGOI);return new Promise(r=>{const i=new Image();i.onload=()=>{LOGOI=i;r(i)};i.onerror=()=>r(null);i.src=LOGO})}
 const CF={d:"'Forge Display','Arial Narrow',Impact,sans-serif",t:"'Forge Text',system-ui,-apple-system,'Segoe UI',sans-serif"},CC={ac:'#e08a5e',ac2:'#e3b384',mu:'#8d96a8',tx:'#eef1f6',gold:'#f4c34f'};
@@ -2738,18 +2742,21 @@ const SEAS=[{n:'Noworoczne postanowienie',u:'treningów',k:'w',t:12},{n:'Walenty
  {n:'Majówka na siłowni',u:'treningów',k:'w',t:14},{n:'Plażowe ramiona',u:'serii bicepsa i tricepsa',k:'g',g:['biceps','triceps'],t:100},
  {n:'Wakacyjne plecy',u:'serii na plecy',k:'g',g:['lats','traps','rdelt'],t:80},{n:'Sierpniowy upał',u:'serii roboczych',k:'s',t:150},
  {n:'Powrót do szkoły',u:'treningów',k:'w',t:12},{n:'Październikowa siła',u:'rekordów',k:'pr',t:5},
- {n:'Listopadowa regularność',u:'treningów',k:'w',t:13},{n:'Świąteczny bulk',u:'treningów',k:'w',t:15}];
+ {n:'Listopadowa regularność',u:'treningów',k:'w',t:13},{n:'Świąteczny bulk',u:'treningów',k:'w',t:10}];
 function seasVal(y,m){const a=new Date(y,m,1).getTime(),b=new Date(y,m+1,1).getTime(),d=SEAS[m],W=(typeof ALL!=='undefined'?ALL:[]).filter(w=>w.ts>=a&&w.ts<b);
   if(d.k==='w')return W.length;
   if(d.k==='pr')return new Set(((A&&A.prs)||[]).filter(p=>p.ts>=a&&p.ts<b).map(p=>p.n+'|'+p.ts)).size;
   let n=0;W.forEach(w=>(w.e||[]).forEach(x=>{const e=(A&&A.ex&&A.ex[x.n]||{}).e;if(d.k==='g'&&!(e&&e.pr&&e.pr.some(q=>d.g.includes(q))))return;n+=x.s.filter(q=>q[2]!=='w').length}));return n}
-function seasEarned(){const W=typeof ALL!=='undefined'?ALL:[];if(!W.length)return [];const f=new Date(Math.min(...W.map(w=>w.ts))),now=new Date(),out=[];
+/* wyzwania liczą się od grudnia 2026, kiedy weszły do aplikacji; wcześniejsze miesiące (np. z importu z Hevy) nie dają odznak */
+const SEAS0=new Date(2026,11,1).getTime();
+function seasEarned(){const W=typeof ALL!=='undefined'?ALL:[];if(!W.length)return [];const f=new Date(Math.max(SEAS0,Math.min(...W.map(w=>w.ts)))),now=new Date(),out=[];
   let y=f.getFullYear(),m=f.getMonth();while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){if(seasVal(y,m)>=SEAS[m].t)out.push({y,m});m++;if(m>11){m=0;y++}}return out}
 function seasCard(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=SEAS[m],v=seasVal(y,m),left=Math.ceil((new Date(y,m+1,1)-now)/DAY),ok=v>=d.t;
-  return `<div class="seas" data-a="seas"><div class="row"><span class="seasl">${MONPL[m]}: ${d.n}</span>${ok?`<span class="pill" style="color:var(--ac)">zdobyte, +${SEAS_XP} XP</span>`:''}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,Math.round(v/d.t*100))}%"></i></div><div class="sub">${Math.min(v,d.t)} z ${d.t} ${d.u}${ok?'':`, zostało ${left} ${plN(left,'dzień','dni','dni')}`}</div></div>`}
+  const bg=UI['seas_'+(m+1)];
+  return `<div class="seas${bg?' seasi':''}" data-a="seas"${bg?` style="--sbg:url(${bg})"`:''}><div class="row"><span class="seasl">${MONPL[m]}: ${d.n}</span>${ok?`<span class="pill" style="color:var(--ac)">zdobyte, +${SEAS_XP} XP</span>`:''}</div><div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,Math.round(v/d.t*100))}%"></i></div><div class="sub">${Math.min(v,d.t)} z ${d.t} ${d.u}${ok?'':`, zostało ${left} ${plN(left,'dzień','dni','dni')}`}</div></div>`}
 function seasSheet(){const E=seasEarned(),now=new Date();sheet(`<h2>Wyzwania sezonowe</h2><div class="sub" style="margin-bottom:10px">Co miesiąc jedno wyzwanie. Odznakę można zdobyć tylko w danym miesiącu, każda daje ${SEAS_XP} XP.</div>
   ${seasCard()}<h3 style="margin-top:16px">Zdobyte</h3>${E.length?`<div class="list">${E.slice().reverse().map(o=>`<div class="li" style="cursor:default"><span class="medal sm" style="--mc:var(--ac)"><span>${ic('kalendarz','ico')}</span></span><div style="flex:1;margin-left:10px"><b>${SEAS[o.m].n}</b><div class="sub">${MONPL[o.m]} ${o.y}</div></div></div>`).join('')}</div>`:'<div class="sub">Jeszcze żadnej. Zacznij od tego miesiąca.</div>'}
-  <h3 style="margin-top:16px">W tym roku</h3><div class="list">${SEAS.map((d,i)=>`<div class="li" style="cursor:default;${i===now.getMonth()?'background:var(--s2);border-radius:12px':''}"><div style="width:96px" class="sub">${MONPL[i]}</div><div style="flex:1"><b>${d.n}</b><div class="sub">${d.t} ${d.u}</div></div></div>`).join('')}</div>`)}
+  <h3 style="margin-top:16px">Następne</h3><div class="list">${[1,2,3].map(k=>{const i=(now.getMonth()+k)%12,d=SEAS[i];return `<div class="li" style="cursor:default"><div style="width:96px" class="sub">${MONPL[i]}</div><div style="flex:1"><b>${d.n}</b><div class="sub">${d.t} ${d.u}</div></div></div>`}).join('')}</div>`)}
 
 /* ================= 4.11: trening na żywo dla znajomych ================= */
 const LIVE={map:{},t:0,cheers:null,last:0,busy:0,cs:null,cid:0,from:[]};
@@ -3128,7 +3135,6 @@ function catSheet(id){
 /* 4.11.6: powiadomienia o nagrodach. Każda nagroda to osobna karta: ikona w kolorze nagrody, nagłówek, co dokładnie dostałeś i ile XP.
    Karty idą w kolejce jedna po drugiej, dotknięcie albo ruch palca w górę pokazuje następną. Zwykłe komunikaty dalej idą przez toast(). */
 /* grafiki interfejsu z assets/ui (ikony powiadomień, ikony paska, puste ekrany, ekrany powitalne) */
-const UI=(x=>typeof x==='object'&&x?x:{})('/*UI*/');
 const NQ=[];let NTT=null,NOn=0;
 let NTot=0,NIdx=0;
 function notify(o){if(!o)return;NQ.push(o);NTot++;if(!NOn){NOn=1;setTimeout(nNext,0)}}

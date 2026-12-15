@@ -8,6 +8,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Poprawione
 - Przypinanie odznaki do profilu: gdy profil był akurat zapisywany (np. zaraz po otwarciu aplikacji), zapis się nie udawał. Teraz aplikacja ponawia go po chwili i od razu odświeża ekran.
 
+### Zmienione
+- Wyzwania sezonowe liczą się od grudnia 2026, kiedy weszły do aplikacji. Starsze miesiące (np. z importu z Hevy) nie dają już odznak. W liście zamiast całego roku są trzy następne wyzwania.
+- Grudniowe wyzwanie „Świąteczny bulk”: 10 treningów zamiast 15.
+- Przygotowane miejsce na świąteczne logo, czapkę Mikołaja na sylwetce i tła kart wyzwań (pojawią się z grafikami).
+
 ## [4.12.0] - 2026-12-15
 ### Dodane
 - Nowe powiadomienia o nagrodach: osobna karta na każdą nagrodę z ikoną, opisem i XP, kolejno jedna po drugiej. Dotknięcie albo ruch w górę pokazuje następną.
