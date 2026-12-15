@@ -9,6 +9,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Przypinanie odznaki do profilu: gdy profil był akurat zapisywany (np. zaraz po otwarciu aplikacji), zapis się nie udawał. Teraz aplikacja ponawia go po chwili i od razu odświeża ekran.
 
 ### Zmienione
+- Trwający trening widać na każdej zakładce: pasek nad dolnym menu z nazwą, czasem i przerwą. Dotknięcie wraca do treningu.
+- Karta wyzwania: grafika jest obok tekstu i niczego nie zasłania.
 - Wyzwania sezonowe liczą się od grudnia 2026, kiedy weszły do aplikacji. Starsze miesiące (np. z importu z Hevy) nie dają już odznak. W liście zamiast całego roku są trzy następne wyzwania.
 - Wyzwanie miesiąca ma cztery poziomy jak odznaki: Brąz, Srebro, Złoto i Mistrz (najwyższy). Progi są łatwe, np. przy treningach 3, 6, 10 i 15. Każdy poziom daje XP i powiadomienie.
 - Odznaki mają dwie zakładki: Stałe i Sezonowe. W Sezonowych są odznaki z wyzwań miesiąca.

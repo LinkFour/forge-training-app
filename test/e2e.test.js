@@ -997,3 +997,14 @@ test('przypinanie odznaki: ponawia po „too_fast” i odświeża ekran', async 
   assert.equal(r.n, 2); assert.ok(r.pin && r.pin.startsWith(r.id + '.'));
   assert.deepEqual(errors, []);
 });
+
+test('trwający trening: pasek na innych zakładkach wraca do treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); location.hash = '#postac'; });
+  await page.waitForSelector('#actbar.on', { timeout: 3000 });
+  await page.click('#actbar');
+  await page.waitForFunction(() => location.hash === '#trening');
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false);
+  assert.deepEqual(errors, []);
+});
