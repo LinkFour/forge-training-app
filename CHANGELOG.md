@@ -12,6 +12,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Nowe grafiki: ikony powiadomień, ikony dolnego paska, puste ekrany, ekrany powitalne i symbole odznak.
 - Podsumowanie po treningu pokazuje też, ile przybyło do następnej rangi postaci i każdego ćwiczenia (paski się wypełniają), rekordy całego treningu (np. „Największa objętość w historii”), a elementy wjeżdżają po kolei.
 - Odznaki i zdjęcia sylwetki są w zakładce Postać.
+- Znajomi: podium dla trzech pierwszych miejsc w rankingu i podpowiedź, kogo wyprzedzić następnego. W Aktywności rekord znajomego ma złoty pasek z pucharem, a reakcja wystrzeliwuje z animacją.
 - Ekran awansu ma tło w stylu grafik do social mediów.
 - W trakcie treningu przycisk „Mięśnie” pokazuje na sylwetce, co dziś pracuje. Mięśnie pomocnicze liczą się w połowie, np. wyciskanie na klatę to 0,5 serii na triceps.
 - Nowe podsumowanie po treningu: XP nabija się na oczach z rozbiciem (serie, ukończenie, rekordy, zadania), pasek poziomu się wypełnia, przy awansie pojawia się „Nowy poziom”. Do tego porównanie z poprzednim takim treningiem, postęp tygodnia, rekordy zgrupowane po ćwiczeniu, awanse partii z ikonami rang i sylwetka z pracującymi mięśniami.

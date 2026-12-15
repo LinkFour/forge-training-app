@@ -538,6 +538,23 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .wrec{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,#f2c14e 22%,var(--s2)),var(--s2));border:1px solid color-mix(in srgb,#f2c14e 45%,transparent);font-weight:700;text-align:left}.wrec img{width:30px;height:30px}
 .exr .exb{height:4px;margin-top:6px}.exrr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:8px}.pri{width:18px;height:18px;vertical-align:-3px}
 @media (prefers-reduced-motion:reduce){.sump.seen *{animation:none!important}}
+
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:14px 0 6px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;cursor:pointer}.pod.me{cursor:default}
+.pod>b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}.pod>b small{color:var(--mu);font-weight:500}
+.pod .pval{margin-top:4px;font-size:12px}.pod .pval .frt{transform:scale(.92)}
+.pav{position:relative}.pav em{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--fd,inherit);font-style:normal;color:#1a0d05;background:var(--pc);box-shadow:0 0 0 2px var(--s1,#161a22)}
+.pst{width:100%;margin-top:8px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 38%,var(--s2)),var(--s2));border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);border-bottom:0}
+.pod.p1{--pc:#f2c14e}.pod.p2{--pc:#c9d1dc}.pod.p3{--pc:#c98f5e}.pod.p1 .pst{height:64px;box-shadow:0 -6px 24px color-mix(in srgb,#f2c14e 25%,transparent)}.pod.p2 .pst{height:44px}.pod.p3 .pst{height:30px}
+.pod.me .pst{outline:2px solid var(--ac);outline-offset:-2px}
+.frnext{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ac) 12%,var(--s2));font-size:13px}.frnext img{width:30px;height:30px}.frnext.top{background:color-mix(in srgb,#f2c14e 14%,var(--s2))}
+.prstrip{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:9px 12px;border-radius:12px;background:linear-gradient(120deg,color-mix(in srgb,#f2c14e 20%,var(--s2)),var(--s2));border:1px solid color-mix(in srgb,#f2c14e 40%,transparent);font-size:13px}.prstrip img{width:30px;height:30px;flex:none}.prstrip b{display:block;color:#f2c14e;font-size:12px}
+.rburst{position:fixed;z-index:96;pointer-events:none;width:0;height:0}.rburst .rbig{position:absolute;left:-14px;top:-14px;width:28px;height:28px;color:var(--rc);animation:rbig .7s cubic-bezier(.2,1.6,.4,1) forwards}.rburst .rbig .ico{width:28px;height:28px;fill:currentColor}
+.rburst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--rc);animation:rpart .6s ease-out forwards;transform:rotate(var(--a)) translateX(0)}
+@keyframes rbig{0%{transform:scale(.4);opacity:1}50%{transform:scale(1.8) translateY(-10px);opacity:1}100%{transform:scale(1.2) translateY(-34px);opacity:0}}
+@keyframes rpart{to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
+.preact.on{animation:rpop .35s cubic-bezier(.2,1.8,.4,1)}@keyframes rpop{0%{transform:scale(.7)}100%{transform:none}}
+.sh1 .sumt{display:flex;justify-content:center;gap:22px}.sh1 .sumt .tile{flex:none;text-align:center}
 </style>
 </head>
 <body>
@@ -3497,8 +3514,12 @@ function frRanking(){const L=frEntries();if(L.length<2)return '';
     const e=st.ex&&st.ex[k];if(!e)return null;const t=frTier(e.s);return {x,v:e.s,val:`<span class="frv">${e.e1?wf(e.e1)+' '+UK():e.r?e.r+' powt.':''}</span>`}}).filter(Boolean).sort((a,b)=>b.v-a.v);
   const lab=k==='all'?'Ranga':k==='wk'?'Treningi w tygodniu':(frLib(k)?LIB[k].n:'');
   return `<div class="card"><button class="frpick" data-fr="rksheet"><span><small>Ranking według</small>${esc(lab)}</span><i class="lch dn"></i></button>
-   <div class="list">${rows.map((r,i)=>{const lv=r.x.me?A.lvl:lvlFor(r.x.id),sk=r.x.me?myStrk():strkFor(r.x.id),m=whoM(lv,sk);return `<div class="li frr${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><b class="frp">${i+1}</b>${r.x.me?avI(sbS&&sbS.id,r.x.nick,32,A.lvl):avI(r.x.id,r.x.nick,32)}<span class="frn"><span>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</span>${m?`<small>${m}</small>`:''}</span><span class="frvc">${r.val}</span></div>`}).join('')}</div>
+   ${rows.length>=3?frPodium(rows):''}${(()=>{const mi=rows.findIndex(r=>r.x.me);return mi>0?`<div class="frnext">${UI.n_cheer?`<img src="${UI.n_cheer}" alt="">`:''}<span>Następny do wyprzedzenia: <b>${esc(rows[mi-1].x.nick)}</b>${mi===1?', wtedy jesteś pierwszy':''}</span></div>`:mi===0?`<div class="frnext top">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span>Prowadzisz w tym rankingu. Trzymaj pozycję!</span></div>`:''})()}
+   <div class="list">${rows.map((r,i)=>{if(rows.length>=3&&i<3)return '';const lv=r.x.me?A.lvl:lvlFor(r.x.id),sk=r.x.me?myStrk():strkFor(r.x.id),m=whoM(lv,sk);return `<div class="li frr${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><b class="frp">${i+1}</b>${r.x.me?avI(sbS&&sbS.id,r.x.nick,32,A.lvl):avI(r.x.id,r.x.nick,32)}<span class="frn"><span>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</span>${m?`<small>${m}</small>`:''}</span><span class="frvc">${r.val}</span></div>`}).join('')}</div>
    <div class="sub" style="margin-top:8px">${mode==='wk'?'Średnia z ostatnich 4 tygodni.':mode==='all'?'Dotknij znajomego, żeby zobaczyć jego profil.':'Kolejność według rangi z masą ciała, obok szacowany max (1RM).'}</div></div>`}
+/* 4.12: podium dla trzech pierwszych miejsc */
+function frPodium(rows){const P=[1,0,2].map(i=>({r:rows[i],i}));
+  return `<div class="podium">${P.map(({r,i})=>`<div class="pod p${i+1}${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><div class="pav">${r.x.me?avI(sbS&&sbS.id,r.x.nick,i?46:58,A.lvl):avI(r.x.id,r.x.nick,i?46:58)}<em>${i+1}</em></div><b>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</b><span class="pval">${r.val}</span><div class="pst"></div></div>`).join('')}</div>`}
 function frRkSheet(){const L=frEntries(),exs=frExList(L),cur=FR.rk||'all',it=(a,k,t,d)=>`<button class="li xmi${cur===k?' on':''}" data-fr="${a}" data-k="${esc(k)}"><span><b>${esc(t)}</b>${d?`<small>${d}</small>`:''}</span></button>`;
   sheet(`<h2>Ranking według</h2><div class="list">${it('rk','all','Ranga','ogólna ranga postaci')}${it('rk','wk','Treningi w tygodniu','średnia z 4 tygodni')}</div>${exs.length?`<details class="rkfold"${exs.includes(cur)?' open':''}><summary><h3 style="margin:0;flex:1">Ćwiczenia</h3><span class="sub">${exs.length}</span><i class="chev"></i></summary><div class="list">${exs.map(id=>it('rkex',id,LIB[id].n,L.filter(x=>x.st.ex&&x.st.ex[id]).length+' os.')).join('')}</div></details>`:''}`)}
 function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2><div class="sub">Dodaj ludzi, z którymi chodzisz na siłownię. Zobaczycie nawzajem treningi, rangi i rekordy.</div>
@@ -3652,7 +3673,8 @@ function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lv
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?x.r+' × MC'+(x.kg?' +'+wk(x.kg):''):wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
-   <div class="ptl"><h3>${esc(p.title)}</h3><i class="lch"></i></div><div class="sub">${durOk(d.min,d.sets)?d.min+' min, ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')}, ${volS(d.vol||0)}</div>${(t=>t.length||prs.length?`<div class="pmeta">${prs.length?`<div><span>${prs.length===1?'Rekord':'Rekordy'}</span> ${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}${t.length?`<div><span>Razem z</span> ${t.map(esc).join(', ')}</div>`:''}</div>`:'')(feedTog(p))}
+   <div class="ptl"><h3>${esc(p.title)}</h3><i class="lch"></i></div><div class="sub">${durOk(d.min,d.sets)?d.min+' min, ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')}, ${volS(d.vol||0)}</div>${(t=>t.length||prs.length?`<div class="pmeta">${t.length?`<div><span>Razem z</span> ${t.map(esc).join(', ')}</div>`:''}</div>`:'')(feedTog(p))}
+   ${prs.length?`<div class="prstrip">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span><b>${prs.length===1?'Nowy rekord':prs.length+' nowe rekordy'}</b>${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</span></div>`:''}
    ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
    <div class="pexs">${top.map(line).join('')}${ex.length>3?`<details class="cvd"><summary>i ${ex.length-3} więcej</summary>${ex.slice(3).map(line).join('')}</details>`:''}</div>
    <div class="pact"><button class="preact${p.my_react?' on':''}" data-fd="react" data-k="${p.id}" aria-label="Reakcja (przytrzymaj, żeby wybrać)">${p.my_react?REACT[p.my_react]:ic('reakcja','rx')}</button><span class="sub">${reactSum(p.reacts)}</span><span class="sp"></span><button class="pcom" data-fd="com" data-k="${p.id}">${ic('komentarz','rx')} ${p.comments||''}</button></div></div>`}
@@ -3712,8 +3734,11 @@ async function comSheet(id){const p=fdFind(id);let rp=null;
 /* reakcje: dotknięcie = serce (albo zdjęcie mojej), przytrzymanie = wybór */
 /* reakcja widoczna od razu (4.8), serwer potwierdza w tle, przy błędzie wraca poprzedni stan */
 async function feedReact(id,kind){const p=fdFind(id);if(!p)return;const prev=p.my_react,prevR=Object.assign({},p.reacts||{}),re=()=>{if(FD.profU&&$('#sheet').classList.contains('on'))profSheet(FD.profU,1);else renderZnajomi()};
-  if(kind&&!prev&&!p.mine){S.set.rxN=(S.set.rxN||0)+1;save()}const r=Object.assign({},p.reacts||{});if(prev)r[prev]=Math.max(0,(r[prev]||1)-1);if(kind)r[kind]=(r[kind]||0)+1;p.my_react=kind;p.reacts=r;if(navigator.vibrate)navigator.vibrate(10);re();
+  if(kind&&!prev&&!p.mine){S.set.rxN=(S.set.rxN||0)+1;save()}const r=Object.assign({},p.reacts||{});if(prev)r[prev]=Math.max(0,(r[prev]||1)-1);if(kind)r[kind]=(r[kind]||0)+1;p.my_react=kind;p.reacts=r;if(navigator.vibrate)navigator.vibrate(kind?[12,30,18]:10);const ob=document.querySelector(`[data-fd="react"][data-k="${id}"]`),orc=ob&&ob.getBoundingClientRect();re();if(kind&&orc)reactBurst(orc,kind);
   try{const srv=await sbRest('POST','rpc/feed_like',{p_post:+id,p_kind:kind});if(srv){p.reacts=srv;re()}}catch(e){p.my_react=prev;p.reacts=prevR;toast('Nie udało się zapisać reakcji.');re()}}
+function reactBurst(rc,kind){const L=document.createElement('div');L.className='rburst';L.style.left=(rc.left+rc.width/2)+'px';L.style.top=(rc.top+rc.height/2)+'px';
+  L.innerHTML=`<span class="rbig">${REACT[kind]}</span>`+Array.from({length:8},(_,i)=>`<i style="--a:${i*45}deg;--d:${30+Math.random()*16}px"></i>`).join('');L.style.setProperty('--rc',{heart:'#ff6b8a',fire:'#ff9a3c',muscle:'#f2c14e'}[kind]||'#e08a5e');
+  document.body.appendChild(L);setTimeout(()=>L.remove(),800);const b=document.querySelector(`.preact.on`);}
 function reactPicker(btn,id){document.querySelectorAll('.rpick').forEach(x=>x.remove());const r=btn.getBoundingClientRect(),d=document.createElement('div');d.className='rpick';
   d.style.left=Math.max(8,r.left-8)+'px';d.style.top=(r.top-52)+'px';d.innerHTML=Object.entries(REACT).map(([k,v])=>`<button data-rk="${k}" aria-label="${k}">${v}</button>`).join('');document.body.appendChild(d);
   d.onclick=ev=>{const b=ev.target.closest('[data-rk]');if(b)feedReact(id,b.dataset.rk);d.remove()};setTimeout(()=>document.addEventListener('click',()=>d.remove(),{once:true}),50)}
