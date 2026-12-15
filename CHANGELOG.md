@@ -11,6 +11,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Gdy do następnej rangi ćwiczenia jest blisko, pod nazwą ćwiczenia pojawia się mała podpowiedź, np. „do rangi Diament: 95 kg × 6”.
 - Nowe grafiki: ikony powiadomień, ikony dolnego paska, puste ekrany i ekrany powitalne.
 - Ekran awansu ma tło w stylu grafik do social mediów.
+- W trakcie treningu przycisk „Mięśnie” pokazuje na sylwetce, co dziś pracuje. Mięśnie pomocnicze liczą się w połowie, np. wyciskanie na klatę to 0,5 serii na triceps.
+- Nowe podsumowanie po treningu: XP nabija się na oczach z rozbiciem (serie, ukończenie, rekordy, zadania), pasek poziomu się wypełnia, przy awansie pojawia się „Nowy poziom”. Do tego porównanie z poprzednim takim treningiem, postęp tygodnia, rekordy zgrupowane po ćwiczeniu, awanse partii z ikonami rang i sylwetka z pracującymi mięśniami.
 
 ### Zmienione
 - Dolny pasek: Postać, Trening, Ćwiczenia, Znajomi. Zakładka Ćwiczenia to wyszukiwarka wszystkich ćwiczeń i Twoje rekordy, obok są Wykresy.

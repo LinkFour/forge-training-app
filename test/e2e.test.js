@@ -935,7 +935,7 @@ test('po treningu: panel nowych rang w ćwiczeniach; historia i własny post pok
     S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening';
     startWorkout('Push A', ['bench', 'pushdown']); S.active.ex.forEach((x) => x.s.forEach((q) => { q.kg = x.id === 'bench' ? 100 : 40; q.r = 8; q.done = true; })); save(); finish();
     await new Promise((res) => setTimeout(res, 300));
-    const all = document.body.innerHTML; const ups = /NOWE RANGI W ĆWICZENIACH/.test(all) && document.querySelectorAll('.exups .li .frt img').length;
+    const all = document.body.innerHTML; const ups = /Nowe rangi w ćwiczeniach/i.test(all) && document.querySelectorAll('.exups .li .frt img').length;
     document.querySelectorAll('#ru').forEach((o) => o.classList.remove('on'));
     const W = ALL[ALL.length - 1]; workoutSheet(wkey(W));
     const hb = document.querySelectorAll('#sheet .wsx .frt').length; document.querySelector('#sheet .wsx[data-lib1="bench"]').click();
