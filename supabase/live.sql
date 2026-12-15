@@ -56,8 +56,8 @@ begin
           greatest(0, least(99, coalesce(p_set, 0))), now(), coalesce(t0, now()))
   on conflict (user_id) do update
     set title = excluded.title, ex = excluded.ex, setno = excluded.setno,
-        cheers = case when l.at < now() - interval '3 hours' or (t0 is not null and t0 <> l.started) then 0 else l.cheers end,
-        started = case when t0 is not null then t0 when l.at < now() - interval '3 hours' then now() else l.started end,
+        cheers = case when l.at < now() - interval '1 hour' or (t0 is not null and t0 <> l.started) then 0 else l.cheers end,
+        started = case when t0 is not null then t0 when l.at < now() - interval '1 hour' then now() else l.started end,
         at = now()
   returning cheers into c;
   return c;
@@ -69,7 +69,7 @@ language sql security definer set search_path = '' as $$
   delete from public.live where user_id = auth.uid();
 $$;
 
--- Znajomi, którzy teraz ćwiczą.
+-- Znajomi, którzy teraz ćwiczą. Status znika po godzinie bez nowej serii (np. trening porzucony w starej wersji aplikacji).
 create or replace function public.live_list()
 returns table (user_id uuid, nick text, title text, ex text, setno smallint, at timestamptz)
 language sql stable security definer set search_path = '' as $$
@@ -77,7 +77,7 @@ language sql stable security definer set search_path = '' as $$
   from public.live l
   join public.profiles p on p.user_id = l.user_id
   where l.user_id <> auth.uid()
-    and l.at > now() - interval '3 hours'
+    and l.at > now() - interval '1 hour'
     and public.live_ok(auth.uid(), l.user_id)
     and not exists (select 1 from public.posts po where po.user_id = l.user_id and po.created_at > l.started)
   order by l.at desc
@@ -91,7 +91,7 @@ declare me uuid := auth.uid();
 begin
   if me is null or p_user is null or p_user = me then return 'no'; end if;
   if not public.live_ok(me, p_user) then return 'no'; end if;
-  if not exists (select 1 from public.live where user_id = p_user and at > now() - interval '3 hours') then return 'no'; end if;
+  if not exists (select 1 from public.live where user_id = p_user and at > now() - interval '1 hour') then return 'no'; end if;
   if exists (select 1 from public.live_cheer_log where src = me and dst = p_user and at > now() - interval '30 seconds') then return 'slow'; end if;
   insert into public.live_cheer_log (src, dst, at) values (me, p_user, now())
     on conflict (src, dst) do update set at = now();
@@ -125,7 +125,7 @@ declare me uuid := auth.uid();
 begin
   if me is null or p_user is null or p_user = me then return 'no'; end if;
   if not public.live_ok(me, p_user) then return 'no'; end if;
-  if not exists (select 1 from public.live where user_id = p_user and at > now() - interval '3 hours') then return 'no'; end if;
+  if not exists (select 1 from public.live where user_id = p_user and at > now() - interval '1 hour') then return 'no'; end if;
   if exists (select 1 from public.live_cheer_log where src = me and dst = p_user and at > now() - interval '30 seconds') then return 'slow'; end if;
   insert into public.live_cheer_log (src, dst, at) values (me, p_user, now())
     on conflict (src, dst) do update set at = now();

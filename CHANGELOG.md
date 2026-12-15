@@ -3,6 +3,9 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Poprawione
+- Status „ćwiczy” znika po godzinie bez nowej serii, także gdy ktoś porzucił trening w starej wersji aplikacji (wcześniej po 3 godzinach).
+- Powiadomienia push: baza podaje funkcji telefony odbiorcy i wysyła klucz publiczny wymagany przez Supabase.
 
 ## [4.13.0] - 2026-12-15
 ### Dodane
