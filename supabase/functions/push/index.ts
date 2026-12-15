@@ -54,17 +54,22 @@ const db = (path: string, init: RequestInit = {}) =>
 
 Deno.serve(async (req) => {
   if (req.method !== "POST" || !HOOK || req.headers.get("x-forge-hook") !== HOOK) return new Response("forbidden", { status: 403 });
-  let m: { user_id?: string; kind?: string; title?: string; body?: string; url?: string };
+  let m: { user_id?: string; tokens?: unknown; kind?: string; title?: string; body?: string; url?: string };
   try { m = await req.json(); } catch { return new Response("bad json", { status: 400 }); }
   if (!m.user_id || !m.kind || !/^[0-9a-f-]{36}$/.test(m.user_id)) return new Response("bad", { status: 400 });
 
-  const r = await db(`push_devices?select=token,kinds&user_id=eq.${m.user_id}`);
-  const devs: { token: string; kinds: string[] }[] = r.ok ? await r.json() : [];
-  const tokens = devs.filter((d) => d.kinds.includes(m.kind!)).map((d) => d.token);
-  if (!tokens.length) return new Response(JSON.stringify({ sent: 0 }));
+  // telefony podaje baza w prośbie (push_send); zapasowo pytamy bazę sami
+  let tokens: string[] = Array.isArray(m.tokens) ? (m.tokens as unknown[]).filter((t): t is string => typeof t === "string" && t.length > 20).slice(0, 5) : [];
+  if (!tokens.length && SB_KEY) {
+    const r = await db(`push_devices?select=token,kinds&user_id=eq.${m.user_id}`);
+    const devs: { token: string; kinds: string[] }[] = r.ok ? await r.json() : [];
+    tokens = devs.filter((d) => d.kinds.includes(m.kind!)).map((d) => d.token);
+  }
+  if (!tokens.length) return new Response(JSON.stringify({ sent: 0, tokens: 0 }));
 
   const at = await accessToken();
   let sent = 0;
+  const errors: string[] = [];
   for (const token of tokens) {
     const res = await fetch(`https://fcm.googleapis.com/v1/projects/${SA.project_id}/messages:send`, {
       method: "POST",
@@ -78,12 +83,13 @@ Deno.serve(async (req) => {
         },
       }),
     });
-    if (res.ok) sent++;
-    else if (res.status === 404 || res.status === 400) {
+    if (res.ok) { sent++; continue; }
+    errors.push(res.status + " " + (await res.clone().text()).slice(0, 200));
+    if (res.status === 404 || res.status === 400) {
       // telefon odinstalował aplikację albo token wygasł: usuwamy go, żeby nie wysyłać w próżnię
       const t = await res.text();
-      if (/UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(t)) await db(`push_devices?token=eq.${encodeURIComponent(token)}`, { method: "DELETE" });
+      if (SB_KEY && /UNREGISTERED|INVALID_ARGUMENT|NOT_FOUND/.test(t)) await db(`push_devices?token=eq.${encodeURIComponent(token)}`, { method: "DELETE" });
     }
   }
-  return new Response(JSON.stringify({ sent }), { headers: { "Content-Type": "application/json" } });
+  return new Response(JSON.stringify({ sent, tokens: tokens.length, errors }), { headers: { "Content-Type": "application/json" } });
 });

@@ -23,6 +23,9 @@ select t.fails('select * from live', 'permission denied', 'tabela statusów nied
 
 select set_config('request.uid', :'i', false) \gset
 select t.ok((select count(*) = 1 from live_list()), 'znajomy widzi, że ćwiczę');
+reset role; update live set at = now() - interval '70 minutes' where user_id = :'h'; set role authenticated;
+select t.ok((select count(*) = 0 from live_list()), 'po godzinie bez nowej serii status znika (porzucony trening)');
+reset role; update live set at = now() where user_id = :'h'; set role authenticated;
 select t.ok(live_cheer(:'h') = 'ok', 'Dawaj! wysłane');
 select t.ok(live_cheer(:'h') = 'slow', 'drugi doping od razu zablokowany');
 select t.ok(live_cheer(:'i') = 'no', 'nie da się kibicować sobie');

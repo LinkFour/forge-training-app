@@ -55,17 +55,21 @@ grant execute on function public.push_unreg(text) to authenticated;
 -- Wysyłka: tylko gdy odbiorca ma telefon z tym rodzajem powiadomień. Błędy nigdy nie blokują zapisu w bazie.
 create or replace function public.push_send(p_user uuid, p_kind text, p_title text, p_body text, p_url text default '#znajomi')
 returns void language plpgsql security definer set search_path = '' as $$
-declare sec text;
+declare sec text; toks jsonb;
 begin
   if p_user is null then return; end if;
-  if not exists (select 1 from public.push_devices where user_id = p_user and p_kind = any (kinds)) then return; end if;
+  -- telefony odbiorcy z włączonym tym rodzajem: idą w prośbie, funkcja nie musi czytać bazy
+  select jsonb_agg(token) into toks from public.push_devices where user_id = p_user and p_kind = any (kinds);
+  if toks is null then return; end if;
   if to_regnamespace('net') is null or to_regnamespace('vault') is null then return; end if;
   execute 'select decrypted_secret from vault.decrypted_secrets where name = ''push_hook_secret'' limit 1' into sec;
   if sec is null then return; end if;
   execute 'select net.http_post(url := $1, body := $2, headers := $3)'
     using 'https://rkwvcngoovbiexqkknyd.supabase.co/functions/v1/push',
-          jsonb_build_object('user_id', p_user, 'kind', p_kind, 'title', left(p_title, 80), 'body', left(coalesce(p_body, ''), 160), 'url', p_url),
-          jsonb_build_object('Content-Type', 'application/json', 'x-forge-hook', sec);
+          jsonb_build_object('user_id', p_user, 'tokens', toks, 'kind', p_kind, 'title', left(p_title, 80), 'body', left(coalesce(p_body, ''), 160), 'url', p_url),
+          jsonb_build_object('Content-Type', 'application/json', 'x-forge-hook', sec,
+                             -- klucz publiczny (ten sam co w aplikacji): bramka Supabase wymaga go przy każdym wywołaniu funkcji
+                             'apikey', 'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim', 'Authorization', 'Bearer sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim');
 exception when others then
   return;
 end $$;
