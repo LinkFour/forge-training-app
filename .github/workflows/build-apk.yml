@@ -86,14 +86,22 @@ jobs:
       - name: Firebase do projektu Android
         if: env.FORGE_PUSH == '1'
         run: cp "$RUNNER_TEMP/gs.json" android/app/google-services.json
+      - name: Lustro Maven Central (Maven Central potrafi odrzucać serwery GitHuba kodem 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'G'
+          def m = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          allprojects {
+            buildscript { repositories { maven { url m } } }
+            repositories { maven { url m } }
+          }
+          G
       - name: Zbuduj APK
         working-directory: android
         run: |
-          if [ "$HAS_SIGNING_KEY" = "true" ]; then
-            ./gradlew assembleRelease --no-daemon
-          else
-            ./gradlew assembleDebug --no-daemon
-          fi
+          t=assembleDebug; [ "$HAS_SIGNING_KEY" = "true" ] && t=assembleRelease
+          for i in 1 2 3; do ./gradlew $t --no-daemon && exit 0; echo "::warning::Próba $i nieudana, ponawiam za 30 s"; sleep 30; done
+          exit 1
       - name: Zbierz plik APK
         env:
           TAG: ${{ needs.check.outputs.tag }}
