@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.2] - 2026-12-15
+### Poprawione
+- Ćwiczenie robione pierwszy raz dostaje serię rozgrzewkową na pół ciężaru przed seriami roboczymi, także gdy dodajesz je w trakcie treningu.
+- Podpowiedź ciężaru z innego ćwiczenia bierze się tylko z tego samego ruchu na tym samym sprzęcie.
+
 ## [4.12.1] - 2026-12-15
 ### Poprawione
 - Przypinanie odznaki do profilu: gdy profil był akurat zapisywany (np. zaraz po otwarciu aplikacji), zapis się nie udawał. Teraz aplikacja ponawia go po chwili i od razu odświeża ekran.

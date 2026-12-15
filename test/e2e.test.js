@@ -1020,3 +1020,14 @@ test('trening: kolumna „Poprz.” pokazuje kreskę, gdy ostatnio nie było tej
   assert.equal(work[3], '–'); assert.equal(work[4], '–'); assert.notEqual(work[0], '–');
   assert.deepEqual(errors, []);
 });
+
+test('nowe ćwiczenie: najpierw seria rozgrzewkowa na pół ciężaru', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build();
+    const p = planFor(['calfst'])[0];
+    return p.sets.map((q) => [q.k, q.kg, q.r]);
+  });
+  assert.equal(r[0][0], 'w'); assert.ok(r[0][1] > 0 && r[0][1] < r[1][1], JSON.stringify(r)); assert.equal(r[1][0], 'n');
+  assert.deepEqual(errors, []);
+});
