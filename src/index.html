@@ -1576,14 +1576,14 @@ function renderTrening(){
     const sg=suggest(); const best=sg.pick; const bv=VAR[best][0];
     const why=`${GNAME[best]}: ${sg.out[best].since>=90?'jeszcze nie trenowano':fmt(sg.out[best].since,0)+' dni od ostatniej pracy'}, ${fmt(sg.out[best].w7,1)} serii w 7 dni, gotowość ${Math.round(sg.out[best].ready)}%.`;
     const hl=histList(3);
-    v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${dlBanner()}
+    v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${coachOn()||dlActive()?dlBanner():''}
     <div class="row" style="gap:8px;margin:6px 0 12px"><button class="btn${S.prog&&progOf()?' ghost':''}" style="flex:1" data-a="empty">+ Nowy trening</button>${ALL.length?`<button class="btn ghost" style="flex:1" data-a="repeat">Powtórz ostatni</button>`:''}</div>
     ${(S.tpl&&S.tpl.length)?`${foldS('t_tpl','Moje treningi',S.tpl.length+'',1)}<div class="list">${S.tpl.map((t,i)=>`<div class="li tpr"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.ids.length} ${plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 0;color:var(--mu)">${ic('zamknij','ii')}</button></div>`).join('')}</div>${foldE}`:''}
     ${foldS('t_hist','Historia',ALL.length?ALL.length+'':'',1)}
      ${hl?`<div class="list" id="hist">${hl}</div>${ALL.length>3?`<button class="lnk" style="margin-top:8px" data-a="allhist">Wszystkie (${ALL.length})</button>`:''}`:ill('empty')+'<div class="sub" style="text-align:center">Tu pojawią się Twoje treningi.</div>'}${foldE}
-    ${recCard(sg,best,why)}
+    ${coachOn()?`${recCard(sg,best,why)}
     ${foldS('t_ready','Gotowość partii','',0)}${sg.order.concat([sg.out.core]).map(o=>`<div class="row" style="margin:7px 0"><b style="width:60px">${GNAME[o.g]}</b><div class="bar sp"><i style="width:${o.ready}%;background:${o.ready>66?'var(--ice)':o.ready>33?'var(--ac2)':'var(--bad)'}"></i></div><span class="sub" style="width:50px;text-align:right">${Math.round(o.ready)}%</span></div>`).join('')}<div class="src">Gotowość jest szacowana z ostatnich serii. Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni. </div>${foldE}
-    ${progCard()}`;
+    ${progCard()}`:''}`;
     return;
   }
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
@@ -1605,7 +1605,7 @@ function renderTrening(){
       ${(e.cv==='db'||plateLoaded(e))?`<div class="hint" id="h${xi}_${si}">${si&&+s.kg===+x.s[si-1].kg?'':e.cv==='db'?(s.kg?'= '+wf(s.kg/2)+' '+UK()+' na rękę':''):plateHint(e,s.kg)}</div>`:''}
       ${s.done&&s.k!=='w'?`<div class="rir"><button class="rirq" data-a="rirhelp" aria-label="Co to jest RIR">RIR ⓘ</button>${[0,1,2,3,4].map(v=>`<button class="${s.rir===v?'on':''}" data-a="rir:${xi}.${si}.${v}" aria-label="Zapas ${v} powtórzeń">${v===4?'4+':v}</button>`).join('')}</div>`:''}`).join('')}</div>
     ${(S.set.notes&&S.set.notes[x.id])||S._ntx===x.id?`<input class="search" data-nt="${xi}" value="${esc((S.set.notes&&S.set.notes[x.id])||'')}" placeholder="Notatka do ćwiczenia (np. ustawienie siedzenia)" style="margin:8px 0 0;font-size:var(--t3)">`:''}<button class="btn ghost sm addset" data-a="add:${xi}">+ seria</button></div>`}).join('')}
-  <button class="btn ghost" style="width:100%" data-a="pick">+ Dodaj ćwiczenie</button><div class="wlinks">${a.ex.length?`<button class="lnk" data-a="savetpl">Zapisz jako mój trening</button><button class="lnk" data-a="corefin">Dodaj core na koniec</button>`:''}<button class="lnk" style="color:var(--bad)" data-a="drop">Odrzuć trening</button></div>
+  <button class="btn ghost" style="width:100%" data-a="pick">+ Dodaj ćwiczenie</button><div class="wlinks">${a.ex.length?`<button class="lnk" data-a="savetpl">Zapisz jako mój trening</button>${coachOn()?'<button class="lnk" data-a="corefin">Dodaj core na koniec</button>':''}`:''}<button class="lnk" style="color:var(--bad)" data-a="drop">Odrzuć trening</button></div>
   <div id="rest"></div>`;
   const clk=()=>{const c=$('#clock');if(c&&S.active){if(actStale(S.active)){const l=actLast(S.active);c.textContent='Ostatnia seria '+(dstr(l)===dstr(Date.now())?'dziś':dstr(l)===dstr(Date.now()-864e5)?'wczoraj':new Date(l).toLocaleDateString('pl-PL',{day:'numeric',month:'long'}))+' o '+hm(l);return}const m=Math.floor((Date.now()-S.active.t0)/60000);c.textContent=m+' min'}}; clk(); tick();
 }
@@ -2807,6 +2807,7 @@ function renderWiecej(){
    <div class="row" style="margin:4px 0 8px;min-height:44px"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="16" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
    <div style="margin:4px 0 10px"><div style="margin-bottom:6px">Domyślna przerwa</div><div class="seg" style="margin:0">${[[0,'Auto'],[60,'1:00'],[90,'1:30'],[120,'2:00'],[180,'3:00']].map(([t,n])=>`<button class="${(S.set.restDef||0)===t?'on':''}" data-a="rdef:${t}">${n}</button>`).join('')}</div><div class="sub" style="margin-top:6px">Auto dobiera przerwę do ćwiczenia: 3:00 przy ciężkich wielostawowych, 1:15 przy izolacji. Dla pojedynczego ćwiczenia zmienisz ją w treningu (⏱).</div></div>
    ${sw('theme','Jasny motyw',!!S.set.lt)}
+   ${sw('tg:coach','Plan i podpowiedzi trenera',coachOn(),'Plan na tydzień, gotowe programy, gotowość partii i lżejsze tygodnie')}
    ${sbS?sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych'):''}${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
    ${sw('tg:wake','Ekran nie gaśnie podczas treningu',S.set.wake!==0)}
    ${sw('tg:notif','Powiadomienie o końcu przerwy',!!S.set.notif,'Gdy aplikacja jest w tle')}${isNat()?sw('tg:rem','Przypomnienie o celu tygodnia',!!S.set.rem,'Pod koniec tygodnia, gdy brakuje treningów do celu'):''}${foldE}
@@ -2903,7 +2904,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   else if(a==='bkdl')bkDownload();
   else if(a==='csvx')exportCSV();
   else if(a==='tg'&&arg==='unitlb'){S.set.unit=LB()?'kg':'lb';save();build();renderWiecej();toast(LB()?'<b>Ciężary w funtach</b><br>Wszystko zapisane zostaje bez zmian, przeliczamy tylko wyświetlanie.':'<b>Ciężary w kilogramach</b>')}
-  else if(a==='tg'){const k=arg,cur=k==='notif'||k==='rem'?!!S.set[k]:S.set[k]!==0;S.set[k]=cur?0:1;if(k==='notif'&&S.set.notif&&window.Notification&&Notification.permission==='default')Notification.requestPermission();if(k==='snd'&&S.set.snd!==0){unlockAudio();beep()}save();wakeSync();renderWiecej();if(k==='rem'&&window.forgeRemind)window.forgeRemind(true);if(k==='live'&&S.set.live===0)liveEnd()}
+  else if(a==='tg'){const k=arg,cur=k==='coach'?coachOn():k==='notif'||k==='rem'?!!S.set[k]:S.set[k]!==0;S.set[k]=cur?0:1;if(k==='notif'&&S.set.notif&&window.Notification&&Notification.permission==='default')Notification.requestPermission();if(k==='snd'&&S.set.snd!==0){unlockAudio();beep()}save();wakeSync();renderWiecej();if(k==='rem'&&window.forgeRemind)window.forgeRemind(true);if(k==='live'&&S.set.live===0)liveEnd()}
   else if(a==='snaps'){const a2=snaps();sheet(`<h2>Kopie automatyczne</h2><div class="sub" style="margin-bottom:10px">Raz dziennie aplikacja zapisuje kopię na tym urządzeniu i trzyma ostatnie 4 dni. Pomaga cofnąć pomyłkę, ale nie zastąpi pobranej kopii.</div>${a2.length?a2.slice().reverse().map((x,i)=>`<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>${x.d}</b><div class="sub">${x.o.user.length} własnych treningów, ${x.o.body.length} pomiarów</div></div><button class="btn ghost sm" data-a="snaprs:${a2.length-1-i}">Przywróć</button></div>`).join(''):'<div class="tip">Brak migawek.</div>'}`)}
   else if(a==='snaprs'){const x=snaps()[+arg];if(x){closeSheet();withUndo('Przywrócono migawkę',()=>applyBk(x.o));route()}}
 });
@@ -3197,6 +3198,8 @@ function fatigue(){
   const blocked=dlActive()||(S.set.dlSnooze||0)>now||(ps&&ps.deload);
   return {pts,reasons,suggest:!blocked&&perf>=1&&pts>=2};
 }
+/* 4.12: funkcje trenerskie (plan, programy, gotowość partii, lżejsze tygodnie) są domyślnie schowane. Kto już ma ustawiony program, ma je dalej włączone. */
+const coachOn=()=>S.set.coach!=null?!!S.set.coach:!!S.prog;
 function dlBanner(){return dlActive()?`<div class="tip ice" style="margin-bottom:10px">Lżejszy tydzień do ${new Date(S.set.dl.until).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}: ciężary −10% i o jedną serię mniej.</div>`:''}
 function dlCard(){
   if(dlActive()){const u=new Date(S.set.dl.until).toLocaleDateString('pl-PL',{day:'numeric',month:'long'});
@@ -3725,7 +3728,7 @@ function profReport(uid){sheet(`<h2>Zgłoś profil</h2><div class="sub" style="m
     catch(e){toast(/too_many/.test((e&&e.code)||'')?'Za dużo zgłoszeń dzisiaj. Spróbuj jutro.':'Nie udało się wysłać zgłoszenia.');b.disabled=false}})}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-pf]');if(!b)return;if(b.dataset.pf==='edit')profEdit();else if(b.dataset.pf==='brag')meCardShare();else if(b.dataset.pf==='rep')profReport(b.dataset.k)});
 /* Postęp: podzakładki Wykresy / Rekordy / Coach w jednej karcie paska */
-function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;const me=['postac','profil','wiecej'].includes(id),T=me?[['postac','Postać'],['profil','Profil'],['wiecej','Ustawienia']]:[['postep','Wykresy'],['rekordy','Rekordy'],['coach','Coach']];
+function subnav(id){const v=$('#v-'+id);if(!v||v.querySelector('.subnav'))return;const me=['postac','profil','wiecej'].includes(id),T=me?[['postac','Postać'],['profil','Profil'],['wiecej','Ustawienia']]:[['postep','Wykresy'],['rekordy','Rekordy']].concat(coachOn()?[['coach','Plan']]:[]);
   /* kolejność jak w aplikacjach: pasek u góry (logo z lewej, profil z prawej), duży tytuł, pod nim przełącznik zakładek */
   const seg=`<div class="seg subnav">${T.map(([k,n])=>`<button data-sub="${k}" class="${k===id?'on':''}">${n}</button>`).join('')}</div>`;
   const h=v.querySelector('h1');let top=h;while(top&&top.parentElement!==v)top=top.parentElement;
@@ -3810,7 +3813,7 @@ document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.data
   if(k==='kg'){const h=document.getElementById('h'+xi+'_'+si);if(h){const e=LIB[S.active.ex[xi].id];h.textContent=e.cv==='db'?(s.kg?'= '+wf(s.kg/2)+' '+UK()+' na rękę':''):plateHint(e,s.kg)}}});
 function route(){
   const ids=['postac','profil','trening','coach','postep','rekordy','znajomi','wiecej'];
-  const v=(location.hash||'#postac').slice(1); const id=ids.includes(v)?v:'postac';
+  let v=(location.hash||'#postac').slice(1); if(v==='coach'&&!coachOn())v='postep'; const id=ids.includes(v)?v:'postac';
   $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep',profil:'postac',wiecej:'postac'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
   ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
 }

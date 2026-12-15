@@ -10,6 +10,7 @@ after(async () => { await browser.close(); });
 
 test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zakładki bez błędów', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { location.hash = '#trening'; });
   await page.click('[data-a="empty"]');
   await page.fill('#q', 'wyciskanie sztangą leżąc');
@@ -385,6 +386,7 @@ test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiaj
 
 test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treningi zwinięte', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { S._pf = null; location.hash = '#trening'; });
   await page.click('[data-a="empty"]');
   assert.ok(await page.isHidden('#pkp'), 'filtry schowane');
@@ -608,6 +610,7 @@ test('reakcja widoczna od razu, cofa się przy błędzie', async () => {
 
 test('coach: na dziś na górze, do poprawy najwyżej 3 widoczne', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { for (let i = 0; i < 12; i++) S.user.push({ d: dstr(Date.now() - i * 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); save(); build(); location.hash = '#coach'; });
   await page.waitForTimeout(200);
   assert.ok(await page.$('#v-coach .cday'), 'blok Na dziś');
@@ -944,5 +947,20 @@ test('po treningu: panel nowych rang w ćwiczeniach; historia i własny post pok
   assert.ok(r.ups >= 1, 'panel nowych rang z ikonkami: ' + r.ups);
   assert.equal(r.hb, 2); assert.ok(r.lib);
   assert.equal(r.pv, 1);
+  assert.deepEqual(errors, []);
+});
+
+test('funkcje trenerskie są domyślnie schowane i wracają przełącznikiem', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    for (let i = 0; i < 6; i++) S.user.push({ d: dstr(Date.now() - i * 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); save(); build();
+    location.hash = '#trening'; renderTrening();
+    const off = { ready: !!document.querySelector('[data-fold="t_ready"], #v-trening .rec'), txt: /Gotowość partii/.test($('#v-trening').textContent) };
+    location.hash = '#coach'; route(); const red = location.hash; renderPostep(); const tabOff = [...document.querySelectorAll('#v-postep .subnav button')].map((b) => b.textContent);
+    S.set.coach = 1; save(); renderTrening(); const on = /Gotowość partii/.test($('#v-trening').textContent); renderPostep(); const tabOn = [...document.querySelectorAll('#v-postep .subnav button')].map((b) => b.textContent);
+    return { off, red, tabOff, on, tabOn };
+  });
+  assert.equal(r.off.txt, false); assert.deepEqual(r.tabOff, ['Wykresy', 'Rekordy']);
+  assert.ok(r.on); assert.deepEqual(r.tabOn, ['Wykresy', 'Rekordy', 'Plan']);
   assert.deepEqual(errors, []);
 });
