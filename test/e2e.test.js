@@ -832,7 +832,7 @@ test('wyzwania sezonowe: postęp w tym miesiącu, odznaka i XP', async () => {
   assert.deepEqual(errors, []);
 });
 
-test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie treningu', async () => {
+test('trening na żywo: lista ćwiczących znajomych, Dopinguj i doping w trakcie treningu', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(async () => {
     window.__calls = []; let cheers = 0;
@@ -854,8 +854,8 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
   });
   assert.match(r.txt, /Teraz na siłowni/); assert.match(r.txt, /Igor/); assert.match(r.txt, /Przysiad, seria 3/);
   assert.ok(r.calls.includes('rpc/live_cheer')); assert.ok(r.calls.includes('rpc/live_set')); assert.ok(r.calls.includes('rpc/live_end'));
-  assert.match(r.toastTxt, /Igor kibicuje Ci/);
-  assert.equal(r.chN, 1); assert.equal(r.kb, 1); assert.ok(r.quiet); assert.match(r.from, /Kibicują Ci: Igor/); assert.equal(r.noEv, 1);
+  assert.match(r.toastTxt, /Igor dopinguje Cię/);
+  assert.equal(r.chN, 1); assert.equal(r.kb, 1); assert.ok(r.quiet); assert.match(r.from, /Dopingują Cię: Igor/); assert.equal(r.noEv, 1);
   assert.deepEqual(errors, []);
 });
 
