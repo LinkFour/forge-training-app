@@ -960,7 +960,7 @@ test('funkcje trenerskie są domyślnie schowane i wracają przełącznikiem', a
     S.set.coach = 1; save(); renderTrening(); const on = /Gotowość partii/.test($('#v-trening').textContent); renderPostep(); const tabOn = [...document.querySelectorAll('#v-postep .subnav button')].map((b) => b.textContent);
     return { off, red, tabOff, on, tabOn };
   });
-  assert.equal(r.off.txt, false); assert.deepEqual(r.tabOff, ['Wykresy', 'Rekordy']);
-  assert.ok(r.on); assert.deepEqual(r.tabOn, ['Wykresy', 'Rekordy', 'Plan']);
+  assert.equal(r.off.txt, false); assert.deepEqual(r.tabOff, ['Ćwiczenia', 'Wykresy']);
+  assert.ok(r.on); assert.deepEqual(r.tabOn, ['Ćwiczenia', 'Wykresy', 'Plan']);
   assert.deepEqual(errors, []);
 });
