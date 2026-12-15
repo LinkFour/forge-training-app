@@ -10,6 +10,7 @@ after(async () => { await browser.close(); });
 
 test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zakładki bez błędów', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { location.hash = '#trening'; });
   await page.click('[data-a="empty"]');
   await page.fill('#q', 'wyciskanie sztangą leżąc');
@@ -147,6 +148,7 @@ test('powitanie: „Pomiń” zamyka i nie wraca', async () => {
   await page.waitForSelector('#ob_skip');
   await page.click('#ob_skip');
   assert.equal(await page.evaluate(() => S.set.ob), 1);
+  await page.waitForTimeout(400);
   await page.reload();
   await page.waitForTimeout(1000);
   assert.equal(await page.evaluate(() => document.querySelector('#sheet').classList.contains('on')), false);
@@ -310,10 +312,11 @@ test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości',
   // w treningu: zwiń i rozwiń
   await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 110, r: 2 }, { k: 'n', kg: 100, r: 10 }, { k: 'n', kg: 100, r: 10 }]; save(); renderTrening(); });
   await page.click('[data-a="ck:0.0"]');
-  assert.match(await page.textContent('#toast'), /Ciężar: 110×2/);
+  await page.waitForFunction(() => /Nowy rekord[\s\S]*Ciężar: 110×2/.test((document.getElementById('nt') || {}).textContent || ''));
   await page.click('[data-a="ck:0.1"]');
   await page.click('[data-a="ck:0.2"]');
-  assert.match(await page.textContent('#toast'), /Objętość: 2220 kg/);
+  await page.evaluate(() => nSkip());
+  await page.waitForFunction(() => /Objętość: 2220 kg/.test((document.getElementById('nt') || {}).textContent || ''));
   await page.click('[data-a="fold:0"]');
   assert.match(await page.textContent('.exf'), /3\/3 serie/);
   assert.equal(await page.$('[data-i="0.0.kg"]'), null, 'zwinięte ćwiczenie nie pokazuje serii');
@@ -384,6 +387,7 @@ test('popularne nazwy: opis pod nazwą, stare nazwy i scalone ćwiczenia trafiaj
 
 test('wybór ćwiczenia: filtry pod przyciskiem, zakładka Twoje; polecane treningi zwinięte', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { S._pf = null; location.hash = '#trening'; });
   await page.click('[data-a="empty"]');
   assert.ok(await page.isHidden('#pkp'), 'filtry schowane');
@@ -607,6 +611,7 @@ test('reakcja widoczna od razu, cofa się przy błędzie', async () => {
 
 test('coach: na dziś na górze, do poprawy najwyżej 3 widoczne', async () => {
   const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.coach = 1; save(); });
   await page.evaluate(() => { for (let i = 0; i < 12; i++) S.user.push({ d: dstr(Date.now() - i * 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); save(); build(); location.hash = '#coach'; });
   await page.waitForTimeout(200);
   assert.ok(await page.$('#v-coach .cday'), 'blok Na dziś');
@@ -828,7 +833,7 @@ test('wyzwania sezonowe: postęp w tym miesiącu, odznaka i XP', async () => {
   assert.deepEqual(errors, []);
 });
 
-test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie treningu', async () => {
+test('trening na żywo: lista ćwiczących znajomych, Dopinguj i doping w trakcie treningu', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(async () => {
     window.__calls = []; let cheers = 0;
@@ -842,7 +847,7 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
     const chN = S.set.chN;
     startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
     cheers = 2; await liveCheersPoll(); renderTrening();
-    const toastTxt = (document.getElementById('toast') || {}).textContent || '';
+    await new Promise((res) => setTimeout(res, 50)); const toastTxt = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.t)).join(' ');
     const from = $('#livefrom') && !$('#livefrom').hidden ? $('#livefrom').textContent : '';
     const kb = cats().find((c) => c.id === 'dw');
     await liveEnd(); window.__noev = 1; LIVE.noEv = 0; startCopy('Push B', [['bench', 2, 60, 8]]); await liveCheersPoll(); const noEv = LIVE.noEv; await liveEnd();
@@ -850,8 +855,8 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
   });
   assert.match(r.txt, /Teraz na siłowni/); assert.match(r.txt, /Igor/); assert.match(r.txt, /Przysiad, seria 3/);
   assert.ok(r.calls.includes('rpc/live_cheer')); assert.ok(r.calls.includes('rpc/live_set')); assert.ok(r.calls.includes('rpc/live_end'));
-  assert.match(r.toastTxt, /Igor kibicuje Ci/);
-  assert.equal(r.chN, 1); assert.equal(r.kb, 1); assert.ok(r.quiet); assert.match(r.from, /Kibicują Ci: Igor/); assert.equal(r.noEv, 1);
+  assert.match(r.toastTxt, /Igor dopinguje Cię/);
+  assert.equal(r.chN, 1); assert.equal(r.kb, 1); assert.ok(r.quiet); assert.match(r.from, /Dopingują Cię: Igor/); assert.equal(r.noEv, 1);
   assert.deepEqual(errors, []);
 });
 
@@ -921,5 +926,60 @@ test('maszyny: wersja ze stosem i na talerze mają wspólną rangę, każda poka
   assert.ok(r.same && r.own && r.row, JSON.stringify(r));
   assert.equal(r.twn, 2);
   assert.ok(r.txt);
+  assert.deepEqual(errors, []);
+});
+
+test('po treningu: panel nowych rang w ćwiczeniach; historia i własny post pokazują rangę i otwierają ćwiczenie', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.body = [{ d: '2026-01-01', kg: 80 }]; save(); build(); location.hash = '#trening';
+    startWorkout('Push A', ['bench', 'pushdown']); S.active.ex.forEach((x) => x.s.forEach((q) => { q.kg = x.id === 'bench' ? 100 : 40; q.r = 8; q.done = true; })); save(); finish();
+    await new Promise((res) => setTimeout(res, 300));
+    const all = document.body.innerHTML; const ups = /Nowe rangi w ćwiczeniach/i.test(all) && document.querySelectorAll('.exups .li .frt img').length;
+    document.querySelectorAll('#ru').forEach((o) => o.classList.remove('on'));
+    const W = ALL[ALL.length - 1]; workoutSheet(wkey(W));
+    const hb = document.querySelectorAll('#sheet .wsx .frt').length; document.querySelector('#sheet .wsx[data-lib1="bench"]').click();
+    const lib = /Progi rang/.test(document.querySelector('#sheet').textContent);
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' };
+    FD.list = [{ id: 501, user_id: 'u1', nick: 'Ja', at: new Date().toISOString(), title: 'Push A', vis: 'friends', reacts: {}, comments: 0, data: { min: 50, sets: 6, vol: 3000, ex: [{ i: 'bench', n: 3, kg: 100, r: 8 }] } }];
+    let pv = 0; try { postView(501); pv = document.querySelectorAll('#sheet [data-lib1="bench"] .frt').length; } catch (e) { pv = String(e); }
+    return { ups, hb, lib, pv };
+  });
+  assert.ok(r.ups >= 1, 'panel nowych rang z ikonkami: ' + r.ups);
+  assert.equal(r.hb, 2); assert.ok(r.lib);
+  assert.equal(r.pv, 1);
+  assert.deepEqual(errors, []);
+});
+
+test('funkcje trenerskie są domyślnie schowane i wracają przełącznikiem', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    for (let i = 0; i < 6; i++) S.user.push({ d: dstr(Date.now() - i * 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); save(); build();
+    location.hash = '#trening'; renderTrening();
+    const off = { ready: !!document.querySelector('[data-fold="t_ready"], #v-trening .rec'), txt: /Gotowość partii/.test($('#v-trening').textContent) };
+    location.hash = '#coach'; route(); const red = location.hash; renderPostep(); const tabOff = [...document.querySelectorAll('#v-postep .subnav button')].map((b) => b.textContent);
+    S.set.coach = 1; save(); renderTrening(); const on = /Gotowość partii/.test($('#v-trening').textContent); renderPostep(); const tabOn = [...document.querySelectorAll('#v-postep .subnav button')].map((b) => b.textContent);
+    return { off, red, tabOff, on, tabOn };
+  });
+  assert.equal(r.off.txt, false); assert.deepEqual(r.tabOff, ['Ćwiczenia', 'Wykresy']);
+  assert.ok(r.on); assert.deepEqual(r.tabOn, ['Ćwiczenia', 'Wykresy', 'Plan']);
+  assert.deepEqual(errors, []);
+});
+
+test('trening: dyskretna podpowiedź do następnej rangi i awans od razu po serii', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.body = [{ d: '2026-01-01', kg: 80 }]; S.user.push({ d: dstr(Date.now() - 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[95, 5, 'n']] }] }); save(); build();
+    const st = A.ex[LIB.bench.h], i0 = st.rank.i, cl = CLS[LIB.bench.cls];
+    const need = invScore(cl, i0 + 1) * BW() / bwF();
+    location.hash = '#trening'; startWorkout('A', ['bench']); renderTrening();
+    const hint = (document.querySelector('#v-trening .rkh') || {}).textContent || '';
+    const x = S.active.ex[0], j = x.s.findIndex((q) => q.k !== 'w'); x.s[j].kg = Math.ceil(need / (1 + 5 / 30) / 2.5) * 2.5 + 2.5; x.s[j].r = 5; save(); renderTrening();
+    document.querySelector(`[data-a="ck:0.${j}"]`).click();
+    await new Promise((res) => setTimeout(res, 50));
+    const all = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.h + ' ' + o.t + ' ' + (o.s || ''))).join(' | ');
+    return { i0, hint, all, cur: st.best.e1, need };
+  });
+  assert.match(r.hint, /do rangi/); assert.match(r.all, /Nowa ranga/, JSON.stringify(r));
   assert.deepEqual(errors, []);
 });

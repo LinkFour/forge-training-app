@@ -4,6 +4,33 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-12-15
+### Dodane
+- Nowe powiadomienia o nagrodach: osobna karta na każdą nagrodę z ikoną, opisem i XP, kolejno jedna po drugiej. Dotknięcie albo ruch w górę pokazuje następną.
+- Awans rangi ćwiczenia widać od razu po serii, która go daje, a nie dopiero po treningu.
+- Gdy do następnej rangi ćwiczenia jest blisko, pod nazwą ćwiczenia pojawia się mała podpowiedź, np. „do rangi Diament: 95 kg × 6”.
+- Nowe grafiki: ikony powiadomień, ikony dolnego paska, puste ekrany, ekrany powitalne i symbole odznak.
+- Podsumowanie po treningu pokazuje też, ile przybyło do następnej rangi postaci i każdego ćwiczenia (paski się wypełniają), rekordy całego treningu (np. „Największa objętość w historii”), a elementy wjeżdżają po kolei.
+- Odznaki i zdjęcia sylwetki są w zakładce Postać.
+- Znajomi: podium dla trzech pierwszych miejsc w rankingu i podpowiedź, kogo wyprzedzić następnego. W Aktywności rekord znajomego ma złoty pasek z pucharem, a reakcja wystrzeliwuje z animacją.
+- Ekran awansu ma tło w stylu grafik do social mediów.
+- W trakcie treningu przycisk „Mięśnie” pokazuje na sylwetce, co dziś pracuje. Mięśnie pomocnicze liczą się w połowie, np. wyciskanie na klatę to 0,5 serii na triceps.
+- Nowe podsumowanie po treningu: XP nabija się na oczach z rozbiciem (serie, ukończenie, rekordy, zadania), pasek poziomu się wypełnia, przy awansie pojawia się „Nowy poziom”. Do tego porównanie z poprzednim takim treningiem, postęp tygodnia, rekordy zgrupowane po ćwiczeniu, awanse partii z ikonami rang i sylwetka z pracującymi mięśniami.
+
+### Zmienione
+- Dolny pasek: Postać, Trening, Ćwiczenia, Znajomi. Zakładka Ćwiczenia to wyszukiwarka wszystkich ćwiczeń i Twoje rekordy, obok są Wykresy.
+- Funkcje trenerskie (plan na tydzień, programy, gotowość partii, lżejsze tygodnie, dodatek core) są domyślnie schowane. Włączysz je w Ustawieniach: „Plan i podpowiedzi trenera”. Kto ma ustawiony program, ma je dalej włączone.
+- Prostszy język w całej aplikacji, np. „Dopinguj” zamiast „Dawaj!”, „1RM” i „Max na 1 powtórzenie” zamiast „Szacowany e1RM”, krótsze opisy rang i poziomów.
+- Nazwy ćwiczeń w treningach znajomych też otwierają kartę ćwiczenia.
+
+## [4.11.5] - 2026-12-14
+### Dodane
+- Po treningu nowy panel „Nowe rangi w ćwiczeniach”: które ćwiczenia wskoczyły na wyższą rangę, z małymi ikonkami rang.
+- Historia treningów i własne treningi na profilu pokazują przy każdym ćwiczeniu jego rangę. Dotknięcie ćwiczenia otwiera jego kartę.
+
+### Zmienione
+- Poziomy mają kolory ze spokojnej palety, nowy co 5 poziomów: od szarości przez zielenie i błękity do fioletu, różu i złota. Kolor widać przy poziomie na ekranie Postać, u znajomych, w rankingu i na pasku XP.
+
 ## [4.11.4] - 2026-12-14
 ### Dodane
 - Nowe maszyny na talerze: low row, wyciskanie na ławce ujemnej, prostowanie nóg, szrugsy i hip thrust. Każda ma wspólną rangę ze swoją wersją ze stosem.
