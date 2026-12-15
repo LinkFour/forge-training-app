@@ -504,10 +504,11 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 #nt .nzi{width:48px;height:48px}#nt .nzi>*{width:44px!important;height:44px!important}#nt .nzi .medal{--s:40px;width:40px!important;height:44px!important}
 #nt .nzb b,#nt .nzb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#nt .nzb b{font-size:var(--t4)}
 #nt .nzx{width:58px;height:48px;box-sizing:border-box;padding:0;justify-content:center}
+#nt .nzc{height:80px;padding:0 14px 4px 12px;gap:12px}#nt .nzb{justify-content:center;gap:2px;align-self:stretch}#nt .nzb small,#nt .nzb b,#nt .nzb span{line-height:1.25;margin:0}#nt .nzb small{font-size:11px}#nt .nzb span{font-size:12px}#nt .nzp{height:2px;bottom:6px;left:12px;right:12px;opacity:.8}
 @media (prefers-reduced-motion:reduce){#nt,#nt.out{transition:opacity .2s}#nt.on .nzi,#nt.on .nzc::after{animation:none}}
 #nt .nzim{width:48px!important;height:48px!important;object-fit:contain;filter:drop-shadow(0 4px 10px #0007)}
 .illi{width:min(220px,60%);height:auto;display:block;margin:0 auto}
-.obimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:4px 0 14px}
+.obimg{display:block;width:100%;max-height:34vh;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:16px;margin:4px 0 14px}
 .nvi{display:block;width:26px;height:26px;margin:0 auto;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 </style>
 </head>
@@ -2682,7 +2683,7 @@ const liveOn=()=>S.set.live!==0&&!!sbS&&!!(FR.me&&FR.me.share);
 async function livePush(force){const a=S.active;if(!a||!liveOn())return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
   const x=nextSet&&nextSet();let ex='',no=0;try{if(x){ex=LIB[a.ex[x.xi].id].n;no=x.si+1}else{const i=a.ex.findIndex(q=>q.s.some(s=>!s.done));const q=a.ex[i>=0?i:a.ex.length-1];ex=q?LIB[q.id].n:'';no=q?q.s.filter(s=>s.done).length:0}}catch(e){}
   try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no)});
-    const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)notify({k:'cheer',h:'Doping',t:'Znajomi Cię dopingują'+(n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''),s:'Dawaj, jeszcze jedna seria',c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer')});LIVE.cheers=n}catch(e){}}
+    const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)notify({k:'cheer',h:'Doping',t:'Znajomi Cię dopingują'+(n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''),c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer')});LIVE.cheers=n}catch(e){}}
 async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;try{await sbRest('POST','rpc/live_end',{})}catch(e){}}
 async function liveLoad(){if(!sbS||!FR.me||LIVE.busy)return;LIVE.busy=1;try{const L=(await sbRest('POST','rpc/live_list',{}))||[];LIVE.map={};L.forEach(r=>LIVE.map[r.user_id]=r);LIVE.t=Date.now()}catch(e){}LIVE.busy=0}
 function liveHtml(){const L=Object.values(LIVE.map);if(!L.length)return '';
@@ -2693,7 +2694,7 @@ async function liveCheersPoll(){const a=S.active;if(!a||!liveOn()||LIVE.noEv||LI
     const L=(await sbRest('POST','rpc/live_cheers',{p_since:since}))||[];const nw=L.filter(r=>+r.id>(LIVE.cid||0));
     if(nw.length){LIVE.cid=Math.max(...nw.map(r=>+r.id));LIVE.cs=nw[nw.length-1].at;const nk=[...new Set(nw.map(r=>r.nick))];
       LIVE.from=[...new Set((LIVE.from||[]).concat(nk))];
-      notify({k:'cheer',h:'Doping',t:`${esc(nk.slice(0,3).join(', '))}${nk.length>3?' i inni':''} ${nk.length>1?'dopingują':'dopinguje'} Cię`,s:'Dawaj, jeszcze jedna seria',c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer'),vib:[50,30,50,30,50]});
+      notify({k:'cheer',h:'Doping',t:`${esc(nk.slice(0,3).join(', '))}${nk.length>3?' i inni':''} ${nk.length>1?'dopingują':'dopinguje'} Cię`,c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer'),vib:[50,30,50,30,50]});
       const c=$('#livefrom');if(c){c.hidden=false;c.querySelector('span').textContent=LIVE.from.join(', ')}}}
   catch(e){if(/\(404\)|PGRST202|live_cheers/.test(String(e&&(e.code||e.message)||e)))LIVE.noEv=1}LIVE.cpb=0}
 async function liveCheer(id,btn){const nick=(LIVE.map[id]||{}).nick||'Znajomy';if(btn){btn.disabled=true;btn.textContent='Wysyłam'}
