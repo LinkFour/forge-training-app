@@ -2463,19 +2463,21 @@ function finish(){
   const wRec=prevW.length>=3?[vol>best(volOf)&&'Największa objętość w historii',sets>best(w=>w.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').length,0))&&'Najwięcej serii w historii'].filter(Boolean):[];
   const tU=A.tier.i>before.tier.i,tf0=tU?0:before.tier.f,tf1=A.tier.f,tdp=Math.round((A.total-(before.tot||0))*100)/1;
   pages.push(`<div class="sh1"><div class="kick">Trening zapisany</div><div class="big stt">${esc(a.title)}</div><div class="sub">${new Date(te).toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})}</div>
+   <div class="grid3 sumt"><div class="tile"><b>${durOk(mins,sets)||'-'}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${volS(vol,1)}</b><span>objętość</span></div></div>
+   ${dv!=null?`<div class="cmpc ${dv>=0?'ok':'dn'}">${dv>=0?'▲':'▼'} Objętość ${dv>=0?'+':'−'}${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”</div>`:''}
    <div class="xpbig"><b data-cnt="${xp}">+0</b><span>XP</span></div>
    <div class="xpparts">${xpParts.map(([n,v])=>`<span>${n} <b>+${v}</b></span>`).join('')}</div>
    <div class="lvbox${lvUp?' up':''}" style="--cc:${lvCol(A.lvl)}"><div class="row"><span>Poziom ${lvB(lvUp?before.lvl:A.lvl)}</span><span class="sp"></span><span class="sub lvnx">${lvUp?'':'do następnego '+fmt(Math.max(0,A.xn-A.xp),0)+' XP'}</span></div>
     <div class="bar lvbar"><i data-from="${lvUp?Math.round((before.xpf||0)*100):Math.round((before.xpf||0)*100)}" data-to="${lvUp?100:Math.round(A.xpf*100)}" style="width:${Math.round((before.xpf||0)*100)}%"></i></div>
-    ${lvUp?`<div class="lvnew">Nowy poziom ${lvB(A.lvl)}</div>`:''}</div>
-   ${A.tier.i<9?`<div class="lvbox tbox" style="--cc:${A.tier.c}"><div class="row"><img class="tim" src="${RANKM[A.tier.i]}" alt=""><span>Postać: <b style="color:${A.tier.c}">${A.tier.n}</b></span><span class="sp"></span>${!tU&&A.total>(before.tot||0)+.005?`<span class="tup">+${fmt(Math.max(1,Math.round((A.total-(before.tot||0))*100)),0)}%</span>`:''}</div>
+    ${lvUp?`<div class="lvnew">Nowy poziom ${lvB(A.lvl)}</div>`:''}</div></div>`);
+  pages.push(`<div class="kick">Postęp</div>
+${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total)}</div><div class="big glint" style="--c:${A.tier.c};color:${A.tier.c};font-size:var(--t8)">${A.tier.n}</div><div class="sub">Nowa ranga postaci</div>`:''}
+   ${!tU&&A.tier.i<9?`<div class="lvbox tbox" style="--cc:${A.tier.c}"><div class="row"><img class="tim" src="${RANKM[A.tier.i]}" alt=""><span>Postać: <b style="color:${A.tier.c}">${A.tier.n}</b></span><span class="sp"></span>${!tU&&A.total>(before.tot||0)+.005?`<span class="tup">+${fmt(Math.max(1,Math.round((A.total-(before.tot||0))*100)),0)}%</span>`:''}</div>
     <div class="bar lvbar"><i data-to="${Math.round(tf1*100)}" style="width:${Math.round(tf0*100)}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(tf1*100)}% drogi do rangi ${TIERS[A.tier.i+1][0]}</div></div>`:''}
    ${wRec.map(t=>`<div class="wrec">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span>${t}</span></div>`).join('')}
-   <div class="grid3 sumt"><div class="tile"><b>${durOk(mins,sets)||'-'}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${volS(vol,1)}</b><span>objętość</span></div></div>
-   ${dv!=null?`<div class="cmpc ${dv>=0?'ok':'dn'}">${dv>=0?'▲':'▼'} Objętość ${dv>=0?'+':'−'}${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”</div>`:''}
-   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>`:''}</div>`);
-  if(prs.length||tierUp||rankups.length)pages.push(`<div class="kick">Osiągnięcia</div>
-   ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total)}</div><div class="big glint" style="--c:${A.tier.c};color:${A.tier.c};font-size:var(--t8)">${A.tier.n}</div><div class="sub">Nowa ranga postaci</div>`:''}
+   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>`:''}
+
+   
    ${prs.length?`<h3 class="sh3">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:ic('rekord','ih')} ${prs.length===1?'Nowy rekord':'Nowe rekordy'}</h3><div class="list prl" style="text-align:left">${Object.values(prs.reduce((g,p)=>{(g[p.e.n]=g[p.e.n]||[]).push(p);return g},{})).map(L=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(L[0].e.n)}</b>${L.map(p=>`<div class="prr"><span>${p.lab}</span><b>${p.val}</b>${p.diff?`<em>${p.diff}</em>`:''}</div>`).join('')}</div></div>`).join('')}</div>`:''}
    ${rankups.length?`<h3 class="sh3">${UI.n_lvl?`<img src="${UI.n_lvl}" alt="">`:''} Awanse partii</h3><div class="list" style="text-align:left">${rankups.map(m=>`<div class="li"><div style="flex:1;min-width:0"><b>${MU[m]}</b><div class="sub">było ${TIERS[Math.max(0,before.mus[m])][0]}</div></div>${badge(A.mus[m].tier)}</div>`).join('')}</div>`:''}`);
   if(exUps.length)pages.push(`<div class="kick">Nowe rangi w ćwiczeniach</div><div class="list exups" style="text-align:left;margin-top:12px">${exUps.map(u=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(u.e.n)}</b><div class="sub">${u.was>=0?'było '+TIERS[u.was][0]:'pierwsza ranga'}</div></div>${badge(u.st.rank,u.st.est)}</div>`).join('')}</div>`);
