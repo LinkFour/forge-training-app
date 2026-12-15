@@ -65,7 +65,9 @@ begin
   execute 'select net.http_post(url := $1, body := $2, headers := $3)'
     using 'https://rkwvcngoovbiexqkknyd.supabase.co/functions/v1/push',
           jsonb_build_object('user_id', p_user, 'kind', p_kind, 'title', left(p_title, 80), 'body', left(coalesce(p_body, ''), 160), 'url', p_url),
-          jsonb_build_object('Content-Type', 'application/json', 'x-forge-hook', sec);
+          jsonb_build_object('Content-Type', 'application/json', 'x-forge-hook', sec,
+                             -- klucz publiczny (ten sam co w aplikacji): bramka Supabase wymaga go przy każdym wywołaniu funkcji
+                             'apikey', 'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim', 'Authorization', 'Bearer sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim');
 exception when others then
   return;
 end $$;
