@@ -1120,3 +1120,24 @@ test('usuń konto w aplikacji: ekran z opisem, zgoda i wpisanie USUŃ', async ()
   await page.waitForFunction(() => window.__del === 1 && !sbS);
   assert.deepEqual(errors, []);
 });
+
+test('powiadomienia push: sekcja w Ustawieniach, rodzaje i wyrejestrowanie przy wylogowaniu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    window.__p = []; window.forgePush = { on: async (k) => { window.__p.push(['on', k.join(',')]); return true; }, off: async () => { window.__p.push(['off']); } };
+    sbS = { id: 'u1', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; window.sbRest = async () => null; window.sbAuth = async () => ({});
+    location.hash = '#wiecej';
+  });
+  await page.waitForSelector('[data-a="push"]', { state: 'attached' });
+  await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
+  await page.click('[data-a="push"]');
+  await page.waitForFunction(() => window.__p.length === 1);
+  assert.equal(await page.evaluate(() => window.__p[0][1]), 'invite,accept,comment,react,cheer');
+  await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
+  await page.click('[data-a="pk:react"]');
+  await page.waitForFunction(() => window.__p.length === 2);
+  assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer', 'wyłączone reakcje nie idą na serwer');
+  await page.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'acclogout'; document.body.appendChild(b); b.click(); });
+  await page.waitForFunction(() => window.__p.some((x) => x[0] === 'off') && !sbS);
+  assert.deepEqual(errors, []);
+});

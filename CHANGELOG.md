@@ -8,6 +8,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Dodane
 - Import treningów ze Stronga (eksport CSV): rozgrzewki, dropsety, funty przeliczane na kilogramy, nazwy ćwiczeń rozpoznawane jak przy Hevy.
 - Płomień przy serii tygodni z celem: pojawia się od 2 tygodni, rośnie i zmienia kolor co kilka tygodni (Trening, Postać, znajomi, podsumowanie).
+- Powiadomienia od znajomych przy zamkniętej aplikacji (Android): zaproszenia, przyjęte zaproszenia, komentarze i odpowiedzi, reakcje (najwyżej jedno na trening co 10 minut) i doping. Każdy rodzaj wyłączysz w Ustawieniach. Wymaga uruchomienia supabase/push.sql i konfiguracji z docs/push.md.
+- Usuwanie konta w aplikacji: ten sam ekran z opisem co na stronie, z zaznaczeniem zgody i wpisaniem „USUŃ”.
 - Strona do usuwania konta bez aplikacji (wymóg Google Play): linkfour.github.io/forge-training-app/usun-konto.html. Wymaga zalogowania, zaznaczenia zgody i wpisania „USUŃ”, a przed usunięciem wyjaśnia, co znika, a co zostaje na telefonie.
 
 ### Poprawione

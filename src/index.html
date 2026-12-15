@@ -573,6 +573,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .flm{display:inline-block;vertical-align:-2px;margin-right:3px}.flm svg{width:100%;height:100%;fill:var(--fc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 45%,transparent))}.flm .fi{fill:#ffe7b0;opacity:.85}.flm.hot svg{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes flk{50%{transform:scale(1.06) rotate(-2deg)}}.flc{font-size:var(--t3);font-weight:700;color:var(--mu);margin-left:6px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.flm.hot svg{animation:none}}
 .dlist{margin:0 0 6px;padding-left:20px;color:var(--mu);font-size:var(--t3)}.dlist li{margin:3px 0}.chk{display:flex;gap:10px;align-items:flex-start;font-size:var(--t3)}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.pushask{display:flex;gap:12px;align-items:flex-start}.pushask img{width:44px;height:44px;flex:none;object-fit:contain}.pushask b{display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -2945,6 +2946,10 @@ function renderWiecej(){
    ${sbS?sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych'):''}${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
    ${sw('tg:wake','Ekran nie gaśnie podczas treningu',S.set.wake!==0)}
    ${sw('tg:notif','Powiadomienie o końcu przerwy',!!S.set.notif,'Gdy aplikacja jest w tle')}${isNat()?sw('tg:rem','Przypomnienie o celu tygodnia',!!S.set.rem,'Pod koniec tygodnia, gdy brakuje treningów do celu'):''}${foldE}
+  ${window.forgePush&&sbS?`${foldS('push','Powiadomienia od znajomych',S.set.push?'włączone':'wyłączone',0)}
+   ${sw('push','Powiadomienia przy zamkniętej aplikacji',!!S.set.push,'Przychodzą na telefon jak wiadomości')}
+   ${S.set.push?PUSHK.map(([k,n,sub])=>sw('pk:'+k,n,!(S.set.pk&&S.set.pk[k]===0),sub)).join(''):''}
+   <div class="sub" id="push_m" style="margin-top:6px"></div>${foldE}`:''}
   ${foldS('conv','Jak zapisywać ciężar','',0)}${Object.entries(CV).map(([k,[a,b]])=>`<div style="margin:8px 0"><b>${a}</b><div class="sub">${b}</div></div>`).join('')}<div class="sub" style="margin-top:10px">Przykład: wznosy bokiem z hantlami 2 × 10 kg zapisujesz jako 20 kg. Tak samo liczy Hevy, więc historia się zgadza.</div>${foldE}
   ${foldS('bk','Kopia zapasowa i import',S.set.lastBk?'kopia '+dpl(S.set.lastBk):'brak kopii',0)}
    <div class="sub">Dane są zapisane tylko na tym urządzeniu. Warto co jakiś czas pobrać kopię i zachować ją w chmurze albo wysłać sobie.</div>
@@ -3046,6 +3051,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   if(a==='undo'){if(undoFn){undoFn();undoFn=null;toast('<b>Przywrócono</b>')}}
   else if(a==='bkdl')bkDownload();
   else if(a==='csvx')exportCSV();
+  else if(a==='push'){if(S.set.push){S.set.push=0;save();window.forgePush&&window.forgePush.off();route()}else{S.set.push=1;save();route();Promise.resolve(window.forgePush&&window.forgePush.on(pushKinds())).then(ok=>{if(ok){if(arg==='z')toast('<b>Powiadomienia włączone</b><br>Zmienisz je w Ustawieniach.');return}S.set.push=0;save();route();const m=$('#push_m');if(m)m.textContent='Android nie pozwolił na powiadomienia. Włącz je w ustawieniach telefonu: Aplikacje, Forge, Powiadomienia.';else toast('<b>Powiadomienia zablokowane</b><br>Włącz je w ustawieniach telefonu: Aplikacje, Forge, Powiadomienia.')})}}
+  else if(a==='pushno'){S.set.push=0;save();route()}
+  else if(a==='pk'){S.set.pk=S.set.pk||{};S.set.pk[arg]=S.set.pk[arg]===0?1:0;save();pushSync();renderWiecej()}
   else if(a==='tg'&&arg==='unitlb'){S.set.unit=LB()?'kg':'lb';save();build();renderWiecej();toast(LB()?'<b>Ciężary w funtach</b><br>Wszystko zapisane zostaje bez zmian, przeliczamy tylko wyświetlanie.':'<b>Ciężary w kilogramach</b>')}
   else if(a==='tg'){const k=arg,cur=k==='coach'?coachOn():k==='notif'||k==='rem'?!!S.set[k]:S.set[k]!==0;S.set[k]=cur?0:1;if(k==='notif'&&S.set.notif&&window.Notification&&Notification.permission==='default')Notification.requestPermission();if(k==='snd'&&S.set.snd!==0){unlockAudio();beep()}save();wakeSync();renderWiecej();if(k==='rem'&&window.forgeRemind)window.forgeRemind(true);if(k==='live'&&S.set.live===0)liveEnd()}
   else if(a==='snaps'){const a2=snaps();sheet(`<h2>Kopie automatyczne</h2><div class="sub" style="margin-bottom:10px">Raz dziennie aplikacja zapisuje kopię na tym urządzeniu i trzyma ostatnie 4 dni. Pomaga cofnąć pomyłkę, ale nie zastąpi pobranej kopii.</div>${a2.length?a2.slice().reverse().map((x,i)=>`<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>${x.d}</b><div class="sub">${x.o.user.length} własnych treningów, ${x.o.body.length} pomiarów</div></div><button class="btn ghost sm" data-a="snaprs:${a2.length-1-i}">Przywróć</button></div>`).join(''):'<div class="tip">Brak migawek.</div>'}`)}
@@ -3437,7 +3445,7 @@ async function cloudInit(){
 const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim'};
 const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
 const sbOn=()=>!!(SB.url&&SB.key);
-function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
+function sbSave(x){const pid=sbS&&sbS.id;sbS=x;if((x&&x.id)!==pid)setTimeout(()=>{try{pushSync()}catch(e){}},0);try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
 function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/profiles_nick_uq/.test(m))return 'Ten nick jest już zajęty. Wybierz inny.';if(/profiles_nick_ok/.test(m))return 'Nick może mieć 2-16 znaków: litery, cyfry, spację, _ . -';if(/too_fast/.test(m))return 'Za szybko. Spróbuj za chwilę.';if(/stats_invalid/.test(m))return 'Serwer odrzucił statystyki.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
 async function sbAuth(path,body,tok,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})})}catch(e){throw {code:'Brak połączenia z internetem.'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:sbErr(j)};return j}
 function sbSess(j){return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),id:j.user&&j.user.id,email:j.user&&j.user.email}}
@@ -3476,7 +3484,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     else if(a==='accup'){busy(1);accMsg('Zakładam konto…',1);const j=await sbAuth('signup',{email:em(),password:pw()});if(j.access_token){sbSave(sbSess(j));closeSheet();toast('<b>Konto założone</b><br>Wysyłam dane na konto…');await sbStart(true);route()}else accMsg('Sprawdź skrzynkę i kliknij link w wiadomości. Potem zaloguj się tutaj.',1)}
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
-    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
+    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});if(window.forgePush)await window.forgePush.off();try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
     else if(a==='accdel'){delSheet()}
     else if(a==='accdel2'){busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;closeSheet();cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
   }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel2'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
@@ -3537,6 +3545,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
 });
 /* ================= Znajomi i rankingi (4.0) ================= */
 const FR={me:undefined,list:null,busy:0,err:'',rk:'all',t:0};let frLastSt='';
+/* 4.13: powiadomienia push. Rodzaje: zaproszenia, przyjęcia, komentarze, reakcje, doping */
+const PUSHK=[['invite','Zaproszenia do znajomych'],['accept','Przyjęte zaproszenia'],['comment','Komentarze i odpowiedzi'],['react','Reakcje na trening','Najwyżej jedno na trening co 10 minut'],['cheer','Doping w trakcie treningu']];
+const pushKinds=()=>PUSHK.map(k=>k[0]).filter(k=>!(S.set.pk&&S.set.pk[k]===0));
+function pushSync(){if(!window.forgePush)return;if(sbS&&S.set.push)window.forgePush.on(pushKinds());}
 function frReset(){FR.me=undefined;FR.list=null;FR.err='';FR.t=0;frLastSt=''}
 const FRMSG={notfound:'Nie ma nikogo z takim kodem. Sprawdź, czy dobrze przepisałeś.',self:'To Twój własny kod.',already:'Już jesteście znajomymi.',pending:'Zaproszenie już czeka na akceptację.',limit:'Za dużo zaproszeń naraz. Poczekaj, aż ktoś odpowie.',slow:'Za dużo prób w ciągu godziny. Spróbuj później.',noprofile:'Najpierw dołącz do Znajomych.',auth:'Zaloguj się ponownie.'};
 function frStats(){
@@ -3619,7 +3631,7 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(Date.now()-LIVE.t>60000){LIVE.t=Date.now();liveLoad().then(()=>{if(location.hash==='#znajomi'&&Object.keys(LIVE.map).length&&!document.querySelector('.livec'))renderZnajomi()})}
   const L=FR.list||[],inc=L.filter(f=>f.status==='pending'&&f.incoming),acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
   const me=FR.me,rk=me.share?frRanking():'';
-  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1>${NT.L?`<button class="frgear ntb" id="ntb" data-fr="nt" aria-label="Powiadomienia">${ic('powiadomienia')}<em ${ntUnread()?'':'hidden'}>${ntUnread()>29?'30+':ntUnread()}</em></button>`:''}<button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych">${ic('ustawienia')}</button></div>`+
+  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1>${NT.L?`<button class="frgear ntb" id="ntb" data-fr="nt" aria-label="Powiadomienia">${ic('powiadomienia')}<em ${ntUnread()?'':'hidden'}>${ntUnread()>29?'30+':ntUnread()}</em></button>`:''}<button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych">${ic('ustawienia')}</button></div>`+(window.forgePush&&S.set.push===undefined&&acc.length?`<div class="card pushask">${UI.n_friend?`<img src="${UI.n_friend}" alt="">`:''}<div><b>Nie przegap komentarzy</b><div class="sub">Damy znać, gdy ktoś skomentuje Twój trening, doda Cię albo dopinguje.</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-a="push:z">Włącz</button><button class="btn ghost sm" data-a="pushno">Nie teraz</button></div></div></div>`:'')+
    `<div class="seg" style="margin-bottom:12px">${[['rank','Ranking'],['feed','Aktywność']].map(([k,n])=>`<button class="${(S._zt||'rank')===k?'on':''}" data-fr="zt" data-k="${k}">${n}</button>`).join('')}</div>`+liveHtml()+
    (inc.length||out.length?`<button class="card frinvb${inc.length?' on':''}" data-fr="inv" data-k="${inc.length?'in':'out'}"><span><b>Zaproszenia</b><small>${inc.length?(inc.length===1?esc(inc[0].nick)+' zaprasza Cię do znajomych':inc.length+' '+plN(inc.length,'osoba czeka','osoby czekają','osób czeka')+' na Twoją odpowiedź'):'Wysłane: '+out.length+', czekają na odpowiedź'}</small></span>${inc.length?`<em>${inc.length}</em>`:''}<i class="lch"></i></button>`:'')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
