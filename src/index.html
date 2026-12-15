@@ -565,6 +565,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 #actbar .abd{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 0 var(--ac);animation:abp 1.6s infinite;flex:none}@keyframes abp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
 #actbar .abt{flex:1;min-width:0;display:flex;flex-direction:column}#actbar .abt b,#actbar .abt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#actbar .abt small{color:var(--mu);font-size:12px}
 #actbar .abm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ac2)}#actbar .abg{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--ac);color:#1a0d05}
+.seasl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seasm{display:block;font-size:11px;font-weight:700;color:var(--ac2)}
 </style>
 </head>
 <body>
@@ -1486,7 +1487,10 @@ function tick(){
   if(!left&&Date.now()-timer.end>6000){timer=null;el.classList.remove('on');return}
 }
 setInterval(()=>{if(timer||!document.hidden)tick()},500);
-function prevText(e,i){const st=A.ex[e.h];if(!st||!st.last)return '';const s=st.last.sets[i]||st.last.sets[st.last.sets.length-1];return setTxt(e,s)}
+/* poprzednio: ta sama seria z ostatniego razu (rozgrzewka do rozgrzewki, robocza do roboczej); jeśli wtedy jej nie było, kreska */
+function prevText(e,i,x){const st=A.ex[e.h];if(!st||!st.last)return '';const all=st.last.all||st.last.sets;
+  if(!x)return all[i]?setTxt(e,all[i]):'–';const w=q=>q==='w',cur=x.s[i],k=x.s.slice(0,i).filter(q=>w(q.k)===w(cur.k)).length;
+  const L=all.filter(q=>w(q[2])===w(cur.k));return L[k]?setTxt(e,L[k]):'–'}
 const wkey=w=>w.d+' '+(w.t||'')+' '+w.w;
 const wname=w=>(S.ren&&S.ren[wkey(w)])||w.w;
 function histList(n=8){
@@ -1682,7 +1686,7 @@ function renderTrening(){
     <button class="exfb" data-a="exm:${xi}" aria-label="Opcje ćwiczenia">${ic('more','mo')}</button><button class="exfb" data-a="fold:${xi}" aria-label="Zwiń ćwiczenie" aria-expanded="true"><i class="lch up"></i></button></div>
     ${sugChip(e,xi)}${rankHint(e)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th" style="text-align:center">Nr</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ '+UK():UK()}</div><div class="th" style="text-align:center">${e.cv==='tm'?(e.u==='min'?'min':'sek.'):'powt.'}</div><div></div>
-    ${x.s.map((s,si)=>`<div class="no ${s.k!=='n'?s.k:''}" data-a="stype:${xi}.${si}" style="cursor:pointer" title="Dotknij, aby zmienić typ serii">${s.k==='w'?'R':s.k==='f'?'F':s.k==='d'?'D':si+1-x.s.slice(0,si).filter(q=>q.k==='w').length}</div><div class="prev">${prevText(e,si)}</div>
+    ${x.s.map((s,si)=>`<div class="no ${s.k!=='n'?s.k:''}" data-a="stype:${xi}.${si}" style="cursor:pointer" title="Dotknij, aby zmienić typ serii">${s.k==='w'?'R':s.k==='f'?'F':s.k==='d'?'D':si+1-x.s.slice(0,si).filter(q=>q.k==='w').length}</div><div class="prev">${prevText(e,si,x)}</div>
       <input inputmode="decimal" enterkeyhint="next" data-i="${xi}.${si}.kg" value="${winp(s.kg)}" ${e.cv==='tm'?'disabled':''} placeholder="${e.cv==='bw'?'MC':UK()}"><input inputmode="numeric" enterkeyhint="next" data-i="${xi}.${si}.r" value="${s.r??''}" placeholder="-">
       <button class="ck ${s.done?'on':''}" data-a="ck:${xi}.${si}" aria-label="Zalicz serię">${ic(s.done?'check':'box','cki')}</button>
       ${(e.cv==='db'||plateLoaded(e))?`<div class="hint" id="h${xi}_${si}">${si&&+s.kg===+x.s[si-1].kg?'':e.cv==='db'?(s.kg?'= '+wf(s.kg/2)+' '+UK()+' na rękę':''):plateHint(e,s.kg)}</div>`:''}
@@ -2781,7 +2785,7 @@ const seasIco=m=>UI['seas_ic_'+(m+1)]?`<img src="${UI['seas_ic_'+(m+1)]}" alt=""
 const seasMedal=(m,L,sm)=>`<div class="medal${sm?' sm':''} ${L?'':'off'}" style="--c:${L?SEAT[L-1][1]:'#6b7385'}"><span>${seasIco(m)}</span></div>`;
 function seasCard(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=SEAS[m],v=seasVal(y,m),L=seasL(v,d.th),nx=d.th[L],left=Math.ceil((new Date(y,m+1,1)-now)/DAY);
   const bg=UI['seas_'+(m+1)];
-  return `<div class="seas${bg?' seasi':''}" data-a="seas"${bg?` style="--sbg:url(${bg})"`:''}><div class="row" style="align-items:center;gap:10px">${seasMedal(m,L,1)}<div style="flex:1;min-width:0"><span class="seasl">${MONPL[m]}: ${d.n}</span><div class="sub">${L?`<b style="color:${SEAT[L-1][1]}">${SEAT[L-1][0]}</b>, `:''}${nx!=null?`do ${({Brąz:'Brązu',Srebro:'Srebra',Złoto:'Złota',Mistrz:'Mistrza'})[SEAT[L][0]]}: ${seasU(d,nx-v)}`:'najwyższy poziom'}</div></div></div>
+  return `<div class="seas${bg?' seasi':''}" data-a="seas"${bg?` style="--sbg:url(${bg})"`:''}><div class="row" style="align-items:center;gap:10px">${seasMedal(m,L,1)}<div style="flex:1;min-width:0"><small class="seasm">${MONPL[m]}</small><span class="seasl">${d.n}</span><div class="sub">${L?`<b style="color:${SEAT[L-1][1]}">${SEAT[L-1][0]}</b>, `:''}${nx!=null?`do ${({Brąz:'Brązu',Srebro:'Srebra',Złoto:'Złota',Mistrz:'Mistrza'})[SEAT[L][0]]}: ${seasU(d,nx-v)}`:'najwyższy poziom'}</div></div></div>
    <div class="seasb">${d.th.map((t,k)=>`<i class="${k<L?'on':''}" style="--c:${SEAT[k][1]}"><b style="width:${Math.max(0,Math.min(100,(v-(k?d.th[k-1]:0))/(t-(k?d.th[k-1]:0))*100))}%"></b></i>`).join('')}</div>
    <div class="sub">${seasU(d,v)}${nx!=null?`, zostało ${left} ${plN(left,'dzień','dni','dni')}`:''}</div></div>`}
 function seasSheet(){const now=new Date(),d=SEAS[now.getMonth()];sheet(`<h2>Wyzwanie miesiąca</h2><div class="sub" style="margin-bottom:10px">Co miesiąc nowe wyzwanie z czterema poziomami: Brąz, Srebro, Złoto i Mistrz. Odznakę zdobywasz tylko w danym miesiącu. Zdobyte znajdziesz w Odznakach, w zakładce Sezonowe.</div>

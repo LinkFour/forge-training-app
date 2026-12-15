@@ -1008,3 +1008,15 @@ test('trwający trening: pasek na innych zakładkach wraca do treningu', async (
   assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false);
   assert.deepEqual(errors, []);
 });
+
+test('trening: kolumna „Poprz.” pokazuje kreskę, gdy ostatnio nie było tej serii', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    S.user.push({ d: dstr(Date.now() - 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[40, 10, 'w'], [80, 8, 'n'], [82.5, 6, 'n'], [85, 5, 'n']] }] }); save(); build();
+    location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; while (x.s.filter((q) => q.k !== 'w').length < 5) x.s.push({ k: 'n', kg: 80, r: 8 }); save(); renderTrening();
+    return [...document.querySelectorAll('#v-trening .prev')].map((d) => d.textContent);
+  });
+  const work = r.slice(r.length - 5);
+  assert.equal(work[3], '–'); assert.equal(work[4], '–'); assert.notEqual(work[0], '–');
+  assert.deepEqual(errors, []);
+});
