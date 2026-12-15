@@ -476,6 +476,31 @@ html.lt #rest{background:#fffffff2;border-color:var(--line);box-shadow:0 4px 18p
 .twn{margin:12px 0 0;padding:10px 12px;background:var(--s1);border-radius:10px}.twn>.sub{margin-bottom:6px}.twr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--ln,rgba(255,255,255,.06));cursor:pointer}.twr>span:first-child{flex:1;min-width:0;font-size:var(--t4)}.twr.on>span:first-child{font-weight:700}
 .livefrom{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 14%,var(--s1));font-size:var(--t4)}.livefrom b{color:var(--ac);margin-right:4px}.livefrom[hidden]{display:none}
 .wsx{margin:6px 0;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.wsx:first-of-type{border-top:0}.wsx .frt,.exups .frt{flex:none}
+
+#nt{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));width:min(420px,calc(100% - 20px));z-index:95;transform:translate(-50%,-150%);opacity:0;transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .25s;cursor:pointer;touch-action:none}
+#nt.on{transform:translate(-50%,0);opacity:1}#nt.out{transform:translate(-50%,-150%);opacity:0;transition:transform .28s ease-in,opacity .28s}
+#nt .nzc{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px 14px 12px;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--nc) 24%,#171b24),#161a22 62%);border:1px solid color-mix(in srgb,var(--nc) 50%,transparent);box-shadow:0 16px 40px #000a,0 0 32px color-mix(in srgb,var(--nc) 22%,transparent)}
+#nt .nzc::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff1f 50%,transparent 65%);transform:translateX(-120%)}
+#nt.on .nzc::after{animation:ntsh 1.1s .35s ease-out}
+@keyframes ntsh{to{transform:translateX(120%)}}
+#nt .nzi{flex:none;width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--nc) 38%,transparent),transparent 70%)}
+#nt.on .nzi{animation:ntpop .6s .15s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes ntpop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+#nt .nzi .medal{--s:46px}
+#nt .nzg{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--nc) 22%,#10131a);border:1px solid color-mix(in srgb,var(--nc) 55%,transparent);color:var(--nc)}
+#nt .nzg .ico{width:24px;height:24px;fill:currentColor}
+#nt .nza{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px var(--fd,inherit);color:#1a0d05;background:linear-gradient(140deg,color-mix(in srgb,var(--nc) 60%,#fff),var(--nc));box-shadow:0 0 0 3px color-mix(in srgb,var(--nc) 30%,transparent)}
+#nt .nzb{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+#nt .nzb small{font-size:var(--t2);font-weight:700;color:var(--nc);letter-spacing:.02em}#nt .nzb small i{font-style:normal;font-weight:500;color:var(--mu);margin-left:4px}
+#nt .nzb b{font-size:var(--t5);line-height:1.2;color:var(--tx);overflow-wrap:anywhere}
+#nt .nzb span{font-size:var(--t3);color:var(--mu);line-height:1.3}#nt .nzb em{font-style:normal;opacity:.7}
+#nt .nzx{flex:none;display:flex;flex-direction:column;align-items:center;padding:6px 10px;border-radius:12px;background:linear-gradient(160deg,#f6d57a,#e3a44e);color:#2a1604;box-shadow:0 4px 14px #e3a44e55}
+#nt .nzx b{font:800 var(--t6) var(--fd,inherit);line-height:1;font-variant-numeric:tabular-nums}#nt .nzx small{font-size:10px;font-weight:800;letter-spacing:.08em}
+#nt .nzp{position:absolute;left:14px;right:14px;bottom:5px;height:3px;border-radius:2px;background:color-mix(in srgb,var(--nc) 70%,transparent);transform-origin:left;transform:scaleX(0)}
+#nt.on .nzp{animation:ntpr linear forwards}@keyframes ntpr{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#nt .nzq{position:absolute;right:12px;top:-8px;font-style:normal;font-size:10px;font-weight:700;padding:2px 7px;border-radius:8px;background:var(--s3);color:var(--mu);border:1px solid var(--line)}
+body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
+@media (prefers-reduced-motion:reduce){#nt,#nt.out{transition:opacity .2s}#nt.on .nzi,#nt.on .nzc::after{animation:none}}
 </style>
 </head>
 <body>
@@ -2359,7 +2384,7 @@ function finish(){
   const before={tier:A.tier,lvl:A.lvl,best:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.best.e1])),bs:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.bs?v.bs.slice():null])),mkg:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mkg||0])),mvol:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mvol||0])),mus:Object.fromEntries(Object.entries(A.mus).map(([k,v])=>[k,v.tier?v.tier.i:-1])),er:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.rank?v.rank.i:-1]))};
   const qb=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done).map(x=>x.k):[],qAll=!!(A.q&&A.q.cur&&A.q.cur.all);
   if(a.dl)S.set.dlLast=Date.now(); const te=a.t0?actEnd(a):Date.now(); S.user.push({d:dstr(te),t:hm(te),w:a.title,e:ex,...(a.t0?{m:Math.max(1,Math.round((te-a.t0)/60000))}:{})}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){progMark(a.prog.k!=null?a.prog.k:progState().k);S.set.progTot=(S.set.progTot||0)+1} const g0=new Set(goalsOf().filter(g=>g.done).map(g=>g.id)); S.active=null; timer=null; save(); build(); liveEnd();
-  goalsOf().filter(g=>g.done&&!g0.has(g.id)).forEach(g=>setTimeout(()=>toast(`<b>Cel osiągnięty!</b><br>${esc(g.h)}: ${wk(g.kg,1)} × ${g.r}. +${GOAL_XP} XP`),1800));
+  goalsOf().filter(g=>g.done&&!g0.has(g.id)).forEach(g=>setTimeout(()=>notify({k:'goal',h:'Cel osiągnięty',t:esc(g.h),s:`${wk(g.kg,1)} × ${g.r}`,xp:GOAL_XP,c:'#6fc3a0',i:nIco('check','#6fc3a0')}),1800));
   const recs=[];ex.forEach(x=>{const st=A.ex[x.n],e=libOf(x.n);if(!st||!e)return;
     if(e.cv==='tm'){if(prH.includes(x.n))recs.push({h:x.n,e,k:'t'});return}
     const ok=before.mkg[x.n]||0,ov=before.mvol[x.n]||0;
@@ -2369,7 +2394,7 @@ function finish(){
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
   const qNew=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done&&!qb.includes(x.k)):[],qBon=!!(A.q&&A.q.cur&&A.q.cur.all&&!qAll),qx=qNew.length*QXP+(qBon?QBON:0);
-  if(qx)setTimeout(()=>toast(esc((qNew.length?'Zadanie wykonane: '+qNew.map(x=>x.t).join(', ')+'. ':'')+(qBon?'Komplet zadań! ':'')+'+'+qx+' XP'),4500),900);
+  if(qx)setTimeout(()=>{qNew.forEach(x=>notify({k:'quest',h:'Zadanie wykonane',t:esc(x.t),xp:QXP,c:'#78a3cf',i:nIco('check','#78a3cf')}));if(qBon)notify({k:'quest',h:'Komplet zadań',t:'Wszystkie zadania tygodnia zrobione',xp:QBON,c:'#a78fd0',i:nIco('rekord','#a78fd0')})},900);
   const xp=sets*10+40+recs.length*60+qx, mins=Math.max(1,Math.round((te-a.t0)/60000)), W=S.user[S.user.length-1];
   if(durOk(mins,sets))W.min=mins;else{delete W.m;delete W.min}save();const canPost=sbS&&!window.claude&&FR.me!==null,prIds=newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean);let pVis=feedVis();
   const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
@@ -2648,7 +2673,7 @@ const liveOn=()=>S.set.live!==0&&!!sbS&&!!(FR.me&&FR.me.share);
 async function livePush(force){const a=S.active;if(!a||!liveOn())return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
   const x=nextSet&&nextSet();let ex='',no=0;try{if(x){ex=LIB[a.ex[x.xi].id].n;no=x.si+1}else{const i=a.ex.findIndex(q=>q.s.some(s=>!s.done));const q=a.ex[i>=0?i:a.ex.length-1];ex=q?LIB[q.id].n:'';no=q?q.s.filter(s=>s.done).length:0}}catch(e){}
   try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no)});
-    const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)toast(`<b>Dawaj!</b><br>Znajomi Ci kibicują${n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''}.`);LIVE.cheers=n}catch(e){}}
+    const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)notify({k:'cheer',h:'Dawaj!',t:'Znajomi Ci kibicują'+(n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''),s:'Jeszcze jedna seria!',c:'#e08a5e',i:nIco('r_fire','#e08a5e')});LIVE.cheers=n}catch(e){}}
 async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;try{await sbRest('POST','rpc/live_end',{})}catch(e){}}
 async function liveLoad(){if(!sbS||!FR.me||LIVE.busy)return;LIVE.busy=1;try{const L=(await sbRest('POST','rpc/live_list',{}))||[];LIVE.map={};L.forEach(r=>LIVE.map[r.user_id]=r);LIVE.t=Date.now()}catch(e){}LIVE.busy=0}
 function liveHtml(){const L=Object.values(LIVE.map);if(!L.length)return '';
@@ -2659,7 +2684,7 @@ async function liveCheersPoll(){const a=S.active;if(!a||!liveOn()||LIVE.noEv||LI
     const L=(await sbRest('POST','rpc/live_cheers',{p_since:since}))||[];const nw=L.filter(r=>+r.id>(LIVE.cid||0));
     if(nw.length){LIVE.cid=Math.max(...nw.map(r=>+r.id));LIVE.cs=nw[nw.length-1].at;const nk=[...new Set(nw.map(r=>r.nick))];
       LIVE.from=[...new Set((LIVE.from||[]).concat(nk))];
-      toast(`<b>Dawaj!</b><br>${esc(nk.slice(0,3).join(', '))}${nk.length>3?' i inni':''} ${nk.length>1?'kibicują':'kibicuje'} Ci.`);try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}
+      notify({k:'cheer',h:'Dawaj!',t:`${esc(nk.slice(0,3).join(', '))}${nk.length>3?' i inni':''} ${nk.length>1?'kibicują':'kibicuje'} Ci`,s:'Jeszcze jedna seria!',c:'#e08a5e',i:nAv(nk[0]),vib:[50,30,50,30,50]});
       const c=$('#livefrom');if(c){c.hidden=false;c.querySelector('span').textContent=LIVE.from.join(', ')}}}
   catch(e){if(/\(404\)|PGRST202|live_cheers/.test(String(e&&(e.code||e.message)||e)))LIVE.noEv=1}LIVE.cpb=0}
 async function liveCheer(id,btn){const nick=(LIVE.map[id]||{}).nick||'Znajomy';if(btn){btn.disabled=true;btn.textContent='Wysyłam'}
@@ -3012,13 +3037,37 @@ function catSheet(id){
   <h3 style="margin:4px 0 4px">Kamienie milowe</h3><div class="list">${c.th.map((t,k)=>{const ok=c.val>=t,col=lvlC(k,n),d=ok&&c.when?c.when(t):null;return `<div class="li" style="cursor:default;gap:12px">${medal(ok?col.c:'#6b7385',c.ic,ok).replace('class="medal','class="medal sm')}<div style="flex:1"><b>${esc(thTxt(c,t))}</b><div class="sub">${esc(col[0])}</div></div><div class="sub" style="text-align:right">${ok?(d?d:'zdobyte'):'jeszcze '+fmtN(t-c.val)}<br>+${50*(k+1)} XP</div></div>`}).join('')}</div>
   ${typeof sbS!=='undefined'&&sbS&&L?(S.set.pin&&S.set.pin.split('.')[0]===c.id?`<button class="btn ghost" style="width:100%;margin-top:14px" data-pin="">Odepnij z profilu</button>`:`<button class="btn" style="width:100%;margin-top:14px" data-pin="${c.id}">Przypnij do profilu</button>`):''}`);
 }
+
+/* 4.11.6: powiadomienia o nagrodach. Każda nagroda to osobna karta: ikona w kolorze nagrody, nagłówek, co dokładnie dostałeś i ile XP.
+   Karty idą w kolejce jedna po drugiej, dotknięcie albo ruch palca w górę pokazuje następną. Zwykłe komunikaty dalej idą przez toast(). */
+const NQ=[];let NTT=null,NOn=0;
+let NTot=0,NIdx=0;
+function notify(o){if(!o)return;NQ.push(o);NTot++;if(!NOn){NOn=1;setTimeout(nNext,0)}}
+function nNext(){const o=NQ.shift();let n=$('#nt');if(!o){NOn=0;NTot=0;NIdx=0;document.body.classList.remove('nton');return}NOn=1;NIdx++;
+  if(!n){n=document.createElement('div');n.id='nt';n.setAttribute('role','status');document.body.appendChild(n);
+    n.addEventListener('click',nSkip);let y0=null;n.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+    n.addEventListener('touchmove',e=>{if(y0==null)return;const d=e.touches[0].clientY-y0;if(d<0)n.style.transform=`translate(-50%,${d}px)`},{passive:true});
+    n.addEventListener('touchend',e=>{const d=(e.changedTouches[0].clientY)-(y0||0);n.style.transform='';y0=null;if(d<-30)nSkip()})}
+  const ms=o.ms||3600;document.body.classList.add('nton');
+  n.style.setProperty('--nc',o.c||'#e08a5e');n.className='k-'+(o.k||'x');
+  n.innerHTML=`<div class="nzc"><div class="nzi">${o.i||''}</div><div class="nzb"><small>${o.h||''}${NTot>1?` <i>${NIdx} z ${NTot}</i>`:''}</small><b>${o.t||''}</b>${o.s?`<span>${o.s}</span>`:''}</div>${o.xp?`<div class="nzx"><b data-xp="${o.xp}">+0</b><small>XP</small></div>`:''}</div><i class="nzp" style="animation-duration:${ms}ms"></i>`;
+  void n.offsetWidth;n.classList.add('on');
+  const x=n.querySelector('[data-xp]');if(x){const to=+x.dataset.xp,t0=performance.now();const st=t=>{const f=Math.min(1,(t-t0)/700);x.textContent='+'+Math.round(to*(1-Math.pow(1-f,3)));if(f<1&&n.contains(x))requestAnimationFrame(st)};setTimeout(()=>requestAnimationFrame(st),250)}
+  try{navigator.vibrate&&navigator.vibrate(o.vib||[30,40,60])}catch(e){}
+  clearTimeout(NTT);NTT=setTimeout(nSkip,ms)}
+function nSkip(){const n=$('#nt');clearTimeout(NTT);if(!n||!n.classList.contains('on'))return nNext();n.classList.remove('on');n.classList.add('out');setTimeout(()=>{n.classList.remove('out');nNext()},280)}
+const nIco=(name,c)=>`<span class="nzg" style="--nc:${c||'#e3b384'}">${ic(name)}</span>`;
+const nAv=nick=>`<span class="nza">${esc(String(nick||'?').trim().charAt(0).toUpperCase())}</span>`;
 function checkBadges(){
   const ids=[],names={};cats().forEach(c=>{const L=lvlOf(c);for(let k=0;k<L;k++){const id=c.id+'.'+k;ids.push(id);names[id]=c.n+': '+(c.lab?c.lab(c.th[k]):lvlC(k,c.th.length)[0])+', +'+(50*(k+1))+' XP'}});
   if(S.set.pin&&typeof sbS!=='undefined'&&sbS){const p=pinInfo(S.set.pin);if(p){const L=lvlOf(p.c);if(L&&L!==p.L){const v=p.c.id+'.'+L;S.set.pin=v;save();sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{pin:v}).catch(()=>{})}}}
   const seen=S.set.bd2;
   if(!seen){S.set.bd2=ids;save();return}
   const nw=ids.filter(i=>!seen.includes(i));
-  if(nw.length){S.set.bd2=ids;save();toast('<b>Nowa odznaka</b><br>'+nw.slice(0,3).map(i=>esc(names[i])).join('<br>')+(nw.length>3?'<br>i '+(nw.length-3)+' więcej':''),5600)}
+  if(nw.length){S.set.bd2=ids;save();const CT=cats();
+    nw.slice(0,5).forEach(id=>{const [cid,ks]=id.split('.'),k=+ks,c=CT.find(x=>x.id===cid);if(!c)return;const t=lvlC(k,c.th.length);
+      notify({k:'badge',h:'Nowa odznaka',t:esc(c.n),s:esc(t[0]+', '+thTxt(c,c.th[k])),xp:50*(k+1),c:t.c,i:medal(t.c,c.ic,true)})});
+    if(nw.length>5)notify({k:'badge',h:'Nowe odznaki',t:'I jeszcze '+(nw.length-5)+' '+plN(nw.length-5,'odznaka','odznaki','odznak'),s:'Wszystkie zobaczysz w Postaci, w sekcji Odznaki.',i:nIco('rekord')})}
 }
 /* ================= zdjęcia sylwetki ================= */
 const PHK='forge_ph';
@@ -3461,8 +3510,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-fr
       const r=await sbRest('POST','profiles',{nick:n,share:sh,stats:sh?frStats():null},{Prefer:'return=representation'});FR.me=r[0];FR.list=[];FR.t=Date.now();frLastSt=sh?JSON.stringify(frStats()):'';
       toast(sh?'<b>Witaj w Znajomych!</b><br>Wyślij swój kod komuś, z kim trenujesz.':'<b>Dołączyłeś</b><br>Porównania włączysz w każdej chwili.');renderZnajomi()}
     else if(a==='add'){const c=($('#fr_code').value||'').trim().toUpperCase();if(c.length!==6){frErr('Kod ma 6 znaków.');return}
-      const r=await sbRest('POST','rpc/fr_request',{p_code:c});if(r==='sent'||r==='accepted'){toast(r==='sent'?'<b>Zaproszenie wysłane</b>':'<b>Jesteście znajomymi!</b>');FR.t=0;await frLoad();if(r==='sent')frInvSheet('out');else closeSheet()}else frErr(FRMSG[r]||r)}
-    else if(a==='yes'||a==='no'){await sbRest('POST','rpc/fr_answer',{p_other:k,p_ok:a==='yes'});if(a==='yes')toast('<b>Nowy znajomy!</b>');FR.t=0;await frLoad();frInvAfter()}
+      const r=await sbRest('POST','rpc/fr_request',{p_code:c});if(r==='sent'||r==='accepted'){r==='sent'?toast('<b>Zaproszenie wysłane</b>'):notify({k:'friend',h:'Nowy znajomy',t:'Jesteście znajomymi',s:'Widzicie swoje treningi i rangi.',c:'#6fb0ab',i:nIco('r_muscle','#6fb0ab')});FR.t=0;await frLoad();if(r==='sent')frInvSheet('out');else closeSheet()}else frErr(FRMSG[r]||r)}
+    else if(a==='yes'||a==='no'){await sbRest('POST','rpc/fr_answer',{p_other:k,p_ok:a==='yes'});if(a==='yes')notify({k:'friend',h:'Nowy znajomy',t:'Trenujecie razem',s:'Widzicie swoje treningi i rangi.',c:'#6fb0ab',i:nIco('r_muscle','#6fb0ab')});FR.t=0;await frLoad();frInvAfter()}
     else if(a==='del'){const inv=!!b.closest('.sheet')&&frInvs().some(f=>f.user_id===k);await sbRest('POST','rpc/fr_remove',{p_other:k});FR.t=0;await frLoad();if(inv)frInvAfter();else closeSheet()}
     else if(a==='share'){const sh=k==='1';if(sh===FR.me.share)return;await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{share:sh,stats:sh?frStats():null},{Prefer:'return=minimal'});FR.me.share=sh;frLastSt=sh?JSON.stringify(frStats()):'';
       closeSheet();toast(sh?'<b>Porównania włączone</b>':'<b>Porównania wyłączone</b><br>Twoje statystyki zostały usunięte z serwera.');FR.t=0;await frLoad()}
@@ -3720,7 +3769,7 @@ document.addEventListener('click',ev=>{
       if(!(+s.r>0))return;
       {const r=+s.r,kg=+s.kg||0,mr=e.cv==='tm'?3600:e.cv==='bw'||e.asst?100:e.t==='i'?50:30,odd=r>mr||kg>500,key=kg+'x'+r; // literówka? drugie dotknięcie zalicza
        if(odd&&s.chk!==key){s.chk=key;save();toast(`<b>Na pewno ${kg>500?wf(kg)+' '+UK():r+(e.cv==='tm'?' s':' '+plN(r,'powtórzenie','powtórzenia','powtórzeń'))}?</b><br>Popraw wartość albo dotknij ✓ jeszcze raz, żeby zaliczyć.`);const inp=$(`[data-i="${i}.${j}.${kg>500?'kg':'r'}"]`);inp&&inp.focus();return}}
-      s.done=true; S.active.tl=Date.now(); livePush(); if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr; if(pr){toast(`<b>Nowy rekord!</b><br>${esc(e.n)}<br>${pr.t}${pr.old?'<br><span class="sub" style="color:#fff9">'+pr.old+'</span>':''}`);confetti();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}}
+      s.done=true; S.active.tl=Date.now(); livePush(); if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr; if(pr){notify({k:'pr',h:'Nowy rekord',t:esc(e.n),s:pr.t+(pr.old?`, <em>${pr.old}</em>`:''),c:'#f2c14e',i:nIco('rekord','#f2c14e'),vib:[60,40,60,40,120]});confetti()}
       if(s.k==='n'&&e.cv!=='tm'&&e.cv!=='bw'){const nx=x.s.slice(j+1).find(q=>!q.done&&q.auto&&q.k==='n');
         if(nx){const e1=e1rm(+s.kg,+s.r,e),nw=rnd(e1/(1+(+nx.r||e.r[0])/30),incU(e));if(e1>0&&Math.abs(nw-(+nx.kg||0))>=e.inc*.99){nx.kg=nw;x.note='Następna seria dopasowana do tej: '+wf(nw)+' '+UK()+'.'}}}
       const nx=ssNext(ac,i);if(nx){timer=null;toast('<b>Superseria</b><br>Teraz: '+esc(LIB[ac.ex[nx].id].n));save()}else{const f=x.ss?ac.ex[ssFirst(ac,i)]:x;save();startRest(restFor(LIB[f.id]||e,s),x.ss?'superseria '+x.ss:e.n)}}else{s.done=false;s.pr=false} save();renderTrening()}

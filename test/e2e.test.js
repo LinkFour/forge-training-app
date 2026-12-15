@@ -310,10 +310,11 @@ test('trening: zwijanie ćwiczenia i osobne rekordy ciężaru oraz objętości',
   // w treningu: zwiń i rozwiń
   await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; x.s = [{ k: 'n', kg: 110, r: 2 }, { k: 'n', kg: 100, r: 10 }, { k: 'n', kg: 100, r: 10 }]; save(); renderTrening(); });
   await page.click('[data-a="ck:0.0"]');
-  assert.match(await page.textContent('#toast'), /Ciężar: 110×2/);
+  await page.waitForFunction(() => /Nowy rekord[\s\S]*Ciężar: 110×2/.test((document.getElementById('nt') || {}).textContent || ''));
   await page.click('[data-a="ck:0.1"]');
   await page.click('[data-a="ck:0.2"]');
-  assert.match(await page.textContent('#toast'), /Objętość: 2220 kg/);
+  await page.evaluate(() => nSkip());
+  await page.waitForFunction(() => /Objętość: 2220 kg/.test((document.getElementById('nt') || {}).textContent || ''));
   await page.click('[data-a="fold:0"]');
   assert.match(await page.textContent('.exf'), /3\/3 serie/);
   assert.equal(await page.$('[data-i="0.0.kg"]'), null, 'zwinięte ćwiczenie nie pokazuje serii');
@@ -842,7 +843,7 @@ test('trening na żywo: lista ćwiczących znajomych, Dawaj! i doping w trakcie 
     const chN = S.set.chN;
     startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
     cheers = 2; await liveCheersPoll(); renderTrening();
-    const toastTxt = (document.getElementById('toast') || {}).textContent || '';
+    await new Promise((res) => setTimeout(res, 50)); const toastTxt = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.t)).join(' ');
     const from = $('#livefrom') && !$('#livefrom').hidden ? $('#livefrom').textContent : '';
     const kb = cats().find((c) => c.id === 'dw');
     await liveEnd(); window.__noev = 1; LIVE.noEv = 0; startCopy('Push B', [['bench', 2, 60, 8]]); await liveCheersPoll(); const noEv = LIVE.noEv; await liveEnd();
