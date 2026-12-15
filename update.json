@@ -1,8 +1,12 @@
 {
-  "v": "4.12.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.12.2/forge-v4.12.2.apk",
+  "v": "4.13.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.13.0/forge-v4.13.0.apk",
   "notes": [
-    "Seria rozgrzewkowa przy pierwszym razie na ćwiczeniu",
-    "Ikonki rang w legendach i progach"
+    "Powiadomienia od znajomych przy zamkniętej aplikacji",
+    "Import treningów ze Stronga",
+    "Płomień przy serii tygodni z celem",
+    "Usuwanie konta z jasnym opisem, co znika",
+    "Znajomy po treningu nie wisi już jako „ćwiczy”",
+    "Lepsze zabezpieczenia konta i rankingu"
   ]
 }
