@@ -10,7 +10,12 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ### Zmienione
 - Wyzwania sezonowe liczą się od grudnia 2026, kiedy weszły do aplikacji. Starsze miesiące (np. z importu z Hevy) nie dają już odznak. W liście zamiast całego roku są trzy następne wyzwania.
-- Grudniowe wyzwanie „Świąteczny bulk”: 10 treningów zamiast 15.
+- Wyzwanie miesiąca ma cztery poziomy jak odznaki: Brąz, Srebro, Złoto i Mistrz (najwyższy). Progi są łatwe, np. przy treningach 3, 6, 10 i 15. Każdy poziom daje XP i powiadomienie.
+- Odznaki mają dwie zakładki: Stałe i Sezonowe. W Sezonowych są odznaki z wyzwań miesiąca.
+- Nowe wyzwania: styczeń liczy różne ćwiczenia, maj („Wymarzona majówka”) minuty na siłowni. Nowe nazwy: Żelazne walentynki, Wiosenny spacer, Plażowa forma.
+
+### Dodane
+- Kalendarz adwentowy w grudniu: trening danego dnia otwiera okienko, każde daje 15 XP i świąteczny tekst.
 - Przygotowane miejsce na świąteczne logo, czapkę Mikołaja na sylwetce i tła kart wyzwań (pojawią się z grafikami).
 
 ## [4.12.0] - 2026-12-15

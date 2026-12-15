@@ -826,10 +826,10 @@ test('wyzwania sezonowe: postęp w tym miesiącu, odznaka i XP', async () => {
     for (let i = 0; i < 40; i++) U.push({ d: dstr(first + Math.floor(i / 3) * 864e5), t: String(8 + (i % 3) * 4).padStart(2, '0') + ':00', w: 'A' + i, e: [{ n: LIB.bench.h, s: [[60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n']] }, { n: LIB.curlbb.h, s: [[30, 10, 'n'], [30, 10, 'n']] }, { n: LIB.squat.h, s: [[80, 5, 'n'], [80, 5, 'n']] }, { n: LIB.pulldown.h, s: [[50, 10, 'n'], [50, 10, 'n']] }, { n: LIB.pushdown.h, s: [[30, 10, 'n'], [30, 10, 'n']] }] });
     S.user = U.filter((w) => new Date(w.d + 'T12:00').getTime() <= Date.now()); save(); build();
     location.hash = '#postac'; route();
-    return { n: d.n, v: seasVal(now.getFullYear(), m), t: d.t, earned: seasEarned().length, txt: document.querySelector('#v-postac').textContent, sx: A.sxp };
+    const L = seasL(seasVal(now.getFullYear(), m), d.th); return { n: d.n, L, earned: seasEarned().length, txt: document.querySelector('#v-postac').textContent, sx: A.sxp, exp: seasXP(L) + advXP() };
   });
   assert.match(r.txt, new RegExp(r.n));
-  if (r.v >= r.t) { assert.equal(r.earned, 1); assert.equal(r.sx, 150); } else assert.equal(r.earned, 0);
+  if (r.L) { assert.equal(r.earned, 1); assert.equal(r.sx, r.exp); } else assert.equal(r.earned, 0);
   assert.deepEqual(errors, []);
 });
 
