@@ -123,6 +123,22 @@ create table if not exists public.fr_guard (
 alter table public.fr_guard enable row level security;
 revoke all on public.fr_guard from anon, authenticated;
 
+-- 4.12.3: filtr wulgaryzmów po stronie serwera (nick, opis profilu, komentarze, nazwy i opisy treningów).
+-- Tekst sprowadzamy do małych liter bez polskich znaków, zamieniamy cyfry udające litery, wycinamy wszystko poza literami
+-- i skracamy powtórzenia (kuuurwa -> kurwa), żeby nie dało się filtra obejść kropkami czy zerami.
+create or replace function public.bad_text(t text) returns boolean
+language sql immutable set search_path = '' as $$
+  select coalesce(
+    regexp_replace(
+      regexp_replace(
+        translate(lower(t), 'ąćęłńóśźż0134578@$!|', 'acelnoszzoieastbasii'),
+        '[^a-z]', '', 'g'),
+      '(.)\1+', '\1', 'g')
+    ~ '(kurw|chuj|huj|jeb|pierd|pizd|cip[aeyk]|kutas|dziwk|cwel|sukinsyn|fuck|cunt|nigg|fagg|bitch|whore)',
+  false);
+$$;
+revoke all on function public.bad_text(text) from public;
+
 create or replace function public.profiles_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare b jsonb; first boolean; k text; v jsonb; s numeric; p jsonb; lim numeric; t0 numeric; nowe numeric := extract(epoch from now());
@@ -133,12 +149,31 @@ begin
     if old.updated_at > now() - interval '3 seconds' then raise exception 'too_fast' using errcode = 'P0001'; end if;
   end if;
   new.updated_at := now();
+  if public.bad_text(new.nick) or public.bad_text(new.bio) then raise exception 'bad_words' using errcode = 'P0001'; end if;
   if not new.share then new.stats := null; end if;  -- bez zgody nie trzymamy statystyk
-  if new.stats is null then return new; end if;
-  if not public.fr_valid(new.stats) then raise exception 'stats_invalid' using errcode = 'P0001'; end if;
 
   select g.base into b from public.fr_guard g where g.user_id = new.user_id;
   first := b is null; b := coalesce(b, '{}'::jsonb);
+  -- 4.12.3: poziom i seria tygodni rosną najwyżej w rozsądnym tempie (poziom: 3 + 5 na dobę, seria: 1 + 1 na tydzień).
+  -- Pierwszy zapis dopuszcza wysokie wartości z importu historii, ale nie dowolne.
+  p := b->'lvl';
+  if new.lvl is not null then
+    lim := case when p is null then 80 else (p->>0)::numeric + 3 + 5 * (nowe - (p->>1)::numeric) / 86400 end;
+    if new.lvl > lim and new.lvl <= 500 then new.lvl := floor(lim)::smallint; end if;
+    if p is null or new.lvl > (p->>0)::numeric then b := jsonb_set(b, '{lvl}', jsonb_build_array(new.lvl, nowe)); end if;
+  end if;
+  p := b->'strk';
+  if new.strk is not null then
+    lim := case when p is null then 260 else (p->>0)::numeric + 1 + (nowe - (p->>1)::numeric) / 604800 end;
+    if new.strk > lim and new.strk <= 520 then new.strk := floor(lim)::smallint; end if;
+    if p is null or new.strk > (p->>0)::numeric then b := jsonb_set(b, '{strk}', jsonb_build_array(new.strk, nowe)); end if;
+  end if;
+  if new.stats is null then
+    insert into public.fr_guard (user_id, base) values (new.user_id, b) on conflict (user_id) do update set base = excluded.base;
+    return new;
+  end if;
+  if not public.fr_valid(new.stats) then raise exception 'stats_invalid' using errcode = 'P0001'; end if;
+  if (new.stats->>'lvl') is not null and new.lvl is not null and (new.stats->>'lvl')::numeric > new.lvl then new.stats := jsonb_set(new.stats, '{lvl}', to_jsonb(new.lvl)); end if;
   -- ranga ogólna: przycinana do dozwolonego wzrostu
   s := (new.stats->>'t')::numeric; p := b->'t';
   if not first and p is not null then

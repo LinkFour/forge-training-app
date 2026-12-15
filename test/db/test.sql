@@ -31,6 +31,11 @@ select t.fails($q$insert into profiles (nick, share) values (' Ania', false)$q$,
 select t.fails($q$insert into profiles (nick, share) values ('A', false)$q$, 'profiles_nick_ok', 'za krótki nick odrzucony');
 select t.fails($q$insert into profiles (nick, share) values ('Abcdefghijklmnopq', false)$q$, 'profiles_nick_ok', 'nick dłuższy niż 16 znaków odrzucony');
 select t.fails($q$insert into profiles (nick, share, pin) values ('Pinek', false, '<b>')$q$, 'profiles_pin_ok', 'przypięta odznaka w złym formacie odrzucona');
+select t.fails($q$insert into profiles (nick, share) values ('Kuuurwa1', false)$q$, 'bad_words', 'wulgarny nick odrzucony');
+select t.fails($q$insert into profiles (nick, share, bio) values ('Grzeczny', false, 'j3bać to')$q$, 'bad_words', 'wulgarny opis odrzucony, także z cyframi');
+reset role;
+select t.ok(not bad_text('Nigeria') and not bad_text('fagot') and not bad_text('ciotka') and not bad_text('Hubert') and not bad_text('skurcz łydki'), 'zwykłe słowa przechodzą przez filtr');
+set role authenticated; select set_config('request.uid', :'b', false) \gset
 insert into profiles (nick, share) values ('Łukasz Ż_1', false);
 select t.fails($q$insert into profiles (nick, share, lvl) values ('Poziomek', false, 999)$q$, 'profiles_lvl_ok', 'nierealny poziom odrzucony');
 select t.ok(true, 'polskie litery w nicku działają');
@@ -164,6 +169,13 @@ select t.fails($q$insert into docs (user_id, path, data) values ('00000000-0000-
 select delete_my_account();
 reset role;
 select t.ok((select count(*) = 0 from auth.users where id = :'d') and (select count(*) = 0 from docs where user_id = :'d'), '„Usuń konto” kasuje konto i dane z chmury');
+
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set lvl = 5, strk = 2 where user_id = :'a';
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set lvl = 400, strk = 300 where user_id = :'a';
+select t.ok((select lvl between 5 and 9 and strk between 2 and 4 from profiles where user_id = :'a'), 'poziom i seria nie skaczą nierealnie');
+reset role;
 
 \warn '--- bez logowania'
 set role anon;

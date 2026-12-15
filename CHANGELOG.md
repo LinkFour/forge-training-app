@@ -4,6 +4,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.3] - 2026-12-15
+### Bezpieczeństwo
+- Aplikacji nie da się wyświetlić w cudzej ramce na innej stronie (ochrona przed clickjackingiem).
+- Polityka bezpieczeństwa treści (CSP): aplikacja łączy się tylko z własnym serwerem Supabase i stroną z aktualizacjami, nie ładuje obcych skryptów.
+- Serwer filtruje wulgaryzmy w nicku, opisie profilu, komentarzach oraz nazwach i opisach treningów, także zapisane z kropkami czy cyframi.
+- Serwer pilnuje tempa wzrostu poziomu i serii tygodni, tak jak już pilnował rang. Nie da się ich sobie wpisać przez API.
+
 ## [4.12.2] - 2026-12-15
 ### Poprawione
 - Ćwiczenie robione pierwszy raz dostaje serię rozgrzewkową na pół ciężaru przed seriami roboczymi, także gdy dodajesz je w trakcie treningu.

@@ -24,6 +24,8 @@ insert into posts (wkey, at, vis, title, data) values ('2026-12-04 19:00 Tajne',
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now(), %L, %L)', 'x', 'X', jsonb_set(:'pd'::jsonb, '{bw}', '80')), 'posts_data_check', 'masa ciała w poście odrzucona');
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now(), %L, %L)', 'y', 'Y', jsonb_set(:'pd'::jsonb, '{vol}', '9999999')), 'posts_data_check', 'nierealna objętość odrzucona');
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now(), %L, %L)', 'z', 'Z', jsonb_set(:'pd'::jsonb, '{ex,0,i}', '"<script>"')), 'posts_data_check', 'kod zamiast ćwiczenia odrzucony');
+select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now(), %L, %L)', 'w', 'K.u.r.w.a mać', :'pd'), 'bad_words', 'wulgaryzm w nazwie treningu odrzucony');
+select t.fails(format('select feed_comment(%s, %L)', :post_e, 'ty chuju'), 'bad_words', 'wulgarny komentarz odrzucony');
 select t.fails(format('insert into posts (wkey, at, vis, title, data) values (%L, now(), %L, %L, %L)', 'p', 'public', 'P', :'pd'), 'posts_vis_check', 'nie ma postów publicznych');
 select t.fails(format('insert into posts (wkey, at, title, note, data) values (%L, now(), %L, %L, %L)', 'n', 'N', repeat('a', 281), :'pd'), 'posts_note_check', 'za długi opis odrzucony');
 select t.fails(format('insert into posts (wkey, at, title, data) values (%L, now() - interval %L, %L, %L)', 'old', '10 days', 'Stary', :'pd'), 'post_time', 'nie da się publikować wstecz');

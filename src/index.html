@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1017">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rkwvcngoovbiexqkknyd.supabase.co; font-src 'self' data:; connect-src 'self' data: blob: https://rkwvcngoovbiexqkknyd.supabase.co https://linkfour.github.io; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* blokada clickjackingu: aplikacji nie da się wyświetlić w cudzej ramce */if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(window.self.location.href)}catch(e){}}</script>
 <title>Forge Trening</title>
 <style>
 /* Plan: ciemna kuźnia. Ink + miedź (akcent) + lód (świeżość). Układ: jeden ekran z dolną nawigacją, karty na zmiennej siatce. */
@@ -3687,7 +3690,7 @@ function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||
 async function feedPublish(W,mins,prIds,o){o=o||{};if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
   const d=feedData(W,mins);d.prs=[...new Set(prIds)].filter(id=>/^[a-z][a-z0-9_]{0,39}$/.test(id)).slice(0,30);
   try{const r=await sbRest('POST','posts',{wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis:o.vis||feedVis(),title:String(W.w||'Trening').slice(0,60),note:o.note||null,data:d},{Prefer:'return=representation'});
-    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){return null}}
+    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){if(/wulgaryzm/.test(String(e&&e.code||'')))toast('<b>Trening nie trafił do znajomych</b><br>Nazwa albo opis ma wulgaryzm. Zmień je w historii.');return null}}
 /* edycja albo usunięcie treningu w historii zmienia też post (po czasie na „Cofnij”) */
 function feedSyncLater(id){if(!id||!sbS)return;setTimeout(async()=>{const W=S.user.find(x=>x.post===id);
   try{if(!W)await sbRest('DELETE','posts?id=eq.'+id,null,{Prefer:'return=minimal'});
