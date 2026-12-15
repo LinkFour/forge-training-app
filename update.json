@@ -1,10 +1,8 @@
 {
-  "v": "4.12.1",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.12.1/forge-v4.12.1.apk",
+  "v": "4.12.2",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.12.2/forge-v4.12.2.apk",
   "notes": [
-    "Wyzwania miesiąca z poziomami: Brąz, Srebro, Złoto, Mistrz",
-    "Świąteczne logo i czapka na postaci",
-    "Pasek trwającego treningu na każdej zakładce",
-    "Naprawione przypinanie odznak"
+    "Seria rozgrzewkowa przy pierwszym razie na ćwiczeniu",
+    "Ikonki rang w legendach i progach"
   ]
 }
