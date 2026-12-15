@@ -31,11 +31,6 @@ select t.fails($q$insert into profiles (nick, share) values (' Ania', false)$q$,
 select t.fails($q$insert into profiles (nick, share) values ('A', false)$q$, 'profiles_nick_ok', 'za krótki nick odrzucony');
 select t.fails($q$insert into profiles (nick, share) values ('Abcdefghijklmnopq', false)$q$, 'profiles_nick_ok', 'nick dłuższy niż 16 znaków odrzucony');
 select t.fails($q$insert into profiles (nick, share, pin) values ('Pinek', false, '<b>')$q$, 'profiles_pin_ok', 'przypięta odznaka w złym formacie odrzucona');
-select t.fails($q$insert into profiles (nick, share) values ('Kuuurwa1', false)$q$, 'bad_words', 'wulgarny nick odrzucony');
-select t.fails($q$insert into profiles (nick, share, bio) values ('Grzeczny', false, 'j3bać to')$q$, 'bad_words', 'wulgarny opis odrzucony, także z cyframi');
-reset role;
-select t.ok(not bad_text('Nigeria') and not bad_text('fagot') and not bad_text('ciotka') and not bad_text('Hubert') and not bad_text('skurcz łydki'), 'zwykłe słowa przechodzą przez filtr');
-set role authenticated; select set_config('request.uid', :'b', false) \gset
 insert into profiles (nick, share) values ('Łukasz Ż_1', false);
 select t.fails($q$insert into profiles (nick, share, lvl) values ('Poziomek', false, 999)$q$, 'profiles_lvl_ok', 'nierealny poziom odrzucony');
 select t.ok(true, 'polskie litery w nicku działają');

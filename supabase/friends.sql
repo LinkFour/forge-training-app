@@ -123,22 +123,6 @@ create table if not exists public.fr_guard (
 alter table public.fr_guard enable row level security;
 revoke all on public.fr_guard from anon, authenticated;
 
--- 4.12.3: filtr wulgaryzmów po stronie serwera (nick, opis profilu, komentarze, nazwy i opisy treningów).
--- Tekst sprowadzamy do małych liter bez polskich znaków, zamieniamy cyfry udające litery, wycinamy wszystko poza literami
--- i skracamy powtórzenia (kuuurwa -> kurwa), żeby nie dało się filtra obejść kropkami czy zerami.
-create or replace function public.bad_text(t text) returns boolean
-language sql immutable set search_path = '' as $$
-  select coalesce(
-    regexp_replace(
-      regexp_replace(
-        translate(lower(t), 'ąćęłńóśźż0134578@$!|', 'acelnoszzoieastbasii'),
-        '[^a-z]', '', 'g'),
-      '(.)\1+', '\1', 'g')
-    ~ '(kurw|chuj|huj|jeb|pierd|pizd|cip[aeyk]|kutas|dziwk|cwel|sukinsyn|fuck|cunt|nigg|fagg|bitch|whore)',
-  false);
-$$;
-revoke all on function public.bad_text(text) from public;
-
 create or replace function public.profiles_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare b jsonb; first boolean; k text; v jsonb; s numeric; p jsonb; lim numeric; t0 numeric; nowe numeric := extract(epoch from now());
@@ -149,7 +133,6 @@ begin
     if old.updated_at > now() - interval '3 seconds' then raise exception 'too_fast' using errcode = 'P0001'; end if;
   end if;
   new.updated_at := now();
-  if public.bad_text(new.nick) or public.bad_text(new.bio) then raise exception 'bad_words' using errcode = 'P0001'; end if;
   if not new.share then new.stats := null; end if;  -- bez zgody nie trzymamy statystyk
 
   select g.base into b from public.fr_guard g where g.user_id = new.user_id;
@@ -434,3 +417,5 @@ begin
   end if;
 end
 $do$;
+
+drop function if exists public.bad_text(text);

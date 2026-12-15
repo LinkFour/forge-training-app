@@ -1031,3 +1031,19 @@ test('nowe ćwiczenie: najpierw seria rozgrzewkowa na pół ciężaru', async ()
   assert.equal(r[0][0], 'w'); assert.ok(r[0][1] > 0 && r[0][1] < r[1][1], JSON.stringify(r)); assert.equal(r[1][0], 'n');
   assert.deepEqual(errors, []);
 });
+
+test('trening na żywo: „koniec” wysyła się ponownie, gdy za pierwszym razem nie było internetu; status niesie start treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; S.set.live = 1;
+    const calls = []; let off = true;
+    window.sbRest = async (m, p, b) => { calls.push([p, b]); if (p === 'rpc/live_end' && off) throw { code: 'brak internetu' }; return 0; };
+    startWorkout('Push', ['bench']); await livePush(true);
+    const t0sent = (calls.find((c) => c[0] === 'rpc/live_set') || [])[1];
+    S.active = null; await liveEnd(); const pending = S.set.liveEnd;
+    off = false; window.dispatchEvent(new Event('online')); await new Promise((res) => setTimeout(res, 50));
+    return { hasT0: !!(t0sent && t0sent.p_t0), pending, after: S.set.liveEnd, ends: calls.filter((c) => c[0] === 'rpc/live_end').length };
+  });
+  assert.ok(r.hasT0); assert.equal(r.pending, 1); assert.equal(r.after, undefined); assert.equal(r.ends, 2);
+  assert.deepEqual(errors, []);
+});

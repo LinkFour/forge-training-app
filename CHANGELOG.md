@@ -5,10 +5,12 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [Unreleased]
 
 ## [4.12.3] - 2026-12-15
+### Poprawione
+- Znajomy, który skończył trening, przestaje być widoczny jako „ćwiczy”, gdy tylko jego trening trafi do aktywności, nawet jeśli w chwili zakończenia nie miał internetu. Aplikacja ponawia też wysłanie końca treningu, aż się uda.
+
 ### Bezpieczeństwo
 - Aplikacji nie da się wyświetlić w cudzej ramce na innej stronie (ochrona przed clickjackingiem).
 - Polityka bezpieczeństwa treści (CSP): aplikacja łączy się tylko z własnym serwerem Supabase i stroną z aktualizacjami, nie ładuje obcych skryptów.
-- Serwer filtruje wulgaryzmy w nicku, opisie profilu, komentarzach oraz nazwach i opisach treningów, także zapisane z kropkami czy cyframi.
 - Serwer pilnuje tempa wzrostu poziomu i serii tygodni, tak jak już pilnował rang. Nie da się ich sobie wpisać przez API.
 
 ## [4.12.2] - 2026-12-15

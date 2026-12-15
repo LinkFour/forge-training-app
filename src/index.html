@@ -2802,9 +2802,14 @@ const LIVE={map:{},t:0,cheers:null,last:0,busy:0,cs:null,cid:0,from:[]};
 const liveOn=()=>S.set.live!==0&&!!sbS&&!!(FR.me&&FR.me.share);
 async function livePush(force){const a=S.active;if(!a||!liveOn())return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
   const x=nextSet&&nextSet();let ex='',no=0;try{if(x){ex=LIB[a.ex[x.xi].id].n;no=x.si+1}else{const i=a.ex.findIndex(q=>q.s.some(s=>!s.done));const q=a.ex[i>=0?i:a.ex.length-1];ex=q?LIB[q.id].n:'';no=q?q.s.filter(s=>s.done).length:0}}catch(e){}
-  try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no)});
+  try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no),...(a.t0?{p_t0:Math.round(a.t0)}:{})});
+    if(S.set.liveEnd){delete S.set.liveEnd;save()}
+    if(!S.active){liveEnd();return} // trening skończył się w trakcie wysyłania: od razu kończymy status
     const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)notify({k:'cheer',h:'Doping',t:'Znajomi Cię dopingują'+(n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''),c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer')});LIVE.cheers=n}catch(e){}}
-async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;try{await sbRest('POST','rpc/live_end',{})}catch(e){}}
+/* koniec statusu ponawiamy, dopóki serwer go nie przyjmie (np. brak internetu na siłowni w chwili zakończenia) */
+async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;S.set.liveEnd=1;save();try{await sbRest('POST','rpc/live_end',{});if(!S.active){delete S.set.liveEnd;save()}}catch(e){}}
+setInterval(()=>{if(S.set.liveEnd&&!S.active&&sbS&&navigator.onLine!==false)liveEnd()},30000);
+window.addEventListener('online',()=>{if(S.set.liveEnd&&!S.active)liveEnd()});
 async function liveLoad(){if(!sbS||!FR.me||LIVE.busy)return;LIVE.busy=1;try{const L=(await sbRest('POST','rpc/live_list',{}))||[];LIVE.map={};L.forEach(r=>LIVE.map[r.user_id]=r);LIVE.t=Date.now()}catch(e){}LIVE.busy=0}
 function liveHtml(){const L=Object.values(LIVE.map);if(!L.length)return '';
   return `<div class="card livec"><div class="sub" style="margin-bottom:4px">Teraz na siłowni</div><div class="list">${L.map(r=>`<div class="li" style="cursor:default;gap:10px"><span class="livd"></span>${avI(r.user_id,r.nick,32)}<div style="flex:1;min-width:0"><b>${esc(r.nick)}</b><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.title)}${r.ex?', '+esc(r.ex):''}${r.setno?', seria '+r.setno:''}</div></div><button class="btn sm" data-fr="cheer" data-k="${r.user_id}">Dopinguj</button></div>`).join('')}</div></div>`}
@@ -3690,7 +3695,7 @@ function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||
 async function feedPublish(W,mins,prIds,o){o=o||{};if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
   const d=feedData(W,mins);d.prs=[...new Set(prIds)].filter(id=>/^[a-z][a-z0-9_]{0,39}$/.test(id)).slice(0,30);
   try{const r=await sbRest('POST','posts',{wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis:o.vis||feedVis(),title:String(W.w||'Trening').slice(0,60),note:o.note||null,data:d},{Prefer:'return=representation'});
-    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){if(/wulgaryzm/.test(String(e&&e.code||'')))toast('<b>Trening nie trafił do znajomych</b><br>Nazwa albo opis ma wulgaryzm. Zmień je w historii.');return null}}
+    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){return null}}
 /* edycja albo usunięcie treningu w historii zmienia też post (po czasie na „Cofnij”) */
 function feedSyncLater(id){if(!id||!sbS)return;setTimeout(async()=>{const W=S.user.find(x=>x.post===id);
   try{if(!W)await sbRest('DELETE','posts?id=eq.'+id,null,{Prefer:'return=minimal'});

@@ -42,6 +42,16 @@ select live_end();
 select set_config('request.uid', :'i', false) \gset
 select t.ok((select count(*) = 0 from live_list()), 'po zakończeniu treningu status znika');
 select set_config('request.uid', :'h', false) \gset
+select live_set('Pull', 'Wiosłowanie', 2, (extract(epoch from now() - interval '1 hour') * 1000)::bigint);
+select set_config('request.uid', :'i', false) \gset
+select t.ok((select count(*) = 1 from live_list()), 'nowy trening znów widać');
+select set_config('request.uid', :'h', false) \gset
+insert into posts (wkey, at, vis, title, data) values ('live-test Pull', now(), 'friends', 'Pull', '{"min":55,"sets":16,"vol":8200,"ex":[{"i":"bench","kg":100,"r":5,"n":4}],"prs":[]}');
+select set_config('request.uid', :'i', false) \gset
+select t.ok((select count(*) = 0 from live_list()), 'po zapisaniu treningu status znika, nawet gdy telefon nie wysłał „koniec”');
+select set_config('request.uid', :'h', false) \gset
+select live_end();
+select set_config('request.uid', :'h', false) \gset
 select live_set('Nogi', 'Przysiad', 1);
 reset role; alter table profiles disable trigger user; update profiles set updated_at = now() - interval '1 minute' where user_id = :'h'; alter table profiles enable trigger user;
 set role authenticated; select set_config('request.uid', :'h', false) \gset
