@@ -50,7 +50,7 @@ function build() {
   html = html.replace("'/*LOGO*/'", () => JSON.stringify('data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', 'logo-mini.png')).toString('base64')));
   html = html.replace("'/*APPV*/dev'", () => JSON.stringify(pkg.version));
   if (native) {
-    const layer = fs.readFileSync(src('native.js'), 'utf8').replace(/__VERSION__/g, pkg.version).replace(/__PUSH__/g, process.env.GOOGLE_SERVICES_JSON ? '1' : '');
+    const layer = fs.readFileSync(src('native.js'), 'utf8').replace(/__VERSION__/g, pkg.version).replace(/__PUSH__/g, process.env.FORGE_PUSH === '1' ? '1' : '');
     html = html.replace(/<\/script>\s*<\/body>/, () => '</script>\n<script>' + layer + '</script>\n</body>');
   }
   if (pwa) return buildPwa(html);

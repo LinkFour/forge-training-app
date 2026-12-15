@@ -46,10 +46,23 @@ jobs:
           java-version: 17
       - run: npm ci
       - run: npm test
-      - name: Złóż aplikację (wersja natywna)
-        run: npm run build:native
+      - name: Firebase (powiadomienia push, jeśli sekret pasuje do aplikacji)
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then echo "::warning::Brak sekretu GOOGLE_SERVICES_JSON: APK bez powiadomień push"; exit 0; fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > "$RUNNER_TEMP/gs.json"
+          if node -e "
+            const id=require('./capacitor.config.json').appId;
+            const j=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));
+            const ok=(j.client||[]).some(c=>c.client_info&&c.client_info.android_client_info&&c.client_info.android_client_info.package_name===id);
+            if(!ok){console.log('google-services.json nie ma aplikacji Android o tej nazwie pakietu');process.exit(1)}" "$RUNNER_TEMP/gs.json"; then
+            echo "FORGE_PUSH=1" >> "$GITHUB_ENV"; echo "google-services.json pasuje, APK z powiadomieniami push"
+          else
+            rm -f "$RUNNER_TEMP/gs.json"; echo "::warning::GOOGLE_SERVICES_JSON nie pasuje do pakietu aplikacji: APK bez powiadomień push"
+          fi
+      - name: Złóż aplikację (wersja natywna)
+        run: npm run build:native
       - name: Wygeneruj projekt Android
         run: |
           npx cap add android
@@ -70,16 +83,9 @@ jobs:
       - name: Uprawnienia, wersja i podpis w projekcie Android
         run: node scripts/patch-android.js
       - run: npx cap sync android
-      - name: Firebase (powiadomienia push, jeśli jest sekret)
-        env:
-          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
-        run: |
-          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
-            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
-            node -e "JSON.parse(require('fs').readFileSync('android/app/google-services.json','utf8'))" && echo "google-services.json gotowy"
-          else
-            echo "Brak sekretu GOOGLE_SERVICES_JSON: APK bez powiadomień push"
-          fi
+      - name: Firebase do projektu Android
+        if: env.FORGE_PUSH == '1'
+        run: cp "$RUNNER_TEMP/gs.json" android/app/google-services.json
       - name: Zbuduj APK
         working-directory: android
         run: |
