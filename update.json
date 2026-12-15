@@ -1,9 +1,10 @@
 {
-  "v": "4.11.4",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.11.4/forge-v4.11.4.apk",
+  "v": "4.12.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.12.0/forge-v4.12.0.apk",
   "notes": [
-    "Dawaj! dochodzi od razu, z imieniem kibica",
-    "Osiągnięcie Kibic za wysłane Dawaj!",
-    "Nowe maszyny na talerze, bez powtórzeń ćwiczeń"
+    "Nowe podsumowanie po treningu: XP, poziom, rangi i rekordy",
+    "Awans rangi widać od razu po serii",
+    "Zakładka Ćwiczenia i podgląd mięśni w trakcie treningu",
+    "Podium u znajomych, nowe odznaki i grafiki"
   ]
 }
