@@ -46,6 +46,7 @@ function build() {
   html = html.replace('/*SYN*/{}', () => fs.readFileSync(src('syn.json'), 'utf8').trim());
   html = html.replace("'/*RANKS*/'", () => JSON.stringify(['zelazo','braz','srebro','zloto','platyna','szmaragd','diament','mistrz','arcymistrz','legenda'].map((n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'ranks', n + '.webp')).toString('base64'))));
   html = html.replace("'/*RANKSM*/'", () => JSON.stringify(['zelazo','braz','srebro','zloto','platyna','szmaragd','diament','mistrz','arcymistrz','legenda'].map((n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'ranks', 'mini', n + '.webp')).toString('base64'))));
+  html = html.replace("'/*UI*/'", () => { const d = path.join(root, 'assets', 'ui'); const o = {}; for (const f of fs.readdirSync(d).sort()) { const m = f.match(/^(.+)\.(webp|png)$/); if (m) o[m[1]] = `data:image/${m[2]};base64,` + fs.readFileSync(path.join(d, f)).toString('base64'); } return JSON.stringify(o); });
   html = html.replace("'/*LOGO*/'", () => JSON.stringify('data:image/png;base64,' + fs.readFileSync(path.join(root, 'assets', 'logo-mini.png')).toString('base64')));
   html = html.replace("'/*APPV*/dev'", () => JSON.stringify(pkg.version));
   if (native) {
