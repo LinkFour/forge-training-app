@@ -148,6 +148,7 @@ test('powitanie: „Pomiń” zamyka i nie wraca', async () => {
   await page.waitForSelector('#ob_skip');
   await page.click('#ob_skip');
   assert.equal(await page.evaluate(() => S.set.ob), 1);
+  await page.waitForTimeout(400);
   await page.reload();
   await page.waitForTimeout(1000);
   assert.equal(await page.evaluate(() => document.querySelector('#sheet').classList.contains('on')), false);
