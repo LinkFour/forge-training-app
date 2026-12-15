@@ -423,11 +423,11 @@ test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Po
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
     const day = (o) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + o); return dstr(d.getTime()); };
-    const xp0 = A.xp - (A.axp || 0);
+    const xp0 = A.xp - (A.axp || 0) - (A.sxp || 0);
     S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
     save(); build();
     const q = A.q.cur;
-    return { n: q.L.length, first: q.L[0].k, xp: A.xp - (A.axp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+    return { n: q.L.length, first: q.L[0].k, xp: A.xp - (A.axp || 0) - (A.sxp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
   });
   assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
   assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
@@ -826,10 +826,10 @@ test('wyzwania sezonowe: postęp w tym miesiącu, odznaka i XP', async () => {
     for (let i = 0; i < 40; i++) U.push({ d: dstr(first + Math.floor(i / 3) * 864e5), t: String(8 + (i % 3) * 4).padStart(2, '0') + ':00', w: 'A' + i, e: [{ n: LIB.bench.h, s: [[60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n'], [60, 8, 'n']] }, { n: LIB.curlbb.h, s: [[30, 10, 'n'], [30, 10, 'n']] }, { n: LIB.squat.h, s: [[80, 5, 'n'], [80, 5, 'n']] }, { n: LIB.pulldown.h, s: [[50, 10, 'n'], [50, 10, 'n']] }, { n: LIB.pushdown.h, s: [[30, 10, 'n'], [30, 10, 'n']] }] });
     S.user = U.filter((w) => new Date(w.d + 'T12:00').getTime() <= Date.now()); save(); build();
     location.hash = '#postac'; route();
-    return { n: d.n, v: seasVal(now.getFullYear(), m), t: d.t, earned: seasEarned().length, txt: document.querySelector('#v-postac').textContent, sx: A.sxp };
+    const L = seasL(seasVal(now.getFullYear(), m), d.th); return { n: d.n, L, earned: seasEarned().length, txt: document.querySelector('#v-postac').textContent, sx: A.sxp, exp: seasXP(L) };
   });
   assert.match(r.txt, new RegExp(r.n));
-  if (r.v >= r.t) { assert.equal(r.earned, 1); assert.equal(r.sx, 150); } else assert.equal(r.earned, 0);
+  if (r.L) { assert.equal(r.earned, 1); assert.equal(r.sx, r.exp); } else assert.equal(r.earned, 0);
   assert.deepEqual(errors, []);
 });
 
@@ -981,5 +981,42 @@ test('trening: dyskretna podpowiedź do następnej rangi i awans od razu po seri
     return { i0, hint, all, cur: st.best.e1, need };
   });
   assert.match(r.hint, /do rangi/); assert.match(r.all, /Nowa ranga/, JSON.stringify(r));
+  assert.deepEqual(errors, []);
+});
+
+test('przypinanie odznaki: ponawia po „too_fast” i odświeża ekran', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.user.push({ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[60, 8, 'n']] }] }); save(); build();
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' };
+    let n = 0; window.sbRest = async (m, p, b) => { if (m === 'PATCH') { n++; if (n === 1) throw { code: 'too_fast (400)' }; } return []; };
+    const c = cats().find((x) => lvlOf(x)); location.hash = '#postac';
+    await pinSet(c.id);
+    return { n, pin: S.set.pin, id: c.id };
+  });
+  assert.equal(r.n, 2); assert.ok(r.pin && r.pin.startsWith(r.id + '.'));
+  assert.deepEqual(errors, []);
+});
+
+test('trwający trening: pasek na innych zakładkach wraca do treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); location.hash = '#postac'; });
+  await page.waitForSelector('#actbar.on', { timeout: 3000 });
+  await page.click('#actbar');
+  await page.waitForFunction(() => location.hash === '#trening');
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false);
+  assert.deepEqual(errors, []);
+});
+
+test('trening: kolumna „Poprz.” pokazuje kreskę, gdy ostatnio nie było tej serii', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    S.user.push({ d: dstr(Date.now() - 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[40, 10, 'w'], [80, 8, 'n'], [82.5, 6, 'n'], [85, 5, 'n']] }] }); save(); build();
+    location.hash = '#trening'; startWorkout('A', ['bench']); const x = S.active.ex[0]; while (x.s.filter((q) => q.k !== 'w').length < 5) x.s.push({ k: 'n', kg: 80, r: 8 }); save(); renderTrening();
+    return [...document.querySelectorAll('#v-trening .prev')].map((d) => d.textContent);
+  });
+  const work = r.slice(r.length - 5);
+  assert.equal(work[3], '–'); assert.equal(work[4], '–'); assert.notEqual(work[0], '–');
   assert.deepEqual(errors, []);
 });

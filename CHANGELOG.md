@@ -4,6 +4,23 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.1] - 2026-12-15
+### Poprawione
+- Przypinanie odznaki do profilu: gdy profil był akurat zapisywany (np. zaraz po otwarciu aplikacji), zapis się nie udawał. Teraz aplikacja ponawia go po chwili i od razu odświeża ekran.
+
+### Zmienione
+- Trwający trening widać na każdej zakładce: pasek nad dolnym menu z nazwą, czasem i przerwą. Dotknięcie wraca do treningu.
+- Karta wyzwania: grafika jest obok tekstu i niczego nie zasłania, nazwa mieści się w jednej linii.
+- Kolumna „Poprz.” w treningu: seria, której ostatnio nie było, pokazuje kreskę zamiast kopii ostatniej serii. Rozgrzewki porównują się z rozgrzewkami, robocze z roboczymi.
+- Wyzwania sezonowe liczą się od grudnia 2026, kiedy weszły do aplikacji. Starsze miesiące (np. z importu z Hevy) nie dają już odznak. W liście zamiast całego roku są trzy następne wyzwania.
+- Wyzwanie miesiąca ma cztery poziomy jak odznaki: Brąz, Srebro, Złoto i Mistrz (najwyższy). Progi są łatwe, np. przy treningach 3, 6, 10 i 15. Każdy poziom daje XP i powiadomienie.
+- Odznaki mają dwie zakładki: Stałe i Sezonowe. W Sezonowych są odznaki z wyzwań miesiąca.
+- Nowe wyzwania: styczeń liczy różne ćwiczenia, maj („Wymarzona majówka”) minuty na siłowni. Nowe nazwy: Żelazne walentynki, Wiosenny spacer, Plażowa forma.
+
+### Dodane
+- Świąteczne logo i czapka Mikołaja na sylwetce w grudniu (rysowana w stylu sylwetki, dopasowana do głowy), tła kart wyzwań dla każdego miesiąca i symbole odznak sezonowych.
+- Przygotowane miejsce na świąteczne logo, czapkę Mikołaja na sylwetce i tła kart wyzwań (pojawią się z grafikami).
+
 ## [4.12.0] - 2026-12-15
 ### Dodane
 - Nowe powiadomienia o nagrodach: osobna karta na każdą nagrodę z ikoną, opisem i XP, kolejno jedna po drugiej. Dotknięcie albo ruch w górę pokazuje następną.
