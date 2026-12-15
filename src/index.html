@@ -3105,7 +3105,9 @@ function cats(){
 /* przypięta odznaka: 'id.poziom' w profilu; tekst do pokazania pod nickiem */
 function pinInfo(pin){if(!pin)return null;const [id,l]=String(pin).split('.'),c=cats().find(x=>x.id===id),L=+l;if(!c||!L)return null;const col=lvlC(L-1,c.th.length);return {c,L,col}}
 const pinChip=pin=>{const p=pinInfo(pin);return p?`<div class="pinc" title="Przypięta odznaka">${medal(p.col.c,p.c.ic,1).replace('class="medal','class="medal xs')}<span><b>${esc(p.c.n)}</b><small>${esc(p.c.lab?p.c.lab(p.c.th[p.L-1]):p.col[0])}</small></span></div>`:''};
-async function pinSet(id){const c=cats().find(x=>x.id===id),L=c?lvlOf(c):0,v=id&&L?id+'.'+L:null;try{await sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{pin:v});S.set.pin=v;if(FR.me)FR.me.pin=v;save();toast(v?'<b>Przypięte do profilu</b><br>'+esc(c.n):'Odpięte z profilu')}catch(e){toast('Nie udało się zapisać ('+((e&&e.code)||e)+').')}closeSheet();if(location.hash==='#postep')renderPostep();if(location.hash==='#profil'&&typeof renderProfil==='function')renderProfil()}
+async function pinSet(id){const c=cats().find(x=>x.id===id),L=c?lvlOf(c):0,v=id&&L?id+'.'+L:null;try{const put=()=>sbRest('PATCH','profiles?user_id=eq.'+sbS.id,{pin:v});
+  /* serwer przyjmuje zmianę profilu co 3 s, a aplikacja sama wysyła statystyki zaraz po otwarciu, więc przy zajętym profilu ponawiamy raz po chwili */
+  try{await put()}catch(e){if(/too_fast/.test(String((e&&(e.code||e.message))||e))){await new Promise(r=>setTimeout(r,3200));await put()}else throw e}S.set.pin=v;if(FR.me)FR.me.pin=v;save();toast(v?'<b>Przypięte do profilu</b><br>'+esc(c.n):'Odpięte z profilu')}catch(e){toast('Nie udało się zapisać ('+((e&&e.code)||e)+').')}closeSheet();route()}
 const achXP=CT=>CT.reduce((a,c)=>{const L=c.th.filter(t=>c.val>=t).length;return a+25*L*(L+1)},0);
 const lvlC=(k,n)=>{const t=TIERS[Math.min(9,Math.round(k*9/Math.max(1,n-1)))];return {0:t[0],1:t[1],c:t[1]}};
 const lvlOf=c=>c.th.filter(t=>c.val>=t).length;

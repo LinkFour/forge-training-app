@@ -983,3 +983,17 @@ test('trening: dyskretna podpowiedź do następnej rangi i awans od razu po seri
   assert.match(r.hint, /do rangi/); assert.match(r.all, /Nowa ranga/, JSON.stringify(r));
   assert.deepEqual(errors, []);
 });
+
+test('przypinanie odznaki: ponawia po „too_fast” i odświeża ekran', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.user.push({ d: dstr(Date.now()), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[60, 8, 'n']] }] }); save(); build();
+    sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' };
+    let n = 0; window.sbRest = async (m, p, b) => { if (m === 'PATCH') { n++; if (n === 1) throw { code: 'too_fast (400)' }; } return []; };
+    const c = cats().find((x) => lvlOf(x)); location.hash = '#postac';
+    await pinSet(c.id);
+    return { n, pin: S.set.pin, id: c.id };
+  });
+  assert.equal(r.n, 2); assert.ok(r.pin && r.pin.startsWith(r.id + '.'));
+  assert.deepEqual(errors, []);
+});

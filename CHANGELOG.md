@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.1] - 2026-12-15
+### Poprawione
+- Przypinanie odznaki do profilu: gdy profil był akurat zapisywany (np. zaraz po otwarciu aplikacji), zapis się nie udawał. Teraz aplikacja ponawia go po chwili i od razu odświeża ekran.
+
 ## [4.12.0] - 2026-12-15
 ### Dodane
 - Nowe powiadomienia o nagrodach: osobna karta na każdą nagrodę z ikoną, opisem i XP, kolejno jedna po drugiej. Dotknięcie albo ruch w górę pokazuje następną.
