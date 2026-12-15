@@ -14,7 +14,7 @@ Bez sekretów wszystko działa jak wcześniej, tylko bez powiadomień.
 
 ## Konfiguracja (raz)
 
-1. Firebase: projekt, aplikacja Android `pl.forge.trening`, pobrany `google-services.json`.
+1. Firebase: projekt, aplikacja Android o nazwie pakietu dokładnie `pl.forge.trening`, pobrany `google-services.json`. Jeśli plik nie ma tej aplikacji, CI zbuduje APK bez powiadomień i pokaże ostrzeżenie (wydanie się nie wywróci).
 2. GitHub, Settings, Secrets and variables, Actions: sekret `GOOGLE_SERVICES_JSON` z całą zawartością pliku.
 3. Firebase, Ustawienia projektu, Konta usługi, „Wygeneruj nowy klucz prywatny”. Supabase, Edge Functions, Secrets: `FCM_SERVICE_ACCOUNT` z całą zawartością tego pliku JSON.
 4. Wymyśl długie losowe hasło. Supabase, Edge Functions, Secrets: `PUSH_HOOK_SECRET` z tym hasłem. W SQL Editor:
