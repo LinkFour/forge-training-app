@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1017">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://rkwvcngoovbiexqkknyd.supabase.co; font-src 'self' data:; connect-src 'self' data: blob: https://rkwvcngoovbiexqkknyd.supabase.co https://linkfour.github.io; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<script>/* blokada clickjackingu: aplikacji nie da się wyświetlić w cudzej ramce */if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(window.self.location.href)}catch(e){}}</script>
 <title>Forge Trening</title>
 <style>
 /* Plan: ciemna kuźnia. Ink + miedź (akcent) + lód (świeżość). Układ: jeden ekran z dolną nawigacją, karty na zmiennej siatce. */
@@ -567,6 +570,10 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 #actbar .abm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ac2)}#actbar .abg{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--ac);color:#1a0d05}
 .seasl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seasm{display:block;font-size:11px;font-weight:700;color:var(--ac2)}
 .ladder td .lri{width:24px;height:24px;vertical-align:-7px;margin-right:8px}.ladder td b{font-weight:600}.lgr>div{gap:12px}.lgr img{width:28px;height:28px;flex:none}.lgr b{font-weight:600}.lgr .lgnone{width:28px;height:28px;flex:none}
+.flm{display:inline-block;vertical-align:-2px;margin-right:3px}.flm svg{width:100%;height:100%;fill:var(--fc);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 45%,transparent))}.flm .fi{fill:#ffe7b0;opacity:.85}.flm.hot svg{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes flk{50%{transform:scale(1.06) rotate(-2deg)}}.flc{font-size:var(--t3);font-weight:700;color:var(--mu);margin-left:6px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.flm.hot svg{animation:none}}
+.dlist{margin:0 0 6px;padding-left:20px;color:var(--mu);font-size:var(--t3)}.dlist li{margin:3px 0}.chk{display:flex;gap:10px;align-items:flex-start;font-size:var(--t3)}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
+.pushask{display:flex;gap:12px;align-items:flex-start}.pushask img{width:44px;height:44px;flex:none;object-fit:contain}.pushask b{display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -2520,7 +2527,7 @@ ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total
    ${!tU&&A.tier.i<9?`<div class="lvbox tbox" style="--cc:${A.tier.c}"><div class="row"><img class="tim" src="${RANKM[A.tier.i]}" alt=""><span>Postać: <b style="color:${A.tier.c}">${A.tier.n}</b></span><span class="sp"></span>${!tU&&A.total>(before.tot||0)+.005?`<span class="tup">+${fmt(Math.max(1,Math.round((A.total-(before.tot||0))*100)),0)}%</span>`:''}</div>
     <div class="bar lvbar"><i data-to="${Math.round(tf1*100)}" style="width:${Math.round(tf0*100)}%"></i></div><div class="sub" style="margin-top:6px">${Math.round(tf1*100)}% drogi do rangi ${TIERS[A.tier.i+1][0]}</div></div>`:''}
    ${wRec.map(t=>`<div class="wrec">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span>${t}</span></div>`).join('')}
-   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>`:''}
+   ${wkS?`<div class="wkp"><span>Ten tydzień</span><span class="wkd">${Array.from({length:Math.max(wkS.goal,wkS.thisWk)},(_,i)=>`<i class="${i<wkS.thisWk?'on':''}"></i>`).join('')}</span><b>${wkS.thisWk} z ${wkS.goal}</b></div>${wkS.cur>=2?`<div class="sub" style="margin-top:6px">${flame(wkS.cur)}Cel trzymasz od ${wkS.cur} tygodni</div>`:''}`:''}
 
    
    ${prs.length?`<h3 class="sh3">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:ic('rekord','ih')} ${prs.length===1?'Nowy rekord':'Nowe rekordy'}</h3><div class="list prl" style="text-align:left">${Object.values(prs.reduce((g,p)=>{(g[p.e.n]=g[p.e.n]||[]).push(p);return g},{})).map(L=>`<div class="li"><div style="flex:1;min-width:0"><b>${esc(L[0].e.n)}</b>${L.map(p=>`<div class="prr"><span>${p.lab}</span><b>${p.val}</b>${p.diff?`<em>${p.diff}</em>`:''}</div>`).join('')}</div></div>`).join('')}</div>`:''}
@@ -2623,7 +2630,7 @@ function renderPostac(mode=S._mode||'ready'){
   <div class="chips" id="modes">${[['ready','Gotowość'],['rank','Rangi'],['vol','Objętość']].map(([k,n])=>`<span class="chip ${mode===k?'on':''}" data-mode="${k}">${n}</span>`).join('')}</div>
   <div class="card" style="padding:8px">${bodySVG(mode)}<div class="lgrow" style="justify-content:center;margin:6px 0 4px"><button class="lgb" id="mctg" aria-expanded="${S._mcOpen?'true':'false'}">${S._mcOpen?'Ukryj partie':'Partie ('+Object.keys(MU).length+')'}</button>${legBtn('body',{ready:'Gotowość',rank:'Rangi partii',vol:'Objętość, 7 dni',grp:'Kolory partii'}[mode],bodyLegend(mode))}</div>${S._mcOpen?`<div class="mchips">${Object.keys(MU).map(m=>`<button class="mchip" data-mc="${m}" style="--c:${colFor(mode,m)}"><i></i>${MU[m]}</button>`).join('')}</div>`:''}
    </div>
-  <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
+  <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień${wk.cur>=2?` <span class="flc">${flame(wk.cur,1.15)}${wk.cur} tyg.</span>`:''}</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
    <div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,wk.thisWk/wk.goal*100)}%;background:${left?'var(--ac)':'var(--ok)'}"></i></div>
    <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' Cel trzymasz od '+wk.cur+' '+(wk.cur===1?'tygodnia':'tygodni')+'.':''}</div>
    <div id="mcal">${monthCal()}</div></div>${questCard()}`;
@@ -2799,9 +2806,14 @@ const LIVE={map:{},t:0,cheers:null,last:0,busy:0,cs:null,cid:0,from:[]};
 const liveOn=()=>S.set.live!==0&&!!sbS&&!!(FR.me&&FR.me.share);
 async function livePush(force){const a=S.active;if(!a||!liveOn())return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
   const x=nextSet&&nextSet();let ex='',no=0;try{if(x){ex=LIB[a.ex[x.xi].id].n;no=x.si+1}else{const i=a.ex.findIndex(q=>q.s.some(s=>!s.done));const q=a.ex[i>=0?i:a.ex.length-1];ex=q?LIB[q.id].n:'';no=q?q.s.filter(s=>s.done).length:0}}catch(e){}
-  try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no)});
+  try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no),...(a.t0?{p_t0:Math.round(a.t0)}:{})});
+    if(S.set.liveEnd){delete S.set.liveEnd;save()}
+    if(!S.active){liveEnd();return} // trening skończył się w trakcie wysyłania: od razu kończymy status
     const n=+c||0;if(LIVE.noEv&&LIVE.cheers!=null&&n>LIVE.cheers)notify({k:'cheer',h:'Doping',t:'Znajomi Cię dopingują'+(n-LIVE.cheers>1?` (×${n-LIVE.cheers})`:''),c:'#e08a5e',i:nIco('r_fire','#e08a5e','cheer')});LIVE.cheers=n}catch(e){}}
-async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;try{await sbRest('POST','rpc/live_end',{})}catch(e){}}
+/* koniec statusu ponawiamy, dopóki serwer go nie przyjmie (np. brak internetu na siłowni w chwili zakończenia) */
+async function liveEnd(){LIVE.cheers=null;LIVE.last=0;LIVE.cs=null;LIVE.cid=0;LIVE.from=[];if(!sbS)return;S.set.liveEnd=1;save();try{await sbRest('POST','rpc/live_end',{});if(!S.active){delete S.set.liveEnd;save()}}catch(e){}}
+setInterval(()=>{if(S.set.liveEnd&&!S.active&&sbS&&navigator.onLine!==false)liveEnd()},30000);
+window.addEventListener('online',()=>{if(S.set.liveEnd&&!S.active)liveEnd()});
 async function liveLoad(){if(!sbS||!FR.me||LIVE.busy)return;LIVE.busy=1;try{const L=(await sbRest('POST','rpc/live_list',{}))||[];LIVE.map={};L.forEach(r=>LIVE.map[r.user_id]=r);LIVE.t=Date.now()}catch(e){}LIVE.busy=0}
 function liveHtml(){const L=Object.values(LIVE.map);if(!L.length)return '';
   return `<div class="card livec"><div class="sub" style="margin-bottom:4px">Teraz na siłowni</div><div class="list">${L.map(r=>`<div class="li" style="cursor:default;gap:10px"><span class="livd"></span>${avI(r.user_id,r.nick,32)}<div style="flex:1;min-width:0"><b>${esc(r.nick)}</b><div class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.title)}${r.ex?', '+esc(r.ex):''}${r.setno?', seria '+r.setno:''}</div></div><button class="btn sm" data-fr="cheer" data-k="${r.user_id}">Dopinguj</button></div>`).join('')}</div></div>`}
@@ -2934,13 +2946,17 @@ function renderWiecej(){
    ${sbS?sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych'):''}${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
    ${sw('tg:wake','Ekran nie gaśnie podczas treningu',S.set.wake!==0)}
    ${sw('tg:notif','Powiadomienie o końcu przerwy',!!S.set.notif,'Gdy aplikacja jest w tle')}${isNat()?sw('tg:rem','Przypomnienie o celu tygodnia',!!S.set.rem,'Pod koniec tygodnia, gdy brakuje treningów do celu'):''}${foldE}
+  ${window.forgePush&&sbS?`${foldS('push','Powiadomienia od znajomych',S.set.push?'włączone':'wyłączone',0)}
+   ${sw('push','Powiadomienia przy zamkniętej aplikacji',!!S.set.push,'Przychodzą na telefon jak wiadomości')}
+   ${S.set.push?PUSHK.map(([k,n,sub])=>sw('pk:'+k,n,!(S.set.pk&&S.set.pk[k]===0),sub)).join(''):''}
+   <div class="sub" id="push_m" style="margin-top:6px"></div>${foldE}`:''}
   ${foldS('conv','Jak zapisywać ciężar','',0)}${Object.entries(CV).map(([k,[a,b]])=>`<div style="margin:8px 0"><b>${a}</b><div class="sub">${b}</div></div>`).join('')}<div class="sub" style="margin-top:10px">Przykład: wznosy bokiem z hantlami 2 × 10 kg zapisujesz jako 20 kg. Tak samo liczy Hevy, więc historia się zgadza.</div>${foldE}
   ${foldS('bk','Kopia zapasowa i import',S.set.lastBk?'kopia '+dpl(S.set.lastBk):'brak kopii',0)}
    <div class="sub">Dane są zapisane tylko na tym urządzeniu. Warto co jakiś czas pobrać kopię i zachować ją w chmurze albo wysłać sobie.</div>
    <div class="bkh" style="margin-top:12px"><button class="btn" data-a="bkdl">Pobierz kopię</button><label class="btn ghost">Przywróć z pliku<input type="file" id="bkf" hidden></label></div>
    <div class="sub" style="margin-top:8px">${S.set.lastBk?'Ostatnia kopia: '+dfull(dstr(S.set.lastBk))+'.':'Nie masz jeszcze kopii.'} Aplikacja robi też codzienną kopię automatyczną. <button class="lnk" data-a="snaps">Kopie automatyczne</button></div>
    <div class="bks">Hevy</div>
-   <div class="bkh"><label class="btn ghost">Importuj z Hevy (CSV)<input type="file" id="csv" hidden></label><button class="btn ghost" data-a="csvx">Eksportuj do CSV</button></div>
+   <div class="bkh"><label class="btn ghost">Importuj z Hevy lub Stronga (CSV)<input type="file" id="csv" hidden></label><button class="btn ghost" data-a="csvx">Eksportuj do CSV</button></div>
    <div class="sub" id="bkm" style="margin-top:6px"></div><div id="imps">${impList()}</div>
    <details class="ctip" style="margin-top:8px;border-top:1px solid var(--line)"><summary><span>Zaawansowane</span><i class="chev"></i></summary><div class="ctb" style="padding-left:0">
     <div class="row" style="flex-wrap:wrap"><button class="btn ghost sm" id="bk">Kopiuj jako tekst</button><button class="btn ghost sm" id="rs">Wklej z tekstu</button></div>
@@ -2954,11 +2970,20 @@ function renderWiecej(){
   let nmT;$('#nm').oninput=e=>{S.set.name=e.target.value.trim().slice(0,16);clearTimeout(nmT);nmT=setTimeout(save,400)};
   $('#rm').onclick=()=>{if($('#rm').dataset.s){withUndo('Usunięto wszystkie dane',()=>{S.user=[];S.body=[];S.active=null;save();build();route()})}else{$('#rm').dataset.s=1;$('#rm').textContent='Na pewno? Dotknij jeszcze raz'}};
   $('#bkf').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!Array.isArray(o.user))throw 0;withUndo('Wczytano kopię',()=>applyBk(o));route()}catch(e){$('#bkm').textContent='To nie wygląda na plik kopii z Forge.'}};r.readAsText(f)};
-  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy?'}};r.readAsText(f)};
+  $('#csv').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=importCSV(r.result);build();route();renderWiecej();$('#bkm').textContent=impMsg(n)}catch(e){$('#bkm').textContent='Nie udało się wczytać pliku. Czy to eksport CSV z Hevy albo Stronga?'}};r.readAsText(f)};
 }
-function csvRows(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+function csvRows(t,sep){sep=sep||',';const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'&&t[i+1]==='"'){c+='"';i++}else if(ch==='"')q=false;else c+=ch}else if(ch==='"')q=true;else if(ch===sep){r.push(c);c=''}else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+/* 4.13: eksport ze Stronga zamieniamy na układ Hevy i dalej idzie tą samą drogą (duplikaty, nazwy ćwiczeń, serie) */
+function strongRows(t){t=t.replace(/^\uFEFF/,'');const first=t.split('\n')[0],sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',';
+  const R=csvRows(t,sep),H=R[0].map(h=>h.trim()),ix=k=>H.findIndex(h=>h.toLowerCase()===k.toLowerCase()),fx=re=>H.findIndex(h=>re.test(h));
+  const iD=ix('Date'),iW=ix('Workout Name'),iE=ix('Exercise Name'),iO=ix('Set Order'),iKg=fx(/^weight/i),iR=ix('Reps'),lbs=iKg>=0&&/lb/i.test(H[iKg]);
+  const out=[['title','start_time','exercise_title','set_type','weight_kg','reps','superset_id']];
+  R.slice(1).forEach(r=>{if(r.length<5||!r[iE])return;const o=String(r[iO]||'').trim().toUpperCase();if(!/^(\d+|W|D|F)$/.test(o))return;
+    let kg=parseFloat(String(r[iKg]||'0').replace(',','.'))||0;if(lbs)kg=Math.round(kg*0.45359237*100)/100;
+    out.push([r[iW]||'Trening',String(r[iD]||'').replace('T',' ').slice(0,16),r[iE],o==='W'?'warmup':o==='D'?'dropset':o==='F'?'failure':'normal',String(kg),String(parseInt(r[iR])||0),''])});
+  return out}
 function importCSV(t){
-  const R=csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={},skipK=new Set();
+  const R=/(^|[;,"])Exercise Name([;,"]|$)/m.test(t.split('\n')[0])?strongRows(t):csvRows(t),H=R[0],ix=k=>H.indexOf(k); const have=new Set(HISTORY.concat(S.user).map(w=>w.d+' '+w.t+' '+w.w)); const W={},skipK=new Set();
   R.slice(1).filter(r=>r.length>5).forEach(r=>{
     const m=r[ix('start_time')].toLowerCase().replace(',','').split(/\s+/); let d,tm=m[3]||'12:00';
     const mi=PLM.findIndex(x=>x===m[1].slice(0,3)); if(mi<0){const dt=new Date(r[ix('start_time')]);d=dstr(dt.getTime());tm=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0')}else d=m[2]+'-'+String(mi+1).padStart(2,'0')+'-'+m[0].padStart(2,'0');
@@ -3026,6 +3051,9 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   if(a==='undo'){if(undoFn){undoFn();undoFn=null;toast('<b>Przywrócono</b>')}}
   else if(a==='bkdl')bkDownload();
   else if(a==='csvx')exportCSV();
+  else if(a==='push'){if(S.set.push){S.set.push=0;save();window.forgePush&&window.forgePush.off();route()}else{S.set.push=1;save();route();Promise.resolve(window.forgePush&&window.forgePush.on(pushKinds())).then(ok=>{if(ok){if(arg==='z')toast('<b>Powiadomienia włączone</b><br>Zmienisz je w Ustawieniach.');return}S.set.push=0;save();route();const m=$('#push_m');if(m)m.textContent='Android nie pozwolił na powiadomienia. Włącz je w ustawieniach telefonu: Aplikacje, Forge, Powiadomienia.';else toast('<b>Powiadomienia zablokowane</b><br>Włącz je w ustawieniach telefonu: Aplikacje, Forge, Powiadomienia.')})}}
+  else if(a==='pushno'){S.set.push=0;save();route()}
+  else if(a==='pk'){S.set.pk=S.set.pk||{};S.set.pk[arg]=S.set.pk[arg]===0?1:0;save();pushSync();renderWiecej()}
   else if(a==='tg'&&arg==='unitlb'){S.set.unit=LB()?'kg':'lb';save();build();renderWiecej();toast(LB()?'<b>Ciężary w funtach</b><br>Wszystko zapisane zostaje bez zmian, przeliczamy tylko wyświetlanie.':'<b>Ciężary w kilogramach</b>')}
   else if(a==='tg'){const k=arg,cur=k==='coach'?coachOn():k==='notif'||k==='rem'?!!S.set[k]:S.set[k]!==0;S.set[k]=cur?0:1;if(k==='notif'&&S.set.notif&&window.Notification&&Notification.permission==='default')Notification.requestPermission();if(k==='snd'&&S.set.snd!==0){unlockAudio();beep()}save();wakeSync();renderWiecej();if(k==='rem'&&window.forgeRemind)window.forgeRemind(true);if(k==='live'&&S.set.live===0)liveEnd()}
   else if(a==='snaps'){const a2=snaps();sheet(`<h2>Kopie automatyczne</h2><div class="sub" style="margin-bottom:10px">Raz dziennie aplikacja zapisuje kopię na tym urządzeniu i trzyma ostatnie 4 dni. Pomaga cofnąć pomyłkę, ale nie zastąpi pobranej kopii.</div>${a2.length?a2.slice().reverse().map((x,i)=>`<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b>${x.d}</b><div class="sub">${x.o.user.length} własnych treningów, ${x.o.body.length} pomiarów</div></div><button class="btn ghost sm" data-a="snaprs:${a2.length-1-i}">Przywróć</button></div>`).join(''):'<div class="tip">Brak migawek.</div>'}`)}
@@ -3231,7 +3259,11 @@ function extrasPostep(v){
   $$('[data-cat]',v).forEach(el=>el.onclick=()=>catSheet(el.dataset.cat));
   $$('[data-bt]',v).forEach(b=>b.onclick=()=>{S._bt=b.dataset.bt;route()});
 }
-function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
+/* 4.13: płomień serii tygodni z celem. Od 2 tygodni, rośnie i zmienia kolor co kilka tygodni, bez fajerwerków. */
+const FLT=[[2,'#e9a35b',14],[4,'#f0873a',15],[8,'#ef6a3a',16],[16,'#6aa8ff',17],[26,'#b98aff',18]];
+function flame(w,k){w=+w||0;if(w<2)return '';let t=FLT[0];FLT.forEach(x=>{if(w>=x[0])t=x});const z=Math.round(t[2]*(k||1));
+  return `<span class="flm${w>=8?' hot':''}" style="--fc:${t[1]};width:${z}px;height:${z}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c1.2 3.6 5.4 5.6 5.4 10.6A5.4 5.4 0 0 1 6.6 12.6c0-2.1 1-3.8 2.5-4.9.2 1.8 1.1 3 2.1 3.4C11 8.6 11.3 5 12 2z"/><path class="fi" d="M12 13.2c.6 1.4 2.2 2.2 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .5-1.7 1.1-2.2.1.6.4 1 .8 1.2-.1-1.1.1-2 .3-3z"/></svg></span>`}
+function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, ${flame(s.cur)}cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
 /* 4.12: rozkład pracy na mięśnie (jak „muscle distribution”): serie robocze, mięśnie pomocnicze liczą się w połowie */
 function musOf(exs){const ms={};exs.forEach(x=>{const e=x.e;if(!e)return;const n=x.n;e.pr.forEach(m=>ms[m]=(ms[m]||0)+n);(e.se||[]).forEach(m=>ms[m]=(ms[m]||0)+n/2)});return ms}
 function musFig(ms){const mx=Math.max(1,...Object.values(ms));BODYC={};Object.entries(ms).forEach(([m,n])=>{const k=Math.max(.3,n/mx);BODYC[m]=`color-mix(in srgb,#f0965f ${Math.round(40+60*k)}%,var(--bmu))`});let h='';try{h=bodySVG('rank')}finally{BODYC=null}return `<div class="musfig">${h}</div>`}
@@ -3413,7 +3445,7 @@ async function cloudInit(){
 const SB={url:'https://rkwvcngoovbiexqkknyd.supabase.co',key:'sb_publishable_JtBWdOdQne39xM88vDdy9w_YeCDcMim'};
 const SBK='forge_sb';let sbS=null;try{sbS=JSON.parse(localStorage.getItem(SBK)||'null')}catch(e){}
 const sbOn=()=>!!(SB.url&&SB.key);
-function sbSave(x){sbS=x;try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
+function sbSave(x){const pid=sbS&&sbS.id;sbS=x;if((x&&x.id)!==pid)setTimeout(()=>{try{pushSync()}catch(e){}},0);try{x?localStorage.setItem(SBK,JSON.stringify(x)):localStorage.removeItem(SBK)}catch(e){}}
 function sbErr(j){const m=(j&&(j.error_description||j.msg||j.message||j.error))||'nieznany błąd';const map={'Invalid login credentials':'Zły e-mail albo hasło.','User already registered':'Konto z tym e-mailem już istnieje. Zaloguj się.','Email not confirmed':'Najpierw potwierdź e-mail linkiem z wiadomości.','Unable to validate email address: invalid format':'Sprawdź adres e-mail.','Signup requires a valid password':'Podaj hasło.'};if(/at least 6/.test(m))return 'Hasło musi mieć co najmniej 6 znaków.';if(/profiles_nick_uq/.test(m))return 'Ten nick jest już zajęty. Wybierz inny.';if(/profiles_nick_ok/.test(m))return 'Nick może mieć 2-16 znaków: litery, cyfry, spację, _ . -';if(/too_fast/.test(m))return 'Za szybko. Spróbuj za chwilę.';if(/stats_invalid/.test(m))return 'Serwer odrzucił statystyki.';if(/rate limit/i.test(m))return 'Za dużo prób. Spróbuj za kilka minut.';return map[m]||m}
 async function sbAuth(path,body,tok,method){let r;try{r=await fetch(SB.url+'/auth/v1/'+path,{method:method||'POST',headers:Object.assign({apikey:SB.key,'Content-Type':'application/json'},tok?{Authorization:'Bearer '+tok}:{}),body:method==='GET'?undefined:JSON.stringify(body||{})})}catch(e){throw {code:'Brak połączenia z internetem.'}}const j=await r.json().catch(()=>({}));if(!r.ok)throw {code:sbErr(j)};return j}
 function sbSess(j){return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)*1000),id:j.user&&j.user.id,email:j.user&&j.user.email}}
@@ -3452,9 +3484,10 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     else if(a==='accup'){busy(1);accMsg('Zakładam konto…',1);const j=await sbAuth('signup',{email:em(),password:pw()});if(j.access_token){sbSave(sbSess(j));closeSheet();toast('<b>Konto założone</b><br>Wysyłam dane na konto…');await sbStart(true);route()}else accMsg('Sprawdź skrzynkę i kliknij link w wiadomości. Potem zaloguj się tutaj.',1)}
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
-    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
-    else if(a==='accdel'){if(!twoTap('accdel',b,'Usunąć konto na zawsze? Dotknij jeszcze raz'))return;busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
-  }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
+    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});if(window.forgePush)await window.forgePush.off();try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
+    else if(a==='accdel'){delSheet()}
+    else if(a==='accdel2'){busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;closeSheet();cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+  }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel2'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
 });
 window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
 async function cloudMeta(){const s=await CL.db.doc(CL.base+'/meta').get();return s.exists?s.data():null}
@@ -3512,6 +3545,10 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
 });
 /* ================= Znajomi i rankingi (4.0) ================= */
 const FR={me:undefined,list:null,busy:0,err:'',rk:'all',t:0};let frLastSt='';
+/* 4.13: powiadomienia push. Rodzaje: zaproszenia, przyjęcia, komentarze, reakcje, doping */
+const PUSHK=[['invite','Zaproszenia do znajomych'],['accept','Przyjęte zaproszenia'],['comment','Komentarze i odpowiedzi'],['react','Reakcje na trening','Najwyżej jedno na trening co 10 minut'],['cheer','Doping w trakcie treningu']];
+const pushKinds=()=>PUSHK.map(k=>k[0]).filter(k=>!(S.set.pk&&S.set.pk[k]===0));
+function pushSync(){if(!window.forgePush)return;if(sbS&&S.set.push)window.forgePush.on(pushKinds());}
 function frReset(){FR.me=undefined;FR.list=null;FR.err='';FR.t=0;frLastSt=''}
 const FRMSG={notfound:'Nie ma nikogo z takim kodem. Sprawdź, czy dobrze przepisałeś.',self:'To Twój własny kod.',already:'Już jesteście znajomymi.',pending:'Zaproszenie już czeka na akceptację.',limit:'Za dużo zaproszeń naraz. Poczekaj, aż ktoś odpowie.',slow:'Za dużo prób w ciągu godziny. Spróbuj później.',noprofile:'Najpierw dołącz do Znajomych.',auth:'Zaloguj się ponownie.'};
 function frStats(){
@@ -3594,7 +3631,7 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
   if(Date.now()-LIVE.t>60000){LIVE.t=Date.now();liveLoad().then(()=>{if(location.hash==='#znajomi'&&Object.keys(LIVE.map).length&&!document.querySelector('.livec'))renderZnajomi()})}
   const L=FR.list||[],inc=L.filter(f=>f.status==='pending'&&f.incoming),acc=L.filter(f=>f.status==='accepted'),out=L.filter(f=>f.status==='pending'&&!f.incoming);
   const me=FR.me,rk=me.share?frRanking():'';
-  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1>${NT.L?`<button class="frgear ntb" id="ntb" data-fr="nt" aria-label="Powiadomienia">${ic('powiadomienia')}<em ${ntUnread()?'':'hidden'}>${ntUnread()>29?'30+':ntUnread()}</em></button>`:''}<button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych">${ic('ustawienia')}</button></div>`+
+  v.innerHTML=`<div class="row" style="align-items:center"><h1 style="flex:1">Znajomi</h1>${NT.L?`<button class="frgear ntb" id="ntb" data-fr="nt" aria-label="Powiadomienia">${ic('powiadomienia')}<em ${ntUnread()?'':'hidden'}>${ntUnread()>29?'30+':ntUnread()}</em></button>`:''}<button class="frgear" data-fr="set" aria-label="Ustawienia Znajomych">${ic('ustawienia')}</button></div>`+(window.forgePush&&S.set.push===undefined&&acc.length?`<div class="card pushask">${UI.n_friend?`<img src="${UI.n_friend}" alt="">`:''}<div><b>Nie przegap komentarzy</b><div class="sub">Damy znać, gdy ktoś skomentuje Twój trening, doda Cię albo dopinguje.</div><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-a="push:z">Włącz</button><button class="btn ghost sm" data-a="pushno">Nie teraz</button></div></div></div>`:'')+
    `<div class="seg" style="margin-bottom:12px">${[['rank','Ranking'],['feed','Aktywność']].map(([k,n])=>`<button class="${(S._zt||'rank')===k?'on':''}" data-fr="zt" data-k="${k}">${n}</button>`).join('')}</div>`+liveHtml()+
    (inc.length||out.length?`<button class="card frinvb${inc.length?' on':''}" data-fr="inv" data-k="${inc.length?'in':'out'}"><span><b>Zaproszenia</b><small>${inc.length?(inc.length===1?esc(inc[0].nick)+' zaprasza Cię do znajomych':inc.length+' '+plN(inc.length,'osoba czeka','osoby czekają','osób czeka')+' na Twoją odpowiedź'):'Wysłane: '+out.length+', czekają na odpowiedź'}</small></span>${inc.length?`<em>${inc.length}</em>`:''}<i class="lch"></i></button>`:'')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
@@ -3720,7 +3757,7 @@ const myStrk=()=>streaks(3).cur;
 function strkFor(uid,v){if(sbS&&uid===sbS.id)return myStrk();const f=(FR.list||[]).find(x=>x.user_id===uid);return (f&&f.strk)||v||0}
 function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} ${plN(w,'tydzień','tygodnie','tygodni')} z rzędu po co najmniej 3 treningi">${w} tyg.</span>`}
 /* krótki, spokojny opis osoby: poziom i seria */
-function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
+function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?(w>=2?flame(w,.9):'')+'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?x.r+' × MC'+(x.kg?' +'+wk(x.kg):''):wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
@@ -3825,6 +3862,16 @@ async function avUpload(file){
   const r=await fetch(SB.url+'/storage/v1/object/avatars/'+sbS.id+'/'+key+'.jpg',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'image/jpeg'},body:bl}).catch(()=>null);
   if(!r||!r.ok)throw {code:r?'serwer odrzucił zdjęcie ('+r.status+')':'brak internetu'};
   const old=FR.me.av;await profPatch({av:key});AV[sbS.id]=key;if(old)avDel(old)}
+/* 4.13: usuwanie konta: ten sam ekran co na stronie usun-konto.html. Najpierw co znika i co zostaje, potem zgoda i wpisanie USUŃ. */
+function delSheet(){sheet(`<h2>Usuń konto</h2><div class="sub" style="margin-bottom:10px">${esc(sbS&&sbS.email||'')}</div>
+  <h3 style="margin:10px 0 6px">Co zostanie usunięte, na zawsze</h3><ul class="dlist"><li>konto i adres e-mail, którym się logujesz,</li><li>kopia treningów, pomiarów i ustawień w chmurze,</li><li>profil: nick, opis, zdjęcie, przypięta odznaka i statystyki,</li><li>znajomości i zaproszenia,</li><li>Twoje treningi w aktywności znajomych, komentarze, reakcje i dopingi.</li></ul>
+  <h3 style="margin:12px 0 6px">Co zostaje</h3><ul class="dlist"><li>treningi zapisane na tym telefonie. Aplikacja działa dalej bez konta.</li></ul>
+  <div class="sub" style="margin:8px 0 12px">Tego nie da się cofnąć. Na ten sam e-mail możesz potem założyć nowe konto, ale zacznie się od zera.</div>
+  <label class="chk"><input type="checkbox" id="dl_ok"> Rozumiem, że konto i dane z listy zostaną usunięte na zawsze.</label>
+  <input class="search" id="dl_c" placeholder="Wpisz USUŃ, żeby potwierdzić" autocomplete="off" style="margin-top:12px">
+  <button class="btn" id="dl_go" data-a="accdel2" style="width:100%;margin-top:12px;background:var(--bad);color:#fff" disabled>Usuń konto na zawsze</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeSheet()">Anuluj</button><div class="sub" id="acc_err" style="margin-top:8px"></div>`);
+  const u=()=>{$('#dl_go').disabled=!($('#dl_ok').checked&&$('#dl_c').value.trim().toUpperCase()==='USUŃ')};$('#dl_ok').onchange=u;$('#dl_c').oninput=u}
 async function avTidy(keep){try{const t=await sbToken(),h={apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'};
   const r=await fetch(SB.url+'/storage/v1/object/list/avatars',{method:'POST',headers:h,body:JSON.stringify({prefix:sbS.id,limit:20})});if(!r.ok)return;
   const old=(await r.json()||[]).map(x=>x.name).filter(n=>/^[0-9a-f]{16}\.jpg$/.test(n)&&n!==keep+'.jpg').map(n=>sbS.id+'/'+n);
@@ -4014,7 +4061,7 @@ function showOnb(){
     sheet(`<div class="obw">${dots(2)}${obImg(1)}<h2>Pierwszy trening</h2><div class="sub" style="margin-bottom:14px">Jak chcesz zacząć?</div>
     <div class="obopts"><button class="obo" id="ob_plan"><b>Rozpocznij plan na dziś</b><span>${esc(bv.n)}: gotowe ćwiczenia i ciężary do dobrania</span></button>
     <button class="obo" id="ob_empty"><b>Pusty trening</b><span>Sam wybierasz ćwiczenia</span></button>
-    <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
+    <label class="obo" style="cursor:pointer"><b>Importuj dane</b><span>Eksport CSV z Hevy lub Stronga albo kopia zapasowa Forge</span><input type="file" id="ob_file" accept=".csv,.json,text/csv,application/json" hidden></label></div>
     <div class="sub" id="ob_err" style="color:var(--bad);min-height:18px;margin-top:6px"></div>
     <div class="obend"><div class="obft"><button class="lnk" id="ob_back">Wstecz</button><button class="lnk" id="ob_later">Pomiń, rozejrzę się sam</button></div></div></div>`);
     skip();$('#ob_later').onclick=$('#ob_skip').onclick;$('#ob_back').onclick=s2;
@@ -4023,7 +4070,7 @@ function showOnb(){
     $('#ob_file').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
         const t=String(r.result);if(/^\s*\{/.test(t)){const o=JSON.parse(t);if(!Array.isArray(o.user))throw 0;fin();applyBk(o);S.set.ob=1;save();build();closeSheet();route();toast('<b>Wczytano kopię zapasową</b>');return}
         fin();const n=importCSV(t);save();build();closeSheet();route();toast('<b>'+impMsg(n)+'</b>')}
-      catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Wybierz eksport CSV z Hevy albo kopię zapasową Forge (JSON).'}};r.readAsText(f)};
+      catch(e){$('#ob_err').textContent='Nie udało się wczytać pliku. Wybierz eksport CSV z Hevy lub Stronga albo kopię zapasową Forge (JSON).'}};r.readAsText(f)};
   }
   s1();
 }

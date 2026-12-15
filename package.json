@@ -1,6 +1,6 @@
 {
   "name": "forge-training-app",
-  "version": "4.12.2",
+  "version": "4.13.0",
   "private": true,
   "description": "Forge: dziennik treningowy z rangami siły, rekordami i podpowiedziami dla siłowni.",
   "license": "MIT",
@@ -26,7 +26,8 @@
     "@capacitor/app": "^6.0.3",
     "@capacitor/core": "^6.2.0",
     "@capacitor/local-notifications": "^6.1.0",
-    "@capacitor/preferences": "^6.0.4"
+    "@capacitor/preferences": "^6.0.4",
+    "@capacitor/push-notifications": "^6.0.5"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

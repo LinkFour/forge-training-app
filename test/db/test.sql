@@ -165,6 +165,13 @@ select delete_my_account();
 reset role;
 select t.ok((select count(*) = 0 from auth.users where id = :'d') and (select count(*) = 0 from docs where user_id = :'d'), '„Usuń konto” kasuje konto i dane z chmury');
 
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set lvl = 5, strk = 2 where user_id = :'a';
+reset role; select t.age(:'a', 10); set role authenticated; select set_config('request.uid', :'a', false) \gset
+update profiles set lvl = 400, strk = 300 where user_id = :'a';
+select t.ok((select lvl between 5 and 9 and strk between 2 and 4 from profiles where user_id = :'a'), 'poziom i seria nie skaczą nierealnie');
+reset role;
+
 \warn '--- bez logowania'
 set role anon;
 select t.fails('select * from profiles', 'permission denied', 'anon nie czyta profili');

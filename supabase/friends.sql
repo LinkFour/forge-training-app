@@ -134,11 +134,29 @@ begin
   end if;
   new.updated_at := now();
   if not new.share then new.stats := null; end if;  -- bez zgody nie trzymamy statystyk
-  if new.stats is null then return new; end if;
-  if not public.fr_valid(new.stats) then raise exception 'stats_invalid' using errcode = 'P0001'; end if;
 
   select g.base into b from public.fr_guard g where g.user_id = new.user_id;
   first := b is null; b := coalesce(b, '{}'::jsonb);
+  -- 4.12.3: poziom i seria tygodni rosną najwyżej w rozsądnym tempie (poziom: 3 + 5 na dobę, seria: 1 + 1 na tydzień).
+  -- Pierwszy zapis dopuszcza wysokie wartości z importu historii, ale nie dowolne.
+  p := b->'lvl';
+  if new.lvl is not null then
+    lim := case when p is null then 80 else (p->>0)::numeric + 3 + 5 * (nowe - (p->>1)::numeric) / 86400 end;
+    if new.lvl > lim and new.lvl <= 500 then new.lvl := floor(lim)::smallint; end if;
+    if p is null or new.lvl > (p->>0)::numeric then b := jsonb_set(b, '{lvl}', jsonb_build_array(new.lvl, nowe)); end if;
+  end if;
+  p := b->'strk';
+  if new.strk is not null then
+    lim := case when p is null then 260 else (p->>0)::numeric + 1 + (nowe - (p->>1)::numeric) / 604800 end;
+    if new.strk > lim and new.strk <= 520 then new.strk := floor(lim)::smallint; end if;
+    if p is null or new.strk > (p->>0)::numeric then b := jsonb_set(b, '{strk}', jsonb_build_array(new.strk, nowe)); end if;
+  end if;
+  if new.stats is null then
+    insert into public.fr_guard (user_id, base) values (new.user_id, b) on conflict (user_id) do update set base = excluded.base;
+    return new;
+  end if;
+  if not public.fr_valid(new.stats) then raise exception 'stats_invalid' using errcode = 'P0001'; end if;
+  if (new.stats->>'lvl') is not null and new.lvl is not null and (new.stats->>'lvl')::numeric > new.lvl then new.stats := jsonb_set(new.stats, '{lvl}', to_jsonb(new.lvl)); end if;
   -- ranga ogólna: przycinana do dozwolonego wzrostu
   s := (new.stats->>'t')::numeric; p := b->'t';
   if not first and p is not null then
@@ -399,3 +417,5 @@ begin
   end if;
 end
 $do$;
+
+drop function if exists public.bad_text(text);

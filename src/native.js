@@ -120,3 +120,26 @@
   setTimeout(push,2000);setInterval(push,60000);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
 })();
+
+/* ===== 4.13: powiadomienia push od znajomych (Firebase). Tylko gdy APK zbudowano z google-services.json ===== */
+(function(){
+  const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+  const PN=C.Plugins&&C.Plugins.PushNotifications; if(!PN||!'__PUSH__')return;
+  const TK='forge_push_tok';let tok=localStorage.getItem(TK)||'',ready=false,want=null;
+  const send=async()=>{if(!tok||!want||typeof sbRest!=='function'||!sbS)return;try{await sbRest('POST','rpc/push_reg',{p_token:tok,p_kinds:want})}catch(e){}};
+  PN.addListener('registration',t=>{tok=t.value;localStorage.setItem(TK,tok);send()});
+  PN.addListener('registrationError',()=>{});
+  // aplikacja otwarta: pokazujemy dymek w aplikacji i odświeżamy Znajomych
+  PN.addListener('pushNotificationReceived',n=>{try{if(typeof FR!=='undefined')FR.t=0;toast('<b>'+esc(n.title||'Forge')+'</b>'+(n.body?'<br>'+esc(n.body):''));if(location.hash==='#znajomi')route()}catch(e){}});
+  // dotknięcie powiadomienia: otwieramy właściwą zakładkę
+  PN.addListener('pushNotificationActionPerformed',a=>{try{const u=a.notification&&a.notification.data&&a.notification.data.url;if(typeof FR!=='undefined')FR.t=0;location.hash=/^#[a-z]+$/.test(u||'')?u:'#znajomi';route()}catch(e){}});
+  window.forgePush={
+    async on(kinds){want=kinds;
+      try{let p=await PN.checkPermissions();if(p.receive==='prompt'||p.receive==='prompt-with-rationale')p=await PN.requestPermissions();if(p.receive!=='granted')return false;
+        if(!ready){ready=true;try{await PN.createChannel({id:'social',name:'Znajomi',description:'Zaproszenia, komentarze, reakcje i doping',importance:4,visibility:1})}catch(e){}await PN.register()}
+        else await send();return true}catch(e){return false}},
+    async off(){want=null;if(tok&&typeof sbRest==='function'&&sbS){try{await sbRest('POST','rpc/push_unreg',{p_token:tok})}catch(e){}}},
+    async perm(){try{return (await PN.checkPermissions()).receive}catch(e){return 'denied'}}
+  };
+  setTimeout(()=>{try{pushSync()}catch(e){}},1500);
+})();

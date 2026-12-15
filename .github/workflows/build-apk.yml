@@ -48,6 +48,8 @@ jobs:
       - run: npm test
       - name: Złóż aplikację (wersja natywna)
         run: npm run build:native
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
       - name: Wygeneruj projekt Android
         run: |
           npx cap add android
@@ -68,6 +70,16 @@ jobs:
       - name: Uprawnienia, wersja i podpis w projekcie Android
         run: node scripts/patch-android.js
       - run: npx cap sync android
+      - name: Firebase (powiadomienia push, jeśli jest sekret)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            node -e "JSON.parse(require('fs').readFileSync('android/app/google-services.json','utf8'))" && echo "google-services.json gotowy"
+          else
+            echo "Brak sekretu GOOGLE_SERVICES_JSON: APK bez powiadomień push"
+          fi
       - name: Zbuduj APK
         working-directory: android
         run: |

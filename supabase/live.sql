@@ -35,21 +35,29 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.live_ok(uuid, uuid) from public, anon, authenticated;
 
+-- 4.12.3: początek treningu. Gdy po nim pojawił się post z tym treningiem, trening jest skończony,
+-- nawet jeśli telefon nie zdążył wysłać „koniec” (np. brak internetu na siłowni).
+alter table public.live add column if not exists started timestamptz not null default now();
+
 -- Ustawia (albo odświeża) mój status. Zwraca liczbę dopingów w tym treningu.
-create or replace function public.live_set(p_title text, p_ex text, p_set int) returns integer
+-- p_t0: początek treningu w ms (od 4.12.3); starsze wersje aplikacji go nie wysyłają.
+drop function if exists public.live_set(text, text, int);
+create or replace function public.live_set(p_title text, p_ex text, p_set int, p_t0 bigint default null) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); c integer;
+  t0 timestamptz := case when p_t0 between 0 and 4102444800000 then least(now(), to_timestamp(p_t0 / 1000.0)) end;
 begin
   if me is null then return 0; end if;
   if not coalesce((select share from public.profiles where user_id = me), false) then
     delete from public.live where user_id = me; return 0;
   end if;
-  insert into public.live as l (user_id, title, ex, setno, at)
+  insert into public.live as l (user_id, title, ex, setno, at, started)
   values (me, left(coalesce(nullif(btrim(p_title), ''), 'Trening'), 60), left(coalesce(btrim(p_ex), ''), 60),
-          greatest(0, least(99, coalesce(p_set, 0))), now())
+          greatest(0, least(99, coalesce(p_set, 0))), now(), coalesce(t0, now()))
   on conflict (user_id) do update
     set title = excluded.title, ex = excluded.ex, setno = excluded.setno,
-        cheers = case when l.at < now() - interval '3 hours' then 0 else l.cheers end,
+        cheers = case when l.at < now() - interval '3 hours' or (t0 is not null and t0 <> l.started) then 0 else l.cheers end,
+        started = case when t0 is not null then t0 when l.at < now() - interval '3 hours' then now() else l.started end,
         at = now()
   returning cheers into c;
   return c;
@@ -71,6 +79,7 @@ language sql stable security definer set search_path = '' as $$
   where l.user_id <> auth.uid()
     and l.at > now() - interval '3 hours'
     and public.live_ok(auth.uid(), l.user_id)
+    and not exists (select 1 from public.posts po where po.user_id = l.user_id and po.created_at > l.started)
   order by l.at desc
   limit 50;
 $$;
@@ -90,11 +99,11 @@ begin
   return 'ok';
 end $$;
 
-revoke all on function public.live_set(text, text, int) from public, anon;
+revoke all on function public.live_set(text, text, int, bigint) from public, anon;
 revoke all on function public.live_end() from public, anon;
 revoke all on function public.live_list() from public, anon;
 revoke all on function public.live_cheer(uuid) from public, anon;
-grant execute on function public.live_set(text, text, int) to authenticated;
+grant execute on function public.live_set(text, text, int, bigint) to authenticated;
 grant execute on function public.live_end() to authenticated;
 grant execute on function public.live_list() to authenticated;
 grant execute on function public.live_cheer(uuid) to authenticated;
