@@ -555,15 +555,10 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 @keyframes rpart{to{transform:rotate(var(--a)) translateX(var(--d));opacity:0}}
 .preact.on{animation:rpop .35s cubic-bezier(.2,1.8,.4,1)}@keyframes rpop{0%{transform:scale(.7)}100%{transform:none}}
 .sh1 .sumt{display:flex;justify-content:center;gap:22px}.sh1 .sumt .tile{flex:none;text-align:center}
-.seasi{background:linear-gradient(90deg,rgba(16,19,26,.92) 0,rgba(16,19,26,.55) 60%,rgba(16,19,26,.15)),var(--sbg) right center/cover no-repeat;border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
-.bodywrap{position:relative}.bodywrap .hat{position:absolute;pointer-events:none;width:13%;top:-1.5%}.bodywrap .hf{left:18.5%}.bodywrap .hb{left:68.5%}
+.seasi{background:linear-gradient(90deg,rgba(16,19,26,.92) 0,rgba(16,19,26,.55) 60%,rgba(16,19,26,.15)),var(--sbg) right center/auto 100% no-repeat,var(--s1);border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
+.bodywrap{position:relative}.bodywrap .hat{position:absolute;pointer-events:none;width:13%;top:-.6%}.bodywrap .hf{left:18.5%}.bodywrap .hb{left:67.6%}
 .seasb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 6px}.seasb i{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.seasb i b{display:block;height:100%;background:var(--c)}.seasb i.on b{width:100%!important}
 .seas .medal.sm{--s:38px;margin:0}.seasn{display:block;font-size:10px;color:var(--mu);margin-top:2px}
-.adv{background:linear-gradient(160deg,color-mix(in srgb,#b8393c 16%,var(--s1)),var(--s1) 60%)}.advg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.advd{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--s2);color:var(--tx);font:700 14px var(--fd,inherit);display:grid;place-items:center;padding:0;cursor:pointer}
-.advd.op{background:linear-gradient(150deg,color-mix(in srgb,#f2c14e 30%,var(--s2)),color-mix(in srgb,#b8393c 25%,var(--s2)));border-color:color-mix(in srgb,#f2c14e 55%,transparent)}.advd.op img{width:70%;height:70%}
-.advd.fut{opacity:.35;cursor:default}.advd.tdy:not(.op){border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 35%,transparent);animation:advp 1.6s ease-in-out infinite}
-@keyframes advp{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 15%,transparent)}}.advbig img{width:96px;height:96px;margin:10px auto;display:block}
 </style>
 </head>
 <body>
@@ -1185,7 +1180,7 @@ function build(){
   const Q=questsAll(ex,prs);xp+=Q.xp;
   const lvl=Math.floor(Math.sqrt(xp/120))+1, xl=120*(lvl-1)**2, xn=120*lvl**2;
   A={gs,ex,mus,xp,prs,q:Q,nr:sc.length,total:tot,tier:tierOf(tot),lvl,xpf:(xp-xl)/(xn-xl),xn};
-  try{const ax=achXP(cats());A.axp=ax||0;let gx=0,sx=0;try{gx=goalsXP()}catch(e){}try{sx=seasEarned().reduce((a,o)=>a+seasXP(o.L),0)+advXP()}catch(e){}A.gxp=gx;A.sxp=sx;
+  try{const ax=achXP(cats());A.axp=ax||0;let gx=0,sx=0;try{gx=goalsXP()}catch(e){}try{sx=seasEarned().reduce((a,o)=>a+seasXP(o.L),0)}catch(e){}A.gxp=gx;A.sxp=sx;
     const add=(ax||0)+gx+sx;if(add){A.xp+=add;const l=Math.floor(Math.sqrt(A.xp/120))+1,a0=120*(l-1)**2,a1=120*l**2;A.lvl=l;A.xpf=(A.xp-a0)/(a1-a0);A.xn=a1}}catch(e){}
 }
 
@@ -2597,7 +2592,7 @@ function rankLegend(t){
 }
 function renderPostac(mode=S._mode||'ready'){
   if(mode==='grp')mode='ready'; S._mode=mode; const v=$('#v-postac'); const t=A.tier; const wk=streaks(), left=Math.max(0,wk.goal-wk.thisWk);
-  v.innerHTML=`<div class="row" style="align-items:center"><div style="flex:1;min-width:0"><h1 style="overflow-wrap:anywhere">Cześć${S.set.name?', '+esc(S.set.name):''}</h1></div></div>${ALL.length?seasCard():''}${advCard()}
+  v.innerHTML=`<div class="row" style="align-items:center"><div style="flex:1;min-width:0"><h1 style="overflow-wrap:anywhere">Cześć${S.set.name?', '+esc(S.set.name):''}</h1></div></div>${ALL.length?seasCard():''}
   <div class="card rankcard" style="text-align:center;--tc:${t.c}">${crest(t,A.total)}<div class="rkn" style="color:${t.c}">${t.n}</div>
    <div class="rkp">${t.i<9?`<span class="rkpc" style="--c:${t.c}">${Math.round(t.f*100)}%</span><span>drogi do rangi ${TIERS[t.i+1][0]}</span>`:'<span>Najwyższa ranga</span>'}</div>
    <div class="bar rkb"><i style="width:${t.f*100}%;background:${t.c}"></i></div>
@@ -2762,20 +2757,6 @@ function seasVal(y,m){const a=new Date(y,m,1).getTime(),b=new Date(y,m+1,1).getT
 /* wyzwania liczą się od grudnia 2026, kiedy weszły do aplikacji; wcześniejsze miesiące (np. z importu z Hevy) nie dają odznak */
 const SEAS0=new Date(2026,11,1).getTime();
 
-/* 4.12.1: kalendarz adwentowy w grudniu. Okienko dnia otwiera się treningiem tego dnia, każde daje XP i świąteczny tekst. */
-const ADV_XP=15,ADVT=['Pierwsze okienko! Rozgrzewka przed świętami zaliczona.','Dwa dni, dwa treningi. Mikołaj notuje.','Trzecie okienko. Pierniki mogą poczekać.','Dobra passa. Elfy też dźwigają.','Piąty dzień z treningiem. Renifery biją brawo.',
- 'Mikołajki z żelazem! Prezent: ten trening.','Tydzień adwentu za Tobą.','Ósme okienko. Choinka rośnie, Ty też.','Zimno na dworze, ciepło na siłowni.','Dziesiątka! Połowa drogi do Wigilii coraz bliżej.',
- 'Jedenaste okienko. Barszcz zasłużony.','Dwanaście dni z treningiem. Tyle co potraw na Wigilię.','Trzynastka szczęśliwa.','Dwa tygodnie adwentu. Forma pod choinkę.','Piętnaste okienko. Śnieg za oknem, PR na sztandze.',
- 'Szesnaste. Prezenty pakujesz już lżej.','Siedemnaste okienko. Elfy zazdroszczą.','Osiemnaste. Uszka na Wigilię już Twoje.','Dziewiętnaste okienko. Jeszcze chwila.','Dwudzieste. Pierogi czekają na mistrza.',
- 'Dwudzieste pierwsze. Najkrótszy dzień, najmocniejszy trening.','Dwudzieste drugie. Prawie Wigilia.','Dzień przed Wigilią. Ostatnia prosta.','Wigilia! Kalendarz zamknięty z klasą. Wesołych Świąt!'];
-function advDays(y){const a=new Date(y,11,1).getTime(),b=new Date(y,11,25).getTime(),set=new Set();(typeof ALL!=='undefined'?ALL:[]).forEach(w=>{if(w.ts>=a&&w.ts<b)set.add(new Date(w.ts).getDate())});return set}
-function advXP(){const W=typeof ALL!=='undefined'?ALL:[];let x=0;const ys=new Set(W.map(w=>new Date(w.ts).getFullYear()).filter(y=>y>=2026));ys.forEach(y=>{x+=advDays(y).size*ADV_XP});return x}
-function advCard(){const now=new Date();if(now.getMonth()!==11)return '';const y=now.getFullYear(),D=advDays(y),td=now.getDate();
-  return `<div class="card adv"><div class="row" style="align-items:baseline"><h3 style="flex:1">Kalendarz adwentowy</h3><span class="sub">${D.size} z 24</span></div><div class="sub" style="margin:2px 0 10px">Trening danego dnia otwiera okienko: +${ADV_XP} XP i świąteczna niespodzianka.</div>
-   <div class="advg">${Array.from({length:24},(_,i)=>{const d=i+1,op=D.has(d),fut=d>td,tdy=d===td;return `<button class="advd${op?' op':''}${fut?' fut':''}${tdy?' tdy':''}" data-adv="${d}" ${fut?'disabled':''}>${op?((UI.adv_open||UI.n_pr)?`<img src="${UI.adv_open||UI.n_pr}" alt="">`:'★'):`<b>${d}</b>`}</button>`}).join('')}</div></div>`}
-function advOpen(d){const y=new Date().getFullYear(),D=advDays(y);if(D.has(d))sheet(`<div style="text-align:center"><div class="kick">${d} grudnia</div><div class="advbig">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}</div><h2>${ADVT[d-1]}</h2><div class="sub">+${ADV_XP} XP za to okienko.</div></div>`);
-  else if(d===new Date().getDate())toast('<b>Dzisiejsze okienko czeka</b><br>Zrób dziś trening, a się otworzy.');else toast('To okienko zostało zamknięte. Następne otworzysz treningiem.')}
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-adv]');if(b)advOpen(+b.dataset.adv)});
 function seasEarned(){const W=typeof ALL!=='undefined'?ALL:[];if(!W.length)return [];const f=new Date(Math.max(SEAS0,Math.min(...W.map(w=>w.ts)))),now=new Date(),out=[];
   let y=f.getFullYear(),m=f.getMonth();while(y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth())){{const L=seasL(seasVal(y,m),SEAS[m].th);if(L)out.push({y,m,L})}m++;if(m>11){m=0;y++}}return out}
 const seasIco=m=>UI['seas_ic_'+(m+1)]?`<img src="${UI['seas_ic_'+(m+1)]}" alt="">`:ic('kalendarz');

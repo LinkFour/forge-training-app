@@ -15,7 +15,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Nowe wyzwania: styczeń liczy różne ćwiczenia, maj („Wymarzona majówka”) minuty na siłowni. Nowe nazwy: Żelazne walentynki, Wiosenny spacer, Plażowa forma.
 
 ### Dodane
-- Kalendarz adwentowy w grudniu: trening danego dnia otwiera okienko, każde daje 15 XP i świąteczny tekst.
+- Świąteczne logo i czapka Mikołaja na sylwetce w grudniu, tła kart wyzwań dla każdego miesiąca i symbole odznak sezonowych.
 - Przygotowane miejsce na świąteczne logo, czapkę Mikołaja na sylwetce i tła kart wyzwań (pojawią się z grafikami).
 
 ## [4.12.0] - 2026-12-15
