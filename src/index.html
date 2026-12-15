@@ -556,7 +556,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .preact.on{animation:rpop .35s cubic-bezier(.2,1.8,.4,1)}@keyframes rpop{0%{transform:scale(.7)}100%{transform:none}}
 .sh1 .sumt{display:flex;justify-content:center;gap:22px}.sh1 .sumt .tile{flex:none;text-align:center}
 .seasi{background:linear-gradient(90deg,rgba(16,19,26,.92) 0,rgba(16,19,26,.55) 60%,rgba(16,19,26,.15)),var(--sbg) right center/auto 100% no-repeat,var(--s1);border-color:color-mix(in srgb,var(--ac) 35%,var(--line))}
-.bodywrap{position:relative}.bodywrap .hat{position:absolute;pointer-events:none;width:13%;top:-.6%}.bodywrap .hf{left:18.5%}.bodywrap .hb{left:67.6%}
+.bodywrap{position:relative}.xhat{pointer-events:none}.xhat .xc{fill:color-mix(in srgb,#c0393b 78%,var(--bdy,#23272f))}.xhat .xs{fill:#000;opacity:.18}.xhat .xb{fill:color-mix(in srgb,#efe9df 86%,var(--bdy,#23272f))}.bodywrap.xmas svg{overflow:visible}
 .seasb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:10px 0 6px}.seasb i{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.seasb i b{display:block;height:100%;background:var(--c)}.seasb i.on b{width:100%!important}
 .seas .medal.sm{--s:38px;margin:0}.seasn{display:block;font-size:10px;color:var(--mu);margin-top:2px}
 </style>
@@ -1211,8 +1211,18 @@ function bodySVG(mode){
     const keys=Object.keys(by).filter(m=>m&&m!=='_h');
     const parts=keys.map(key=>{const ms=key.split('|'),m=ms.length>1?ms.reduce((a,b)=>mStr(mode,b)>mStr(mode,a)?b:a):key;return `<g class="m" data-m="${m}"${ms.length>1?` data-ms="${key}"`:''} style="fill:${colFor(mode,m)}">${by[key].map(d=>`<path d="${d}"/>`).join('')}</g>`}).join('');
     return `<svg viewBox="${vb}" role="img" aria-label="${k==='f'?'Przód':'Tył'}"><g class="bsil">${P.map(([m,d])=>`<path d="${d}"/>`).join('')}</g><g class="bbase">${(by['']||[]).map(d=>`<path d="${d}"/>`).join('')}</g><g class="bhead">${(by._h||[]).map(d=>`<path d="${d}"/>`).join('')}</g>${parts}</svg>`};
-  return `<div class="bodywrap${XMAS()&&UI.hat_f?' xmas':''}">${one('f')}${one('b')}${XMAS()&&UI.hat_f?`<img class="hat hf" src="${UI.hat_f}" alt=""><img class="hat hb" src="${UI.hat_b||UI.hat_f}" alt="">`:''}</div>`;
+  return `<div class="bodywrap${XMAS()?' xmas':''}">${one('f')}${one('b')}</div>`;
 }
+/* grudzień: czapka Mikołaja rysowana w SVG sylwetki, w tym samym płaskim stylu, dopasowana do kształtu głowy */
+function hatify(root){(root||document).querySelectorAll('.bodywrap.xmas svg:not([data-hat])').forEach((sv,i)=>{const h=sv.querySelector('.bhead');if(!h)return;let b;try{b=h.getBBox()}catch(e){return}if(!b.width)return;sv.setAttribute('data-hat','1');
+  const back=/Tył/.test(sv.getAttribute('aria-label')||''),x=b.x,y=b.y,w=b.width,hh=b.height,m=v=>back?2*x+w-v:v,P=(px,py)=>`${m(px).toFixed(1)} ${py.toFixed(1)}`;
+  const by=y+hh*.24,bh=hh*.17,tipx=x+w*1.18,tipy=y+hh*.06;
+  const cone=`M${P(x+w*.06,by)} C${P(x+w*.1,y-hh*.26)} ${P(x+w*.72,y-hh*.4)} ${P(x+w*1.02,y-hh*.08)} L${P(tipx,tipy)} L${P(x+w*.94,by)} Z`;
+  const shade=`M${P(x+w*.55,y-hh*.3)} C${P(x+w*.8,y-hh*.28)} ${P(x+w*.98,y-hh*.14)} ${P(tipx,tipy)} L${P(x+w*.9,by)} L${P(x+w*.62,by)} Z`;
+  const brim=`M${P(x-w*.04,by+bh*.15)} Q${P(x+w*.5,by-bh*.55)} ${P(x+w*1.04,by+bh*.15)} L${P(x+w*1.04,by+bh)} Q${P(x+w*.5,by+bh*.3)} ${P(x-w*.04,by+bh)} Z`;
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','xhat');
+  g.innerHTML=`<path class="xc" d="${cone}"/><path class="xs" d="${shade}"/><path class="xb" d="${brim}"/><circle class="xb" cx="${m(tipx).toFixed(1)}" cy="${(tipy+hh*.02).toFixed(1)}" r="${(w*.13).toFixed(1)}"/>`;sv.appendChild(g)})}
+new MutationObserver(()=>{if(document.querySelector('.bodywrap.xmas svg:not([data-hat])'))requestAnimationFrame(()=>hatify())}).observe(document.body||document.documentElement,{childList:true,subtree:true});
 
 /* ================= wykresy (SVG) ================= */
 const MC={chest:'#6aaaf0',fdelt:'#e8c46a',sdelt:'#e0a35f',rdelt:'#d9825f',biceps:'#e58aa8',triceps:'#7f94f0',forearm:'#b39475',lats:'#5fc2b5',traps:'#9b84e0',lback:'#8e9ab0',abs:'#f0909a',obl:'#d4a56e',quads:'#a6d56a',hams:'#6fbf6a',glutes:'#c08ae0',calves:'#5ab8d8'};
@@ -2747,6 +2757,8 @@ const SEAS=[{n:'Noworoczne postanowienie',u:'różnych ćwiczeń',k:'ex',th:[6,1
  {n:'Listopadowa regularność',u:'treningów',k:'w',th:[3,6,10,15]},{n:'Świąteczny bulk',u:'treningów',k:'w',th:[3,6,10,15]}];
 /* 4.12.1: wyzwania mają poziomy jak odznaki, ale łatwe. Mistrz to najwyższy, więcej się nie da. */
 const SEAT=[['Brąz','#cf8553'],['Srebro','#c9d0dc'],['Złoto','#f4c34f'],['Mistrz','#b88aff']],SEAXP=[40,80,120,160];
+const SEAU={'treningów':['trening','treningi','treningów'],'rekordów':['rekord','rekordy','rekordów'],'różnych ćwiczeń':['różne ćwiczenie','różne ćwiczenia','różnych ćwiczeń'],'minut na siłowni':['minuta na siłowni','minuty na siłowni','minut na siłowni'],'serii roboczych':['seria robocza','serie robocze','serii roboczych']};
+const seasU=(d,n)=>{const f=SEAU[d.u]||(/^serii /.test(d.u)?['seria','serie','serii'].map(w=>w+d.u.slice(5)):null);return n+' '+(f?plN(n,...f):d.u)};
 const seasL=(v,th)=>th.filter(t=>v>=t).length,seasXP=L=>SEAXP.slice(0,L).reduce((a,b)=>a+b,0);
 function seasVal(y,m){const a=new Date(y,m,1).getTime(),b=new Date(y,m+1,1).getTime(),d=SEAS[m],W=(typeof ALL!=='undefined'?ALL:[]).filter(w=>w.ts>=a&&w.ts<b);
   if(d.k==='w')return W.length;
@@ -2763,12 +2775,12 @@ const seasIco=m=>UI['seas_ic_'+(m+1)]?`<img src="${UI['seas_ic_'+(m+1)]}" alt=""
 const seasMedal=(m,L,sm)=>`<div class="medal${sm?' sm':''} ${L?'':'off'}" style="--c:${L?SEAT[L-1][1]:'#6b7385'}"><span>${seasIco(m)}</span></div>`;
 function seasCard(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),d=SEAS[m],v=seasVal(y,m),L=seasL(v,d.th),nx=d.th[L],left=Math.ceil((new Date(y,m+1,1)-now)/DAY);
   const bg=UI['seas_'+(m+1)];
-  return `<div class="seas${bg?' seasi':''}" data-a="seas"${bg?` style="--sbg:url(${bg})"`:''}><div class="row" style="align-items:center;gap:10px">${seasMedal(m,L,1)}<div style="flex:1;min-width:0"><span class="seasl">${MONPL[m]}: ${d.n}</span><div class="sub">${L?`<b style="color:${SEAT[L-1][1]}">${SEAT[L-1][0]}</b>, `:''}${nx!=null?`do ${({Brąz:'Brązu',Srebro:'Srebra',Złoto:'Złota',Mistrz:'Mistrza'})[SEAT[L][0]]}: ${nx-v} ${d.u}`:'najwyższy poziom'}</div></div></div>
+  return `<div class="seas${bg?' seasi':''}" data-a="seas"${bg?` style="--sbg:url(${bg})"`:''}><div class="row" style="align-items:center;gap:10px">${seasMedal(m,L,1)}<div style="flex:1;min-width:0"><span class="seasl">${MONPL[m]}: ${d.n}</span><div class="sub">${L?`<b style="color:${SEAT[L-1][1]}">${SEAT[L-1][0]}</b>, `:''}${nx!=null?`do ${({Brąz:'Brązu',Srebro:'Srebra',Złoto:'Złota',Mistrz:'Mistrza'})[SEAT[L][0]]}: ${seasU(d,nx-v)}`:'najwyższy poziom'}</div></div></div>
    <div class="seasb">${d.th.map((t,k)=>`<i class="${k<L?'on':''}" style="--c:${SEAT[k][1]}"><b style="width:${Math.max(0,Math.min(100,(v-(k?d.th[k-1]:0))/(t-(k?d.th[k-1]:0))*100))}%"></b></i>`).join('')}</div>
-   <div class="sub">${v} ${d.u}${nx!=null?`, zostało ${left} ${plN(left,'dzień','dni','dni')}`:''}</div></div>`}
+   <div class="sub">${seasU(d,v)}${nx!=null?`, zostało ${left} ${plN(left,'dzień','dni','dni')}`:''}</div></div>`}
 function seasSheet(){const now=new Date(),d=SEAS[now.getMonth()];sheet(`<h2>Wyzwanie miesiąca</h2><div class="sub" style="margin-bottom:10px">Co miesiąc nowe wyzwanie z czterema poziomami: Brąz, Srebro, Złoto i Mistrz. Odznakę zdobywasz tylko w danym miesiącu. Zdobyte znajdziesz w Odznakach, w zakładce Sezonowe.</div>
-  ${seasCard()}<div class="list" style="margin-top:6px">${d.th.map((t,k)=>`<div class="li" style="cursor:default">${seasMedal(now.getMonth(),k+1,1)}<div style="flex:1;margin-left:10px"><b>${SEAT[k][0]}</b><div class="sub">${t} ${d.u}</div></div><span class="sub">+${SEAXP[k]} XP</span></div>`).join('')}</div>
-  <h3 style="margin-top:16px">Następne</h3><div class="list">${[1,2,3].map(k=>{const i=(now.getMonth()+k)%12,d=SEAS[i];return `<div class="li" style="cursor:default"><div style="width:96px" class="sub">${MONPL[i]}</div><div style="flex:1"><b>${d.n}</b><div class="sub">Mistrz: ${d.th[3]} ${d.u}</div></div></div>`}).join('')}</div>`)}
+  ${seasCard()}<div class="list" style="margin-top:6px">${d.th.map((t,k)=>`<div class="li" style="cursor:default">${seasMedal(now.getMonth(),k+1,1)}<div style="flex:1;margin-left:10px"><b>${SEAT[k][0]}</b><div class="sub">${seasU(d,t)}</div></div><span class="sub">+${SEAXP[k]} XP</span></div>`).join('')}</div>
+  <h3 style="margin-top:16px">Następne</h3><div class="list">${[1,2,3].map(k=>{const i=(now.getMonth()+k)%12,d=SEAS[i];return `<div class="li" style="cursor:default"><div style="width:96px" class="sub">${MONPL[i]}</div><div style="flex:1"><b>${d.n}</b><div class="sub">Mistrz: ${seasU(d,d.th[3])}</div></div></div>`}).join('')}</div>`)}
 
 /* ================= 4.11: trening na żywo dla znajomych ================= */
 const LIVE={map:{},t:0,cheers:null,last:0,busy:0,cs:null,cid:0,from:[]};
@@ -3173,7 +3185,7 @@ function checkBadges(){
   if(!seen){S.set.bd2=ids;save();return}
   const nw=ids.filter(i=>!seen.includes(i));
   if(nw.length){S.set.bd2=ids;save();const CT=cats();
-    nw.filter(id=>id[0]==='S').forEach(id=>{const [a,ks]=id.slice(1).split('.'),[yy,mm]=a.split('_').map(Number),k=+ks,t=SEAT[k];notify({k:'badge',h:'Wyzwanie miesiąca',t:esc(SEAS[mm].n),s:t[0]+', '+SEAS[mm].th[k]+' '+SEAS[mm].u,xp:SEAXP[k],c:t[1],i:seasMedal(mm,k+1)})});
+    nw.filter(id=>id[0]==='S').forEach(id=>{const [a,ks]=id.slice(1).split('.'),[yy,mm]=a.split('_').map(Number),k=+ks,t=SEAT[k];notify({k:'badge',h:'Wyzwanie miesiąca',t:esc(SEAS[mm].n),s:t[0]+', '+seasU(SEAS[mm],SEAS[mm].th[k]),xp:SEAXP[k],c:t[1],i:seasMedal(mm,k+1)})});
     nw.filter(id=>id[0]!=='S').slice(0,5).forEach(id=>{const [cid,ks]=id.split('.'),k=+ks,c=CT.find(x=>x.id===cid);if(!c)return;const t=lvlC(k,c.th.length);
       notify({k:'badge',h:'Nowa odznaka',t:esc(c.n),s:esc(t[0]+', '+thTxt(c,c.th[k])),xp:50*(k+1),c:t.c,i:medal(t.c,c.ic,true)})});
     if(nw.filter(id=>id[0]!=='S').length>5)notify({k:'badge',h:'Nowe odznaki',t:'I jeszcze '+(nw.filter(id=>id[0]!=='S').length-5)+' '+plN(nw.filter(id=>id[0]!=='S').length-5,'odznaka','odznaki','odznak'),s:'Wszystkie zobaczysz w Postaci, w sekcji Odznaki.',i:nIco('rekord')})}

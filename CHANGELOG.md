@@ -15,7 +15,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Nowe wyzwania: styczeń liczy różne ćwiczenia, maj („Wymarzona majówka”) minuty na siłowni. Nowe nazwy: Żelazne walentynki, Wiosenny spacer, Plażowa forma.
 
 ### Dodane
-- Świąteczne logo i czapka Mikołaja na sylwetce w grudniu, tła kart wyzwań dla każdego miesiąca i symbole odznak sezonowych.
+- Świąteczne logo i czapka Mikołaja na sylwetce w grudniu (rysowana w stylu sylwetki, dopasowana do głowy), tła kart wyzwań dla każdego miesiąca i symbole odznak sezonowych.
 - Przygotowane miejsce na świąteczne logo, czapkę Mikołaja na sylwetce i tła kart wyzwań (pojawią się z grafikami).
 
 ## [4.12.0] - 2026-12-15
