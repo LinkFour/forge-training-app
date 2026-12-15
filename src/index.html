@@ -510,6 +510,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .illi{width:min(220px,60%);height:auto;display:block;margin:0 auto}
 .obimg{display:block;width:100%;max-height:34vh;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:16px;margin:4px 0 14px}
 .nvi{display:block;width:26px;height:26px;margin:0 auto;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.rkh{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin:6px 0 0}.rkh img{width:16px;height:16px;flex:none}.rkh b{color:var(--tx);font-weight:600}
+#ru{background-size:cover;background-position:center}
 </style>
 </head>
 <body>
@@ -1345,6 +1347,16 @@ function suggestFor(e){ // zwraca {w,t,note}
 function exMenu(xi){const a=S.active,x=a&&a.ex[xi];if(!x)return;const e=LIB[x.id],cv=cvOf(e),it=(k,t,d)=>`<button class="li xmi" data-xm data-a="${k}:${xi}"><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span></button>`;
   sheet(`<h2>${esc(e.n)}</h2><div class="list">${it('alt','Zamień ćwiczenie','na podobne, na te same mięśnie')}${(x.ss||xi<a.ex.length-1)?it('ss',x.ss?'Rozłącz superserię':'Superseria','z następnym ćwiczeniem'):''}${(S.set.notes&&S.set.notes[x.id])?'':it('note','Notatka','np. ustawienie siedzenia')}${e.cv==='bb'&&!LB()?it('plates','Talerze','co założyć na gryf'):''}${e.cv!=='tm'&&!LB()?it('lbkg','Funty na kilogramy',''):''}${xi?it('up','Przesuń wyżej',''):''}${xi<a.ex.length-1?it('dn','Przesuń niżej',''):''}${it('del','Usuń z treningu','').replace('<b>','<b style="color:var(--bad)">')}</div><details class="cvd" style="margin-top:12px"><summary>Jak liczymy ciężar: ${cv[0]}</summary><div class="conv">${cv[1]}</div></details>`)}
 document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('#sheet [data-xm]'))closeSheet()},true);
+/* 4.12: ranga w trakcie treningu, dyskretnie. Linijka pojawia się tylko wtedy, gdy do następnej rangi jest blisko (do 10% siły albo 3 powtórzeń),
+   a awans pokazujemy od razu po serii, która go daje. */
+function setScore(e,kg,r){const cl=e&&e.cls&&CLS[e.cls];if(!cl||!(r>0)||e.cv==='tm'||e.asst)return 0;
+  if(e.cv==='bw')return score(e.cls,1+(r-1)*bwF());const e1=e1rm(kg,r,e);return e1>0?score(e.cls,e1/BW()*bwF()):0}
+function rankHint(e){const st=A.ex[e.h],cl=e.cls&&CLS[e.cls];if(!st||!st.rank||!cl||e.cv==='tm'||e.asst)return '';const ru=S.active&&S.active.ru&&S.active.ru[e.h];if(ru!=null&&ru>=st.rank.i+1)return '';const n=st.rank.i+1;if(n>9)return '';
+  const line=t=>`<div class="rkh"><img src="${RANKM[n]}" alt=""><span>do rangi ${TIERS[n][0]}: <b>${t}</b></span></div>`,r=invScore(cl,n);
+  if(e.cv==='bw'){const need=Math.ceil(1+(r-1)/bwF()),have=st.mr||0;return need>have&&need-have<=3?line(need+' powt.'):''}
+  const e1=r*BW()/bwF(),cur=st.best&&st.best.e1||0;if(!(cur>0)||e1<=cur||e1>cur*1.1)return '';
+  let reps=8;try{reps=suggestFor(e).t||8}catch(_){}reps=Math.min(12,Math.max(3,reps));
+  return line(`${wk(Math.ceil(e1/(1+reps/30)/e.inc-1e-9)*e.inc)} × ${reps}`)}
 function sugChip(e,xi){if(!e||e.id.startsWith('c_')&&!A.ex[e.h])return '';const g=suggestFor(e),st=A.ex[e.h];if(g.w==null&&e.cv!=='tm')return '';
   let last='nowe ćwiczenie';if(st&&st.last){const ss=st.last.sets,bs=e.cv==='tm'||e.cv==='bw'?ss.slice().sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0]:ss.slice().sort((a,b)=>e1rm(b[0],b[1],e)-e1rm(a[0],a[1],e))[0];if(bs)last='ostatnio '+setTxt(e,bs)}
   const now=e.cv==='tm'?g.t+tmU(e):e.cv==='bw'?(g.w?'MC +'+wf(g.w)+' '+UK():'MC')+' × '+g.t:wf(g.w)+' '+UK()+' × '+g.t;
@@ -1603,7 +1615,7 @@ function renderTrening(){
       return `<div class="card ex exfd${x.ss?' ssx':''}" ${ssA}><button class="exf" data-a="fold:${xi}" aria-expanded="false"><span><b>${esc(e.n)}</b><small>${dn.length}/${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs?', najlepsza '+setTxt(e,[+bs.kg||0,+bs.r||0]):''}${x.s.some(q=>q.pr)?', rekord':''}</small></span>${wk.length&&dn.length===wk.length?`<em class="exok">${ic('check')}</em>`:''}<i class="lch dn"></i></button></div>`}
     return `<div class="card ex${x.ss?' ssx':''}" ${ssA}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?', potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><button class="exn" data-a="exinfo:${x.id}">${esc(e.n)}${ANOF[x.id]?' <span class="anp">▶</span>':''}</button>${e.d?`<div class="exd">${esc(e.d)}</div>`:''}<div class="exm"><span>${e.pr.map(m=>MU[m]).join(', ')}</span><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">przerwa ${mmss(restBase(e))}</button></div></div>
     <button class="exfb" data-a="exm:${xi}" aria-label="Opcje ćwiczenia">${ic('more','mo')}</button><button class="exfb" data-a="fold:${xi}" aria-label="Zwiń ćwiczenie" aria-expanded="true"><i class="lch up"></i></button></div>
-    ${sugChip(e,xi)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
+    ${sugChip(e,xi)}${rankHint(e)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th" style="text-align:center">Nr</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ '+UK():UK()}</div><div class="th" style="text-align:center">${e.cv==='tm'?(e.u==='min'?'min':'sek.'):'powt.'}</div><div></div>
     ${x.s.map((s,si)=>`<div class="no ${s.k!=='n'?s.k:''}" data-a="stype:${xi}.${si}" style="cursor:pointer" title="Dotknij, aby zmienić typ serii">${s.k==='w'?'R':s.k==='f'?'F':s.k==='d'?'D':si+1-x.s.slice(0,si).filter(q=>q.k==='w').length}</div><div class="prev">${prevText(e,si)}</div>
       <input inputmode="decimal" enterkeyhint="next" data-i="${xi}.${si}.kg" value="${winp(s.kg)}" ${e.cv==='tm'?'disabled':''} placeholder="${e.cv==='bw'?'MC':UK()}"><input inputmode="numeric" enterkeyhint="next" data-i="${xi}.${si}.r" value="${s.r??''}" placeholder="-">
@@ -3108,13 +3120,16 @@ function extrasPostep(v){
 }
 function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
 /* ================= animacja awansu na pełnym ekranie ================= */
+/* tło ekranu awansu: to samo co na grafikach do social mediów (ścięte sześciokąty w kolorze rangi), rysowane raz na kolor */
+const RUBG={};function ruBg(col){const h=cHex(col);if(RUBG[h])return RUBG[h];try{const W=540,H=960,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#191e2b');bg.addColorStop(1,'#0c0f15');g.fillStyle=bg;g.fillRect(0,0,W,H);cardHex(g,W,H,h,true);RUBG[h]=c.toDataURL('image/jpeg',.85)}catch(e){RUBG[h]=''}return RUBG[h]}
 function showRankUps(before,rankups){
   const it=[];
   if(A.tier.i>before.tier.i)it.push({h:'NOWA RANGA POSTACI',t:A.tier,sc:A.total,s:'było '+before.tier.n+', teraz '+A.tier.n});
   rankups.forEach(m=>it.push({h:'AWANS: '+MU[m].toUpperCase(),t:A.mus[m].tier,sc:A.mus[m].score,s:'było '+TIERS[Math.max(0,A.mus[m].tier.i-1)][0]+', teraz '+A.mus[m].tier.n}));
   if(!it.length)return;let k=0;
   let o=$('#ru');if(!o){o=document.createElement('div');o.id='ru';document.body.appendChild(o)}
-  const draw=()=>{const x=it[k];o.style.setProperty('--rc',x.t.c);o.innerHTML=`<div class="rays"></div><div class="rbox"><div class="sub" style="letter-spacing:.25em;color:#fffa">${esc(x.h)}</div><div class="rcr">${crest(x.t,x.sc,true)}</div><div class="big glint" style="--c:${x.t.c};color:${x.t.c};font-size:var(--t9)">${esc(x.t.n)}</div><div class="sub" style="margin:4px 0 22px">${esc(x.s)}</div><button class="btn" id="ruok" style="min-width:160px">${k<it.length-1?'Dalej':'Super'}</button></div>`;o.classList.add('on');if(!draw.once){confetti();draw.once=1}$('#ruok').onclick=()=>{if(k<it.length-1){k++;draw()}else o.classList.remove('on')}};
+  const draw=()=>{const x=it[k];o.style.setProperty('--rc',x.t.c);const bgi=ruBg(x.t.c);o.style.backgroundImage=bgi?`url(${bgi})`:'';o.innerHTML=`<div class="rbox"><div class="sub" style="letter-spacing:.25em;color:#fffa">${esc(x.h)}</div><div class="rcr">${crest(x.t,x.sc,true)}</div><div class="big glint" style="--c:${x.t.c};color:${x.t.c};font-size:var(--t9)">${esc(x.t.n)}</div><div class="sub" style="margin:4px 0 22px">${esc(x.s)}</div><button class="btn" id="ruok" style="min-width:160px">${k<it.length-1?'Dalej':'Super'}</button></div>`;o.classList.add('on');if(!draw.once){confetti();draw.once=1}$('#ruok').onclick=()=>{if(k<it.length-1){k++;draw()}else o.classList.remove('on')}};
   draw();try{navigator.vibrate&&navigator.vibrate([80,60,160])}catch(e){}
 }
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b)return;const [a,arg]=b.dataset.a.split(':');
@@ -3784,7 +3799,9 @@ document.addEventListener('click',ev=>{
       if(!(+s.r>0))return;
       {const r=+s.r,kg=+s.kg||0,mr=e.cv==='tm'?3600:e.cv==='bw'||e.asst?100:e.t==='i'?50:30,odd=r>mr||kg>500,key=kg+'x'+r; // literówka? drugie dotknięcie zalicza
        if(odd&&s.chk!==key){s.chk=key;save();toast(`<b>Na pewno ${kg>500?wf(kg)+' '+UK():r+(e.cv==='tm'?' s':' '+plN(r,'powtórzenie','powtórzenia','powtórzeń'))}?</b><br>Popraw wartość albo dotknij ✓ jeszcze raz, żeby zaliczyć.`);const inp=$(`[data-i="${i}.${j}.${kg>500?'kg':'r'}"]`);inp&&inp.focus();return}}
-      s.done=true; S.active.tl=Date.now(); livePush(); if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr; if(pr){notify({k:'pr',h:'Nowy rekord',t:esc(e.n),s:pr.t+(pr.old?`, <em>${pr.old}</em>`:''),c:'#f2c14e',i:nIco('rekord','#f2c14e','pr'),vib:[60,40,60,40,120]});confetti()}
+      s.done=true; S.active.tl=Date.now(); livePush(); if(navigator.vibrate)navigator.vibrate(12); const pr=prCheck(x,s,e); s.pr=!!pr;
+      try{const st=A.ex[e.h],sc=s.k!=='w'?setScore(e,+s.kg||0,+s.r||0):0;if(st&&st.rank&&sc>0){const ti=tierOf(sc).i,ru=S.active.ru||(S.active.ru={}),was=Math.max(st.rank.i,ru[e.h]!=null?ru[e.h]:-1);
+        if(ti>was){ru[e.h]=ti;save();const t=tierOf(sc);notify({k:'rank',h:'Nowa ranga',t:esc(e.n),s:'Masz '+t.n,c:t.c,i:`<img class="nzim" src="${RANKM[ti]}" alt="">`,vib:[60,40,60,40,140]})}}}catch(_){} if(pr){notify({k:'pr',h:'Nowy rekord',t:esc(e.n),s:pr.t+(pr.old?`, <em>${pr.old}</em>`:''),c:'#f2c14e',i:nIco('rekord','#f2c14e','pr'),vib:[60,40,60,40,120]});confetti()}
       if(s.k==='n'&&e.cv!=='tm'&&e.cv!=='bw'){const nx=x.s.slice(j+1).find(q=>!q.done&&q.auto&&q.k==='n');
         if(nx){const e1=e1rm(+s.kg,+s.r,e),nw=rnd(e1/(1+(+nx.r||e.r[0])/30),incU(e));if(e1>0&&Math.abs(nw-(+nx.kg||0))>=e.inc*.99){nx.kg=nw;x.note='Następna seria dopasowana do tej: '+wf(nw)+' '+UK()+'.'}}}
       const nx=ssNext(ac,i);if(nx){timer=null;toast('<b>Superseria</b><br>Teraz: '+esc(LIB[ac.ex[nx].id].n));save()}else{const f=x.ss?ac.ex[ssFirst(ac,i)]:x;save();startRest(restFor(LIB[f.id]||e,s),x.ss?'superseria '+x.ss:e.n)}}else{s.done=false;s.pr=false} save();renderTrening()}

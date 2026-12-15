@@ -964,3 +964,21 @@ test('funkcje trenerskie są domyślnie schowane i wracają przełącznikiem', a
   assert.ok(r.on); assert.deepEqual(r.tabOn, ['Ćwiczenia', 'Wykresy', 'Plan']);
   assert.deepEqual(errors, []);
 });
+
+test('trening: dyskretna podpowiedź do następnej rangi i awans od razu po serii', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.body = [{ d: '2026-01-01', kg: 80 }]; S.user.push({ d: dstr(Date.now() - 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[95, 5, 'n']] }] }); save(); build();
+    const st = A.ex[LIB.bench.h], i0 = st.rank.i, cl = CLS[LIB.bench.cls];
+    const need = invScore(cl, i0 + 1) * BW() / bwF();
+    location.hash = '#trening'; startWorkout('A', ['bench']); renderTrening();
+    const hint = (document.querySelector('#v-trening .rkh') || {}).textContent || '';
+    const x = S.active.ex[0], j = x.s.findIndex((q) => q.k !== 'w'); x.s[j].kg = Math.ceil(need / (1 + 5 / 30) / 2.5) * 2.5 + 2.5; x.s[j].r = 5; save(); renderTrening();
+    document.querySelector(`[data-a="ck:0.${j}"]`).click();
+    await new Promise((res) => setTimeout(res, 50));
+    const all = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.h + ' ' + o.t + ' ' + (o.s || ''))).join(' | ');
+    return { i0, hint, all, cur: st.best.e1, need };
+  });
+  assert.match(r.hint, /do rangi/); assert.match(r.all, /Nowa ranga/, JSON.stringify(r));
+  assert.deepEqual(errors, []);
+});

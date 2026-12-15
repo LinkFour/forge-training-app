@@ -4,6 +4,20 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [4.12.0] - 2026-12-15
+### Dodane
+- Nowe powiadomienia o nagrodach: osobna karta na każdą nagrodę z ikoną, opisem i XP, kolejno jedna po drugiej. Dotknięcie albo ruch w górę pokazuje następną.
+- Awans rangi ćwiczenia widać od razu po serii, która go daje, a nie dopiero po treningu.
+- Gdy do następnej rangi ćwiczenia jest blisko, pod nazwą ćwiczenia pojawia się mała podpowiedź, np. „do rangi Diament: 95 kg × 6”.
+- Nowe grafiki: ikony powiadomień, ikony dolnego paska, puste ekrany i ekrany powitalne.
+- Ekran awansu ma tło w stylu grafik do social mediów.
+
+### Zmienione
+- Dolny pasek: Postać, Trening, Ćwiczenia, Znajomi. Zakładka Ćwiczenia to wyszukiwarka wszystkich ćwiczeń i Twoje rekordy, obok są Wykresy.
+- Funkcje trenerskie (plan na tydzień, programy, gotowość partii, lżejsze tygodnie, dodatek core) są domyślnie schowane. Włączysz je w Ustawieniach: „Plan i podpowiedzi trenera”. Kto ma ustawiony program, ma je dalej włączone.
+- Prostszy język w całej aplikacji, np. „Dopinguj” zamiast „Dawaj!”, „1RM” i „Max na 1 powtórzenie” zamiast „Szacowany e1RM”, krótsze opisy rang i poziomów.
+- Nazwy ćwiczeń w treningach znajomych też otwierają kartę ćwiczenia.
+
 ## [4.11.5] - 2026-12-14
 ### Dodane
 - Po treningu nowy panel „Nowe rangi w ćwiczeniach”: które ćwiczenia wskoczyły na wyższą rangę, z małymi ikonkami rang.
