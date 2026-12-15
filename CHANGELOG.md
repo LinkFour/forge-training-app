@@ -7,6 +7,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [4.12.2] - 2026-12-15
 ### Poprawione
 - Ćwiczenie robione pierwszy raz dostaje serię rozgrzewkową na pół ciężaru przed seriami roboczymi, także gdy dodajesz je w trakcie treningu.
+- Legenda rang partii i progi rang w karcie ćwiczenia mają ikonki rang zamiast kolorowych kropek.
 - Podpowiedź ciężaru z innego ćwiczenia bierze się tylko z tego samego ruchu na tym samym sprzęcie.
 
 ## [4.12.1] - 2026-12-15
