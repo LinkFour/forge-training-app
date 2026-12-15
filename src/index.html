@@ -566,6 +566,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 #actbar .abt{flex:1;min-width:0;display:flex;flex-direction:column}#actbar .abt b,#actbar .abt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#actbar .abt small{color:var(--mu);font-size:12px}
 #actbar .abm{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ac2)}#actbar .abg{font-size:12px;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--ac);color:#1a0d05}
 .seasl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.seasm{display:block;font-size:11px;font-weight:700;color:var(--ac2)}
+.ladder td .lri{width:24px;height:24px;vertical-align:-7px;margin-right:8px}.ladder td b{font-weight:600}.lgr>div{gap:12px}.lgr img{width:28px;height:28px;flex:none}.lgr b{font-weight:600}.lgr .lgnone{width:28px;height:28px;flex:none}
 </style>
 </head>
 <body>
@@ -1383,7 +1384,7 @@ const VAR={
       {n:'FBW szybki',d:'Pięć ćwiczeń złożonych',ids:['chestpress','pulldown','legpress','shpress','rowv']}]};
 const GNAME2={push:'Push',pull:'Pull',legs:'Nogi',core:'Core',fbw:'FBW'};
 function altBest(e){ // najlepsza referencja z historii dla ćwiczenia bez własnej historii
-  const c=[...e.alt.map(id=>LIB[id]),...Object.values(LIB).filter(o=>o.id!==e.id&&o.pr[0]===e.pr[0])].map(o=>({o,st:A.ex[o.h]})).filter(x=>x.st&&x.st.best.e1>0&&x.o.cv!=='bw'&&x.o.cv!=='tm'&&x.o.p===e.p&&!e.cvi&&!x.o.cvi);
+  const c=[...e.alt.map(id=>LIB[id]),...Object.values(LIB).filter(o=>o.id!==e.id&&o.pr[0]===e.pr[0])].map(o=>({o,st:A.ex[o.h]})).filter(x=>x.st&&x.st.best.e1>0&&x.o.cv!=='bw'&&x.o.cv!=='tm'&&x.o.p===e.p&&x.o.cv===e.cv&&eqOf(x.o)===eqOf(e)&&!e.cvi&&!x.o.cvi);
   return c.sort((a,b)=>(b.o.p===e.p)-(a.o.p===e.p)||(b.o.cv===e.cv)-(a.o.cv===e.cv)||b.st.best.e1-a.st.best.e1)[0]||null;
 }
 function suggestFor(e){ // zwraca {w,t,note}
@@ -1403,7 +1404,7 @@ function suggestFor(e){ // zwraca {w,t,note}
   const ref=altBest(e);
   if(ref){const f=(eqOf(ref.o)!==eqOf(e)&&ref.o.cv===e.cv?.85:1)*(ref.o.cv===e.cv?1:(ref.o.cv==='bb'&&e.cv==='db')?.9:(ref.o.cv==='db'&&e.cv==='bb')?1.1:.85);
     return {w:rnd(ref.st.best.e1*f/(1+(e.r[0]+2)/30),incU(e)),t:e.r[0]+2,note:`Szacunek z ćwiczenia „${ref.o.n}” (1RM ${wf(ref.st.best.e1)} ${UK()}). Pierwszą serię zrób lżej, bo maszyny różnią się oporem.`}}
-  if(e.cls&&CLS[e.cls]&&CLS[e.cls][5]!=='est'){return {w:rnd(CLS[e.cls][1]*BW()/(1+(e.r[0]+2)/30),incU(e)),t:e.r[0]+2,note:'Szacunek dla początkującego przy Twojej masie ciała. Po pierwszej serii możesz go poprawić.'}}
+  if(e.cls&&CLS[e.cls]&&CLS[e.cls][5]!=='est'){return {w:rnd(CLS[e.cls][1]*BW()/(1+(e.r[0]+2)/30),incU(e)),t:e.r[0]+2,first:1,note:'Szacunek przy Twojej masie ciała. Zacznij od serii rozgrzewkowej i popraw ciężar, jeśli trzeba.'}}
   return {w:null,t:e.r[0],note:'Nowe ćwiczenie. Zacznij lekko, z 2-3 powtórzeniami zapasu.'};
 }
 /* podpowiedź na dziś (jedna linijka) i rozpiska talerzy przy serii */
@@ -1434,6 +1435,7 @@ function planFor(ids){
     const e=LIB[id], st=A.ex[e.h]; const main=i<2; const nsets=main?(e.t==='c'||e.t==='l'?4:3):3;
     const s=suggestFor(e); const sets=[];
     if(e.cv==='bb'&&s.w&&main&&e.t!=='i'&&(!st||!st.last.all.some(q=>q[2]==='w'))){sets.push({k:'w',kg:rnd(s.w*.5,2.5),r:8,auto:1},{k:'w',kg:rnd(s.w*.75,2.5),r:4,auto:1})}
+    else if(s.w&&(!st||!st.last))sets.push({k:'w',kg:rnd(s.w*.5,incU(e)),r:s.t,auto:1}); // pierwszy raz: seria rozgrzewkowa na pół ciężaru
     for(let k=0;k<nsets;k++)sets.push({k:'n',kg:s.w,r:s.t,auto:1});
     return {id,sets,note:s.note}});
 }
@@ -2598,7 +2600,7 @@ function bodyLegend(mode){
   const hint='<div class="sub" style="margin-top:12px">Dotknij mięśnia na postaci, żeby zobaczyć szczegóły.</div>';
   if(mode==='ready')return `<div class="sub">Jak bardzo mięśnie odpoczęły po ostatnich treningach.</div>${bLeg('ready')}<div class="sub" style="margin-top:10px">Mięśnie główne liczą się w całości, pomocnicze w połowie. Pełny odpoczynek trwa zwykle 2-3 dni.</div>${hint}`;
   if(mode==='vol')return `<div class="sub">Liczba serii na partię w ostatnich 7 dniach.</div>${bLeg('vol')}<div class="sub" style="margin-top:10px">10 i więcej serii tygodniowo to zakres, w którym mięśnie zwykle rosną najlepiej.</div>${hint}`;
-  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga. Rośnie z każdym różnym ćwiczeniem na tę partię zrobionym na dobrym poziomie.</div><div class="lgl">${TIERS.map((x,i)=>`<div><i style="background:color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))"></i>${x[0]}</div>`).join('')}<div><i style="background:var(--bmu)"></i>brak rangi</div></div>${hint}`;
+  if(mode==='rank')return `<div class="sub">Kolor partii to jej ranga. Rośnie z każdym różnym ćwiczeniem na tę partię zrobionym na dobrym poziomie.</div><div class="lgl lgr">${TIERS.map((x,i)=>`<div><img src="${RANKM[i]}" alt=""><b style="color:${x[1]}">${x[0]}</b><span class="sp"></span><i style="background:color-mix(in srgb,${TIERV[i]} 68%,var(--bmu))"></i></div>`).join('')}<div><span class="lgnone"></span><span>brak rangi</span><span class="sp"></span><i style="background:var(--bmu)"></i></div></div>${hint}`;
   return `<div class="lgl" style="display:grid;grid-template-columns:1fr 1fr">${Object.keys(MU).map(m=>`<div><i style="background:${MC[m]}"></i>${MU[m]}</div>`).join('')}</div>${hint}`;
 }
 function lvlLegend(){const r=[];for(let b=0;b<10;b++){const a=b?b*5:1,z=b<9?b*5+4:0;r.push(`<div class="li"><span style="flex:1">${z?a+'-'+z:a+' i wyżej'}</span>${lvB(a)}${A.lvl>=a&&(!z||A.lvl<=z)?' <small class="sub">Ty</small>':''}</div>`)}
@@ -2833,7 +2835,7 @@ function libSheet(id){
   ${ANOF[e.id]?`<div class="anbox">${anSvg(e.id)}</div>`:''}<div class="conv">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div>${twinHtml(e.id)}
   <div class="grid3" style="margin:12px 0">${e.cv==='tm'||!st||!(st.mkg>0||st.mvol>0)?`<div class="tile"><b>${mine?esc(mine.split(' (')[0]):'-'}</b><span>${mine?'Twój rekord':'jeszcze nie robiłeś'}</span></div><div class="tile"><b>${st&&st.sess?st.sess.length:0}</b><span>${plN(st&&st.sess?st.sess.length:0,'trening','treningi','treningów')}</span></div>`
    :`<div class="tile"><b>${st.mkg>0?wf(st.mkg)+'<small> '+UK()+'</small>':'-'}</b><span>${st.mkg>0?'max ciężar, '+st.mkgS[1]+' powt.':e.asst?'z asystą':'bez obciążenia'}</span></div><div class="tile"><b>${volTxt(e,st.mvol).replace(/ (\S+)$/,'<small> $1</small>')}</b><span>max objętość</span></div>`}<div class="tile"><b>${st&&st.score!=null?fmt(st.score,1):'-'}</b><span>wynik / 10</span></div></div>
-  ${rows?`<h3>Progi rang dla ${wf(BW(),0)} ${UK()} masy ciała</h3><div class="sub" style="margin-bottom:6px">Źródło: ${srcN}. Przeliczone na Twoją masę ciała.</div><table class="ladder">${rows.map(r=>`<tr class="${st&&st.rank&&st.rank.i===r.i?'cur':''}"><td><i style="background:${TIERS[r.i][1]}"></i>${TIERS[r.i][0]}</td><td>${r.t}</td><td class="sub">${r.x}</td></tr>`).join('')}</table>`:`<div class="tip">${why}</div>`}
+  ${rows?`<h3>Progi rang dla ${wf(BW(),0)} ${UK()} masy ciała</h3><div class="sub" style="margin-bottom:6px">Źródło: ${srcN}. Przeliczone na Twoją masę ciała.</div><table class="ladder">${rows.map(r=>`<tr class="${st&&st.rank&&st.rank.i===r.i?'cur':''}"><td><img class="lri" src="${RANKM[r.i]}" alt=""><b style="color:${TIERS[r.i][1]}">${TIERS[r.i][0]}</b></td><td>${r.t}</td><td class="sub">${r.x}</td></tr>`).join('')}</table>`:`<div class="tip">${why}</div>`}
   ${st&&Object.keys(st.rp).length?`<h3 style="margin:16px 0 8px">Rekordy według powtórzeń</h3><table>${[1,3,5,8,10].map(k=>st.rp[k]?`<tr><td>${k}+ powt.</td><td>${setTxt(e,[st.rp[k].kg,st.rp[k].reps])}</td><td class="sub">${dpl(st.rp[k].ts)}</td></tr>`:'').join('')}</table>`:''}
   ${st&&st.sess&&st.sess.length?`<h3 style="margin:16px 0 8px">Historia</h3>${st.sess.length>=2?lineChart([{c:'var(--ac)',area:1,pr:1,p:st.sess.map(s=>({x:s.ts,y:e.cv==='bw'||e.cv==='tm'?Math.max(...s.sets.map(q=>q[1])):+wv(s.e1).toFixed(1)})).filter(p=>p.y>0)}],{h:150}):''}<div class="sub" style="margin:2px 0 4px">${e.cv==='bw'||e.cv==='tm'?'Najlepsza seria w sesji':'Max na 1 powtórzenie w czasie'}. Dotknij wykresu, aby zobaczyć wartość.</div><div class="list">${st.sess.slice(-6).reverse().map(s=>`<div class="li" style="cursor:default;gap:10px"><div class="sub" style="width:62px">${dpl(s.ts)}</div><div style="flex:1;font-size:var(--t3)">${s.sets.map(q=>setTxt(e,q)).join(', ')}</div></div>`).join('')}</div>`:''}
   ${e.cv!=='bw'&&e.cv!=='tm'&&!e.asst?(()=>{const gi=goalsOf().findIndex(g=>g.h===e.h);return `<button class="btn ghost" style="width:100%;margin-top:14px" data-a="goalex:${gi}" data-h="${esc(e.h)}">${gi>=0?'Twój cel: '+wk(goalsOf()[gi].kg,1)+' × '+goalsOf()[gi].r:'Ustaw cel'}</button>`})():''}
@@ -3945,7 +3947,7 @@ document.addEventListener('click',ev=>{
   else if(a==='fold'){const x=ac.ex[+arg];if(x){x.fold=!x.fold;save();renderTrening()}}
   else if(a==='up'||a==='dn'){const i=+arg,j=a==='up'?i-1:i+1;if(j>=0&&j<ac.ex.length){[ac.ex[i],ac.ex[j]]=[ac.ex[j],ac.ex[i]];save();renderTrening()}}
   else if(a.startsWith('sug:')){const xi=+a.slice(4),x=ac.ex[xi],g=suggestFor(LIB[x.id]);let n=0;x.s.forEach(q=>{if(!q.done&&q.k!=='w'){if(g.w!=null)q.kg=g.w;q.r=g.t;n++}});save();renderTrening();toast(n?'<b>Wpisano do '+n+' '+(n===1?'serii':'serii')+'</b>':'Wszystkie serie już zaliczone')}
-  else if(a==='pick')pickEx(id=>{const s=suggestFor(LIB[id]);ac.ex.push({id,note:s.note,s:[0,1,2].map(()=>({k:'n',kg:s.w,r:s.t,auto:1,done:false}))});save();renderTrening()});
+  else if(a==='pick')pickEx(id=>{const p=planFor([id])[0];ac.ex.push({id,note:p.note,s:p.sets.map(q=>({...q,done:false}))});save();renderTrening()});
   else if(a==='alt'){const x=ac.ex[+arg],e=LIB[x.id];const al=e.alt.map(id=>LIB[id]);
     sheet(`<h2>Zamień: ${esc(e.n)}</h2><div class="sub" style="margin-bottom:10px">Na górze są ćwiczenia na tę samą partię. Ciężar zostanie dobrany z historii albo oszacowany.</div><div class="list" id="al">${al.map(o=>{const st=A.ex[o.h];return `<div class="li" data-id="${o.id}"><div style="flex:1"><b>${esc(o.n)}</b><div class="sub">${CV[o.cv][0]}${st&&st.last?', ostatnio '+setTxt(o,st.last.sets[st.last.sets.length-1]):''}</div></div></div>`}).join('')||'<div class="tip">Brak bliskich zamienników.</div>'}</div><button class="btn ghost" style="width:100%;margin-top:10px" id="allx">Wybierz dowolne ćwiczenie</button>`);
     const doSwap=id=>{const o=LIB[id],s=suggestFor(o);x.id=id;x.note=s.note;x.s.forEach(q=>{if(q.k==='n'){q.kg=s.w;q.r=s.t;q.auto=1}});closeSheet();save();renderTrening()};
