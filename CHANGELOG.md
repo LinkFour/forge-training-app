@@ -6,6 +6,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Zmienione
 - Ustawienia w sekcjach: Ty, Trening, Powiadomienia, Znajomi, Wygląd i Dane. Bez zagnieżdżonego „Ustawienia” w Ustawieniach, wszystkie przełączniki od razu na wierzchu.
 ### Dodane
+- Notatka przypięta do ćwiczenia (np. „siedzisko na 4”): widać ją na górze ćwiczenia w każdym treningu i w opisie ćwiczenia, dotknięcie pozwala ją zmienić.
+- Zamiana ćwiczenia w zapisanym treningu, gdy pomyliła się maszyna: Edytuj trening, Zamień. Serie zostają, rangi i rekordy liczą się od nowa.
 - Serie rozgrzewkowe do wyboru: bez, przy ciężkich (jak dotąd) albo przed każdym ćwiczeniem z obciążeniem.
 ### Poprawione
 - Status „ćwiczy” znika po godzinie bez nowej serii, także gdy ktoś porzucił trening w starej wersji aplikacji (wcześniej po 3 godzinach).

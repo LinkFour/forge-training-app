@@ -1160,3 +1160,37 @@ test('ustawienia: sekcje i serie rozgrzewkowe (bez, przy ciężkich, przy każdy
   await page.waitForSelector('[data-a="wu:all"].on');
   assert.deepEqual(errors, []);
 });
+
+test('notatka przypięta do ćwiczenia i zamiana ćwiczenia w zapisanym treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); S.set.notes = { bench: 'Ławka w 3 dziurce' }; renderTrening(); });
+  await page.waitForSelector('.pinn');
+  assert.match(await page.textContent('.pinn'), /Ławka w 3 dziurce/);
+  await page.click('.pinn');
+  await page.waitForSelector('[data-nt="0"]');
+  await page.fill('[data-nt="0"]', 'Ławka w 4 dziurce');
+  await page.evaluate(() => document.activeElement.blur());
+  await page.waitForSelector('.pinn');
+  assert.equal(await page.evaluate(() => S.set.notes.bench), 'Ławka w 4 dziurce');
+  // opis ćwiczenia pokazuje notatkę i pozwala ją zmienić
+  await page.evaluate(() => exInfo('bench'));
+  await page.click('#exnt');
+  await page.fill('#nt_t', 'Uchwyt szeroki');
+  await page.click('#nt_s');
+  assert.equal(await page.evaluate(() => S.set.notes.bench), 'Uchwyt szeroki');
+  // zapisany trening: zamiana maszyny, serie zostają
+  await page.evaluate(() => { closeSheet(); S.active.ex[0].s.forEach((q) => { q.kg = 80; q.r = 8; q.done = true; }); save(); finish(); });
+  for (let i = 0; i < 8 && await page.isVisible('#pop #ok'); i++) { await page.click('#pop #ok'); await page.waitForTimeout(250); }
+  await page.evaluate(() => { try { closeSheet(); } catch (e) {} const W = S.user[S.user.length - 1]; editWorkout(wkey(W)); });
+  await page.click('[data-ew="swpx"]');
+  await page.fill('#q', 'smith');
+  await page.click('#pl .li[data-id]');
+  const nid = await page.evaluate(() => EW.w.e[0].n);
+  assert.notEqual(nid, await page.evaluate(() => LIB.bench.h));
+  await page.click('[data-ew="save"]');
+  const after = await page.evaluate(() => { const W = S.user[S.user.length - 1]; return { n: W.e[0].n, s: W.e[0].s.length, kg: W.e[0].s[0][0] }; });
+  assert.equal(after.n, nid);
+  assert.equal(after.kg, 80);
+  assert.ok(after.s >= 1);
+  assert.deepEqual(errors, []);
+});

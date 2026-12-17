@@ -578,6 +578,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){.flm.hot svg{animation:none}}
 .dlist{margin:0 0 6px;padding-left:20px;color:var(--mu);font-size:var(--t3)}.dlist li{margin:3px 0}.chk{display:flex;gap:10px;align-items:flex-start;font-size:var(--t3)}.chk input{width:18px;height:18px;margin-top:2px;flex:none}
 .pushask{display:flex;gap:12px;align-items:flex-start}.pushask img{width:44px;height:44px;flex:none;object-fit:contain}.pushask b{display:block;margin-bottom:2px}
+.pinn{display:flex;gap:8px;align-items:flex-start;width:100%;margin:8px 0 0;padding:8px 10px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,var(--s2));color:var(--tx);font:inherit;font-size:var(--t3);text-align:left;cursor:pointer;line-height:1.35}.pinn svg,.lnk svg{flex:none;width:14px;height:14px;color:var(--ac);margin-top:2px;vertical-align:-2px}.pinn span{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1648,7 +1649,7 @@ let EW=null;
 function editWorkout(k){const w=ALL.find(x=>wkey(x)===k);if(!w)return;EW={k,w:{d:w.d,t:w.t||'',m:dur(w)||'',w:w.w,e:JSON.parse(JSON.stringify(w.e))}};ewRender()}
 function ewRender(){const w=EW.w;
   sheet(`<h2 style="margin-bottom:8px">Edytuj trening</h2><label class="sub" style="display:block;margin-bottom:6px">Nazwa<input class="inp" id="ew_w" maxlength="60" value="${esc(w.w||'')}" style="width:100%"></label><div class="grid2" style="margin-bottom:6px"><label class="sub">Data<input class="inp" type="date" id="ew_d" value="${esc(w.d)}" style="width:100%"></label><label class="sub">Godzina końca<input class="inp" type="time" id="ew_t" value="${esc(w.t)}" style="width:100%"></label></div><label class="sub" style="display:block;margin-bottom:6px">Czas trwania w minutach<input class="inp" id="ew_m" inputmode="numeric" maxlength="3" value="${esc(String(w.m||''))}" placeholder="np. 60" style="width:100%"></label>
-  ${w.e.map((x,xi)=>{const e=libOf(x.n),tm=e&&e.cv==='tm';let no=0;return `<div class="ewx"><div class="row" style="margin-bottom:6px"><b style="flex:1;min-width:0">${esc(e?e.n:x.n)}</b><button class="rstb" data-ew="delx" data-i="${xi}">Usuń ćwiczenie</button></div>
+  ${w.e.map((x,xi)=>{const e=libOf(x.n),tm=e&&e.cv==='tm';let no=0;return `<div class="ewx"><div class="row" style="margin-bottom:6px"><b style="flex:1;min-width:0">${esc(e?e.n:x.n)}</b><button class="btn ghost sm" data-ew="swpx" data-i="${xi}">Zamień</button><button class="btn ghost sm" data-ew="delx" data-i="${xi}" style="margin-left:6px">Usuń</button></div>
    ${x.s.map((q,si)=>`<div class="ews"><span class="ewn${q[2]==='w'?' w':''}">${q[2]==='w'?'R':++no}</span>${tm?'<span></span><span></span>':`<input class="inp" inputmode="decimal" data-ewv="${xi}.${si}.0" value="${winp(q[0])}" aria-label="Ciężar"><span class="sub">${e&&e.cv==='bw'?'+'+UK():UK()}</span>`}<input class="inp" inputmode="numeric" data-ewv="${xi}.${si}.1" value="${q[1]??''}" aria-label="${tm?(e&&e.u==='min'?'Minuty':'Sekundy'):'Powtórzenia'}"><span class="sub">${tm?tmU(e).trim():'powt.'}</span><button class="rstb" data-ew="dels" data-i="${xi}.${si}" aria-label="Usuń serię">✕</button></div>`).join('')}
    <button class="btn ghost sm" data-ew="adds" data-i="${xi}">+ seria</button></div>`}).join('')}
   <button class="btn ghost" style="width:100%;margin-top:12px" data-ew="addx">+ Dodaj ćwiczenie</button>
@@ -1661,6 +1662,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-ew]');if
   if(a==='delx'){W.e.splice(xi,1);ewRender()}
   else if(a==='dels'){W.e[xi].s.splice(si,1);if(!W.e[xi].s.length)W.e.splice(xi,1);ewRender()}
   else if(a==='adds'){const L2=W.e[xi].s[W.e[xi].s.length-1];W.e[xi].s.push(L2?[L2[0],L2[1],L2[2]==='w'?'n':L2[2]||'n']:[0,0,'n']);ewRender()}
+  else if(a==='swpx'){const keep=EW;pickEx(id=>{EW=keep;const x=EW.w.e[xi];if(x){const o=libOf(x.n);x.n=LIB[id].h;toast(`Zamienione${o?' z: '+esc(o.n):''}. Serie zostały, sprawdź ciężary.`)}ewRender()})}
   else if(a==='addx'){const keep=EW;pickEx(id=>{EW=keep;EW.w.e.push({n:LIB[id].h,s:[[0,0,'n']]});ewRender()})}
   else if(a==='save'){
     if(!/^\d{4}-\d{2}-\d{2}$/.test(W.d)||Date.parse(W.d)>Date.now()+DAY){toast('Sprawdź datę treningu.');return}
@@ -1699,14 +1701,14 @@ function renderTrening(){
       return `<div class="card ex exfd${x.ss?' ssx':''}" ${ssA}><button class="exf" data-a="fold:${xi}" aria-expanded="false"><span><b>${esc(e.n)}</b><small>${dn.length}/${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs?', najlepsza '+setTxt(e,[+bs.kg||0,+bs.r||0]):''}${x.s.some(q=>q.pr)?', rekord':''}</small></span>${wk.length&&dn.length===wk.length?`<em class="exok">${ic('check')}</em>`:''}<i class="lch dn"></i></button></div>`}
     return `<div class="card ex${x.ss?' ssx':''}" ${ssA}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?', potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><button class="exn" data-a="exinfo:${x.id}">${esc(e.n)}${ANOF[x.id]?' <span class="anp">▶</span>':''}</button>${e.d?`<div class="exd">${esc(e.d)}</div>`:''}<div class="exm"><span>${e.pr.map(m=>MU[m]).join(', ')}</span><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">przerwa ${mmss(restBase(e))}</button></div></div>
     <button class="exfb" data-a="exm:${xi}" aria-label="Opcje ćwiczenia">${ic('more','mo')}</button><button class="exfb" data-a="fold:${xi}" aria-label="Zwiń ćwiczenie" aria-expanded="true"><i class="lch up"></i></button></div>
-    ${sugChip(e,xi)}${rankHint(e)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
+    ${S._ntx===x.id?`<input class="search" data-nt="${xi}" value="${esc(noteOf(x.id))}" placeholder="Notatka do ćwiczenia (np. siedzisko na 4)" maxlength="140" style="margin:0 0 8px;font-size:var(--t3)">`:noteOf(x.id)?`<button class="pinn" data-a="note:${xi}" aria-label="Edytuj notatkę" style="margin:0 0 8px">${PINI}<span>${esc(noteOf(x.id))}</span></button>`:''}${sugChip(e,xi)}${rankHint(e)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th" style="text-align:center">Nr</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ '+UK():UK()}</div><div class="th" style="text-align:center">${e.cv==='tm'?(e.u==='min'?'min':'sek.'):'powt.'}</div><div></div>
     ${x.s.map((s,si)=>`<div class="no ${s.k!=='n'?s.k:''}" data-a="stype:${xi}.${si}" style="cursor:pointer" title="Dotknij, aby zmienić typ serii">${s.k==='w'?'R':s.k==='f'?'F':s.k==='d'?'D':si+1-x.s.slice(0,si).filter(q=>q.k==='w').length}</div><div class="prev">${prevText(e,si,x)}</div>
       <input inputmode="decimal" enterkeyhint="next" data-i="${xi}.${si}.kg" value="${winp(s.kg)}" ${e.cv==='tm'?'disabled':''} placeholder="${e.cv==='bw'?'MC':UK()}"><input inputmode="numeric" enterkeyhint="next" data-i="${xi}.${si}.r" value="${s.r??''}" placeholder="-">
       <button class="ck ${s.done?'on':''}" data-a="ck:${xi}.${si}" aria-label="Zalicz serię">${ic(s.done?'check':'box','cki')}</button>
       ${(e.cv==='db'||plateLoaded(e))?`<div class="hint" id="h${xi}_${si}">${si&&+s.kg===+x.s[si-1].kg?'':e.cv==='db'?(s.kg?'= '+wf(s.kg/2)+' '+UK()+' na rękę':''):plateHint(e,s.kg)}</div>`:''}
       ${s.done&&s.k!=='w'?`<div class="rir"><button class="rirq" data-a="rirhelp" aria-label="Co to jest RIR">RIR ⓘ</button>${[0,1,2,3,4].map(v=>`<button class="${s.rir===v?'on':''}" data-a="rir:${xi}.${si}.${v}" aria-label="Zapas ${v} powtórzeń">${v===4?'4+':v}</button>`).join('')}</div>`:''}`).join('')}</div>
-    ${(S.set.notes&&S.set.notes[x.id])||S._ntx===x.id?`<input class="search" data-nt="${xi}" value="${esc((S.set.notes&&S.set.notes[x.id])||'')}" placeholder="Notatka do ćwiczenia (np. ustawienie siedzenia)" style="margin:8px 0 0;font-size:var(--t3)">`:''}<button class="btn ghost sm addset" data-a="add:${xi}">+ seria</button></div>`}).join('')}
+<button class="btn ghost sm addset" data-a="add:${xi}">+ seria</button></div>`}).join('')}
   <button class="btn ghost" style="width:100%" data-a="pick">+ Dodaj ćwiczenie</button><div class="wlinks">${a.ex.length?`<button class="lnk" data-a="savetpl">Zapisz jako mój trening</button>${coachOn()?'<button class="lnk" data-a="corefin">Dodaj core na koniec</button>':''}`:''}<button class="lnk" style="color:var(--bad)" data-a="drop">Odrzuć trening</button></div>
   <div id="rest"></div>`;
   const clk=()=>{const c=$('#clock');if(c&&S.active){if(actStale(S.active)){const l=actLast(S.active);c.textContent='Ostatnia seria '+(dstr(l)===dstr(Date.now())?'dziś':dstr(l)===dstr(Date.now()-864e5)?'wczoraj':new Date(l).toLocaleDateString('pl-PL',{day:'numeric',month:'long'}))+' o '+hm(l);return}const m=Math.floor((Date.now()-S.active.t0)/60000);c.textContent=m+' min'}}; clk(); tick();
@@ -2471,10 +2473,16 @@ function anLoop(now){const els=document.querySelectorAll('svg[data-an]');if(!els
  if(now-anLast>=33){anLast=now;const k=(1-Math.cos((now/2600)*2*Math.PI))/2;els.forEach(el=>{const a=ANOF[el.dataset.an];if(a)el.innerHTML=AN.P[a.p](k,a.o,now)})}
  requestAnimationFrame(anLoop)}
 function anStart(){if(!anRun){anRun=1;requestAnimationFrame(anLoop)}}
+const PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>';
+const noteOf=id=>(S.set.notes&&S.set.notes[id])||'';
+function noteSheet(id,back){const e=LIB[id];if(!e)return;sheet(`<h2>Notatka</h2><div class="sub" style="margin-bottom:10px">${esc(e.n)}. Pokaże się przy tym ćwiczeniu w każdym treningu.</div><textarea class="bk" id="nt_t" maxlength="140" placeholder="np. siedzisko na 4, uchwyt szeroki" style="min-height:90px">${esc(noteOf(id))}</textarea><button class="btn" style="width:100%;margin-top:10px" id="nt_s">Zapisz</button>${noteOf(id)?'<button class="btn ghost" style="width:100%;margin-top:8px" id="nt_d">Usuń notatkę</button>':''}`);
+  const fin=v=>{S.set.notes=S.set.notes||{};if(v)S.set.notes[id]=v.slice(0,140);else delete S.set.notes[id];save();if(back)back();else closeSheet();if(S.active)renderTrening()};
+  $('#nt_s').onclick=()=>fin($('#nt_t').value.trim());const d=$('#nt_d');if(d)d.onclick=()=>fin('')}
 function exInfo(id){const e=LIB[id];if(!e)return;const a=ANOF[id];
  sheet(`<h2 style="margin-bottom:2px">${esc(e.n)}</h2><div class="sub" style="margin-bottom:8px">${e.mt||e.pr.map(m=>MU[m]).join(', ')}${e.se.length?', pomocniczo: '+e.se.map(m=>MU[m]).join(', '):''}</div>
+ ${noteOf(id)?`<button class="pinn" id="exnt" style="margin:0 0 10px">${PINI}<span>${esc(noteOf(id))}</span></button>`:`<button class="lnk" id="exnt" style="margin:0 0 10px">${PINI} Dodaj notatkę</button>`}
  ${a?`<div class="anbox">${anSvg(id)}</div><div class="sub" style="text-align:center;margin:-4px 0 10px">Na zielono pracujące mięśnie</div>${(ANTIP[id]||ANTIP[a.p]||[]).map(t=>`<div class="bmh" style="font-size:var(--t4)"><span style="color:var(--tx)">${t}</span></div>`).join('')}`:'<div class="tip">Animacja tego ćwiczenia pojawi się w kolejnej wersji.</div>'}
- <div class="conv" style="margin-top:10px">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div><button class="btn ghost" style="width:100%;margin-top:12px" data-lib1="${id}">Rekordy i historia</button>`);anStart()}
+ <div class="conv" style="margin-top:10px">ⓘ <span><b>${cvOf(e)[0]}.</b> ${cvOf(e)[1]}</span></div><button class="btn ghost" style="width:100%;margin-top:12px" data-lib1="${id}">Rekordy i historia</button>`);anStart();$('#exnt').onclick=()=>noteSheet(id,()=>exInfo(id))}
 
 /* ================= zakończenie treningu ================= */
 /* Trening bez ruchu ponad 3 godziny uznajemy za zapomniany: koniec to ostatnia odhaczona seria
@@ -3420,6 +3428,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(
   else if(a==='dloff'){S.set.dl=null;save();route()}
   else if(a==='theme'){S.set.lt=S.set.lt?0:1;save();applyTheme();renderWiecej()}
 });
+document.addEventListener('focusout',ev=>{const t=ev.target;if(t.tagName!=='INPUT'||!t.dataset||t.dataset.nt==null||!S._ntx)return;S._ntx=null;setTimeout(()=>{if(S.active&&!document.querySelector('[data-nt]:focus'))renderTrening()},150)});
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.dataset||t.dataset.nt==null||!S.active)return;const x=S.active.ex[+t.dataset.nt];if(!x)return;S.set.notes=S.set.notes||{};if(t.value.trim())S.set.notes[x.id]=t.value;else delete S.set.notes[x.id];save()});
 
 /* wygoda na telefonie: zaznacz zawartość pola, schowaj dolną nawigację przy klawiaturze, Enter = następne pole */
