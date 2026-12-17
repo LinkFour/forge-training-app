@@ -7,6 +7,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Przysiady i suwnice nie liczą się już do dwugłowych uda, a przywodzenie nóg do pośladków (zgodnie z badaniami przyrostu mięśni).
 - Ustawienia w sekcjach: Ty, Trening, Powiadomienia, Znajomi, Wygląd i Dane. Bez zagnieżdżonego „Ustawienia” w Ustawieniach, wszystkie przełączniki od razu na wierzchu.
 ### Dodane
+- Pasek trwającego treningu na innych zakładkach ma krzyżyk: chowa się, a o trwającym treningu przypomina kropka na zakładce Trening. Pasek wraca po wejściu w Trening.
 - Wyszukiwarka zna ok. 1100 nowych nazw ćwiczeń, po polsku i angielsku, np. „OHP”, „żołnierskie”, „bułgary”, „allahy”, „szrugsy” (dane MoveKit, CC BY 4.0).
 - Akcenty mięśni oparte na badaniach: w opisie ćwiczenia widać, którą część partii rozwija najbardziej (np. skos to górna część klatki, prostowanie nad głową to głowa długa tricepsa, wspięcia siedząc to płaszczkowaty). Pod przyciskiem Mięśnie i w podsumowaniu serie dzielą się na części. Ranga partii bez zmian.
 - Nowa partia: Przywodziciele, z rangą i miejscem na sylwetce. Liczą się do niej przywodzenie na maszynie i deska Copenhagen, a pomocniczo przysiady i przysiad sumo.

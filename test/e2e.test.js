@@ -1217,3 +1217,22 @@ test('akcenty mięśni i przywodziciele', async () => {
   assert.match(await page.textContent('.akl'), /Akcent: głowa długa tricepsa/);
   assert.deepEqual(errors, []);
 });
+
+test('pasek trwającego treningu da się schować do powrotu na Trening', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); location.hash = '#znajomi'; });
+  await page.waitForSelector('#actbar.on .abx', { timeout: 3000 });
+  await page.click('#actbar .abx');
+  assert.equal(await page.evaluate(() => location.hash), '#znajomi', 'krzyżyk nie przenosi do treningu');
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false);
+  assert.ok(await page.evaluate(() => document.querySelector('nav a[data-v="trening"]').classList.contains('actdot')), 'kropka na zakładce Trening');
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false, 'zostaje schowany na innych zakładkach');
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForSelector('#actbar.on', { timeout: 3000 });
+  assert.deepEqual(errors, []);
+});

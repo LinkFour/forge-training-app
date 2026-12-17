@@ -580,6 +580,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .pushask{display:flex;gap:12px;align-items:flex-start}.pushask img{width:44px;height:44px;flex:none;object-fit:contain}.pushask b{display:block;margin-bottom:2px}
 .pinn{display:flex;gap:8px;align-items:flex-start;width:100%;margin:8px 0 0;padding:8px 10px;border:0;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,var(--s2));color:var(--tx);font:inherit;font-size:var(--t3);text-align:left;cursor:pointer;line-height:1.35}.pinn svg,.lnk svg{flex:none;width:14px;height:14px;color:var(--ac);margin-top:2px;vertical-align:-2px}.pinn span{overflow-wrap:anywhere}
 .akl{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);font-size:var(--t3);line-height:1.4}.akl b{display:block;color:var(--tx);font-weight:600}.akl span{color:var(--mu)}.mbr{font-size:var(--t2);color:var(--mu);margin-top:3px}
+#actbar .abx{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-right:-6px;border-radius:9px;color:var(--mu)}#actbar .abx .ico{width:16px;height:16px;fill:currentColor}#actbar .abx:active{background:#ffffff14}
+nav a.actdot{position:relative}nav a.actdot::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
 </style>
 </head>
 <body>
@@ -4068,13 +4070,15 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 /* 4.12.1: trwający trening widać na każdej zakładce: pasek nad dolnym menu, dotknięcie wraca do treningu */
-function actBar(){let b=$('#actbar');const a=S.active,on=!!a&&location.hash!=='#trening';
-  if(!b){b=document.createElement('button');b.id='actbar';b.onclick=()=>{location.hash='#trening'};document.body.appendChild(b)}
+function actBar(){let b=$('#actbar');const a=S.active;if(location.hash==='#trening')ABH=null;const hid=!!a&&ABH===a.t0,on=!!a&&location.hash!=='#trening'&&!hid;
+  if(!b){b=document.createElement('div');b.id='actbar';b.setAttribute('role','button');b.tabIndex=0;b.onclick=ev=>{if(ev.target.closest('.abx')){ev.stopPropagation();ABH=S.active&&S.active.t0;actBar();toast('Pasek schowany. Trening dalej trwa, wrócisz do niego z zakładki Trening.');return}location.hash='#trening'};document.body.appendChild(b)}
+  const tn=document.querySelector('nav a[data-v="trening"]');if(tn)tn.classList.toggle('actdot',hid&&location.hash!=='#trening');
   document.body.classList.toggle('hasact',on);b.classList.toggle('on',on);if(!on)return;
   const nav=$('#nav');if(nav)b.style.bottom=(nav.getBoundingClientRect().height+8)+'px';
   const mins=a.t0?Math.floor((Date.now()-a.t0)/60000):0,rest=timer&&timer.end>Date.now()?Math.ceil((timer.end-Date.now())/1000):0,nx=nextSet&&nextSet();
-  const h=`<i class="abd"></i><span class="abt"><b>${esc(a.title)}</b><small>${rest?`Przerwa ${Math.floor(rest/60)}:${String(rest%60).padStart(2,'0')}`:nx?`Następna: ${esc(nx.e.n)}`:'Wszystkie serie zrobione'}</small></span><span class="abm">${mins} min</span><span class="abg">Wróć</span>`;
+  const h=`<i class="abd"></i><span class="abt"><b>${esc(a.title)}</b><small>${rest?`Przerwa ${Math.floor(rest/60)}:${String(rest%60).padStart(2,'0')}`:nx?`Następna: ${esc(nx.e.n)}`:'Wszystkie serie zrobione'}</small></span><span class="abm">${mins} min</span><span class="abg">Wróć</span><span class="abx" role="button" aria-label="Schowaj pasek treningu">${ic('zamknij')}</span>`;
   if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}}
+let ABH=null;
 setInterval(actBar,1000);window.addEventListener('hashchange',actBar);
 {const NV={postac:'nav_postac',trening:'nav_trening',postep:'nav_cwiczenia',znajomi:'nav_znajomi'};$$('nav a').forEach(a=>{const u=UI[NV[a.dataset.v]],sv=a.querySelector('svg');if(u&&sv){const i=document.createElement('i');i.className='nvi';i.style.setProperty('--m',`url(${u})`);sv.replaceWith(i)}})}
 build(); try{checkBadges()}catch(e){} if(S.active&&!location.hash)location.hash='#trening'; route();
