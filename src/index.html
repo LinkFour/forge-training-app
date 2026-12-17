@@ -285,6 +285,10 @@ details.ctip[open] .chev{transform:rotate(-135deg);margin-top:3px}details.ctip .
 .bkh{display:flex;flex-direction:column;gap:8px}.bkh .btn{width:100%}
 .bks{font-size:var(--t3);color:var(--mu);margin:14px 0 6px}
 .bmh{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:var(--t4)}.bmh b{width:86px;flex:none}.bmh span{flex:1;color:var(--mu)}
+#v-wiecej .fold summary h3{font-family:var(--fb);font-weight:500;font-size:var(--t4);text-transform:none;letter-spacing:0}
+.sgt{margin:28px 0 2px;font-family:var(--fb);font-size:var(--t3);font-weight:700;letter-spacing:0;text-transform:none;color:var(--mu)}
+.sgg>*:not(.sub){border-bottom:1px solid var(--line)}.sgg>.sub:empty{display:none}.sgg .list .li:last-child{border-bottom:0}
+.sgs{padding:12px 0 14px}.sgr{margin:0;min-height:56px}.sgg>.row{margin:0!important;padding:6px 0}.sgk{padding-left:14px}.sgk>.row{border-top:1px solid var(--line);margin:0!important;padding:4px 0}
 .sw{flex:none;width:48px;height:28px;border-radius:99px;background:var(--s2);border:1px solid var(--line);position:relative;cursor:pointer;padding:0;transition:background .15s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mu);transition:transform .15s,background .15s}
 .sw.on{background:var(--ac);border-color:var(--ac)}.sw.on::after{transform:translateX(20px);background:var(--acd,#0b1220)}
@@ -1437,12 +1441,14 @@ const barOf=e=>/ez/i.test(e.id+' '+e.n)||/łaman/i.test(e.n)?10:20;
 const plateLoaded=e=>(e.cv==='bb'&&!/smith/i.test(e.id+' '+e.h))||e.eq==='plate';
 function plateHint(e,kg){kg=+kg;if(!kg||LB()||!plateLoaded(e))return '';const bar=e.cv==='bb'?barOf(e):0,r=platesFor(kg,bar);if(!r)return '';
   const side=r.out.flatMap(([p,n])=>Array(n).fill(pf(p))).join(' + ');return side?'= '+side+' na stronę'+(r.left>0.01?' (+'+pf(r.left)+')':''):e.cv==='bb'?'= sam gryf':''}
-function planFor(ids){
+const WU=()=>['off','all'].includes(S.set.wu)?S.set.wu:'auto';
+function planFor(ids){const wu=WU();
   return ids.map((id,i)=>{
     const e=LIB[id], st=A.ex[e.h]; const main=i<2; const nsets=main?(e.t==='c'||e.t==='l'?4:3):3;
     const s=suggestFor(e); const sets=[];
-    if(e.cv==='bb'&&s.w&&main&&e.t!=='i'&&(!st||!st.last.all.some(q=>q[2]==='w'))){sets.push({k:'w',kg:rnd(s.w*.5,2.5),r:8,auto:1},{k:'w',kg:rnd(s.w*.75,2.5),r:4,auto:1})}
-    else if(s.w&&(!st||!st.last))sets.push({k:'w',kg:rnd(s.w*.5,incU(e)),r:s.t,auto:1}); // pierwszy raz: seria rozgrzewkowa na pół ciężaru
+    if(wu==='off'){}
+    else if(e.cv==='bb'&&s.w&&main&&e.t!=='i'&&(wu==='all'||!st||!st.last.all.some(q=>q[2]==='w'))){sets.push({k:'w',kg:rnd(s.w*.5,2.5),r:8,auto:1},{k:'w',kg:rnd(s.w*.75,2.5),r:4,auto:1})}
+    else if(s.w&&(wu==='all'||!st||!st.last))sets.push({k:'w',kg:rnd(s.w*.5,incU(e)),r:s.t,auto:1}); // pierwszy raz: seria rozgrzewkowa na pół ciężaru
     for(let k=0;k<nsets;k++)sets.push({k:'n',kg:s.w,r:s.t,auto:1});
     return {id,sets,note:s.note}});
 }
@@ -2929,27 +2935,36 @@ function renderWiecej(){
   const lk=lastOf('kg'), hist=S.body.map((b,i)=>({b,i})).reverse(), showAll=!!S._bmAll;
   const sw=(k,n,on,sub)=>`<div class="row" style="margin:4px 0;min-height:44px"><div style="flex:1">${n}${sub?`<div class="sub">${sub}</div>`:''}</div><button class="sw ${on?'on':''}" data-a="${k}" role="switch" aria-checked="${on}" aria-label="${n}"></button></div>`;
   const nav=(a,n,id)=>`<div class="li" ${id?`id="${id}"`:`data-a="${a}"`} style="cursor:pointer"><span style="flex:1">${n}</span><i class="lch"></i></div>`;
+  const seg=(n,sub,opts,cur,act)=>`<div class="sgs"><div>${n}</div><div class="seg" style="margin:8px 0 0">${opts.map(([v,t])=>`<button class="${cur===v?'on':''}" data-a="${act}:${v}">${t}</button>`).join('')}</div>${sub?`<div class="sub" style="margin-top:6px">${sub}</div>`:''}</div>`;
+  const WUD={off:'Bez serii rozgrzewkowych. Dodasz je sam przy ćwiczeniu.',auto:'Dwie serie przed sztangą w głównym ćwiczeniu i jedna przy ćwiczeniu robionym pierwszy raz.',all:'Jedna seria na pół ciężaru przed każdym ćwiczeniem z obciążeniem, dwie przed sztangą w głównym.'};
   v.innerHTML=`<h1>Ustawienia</h1>${cloudCard()}
-  <div class="card"><h3>Cel tygodniowy</h3><div class="sub" style="margin:2px 0 10px">Ile treningów w tygodniu chcesz robić?</div>
-   <div class="seg" style="margin:0">${[2,3,4,5].map(n=>`<button class="${(S.set.goal||3)===n?'on':''}" data-a="goal:${n}">${n} w tyg.</button>`).join('')}</div></div>
-  <div class="card" style="padding:4px 16px"><div class="list">${nav('allhist','Historia treningów')}${nav('','Biblioteka ćwiczeń','tolib')}${nav('newex','Dodaj własne ćwiczenie')}</div></div>
+  <h2 class="sgt">Ty</h2><div class="sgg">
+   ${seg('Cel tygodniowy','Ile treningów w tygodniu chcesz robić. Od tego liczy się seria tygodni.',[[2,'2'],[3,'3'],[4,'4'],[5,'5']],S.set.goal||3,'goal')}
+   <div class="row sgr"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="16" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
+  </div>
   ${foldS('body','Ciało i obwody',lk?wf(lk.kg)+' '+UK()+', '+dpl(Date.parse(lk.d)):'',0)}
    <div class="grid2">${fields.map(([k,n,u])=>{const l=lastOf(k);return `<label class="sub">${n} (${u})<input class="search" style="margin:4px 0 2px" inputmode="decimal" id="b_${k}" value="${l?(k==='kg'?winp(l[k]):l[k]):''}" placeholder="-"><span style="font-size:var(--t1)">${l?'ostatnio '+dpl(Date.parse(l.d)):'brak pomiaru'}</span></label>`}).join('')}</div>
    <button class="btn" style="width:100%;margin-top:10px" id="bsave">Zapisz pomiar</button>
    <div class="sub" style="margin-top:8px">Zapisują się tylko zmienione wartości, z dzisiejszą datą.</div>
    ${hist.length?`<div class="bks">Historia pomiarów</div>${hist.slice(0,showAll?hist.length:5).map(({b,i})=>`<div class="bmh"><b>${dfull(b.d)}</b><span>${fields.filter(([k])=>b[k]!=null).map(([k,n,u])=>(k==='kg'?'':n.toLowerCase()+' ')+fmt(b[k])+' '+u).join(', ')}</span><button class="lgb" style="padding:4px 10px;min-height:30px" data-a="bdel:${i}" aria-label="Usuń pomiar">Usuń</button></div>`).join('')}${hist.length>5?`<button class="lnk" data-a="bmall">${showAll?'Pokaż mniej':'Pokaż wszystkie ('+hist.length+')'}</button>`:''}`:''}${foldE}
-  ${foldS('look','Ustawienia','',0)}
-   <div class="row" style="margin:4px 0 8px;min-height:44px"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="16" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
-   <div style="margin:4px 0 10px"><div style="margin-bottom:6px">Domyślna przerwa</div><div class="seg" style="margin:0">${[[0,'Auto'],[60,'1:00'],[90,'1:30'],[120,'2:00'],[180,'3:00']].map(([t,n])=>`<button class="${(S.set.restDef||0)===t?'on':''}" data-a="rdef:${t}">${n}</button>`).join('')}</div><div class="sub" style="margin-top:6px">Auto dobiera przerwę do ćwiczenia: 3:00 przy ciężkich wielostawowych, 1:15 przy izolacji. Dla pojedynczego ćwiczenia zmienisz ją w treningu (⏱).</div></div>
-   ${sw('theme','Jasny motyw',!!S.set.lt)}
-   ${sw('tg:coach','Plan i podpowiedzi trenera',coachOn(),'Plan na tydzień, gotowe programy, gotowość partii i lżejsze tygodnie')}
-   ${sbS?sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych'):''}${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
+  <h2 class="sgt">Trening</h2><div class="sgg">
+   ${seg('Domyślna przerwa','Auto dobiera przerwę do ćwiczenia: 3:00 przy ciężkich wielostawowych, 1:15 przy izolacji. Dla jednego ćwiczenia zmienisz ją w treningu.',[[0,'Auto'],[60,'1:00'],[90,'1:30'],[120,'2:00'],[180,'3:00']],S.set.restDef||0,'rdef')}
+   ${seg('Serie rozgrzewkowe',WUD[WU()],[['off','Bez'],['auto','Przy ciężkich'],['all','Przy każdym']],WU(),'wu')}
+   ${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}
    ${sw('tg:wake','Ekran nie gaśnie podczas treningu',S.set.wake!==0)}
-   ${sw('tg:notif','Powiadomienie o końcu przerwy',!!S.set.notif,'Gdy aplikacja jest w tle')}${isNat()?sw('tg:rem','Przypomnienie o celu tygodnia',!!S.set.rem,'Pod koniec tygodnia, gdy brakuje treningów do celu'):''}${foldE}
-  ${window.forgePush&&sbS?`${foldS('push','Powiadomienia od znajomych',S.set.push?'włączone':'wyłączone',0)}
-   ${sw('push','Powiadomienia przy zamkniętej aplikacji',!!S.set.push,'Przychodzą na telefon jak wiadomości')}
-   ${S.set.push?PUSHK.map(([k,n,sub])=>sw('pk:'+k,n,!(S.set.pk&&S.set.pk[k]===0),sub)).join(''):''}
-   <div class="sub" id="push_m" style="margin-top:6px"></div>${foldE}`:''}
+   ${sw('tg:snd','Dźwięk po przerwie',S.set.snd!==0)}
+   ${sw('tg:coach','Plan i podpowiedzi trenera',coachOn(),'Plan na tydzień, gotowe programy, gotowość partii i lżejsze tygodnie')}
+  </div>
+  <h2 class="sgt">Powiadomienia</h2><div class="sgg">
+   ${sw('tg:notif','Koniec przerwy',!!S.set.notif,'Gdy aplikacja jest w tle')}
+   ${isNat()?sw('tg:rem','Przypomnienie o celu tygodnia',!!S.set.rem,'Pod koniec tygodnia, gdy brakuje treningów do celu'):''}
+   ${window.forgePush&&sbS?`${sw('push','Od znajomych',!!S.set.push,'Zaproszenia, komentarze, reakcje i doping, także przy zamkniętej aplikacji')}
+   ${S.set.push?`<div class="sgk">${PUSHK.map(([k,n,sub])=>sw('pk:'+k,n,!(S.set.pk&&S.set.pk[k]===0),sub)).join('')}</div>`:''}
+   <div class="sub" id="push_m"></div>`:''}
+  </div>
+  ${sbS?`<h2 class="sgt">Znajomi</h2><div class="sgg">${sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych')}</div>`:''}
+  <h2 class="sgt">Wygląd</h2><div class="sgg">${sw('theme','Jasny motyw',!!S.set.lt)}</div>
+  <h2 class="sgt">Dane</h2><div class="sgg"><div class="list">${nav('allhist','Historia treningów')}${nav('','Biblioteka ćwiczeń','tolib')}${nav('newex','Dodaj własne ćwiczenie')}</div></div>
   ${foldS('conv','Jak zapisywać ciężar','',0)}${Object.entries(CV).map(([k,[a,b]])=>`<div style="margin:8px 0"><b>${a}</b><div class="sub">${b}</div></div>`).join('')}<div class="sub" style="margin-top:10px">Przykład: wznosy bokiem z hantlami 2 × 10 kg zapisujesz jako 20 kg. Tak samo liczy Hevy, więc historia się zgadza.</div>${foldE}
   ${foldS('bk','Kopia zapasowa i import',S.set.lastBk?'kopia '+dpl(S.set.lastBk):'brak kopii',0)}
    <div class="sub">Dane są zapisane tylko na tym urządzeniu. Warto co jakiś czas pobrać kopię i zachować ją w chmurze albo wysłać sobie.</div>
@@ -4005,6 +4020,7 @@ document.addEventListener('click',ev=>{
   else if(a==='allhist'){sheet(`<h2>Wszystkie treningi</h2><div class="list" id="hist2">${histList(200)}</div>`);$('#hist2').onclick=e2=>{const l=e2.target.closest('[data-wk]');if(l)workoutSheet(l.dataset.wk)}}
   else if(a==='goal'){S.set.goal=+arg;save();renderWiecej()}
   else if(a==='bdel'){const i=+arg;withUndo('Usunięto pomiar',()=>{S.body.splice(i,1);save();build();route()})}
+  else if(a==='wu'){S.set.wu=['off','auto','all'].includes(arg)?arg:'auto';save();renderWiecej()}
   else if(a==='rdef'){S.set.restDef=+arg||0;save();renderWiecej()}
   else if(a==='bmall'){S._bmAll=!S._bmAll;renderWiecej()}
   else if(a==='newex'){customForm(()=>renderWiecej())}

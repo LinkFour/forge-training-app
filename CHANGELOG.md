@@ -3,6 +3,10 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Ustawienia w sekcjach: Ty, Trening, Powiadomienia, Znajomi, Wygląd i Dane. Bez zagnieżdżonego „Ustawienia” w Ustawieniach, wszystkie przełączniki od razu na wierzchu.
+### Dodane
+- Serie rozgrzewkowe do wyboru: bez, przy ciężkich (jak dotąd) albo przed każdym ćwiczeniem z obciążeniem.
 ### Poprawione
 - Status „ćwiczy” znika po godzinie bez nowej serii, także gdy ktoś porzucił trening w starej wersji aplikacji (wcześniej po 3 godzinach).
 - Powiadomienia push: baza podaje funkcji telefony odbiorcy i wysyła klucz publiczny wymagany przez Supabase.

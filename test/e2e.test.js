@@ -1141,3 +1141,22 @@ test('powiadomienia push: sekcja w Ustawieniach, rodzaje i wyrejestrowanie przy 
   await page.waitForFunction(() => window.__p.some((x) => x[0] === 'off') && !sbS);
   assert.deepEqual(errors, []);
 });
+
+test('ustawienia: sekcje i serie rozgrzewkowe (bez, przy ciężkich, przy każdym)', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#wiecej'; });
+  await page.waitForSelector('.sgt');
+  const heads = await page.$$eval('.sgt', (h) => h.map((x) => x.textContent));
+  assert.deepEqual(heads.slice(0, 4), ['Ty', 'Trening', 'Powiadomienia', 'Wygląd']);
+  const warm = (mode) => page.evaluate((m) => {
+    S.set.wu = m;
+    const iso = Object.keys(LIB).find((id) => LIB[id].t === 'i' && LIB[id].cv !== 'bw' && suggestFor(LIB[id]).w);
+    return planFor([iso])[0].sets.filter((x) => x.k === 'w').length;
+  }, mode);
+  assert.equal(await warm('off'), 0, 'bez rozgrzewki');
+  assert.equal(await warm('all'), 1, 'przy każdym ćwiczeniu jedna seria');
+  await page.click('[data-a="wu:all"]');
+  assert.equal(await page.evaluate(() => S.set.wu), 'all');
+  await page.waitForSelector('[data-a="wu:all"].on');
+  assert.deepEqual(errors, []);
+});
