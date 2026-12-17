@@ -1194,3 +1194,26 @@ test('notatka przypięta do ćwiczenia i zamiana ćwiczenia w zapisanym treningu
   assert.ok(after.s >= 1);
   assert.deepEqual(errors, []);
 });
+
+test('akcenty mięśni i przywodziciele', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const bad = Object.keys(AKX).filter((id) => !LIB[id]);
+    const ms = musOf([{ e: LIB.inclinebb, n: 4 }, { e: LIB.bench, n: 4 }, { e: LIB.calfseat, n: 3 }]);
+    return { bad, up: ms._rg.chest.up, mid: ms._rg.chest.mid, sol: ms._rg.calves.sol, chest: ms.chest,
+      squatHams: LIB.squat.se.includes('hams'), squatAdd: LIB.squat.se.includes('adduct'), hipadd: LIB.hipadd.pr.join(),
+      body: BODYP.f.filter((p) => p[0] === 'adduct').length, parts: Object.keys(MU).length };
+  });
+  assert.deepEqual(r.bad, []);
+  assert.equal(r.chest, 8);
+  assert.ok(r.up > 3.5 && r.up < 4, 'skos daje więcej górnej klatki');
+  assert.ok(r.sol > 2.5, 'wspięcia siedząc to głównie płaszczkowaty');
+  assert.equal(r.squatHams, false, 'przysiad nie liczy się do dwugłowych');
+  assert.equal(r.squatAdd, true);
+  assert.equal(r.hipadd, 'adduct');
+  assert.equal(r.body, 6);
+  assert.equal(r.parts, 17);
+  await page.evaluate(() => exInfo('ohtri'));
+  assert.match(await page.textContent('.akl'), /Akcent: głowa długa tricepsa/);
+  assert.deepEqual(errors, []);
+});
