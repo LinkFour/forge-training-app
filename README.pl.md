@@ -6,19 +6,18 @@ Dziennik treningowy na telefon, który zamienia Twoje serie w rangi, rekordy i k
 
 ## Co potrafi
 
-- **Trening:** serie, ciężary, powtórzenia, RIR, typy serii (rozgrzewka, do upadku, dropset), timer przerw z powiadomieniem, kalkulator talerzy, powtórzenie ostatniego treningu.
-- **Rangi:** 10 poziomów (od Żelaza do Legendy) dla wszystkich ponad 200 ćwiczeń, liczonych z szacowanego 1RM względem masy ciała (normy Strength Level). Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty, a różne ruchy na dobrym poziomie podnoszą ją najbardziej.
-- **Nawigacja:** pięć zakładek: Postać, Trening, Postęp (z podzakładkami Wykresy, Rekordy i Coach), Znajomi, Więcej.
-- **Rekordy** (w zakładce Postęp): biblioteka ponad 200 ćwiczeń z animacjami, sortowanie po randze, filtry po grupach i partiach, historia ćwiczenia.
-- **Postać:** model ciała z gotowością partii, objętością i rangami, karta „Ten tydzień” z celem i kalendarzem.
-- **Coach** (w zakładce Postęp): podpowiedzi z objętości, częstotliwości i plateau, plan na tydzień.
-- **Programy:** gotowe cykle (FBW 3×, PPL 3×, Góra/Dół 4×) z progresją i tygodniem deload, edytowalne.
-- **Postęp:** liczniki treningów i rekordów, wykresy z przewijaniem, serie, odznaki, zdjęcia sylwetki.
-- **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach i porównanie rang. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii. Unikalne nicki, a baza pilnuje uczciwości: sprawdza dane i wstrzymuje nierealne skoki wyników.
-- **Konto (opcjonalne):** synchronizacja między telefonami.
+- **Trening:** serie, ciężary, powtórzenia, typy serii (rozgrzewka, do upadku, dropset), timer przerw z powiadomieniem, kalkulator talerzy, powtórzenie treningu. Przy serii widać, ile brakuje do następnej rangi, a przycisk Mięśnie pokazuje rozkład serii na modelu ciała (ruchy pomocnicze liczą się po połowie). Pasek na dole prowadzi z powrotem do trwającego treningu z każdej zakładki.
+- **Rangi:** 10 poziomów (od Żelaza do Legendy) dla ponad 200 ćwiczeń, liczonych z szacowanego 1RM względem masy ciała (normy Strength Level). Wersja na stos i na talerze tej samej maszyny dzieli jedną rangę. Ranga partii działa jak punkty doświadczenia: każde ćwiczenie dokłada punkty, a różne ruchy na dobrym poziomie podnoszą ją najbardziej.
+- **Nawigacja:** cztery zakładki: Postać, Trening, Ćwiczenia (z podzakładkami Ćwiczenia, Wykresy i Plan) i Znajomi. Ustawienia są pod zębatką na Postaci.
+- **Ćwiczenia:** biblioteka ponad 200 ćwiczeń z animacjami, sortowanie po randze, filtry po grupach i partiach, historia ćwiczenia.
+- **Postać:** model ciała z gotowością partii, objętością i rangami, poziom z XP w kolorze poziomu, karta tygodnia z celem i płomieniem serii, odznaki i wyzwanie miesiąca.
+- **Po treningu:** podsumowanie na kilku stronach: XP i poziom, rekordy, nowe rangi z ikonami, mięśnie, które pracowały, i postęp w ćwiczeniach. Grafiki do udostępnienia.
+- **Plan i podpowiedzi trenera (opcjonalnie):** gotowe cykle (FBW 3×, PPL 3×, Góra/Dół 4×) z progresją i tygodniem deload, podpowiedzi z objętości i plateau. Domyślnie ukryte, włącza się w Ustawieniach.
+- **Znajomi (z kontem):** zaproszenia kodem, ranking w ćwiczeniach, porównanie rang, aktywność z reakcjami i komentarzami, status „na siłowni” na żywo z dopingiem. Na Androidzie powiadomienia o zaproszeniach, komentarzach, reakcjach i dopingu także przy zamkniętej aplikacji. Statystyki widać tylko przy wzajemnej zgodzie, bez masy ciała, pomiarów i historii. Baza pilnuje uczciwości rankingu.
+- **Konto (opcjonalne):** synchronizacja między telefonami. Usunięcie konta w aplikacji albo na stronie `usun-konto.html`, z opisem, co znika.
 - **Historia:** edycja zapisanych treningów (serie, ćwiczenia, data).
 - **Aktualizacje:** aplikacja na Androidzie podpowiada tylko ważne aktualizacje (zasady w [docs/RELEASING.md](docs/RELEASING.md)).
-- **Dane:** import z Hevy (CSV), eksport do CSV, kopia zapasowa JSON, cofanie usunięć.
+- **Dane:** import z Hevy i Strong (CSV), eksport do CSV, kopia zapasowa JSON, cofanie usunięć.
 
 Zasady liczenia: ciężar hantli to suma obu rąk; ćwiczenia z masą ciała są liczone jako ×masa ciała (z dociążeniem) i nie wchodzą do e1RM.
 
@@ -39,7 +38,7 @@ Aplikacja jest jednym plikiem HTML. Źródło leży w `src/`, a `scripts/build.j
 
 APK budowany jest w GitHub Actions z użyciem [Capacitor](https://capacitorjs.com/). Szczegóły podpisywania i sekretów: [docs/SIGNING.md](docs/SIGNING.md) (po polsku).
 
-1. Wejdź w **Actions → Build APK → Run workflow** (wersja debug) (plik w Artifacts). Podpisane wydanie powstaje samo po podbiciu wersji w `package.json` na `main`.
+1. Wejdź w **Actions, Build APK, Run workflow** (wersja debug) (plik w Artifacts). Podpisane wydanie powstaje samo po podbiciu wersji w `package.json` na `main`.
 2. Pobierz plik APK z artefaktów lub z zakładki **Releases**.
 3. Zainstaluj na telefonie (Android poprosi o zgodę na instalację spoza sklepu).
 
@@ -49,7 +48,7 @@ Aktualizacje podpisane tym samym kluczem instalują się na istniejącą wersję
 
 Aplikacja webowa jest pod adresem https://linkfour.github.io/forge-training-app/ i działa także bez internetu.
 
-Na iPhonie otwórz ją w Safari, dotknij **Udostępnij**, a potem **Do ekranu początkowego**. Forge uruchomi się jak zwykła aplikacja, na pełnym ekranie. Bez konta dane są zapisane tylko na tym telefonie, więc warto założyć konto albo co jakiś czas pobrać kopię (Więcej → Kopia zapasowa i import).
+Na iPhonie otwórz ją w Safari, dotknij **Udostępnij**, a potem **Do ekranu początkowego**. Forge uruchomi się jak zwykła aplikacja, na pełnym ekranie. Bez konta dane są zapisane tylko na tym telefonie, więc warto założyć konto albo co jakiś czas pobrać kopię (Ustawienia, Kopia zapasowa i import).
 
 Ograniczenie iOS: gdy ekran jest zablokowany, powiadomienie o końcu przerwy może nie przyjść. Minutnik nadal liczy czas poprawnie po powrocie do aplikacji.
 
@@ -58,6 +57,12 @@ Budowanie lokalnie: `npm run build:pwa` tworzy folder `site/`.
 ## Prywatność
 
 Forge nie ma reklam ani analityki. Bez konta nic nie opuszcza telefonu. Z kontem dane są w bazie w UE i widzi je tylko właściciel, a znajomi widzą wyłącznie rangi, i to tylko za wzajemną zgodą. Szczegóły: [PRIVACY.md](PRIVACY.md).
+
+## Dokumentacja
+
+- [docs/BRAND.md](docs/BRAND.md): kolory, pismo, nagrody, język i grafiki w skrócie.
+- [docs/push.md](docs/push.md): powiadomienia push (Firebase).
+- [docs/ROADMAP.md](docs/ROADMAP.md): plan rozwoju.
 
 ## Współpraca
 

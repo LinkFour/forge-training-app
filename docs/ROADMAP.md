@@ -1,31 +1,27 @@
 # Plan rozwoju Forge
 
 ## Gotowe
-- **3.x:** animacje wszystkich 201 ćwiczeń, optymalizacja, wersja na iPhone'a (PWA).
-- **4.0:** konta i synchronizacja (Supabase, UE), zakładka Znajomi z rankingami za wzajemną zgodą, nowy pasek nawigacji, unikalne nicki i anti-cheat w bazie.
-- **4.1:** edycja zapisanych treningów, powiadomienia o ważnych aktualizacjach na Androidzie, karta „Ten tydzień” na Postaci, historia na górze zakładki Trening.
+- **3.x:** animacje wszystkich ćwiczeń, optymalizacja, wersja na iPhone'a (PWA).
+- **4.0-4.3:** konta i synchronizacja (Supabase, UE), Znajomi z rankingami za wzajemną zgodą, anti-cheat w bazie, edycja treningów, aktualizacje na Androidzie, rangi wszystkich ćwiczeń, przerwa na ekranie blokady, aktywność znajomych z reakcjami i komentarzami.
+- **4.4-4.9:** spokojniejszy wygląd, nowa sylwetka i emblematy rang, 27 odznak z przypinaniem do profilu, stały pasek treningu pod kciuk, widżet i przypomnienie o celu tygodnia (Android), ilustracje na pustych ekranach.
+- **4.11:** cele siłowe, wyzwania sezonowe, trening na żywo z dopingiem, tryb w funtach.
+- **4.12:** nowa nawigacja (Postać, Trening, Ćwiczenia, Znajomi), wspólna ranga maszyn na stos i na talerze, karty nagród na górze ekranu, nowe podsumowanie treningu (XP, rekordy, nowe rangi, mięśnie), rozkład serii na mięśniach w trakcie treningu, kolory poziomów, odznaki w foremnym sześciokącie, wyzwania miesiąca z tierami, świąteczne akcenty, plan i podpowiedzi trenera jako opcja.
+- **4.13:** powiadomienia push od znajomych (Android, Firebase), import ze Stronga, płomień serii, usuwanie konta w aplikacji i na stronie, zabezpieczenia (CSP, ochrona przed osadzaniem w ramce, limity wzrostu poziomu i serii w bazie).
 
-## Gotowe w 4.2
-- [x] Rangi dla wszystkich ćwiczeń i balans progów według Strength Level.
-- [x] Ranga partii jako punkty doświadczenia z premią za różnorodność, wskazówka przy partii opartej na jednym ruchu.
-- [x] Jedna skala pisma, tekstura ładowania i pasków postępu, połysk rang, numer wersji w Więcej.
-- [x] Testy w przeglądarce na GitHubie przy każdym PR.
-- [x] Przycisk „Zgłoś problem” w Więcej (wersja i ostatni błąd, bez zewnętrznych usług).
-- [x] Lepsze powitanie dla nowej osoby: cel tygodniowy, masa ciała, pierwszy trening.
-- [x] Automatyczne testy bazy: każda próba obejścia zabezpieczeń i anti-cheatu na czystym PostgreSQL.
-
-## Gotowe w 4.3
-- [x] Android: przerwa na ekranie blokady (odliczanie, +15 s, Pomiń, alarm). Do sprawdzenia na telefonie.
-- [x] Podpowiedź „Dziś: 80 kg × 6” przy ćwiczeniu, dotknięcie wpisuje do serii.
-- [x] Rozpiska talerzy pod serią (sztanga i maszyny na talerze).
-- [x] Poprawki animacji maszyn (ściąganie, wyciskanie, prostowanie siedząc, pec deck, brzuszki, wiosłowanie, stos przy wyciągu).
-- [x] Aktywność znajomych: treningi publikują się po zakończeniu (od 4.3, bez wstecz), widoczność Znajomi (domyślnie) albo Tylko ja, reakcje (serce, ogień, biceps), komentarze i opis. Bez postów publicznych i bez zdjęć (za duży rozmiar).
-- [ ] Potem: przegląd animacji partiami.
+## Teraz (kolejność ustalona)
+1. Dokumentacja i księga znaku.
+2. Ustawienia z sekcjami, ustawienie rozgrzewki.
+3. Notatki przypięte do ćwiczeń, podmiana ćwiczenia w zapisanym treningu (gdy pomyliła się maszyna).
+4. Widżety na ekran główny w kilku rozmiarach (grafiki z ChatGPT).
+5. Superserie i dropsety bez zaśmiecania treningu.
+6. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
 
 ## Do zapamiętania
-- Przy wejściu do Sklepu Google Play: moderacja (zgłoś post, komentarz i osobę, blokowanie) i dopiero wtedy posty publiczne. Do tego czasu tylko prywatna tablica (Tylko ja) i Znajomi.
+- Przed Sklepem Google Play: plik AAB, formularz bezpieczeństwa danych, moderacja (zgłoś post, komentarz i osobę, blokowanie), dopiero potem posty publiczne.
+- Filtr wulgaryzmów odłożony, przepis w [future/filtr-wulgaryzmow.md](future/filtr-wulgaryzmow.md).
+- Nazwy wyzwań od lipca do listopada.
 
 ## Później
-- Aplikacja w Sklepie Google Play (aktualizacje bez pobierania APK).
+- Powiadomienia na iPhonie (Web Push).
 - Cotygodniowa kopia zapasowa bazy.
 - Logowanie przez Google.

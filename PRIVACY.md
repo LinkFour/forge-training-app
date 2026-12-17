@@ -1,6 +1,6 @@
 # Prywatność w Forge
 
-Ostatnia aktualizacja: grudzień 2026 (wersja 4.2).
+Ostatnia aktualizacja: grudzień 2026 (wersja 4.13).
 
 Forge działa w pełni bez konta. Bez logowania wszystkie dane zostają wyłącznie na Twoim telefonie. Nie ma reklam, analityki ani śledzenia.
 
@@ -31,8 +31,15 @@ Jeśli dołączysz do Znajomych, po zakończeniu treningu publikujemy jego podsu
 
 Opis do treningu dodajesz sam. Do postów nie da się dodawać zdjęć. Reakcje i komentarze widzi autor posta i jego znajomi, którzy widzą post. Po usunięciu ze znajomych przestajecie widzieć swoje posty. Usunięcie posta lub konta usuwa też reakcje i komentarze.
 
+## Teraz na siłowni i doping
+Jeśli masz włączone udostępnianie w Znajomych, w trakcie treningu znajomi widzą, że ćwiczysz: nazwę treningu, bieżące ćwiczenie i numer serii. Mogą Cię wtedy dopingować. Status znika po zapisaniu treningu, po jego przerwaniu albo po godzinie bez nowej serii. Nie zapisujemy z niego historii.
+
+## Powiadomienia od znajomych (Android, opcjonalnie)
+Gdy włączysz je w Ustawieniach, telefon dostaje od Google (Firebase Cloud Messaging) losowy identyfikator do powiadomień. Zapisujemy go przy Twoim koncie razem z wybranymi rodzajami powiadomień. Treść powiadomienia (np. „Kuba skomentował Twój trening” i początek komentarza) przechodzi przez serwery Google, żeby trafić na telefon. Nie wysyłamy tam treningów, e-maila ani innych danych. Wyłączenie powiadomień, wylogowanie albo usunięcie konta kasuje identyfikator z naszej bazy.
+
 ## Kiedy aplikacja łączy się z internetem
 - **Konto i znajomi:** tylko po zalogowaniu, z serwerem Supabase (region UE, Frankfurt).
+- **Powiadomienia od znajomych:** tylko jeśli je włączysz, z usługą Firebase Cloud Messaging (Google).
 - **Sprawdzanie aktualizacji (Android):** przy uruchomieniu aplikacja pobiera mały plik `update.json` z GitHub Pages. Nie wysyła przy tym żadnych Twoich danych.
 - **Wersja na iPhone'a i przeglądarkę:** strona jest pobierana z GitHub Pages, potem działa także bez internetu.
 
@@ -42,13 +49,15 @@ Czcionki, animacje i normy rang są wbudowane w aplikację. Nie korzystamy z zew
 W bazie Supabase w regionie Unii Europejskiej (Frankfurt). Dostęp do danych ma tylko właściciel konta, pilnują tego reguły bezpieczeństwa w samej bazie (Row Level Security). Nie sprzedajemy, nie udostępniamy i nie analizujemy danych w celach reklamowych.
 
 ## Usunięcie konta
-W aplikacji: **Więcej → Konto → Usuń konto i dane z chmury**. Konto, profil w Znajomych, znajomości i wszystkie dane w chmurze są kasowane od razu i bezpowrotnie. Dane na telefonie zostają, dopóki sam ich nie usuniesz.
+W aplikacji: Ustawienia (zębatka na Postaci), sekcja Konto Forge, przycisk **Usuń konto i dane z chmury**. Bez aplikacji: na stronie https://linkfour.github.io/forge-training-app/usun-konto.html po zalogowaniu. W obu miejscach widać, co zostanie usunięte, i trzeba to potwierdzić.
+
+Konto, profil w Znajomych, znajomości, posty, reakcje, komentarze, zdjęcie profilowe, identyfikatory powiadomień i wszystkie dane w chmurze są kasowane od razu i bezpowrotnie. Dane na telefonie zostają, dopóki sam ich nie usuniesz.
 
 ## Zgłaszanie problemów
-Aplikacja zapamiętuje w telefonie treść ostatnich 5 błędów (komunikat i miejsce w kodzie, bez danych treningowych). Trafiają one do zgłoszenia tylko wtedy, gdy sam je wyślesz przez **Więcej → Zgłoś problem**, i przed wysłaniem widzisz dokładnie, co zostanie dołączone.
+Aplikacja zapamiętuje w telefonie treść ostatnich 5 błędów (komunikat i miejsce w kodzie, bez danych treningowych). Trafiają one do zgłoszenia tylko wtedy, gdy sam je wyślesz przyciskiem **Zgłoś problem** w Ustawieniach, i przed wysłaniem widzisz dokładnie, co zostanie dołączone.
 
-## Powiadomienia
-Zgoda na powiadomienia służy wyłącznie sygnałowi końca przerwy między seriami.
+## Zgoda na powiadomienia
+Zgoda Androida na powiadomienia służy sygnałowi końca przerwy między seriami oraz, jeśli je włączysz, powiadomieniom od znajomych.
 
 ## Kontakt
 Przez zgłoszenie (Issue) w repozytorium: https://github.com/LinkFour/forge-training-app/issues

@@ -8,19 +8,18 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 
 ## Features
 
-- **Workout:** sets, weight, reps, RIR, set types (warm-up, failure, drop set), a rest timer with notifications, a plate calculator, repeat-last-workout.
-- **Ranks:** 10 tiers (Iron to Legend) for all 200+ exercises, calculated from estimated 1RM relative to body weight (Strength Level norms). Muscle ranks work like experience points: every exercise adds points, and different movements at a good level raise them the most.
-- **Navigation:** five tabs: Body, Workout, Progress (with Charts, Records and Coach sub-tabs), Friends, More.
-- **Records** (under Progress): a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history.
-- **Body:** a muscle model showing readiness, weekly volume and ranks, plus a "this week" card with your goal and a calendar.
-- **Coach** (under Progress): tips based on volume, frequency and plateaus, plus a weekly plan.
-- **Programs:** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, editable.
-- **Progress:** workout and record counters, scrollable charts, streaks, badges, progress photos.
-- **Friends (with an account):** invite by code, per-exercise leaderboards and rank comparison. Stats are visible only with mutual consent, never body weight, measurements or history. Nicknames are unique, and the database validates stats and holds back implausible jumps (anti-cheat).
-- **Account (optional):** sync between phones.
+- **Workout:** sets, weight, reps, set types (warm-up, failure, drop set), a rest timer with notifications, a plate calculator, repeat a workout. Each set shows how far you are from the next rank, and the Muscles button shows sets per muscle on the body model (secondary movers count as half). A bar at the bottom takes you back to the running workout from any tab.
+- **Ranks:** 10 tiers (Iron to Legend) for 200+ exercises, calculated from estimated 1RM relative to body weight (Strength Level norms). Stack and plate-loaded versions of the same machine share one rank. Muscle ranks work like experience points: every exercise adds points, and different movements at a good level raise them the most.
+- **Navigation:** four tabs: Body, Workout, Exercises (with Exercises, Charts and Plan sub-tabs) and Friends. Settings live under the gear on Body.
+- **Exercises:** a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history.
+- **Body:** a muscle model with readiness, volume and ranks, a level with XP in its level colour, a weekly card with your goal and streak flame, badges and a monthly challenge.
+- **After a workout:** a multi-page summary: XP and level, records, new ranks with icons, muscles worked and per-exercise progress. Shareable graphics.
+- **Plan and coach tips (optional):** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, tips from volume and plateaus. Hidden by default, switch on in Settings.
+- **Friends (with an account):** invite by code, per-exercise leaderboards, rank comparison, an activity feed with reactions and comments, a live "at the gym" status with cheering. On Android, push notifications for invites, comments, reactions and cheers even when the app is closed. Stats are visible only with mutual consent, never body weight, measurements or history. The database keeps leaderboards honest.
+- **Account (optional):** sync between phones. Delete the account in the app or on the `usun-konto.html` page, with a clear list of what is removed.
 - **History:** edit saved workouts (sets, exercises, date).
 - **Updates:** the Android app prompts only for important releases (see [docs/RELEASING.md](docs/RELEASING.md), in Polish).
-- **Data:** Hevy CSV import, CSV export, JSON backup, undo for deletions.
+- **Data:** Hevy and Strong CSV import, CSV export, JSON backup, undo for deletions.
 
 Conventions: dumbbell weight is the **total of both hands**. Bodyweight exercises are shown as a multiple of body weight (plus added load) and are excluded from e1RM.
 
@@ -51,7 +50,7 @@ Updates signed with the same key install over the existing version and keep your
 
 The web app lives at https://linkfour.github.io/forge-training-app/ and works offline.
 
-On an iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. Forge then opens full screen like a regular app. Without an account, data stays on that phone only, so create an account or download a backup from time to time (Więcej → Kopia zapasowa i import).
+On an iPhone, open it in Safari, tap **Share**, then **Add to Home Screen**. Forge then opens full screen like a regular app. Without an account, data stays on that phone only, so create an account or download a backup from time to time (Ustawienia, Kopia zapasowa i import).
 
 iOS limitation: with the screen locked, the end-of-rest notification may not arrive. The timer still shows the correct time when you return to the app.
 
@@ -60,6 +59,12 @@ Local build: `npm run build:pwa` creates the `site/` folder.
 ## Privacy
 
 Forge has no ads and no analytics. Without an account nothing leaves your phone. With an account, data is stored in the EU and only you can access it; friends see ranks only, and only with mutual consent. Details: [PRIVACY.md](PRIVACY.md) (in Polish).
+
+## Documentation
+
+- [docs/BRAND.md](docs/BRAND.md): colours, type, rewards, voice and graphics in short (in Polish).
+- [docs/push.md](docs/push.md): push notifications via Firebase (in Polish).
+- [docs/ROADMAP.md](docs/ROADMAP.md): roadmap (in Polish).
 
 ## Contributing
 
