@@ -3151,7 +3151,7 @@ const SERMIN=2;
 /* ===== 4.15: widżety na ekran główny (Android) w trzech rozmiarach. Aplikacja rysuje je sama na płótnie,
    w dokładnym rozmiarze z telefonu, więc wyglądają jak Forge (te same czcionki, płomienie i emblematy).
    Rysujemy dwie wersje: na teraz i od najbliższego poniedziałku, żeby nowy tydzień nie pokazywał starego postępu. ===== */
-const WGD=['Pn','Wt','Śr','Cz','Pt','Sb','Nd'];
+const WGD=['P','W','Ś','C','P','S','N'];
 function wgData(next){
   const s=streaks(),a=S.active,now=Date.now(),mk=mondayKey(now),t0=new Date(mk+'T00:00:00').getTime(),days=[0,0,0,0,0,0,0];
   if(!next)ALL.forEach(w=>{if(w.ts>=t0&&w.ts<t0+7*DAY)days[(new Date(w.ts).getDay()+6)%7]=1});
@@ -3211,11 +3211,11 @@ async function wgDraw(kind,w,h,k,d){
     font(FD,700,tsz);while(g.measureText('TEN TYDZIEŃ').width+bw*(tsz/Math.min(H*.15,w*.07))>lw&&tsz>10){tsz-=.5;font(FD,700,tsz)}
     const ty=p+tsz*.78;txt('TEN TYDZIEŃ',p,ty,TX);
     if(bt){const fz=tsz*1.05;font(FD,700,tsz*.85);const tw2=g.measureText(bt).width,x=p+lw-tw2;txt(bt,p+lw,ty,CU,'right');g.drawImage(flame,x-fz-tsz*.12,ty-fz*.86,fz,fz)}
-    const gap=lw*.028,dd=Math.min((lw-gap*6)/7,H*.2),cy=H*.5;
+    const gap=lw*.022,dd=Math.min((lw-gap*6)/7,H*.21),cy=H*.5;
     for(let i=0;i<7;i++){const x=p+i*(dd+gap)+dd/2,on=d.days[i],td=i===d.today;
       g.beginPath();g.arc(x,cy,dd/2-.75,0,7);g.fillStyle=on?CU:'#1b202a';g.fill();
       g.lineWidth=td&&!on?1.6:1;g.strokeStyle=on||td?CU:'#2f3646';g.stroke();
-      font(FB,600,dd*.34);g.textBaseline='middle';txt(WGD[i],x,cy+dd*.03,on?'#1a1208':td?TX:MU,'center');g.textBaseline='alphabetic'}
+      font(FB,700,dd*.46);g.textBaseline='middle';txt(WGD[i],x,cy+dd*.04,on?'#1a1208':td?TX:MU,'center');g.textBaseline='alphabetic'}
     const yb=H-p,nsz=Math.min(H*.17,w*.075);let x=p;
     const part=(t,f,wt,sz,c)=>{font(f,wt,sz);txt(t,x,yb,c);x+=g.measureText(t).width};
     part(String(d.thisWk),FD,700,nsz,CU);part(' z ',FB,500,nsz*.6,MU);part(String(d.goal),FD,700,nsz,TX);
