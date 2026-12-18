@@ -584,7 +584,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 nav a.actdot{position:relative}nav a.actdot::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
 .wthd{flex-wrap:nowrap;gap:8px}.wthd .wtt{flex:1;min-width:0}.wthd .wtt h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wthd>.btn{flex:none}.wthd>.sp{display:none}.wthd .wtt h1.brk{word-break:break-all;font-size:24px}
 body{overflow-wrap:break-word}
-.flm.fli{vertical-align:-3px}.flm img{width:100%;height:100%;display:block}.flm.hot img{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@media (prefers-reduced-motion:reduce){.flm.hot img{animation:none}}
+.flm.fli{vertical-align:middle;position:relative;top:-.08em}.flm img{width:100%;height:100%;display:block}.flm.hot img{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@media (prefers-reduced-motion:reduce){.flm.hot img{animation:none}}
+.pstk{height:20px;display:flex;align-items:center;justify-content:center;font:700 var(--t3)/1 var(--fd);color:var(--tx);margin-bottom:4px;font-variant-numeric:tabular-nums}.pstk .flm{margin-right:2px}.pst{display:flex;align-items:center;justify-content:center}.pst .lvb{margin:0}
 </style>
 </head>
 <body>
@@ -3753,7 +3754,9 @@ function frRanking(){const L=frEntries();if(L.length<2)return '';
    <div class="sub" style="margin-top:8px">${mode==='wk'?'Średnia z ostatnich 4 tygodni.':mode==='all'?'Dotknij znajomego, żeby zobaczyć jego profil.':'Kolejność według rangi z masą ciała, obok szacowany max (1RM).'}</div></div>`}
 /* 4.12: podium dla trzech pierwszych miejsc */
 function frPodium(rows){const P=[1,0,2].map(i=>({r:rows[i],i}));
-  return `<div class="podium">${P.map(({r,i})=>`<div class="pod p${i+1}${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><div class="pav">${r.x.me?avI(sbS&&sbS.id,r.x.nick,i?46:58,A.lvl):avI(r.x.id,r.x.nick,i?46:58)}<em>${i+1}</em></div><b>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</b><span class="pval">${r.val}</span><div class="pst"></div></div>`).join('')}</div>`}
+  // 4.15: seria (płomień i liczba) nad awatarem, poziom na środku stopnia
+  const lv=r=>r.x.me?A.lvl:lvlFor(r.x.id),sk=r=>r.x.me?myStrk():strkFor(r.x.id);
+  return `<div class="podium">${P.map(({r,i})=>`<div class="pod p${i+1}${r.x.me?' me':''}"${r.x.me?'':` data-fr="cmp" data-k="${r.x.id}"`}><span class="pstk">${sk(r)>=2?flame(sk(r))+sk(r):''}</span><div class="pav">${r.x.me?avI(sbS&&sbS.id,r.x.nick,i?46:58,A.lvl):avI(r.x.id,r.x.nick,i?46:58)}<em>${i+1}</em></div><b>${esc(r.x.nick)}${r.x.me?' <small>(Ty)</small>':''}</b><span class="pval">${r.val}</span><div class="pst">${lvB(lv(r))}</div></div>`).join('')}</div>`}
 function frRkSheet(){const L=frEntries(),exs=frExList(L),cur=FR.rk||'all',it=(a,k,t,d)=>`<button class="li xmi${cur===k?' on':''}" data-fr="${a}" data-k="${esc(k)}"><span><b>${esc(t)}</b>${d?`<small>${d}</small>`:''}</span></button>`;
   sheet(`<h2>Ranking według</h2><div class="list">${it('rk','all','Ranga','ogólna ranga postaci')}${it('rk','wk','Treningi w tygodniu','średnia z 4 tygodni')}</div>${exs.length?`<details class="rkfold"${exs.includes(cur)?' open':''}><summary><h3 style="margin:0;flex:1">Ćwiczenia</h3><span class="sub">${exs.length}</span><i class="chev"></i></summary><div class="list">${exs.map(id=>it('rkex',id,LIB[id].n,L.filter(x=>x.st.ex&&x.st.ex[id]).length+' os.')).join('')}</div></details>`:''}`)}
 function frIntro(){return `<div class="card frhero"><h2>Trenuj ze znajomymi</h2><div class="sub">Dodaj ludzi, z którymi chodzisz na siłownię. Zobaczycie nawzajem treningi, rangi i rekordy.</div>
