@@ -11,13 +11,13 @@ A mobile-first gym tracker that turns your sets into strength ranks, personal re
 - **Workout:** sets, weight, reps, set types (warm-up, failure, drop set), a rest timer with notifications, a plate calculator, repeat a workout. Each set shows how far you are from the next rank, and the Muscles button shows sets per muscle on the body model (secondary movers count as half). A bar at the bottom takes you back to the running workout from any tab.
 - **Ranks:** 10 tiers (Iron to Legend) for 200+ exercises, calculated from estimated 1RM relative to body weight (Strength Level norms). Stack and plate-loaded versions of the same machine share one rank. Muscle ranks work like experience points: every exercise adds points, and different movements at a good level raise them the most.
 - **Navigation:** four tabs: Body, Workout, Exercises (with Exercises, Charts and Plan sub-tabs) and Friends. Settings live under the gear on Body.
-- **Exercises:** a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history.
+- **Exercises:** a library of 200+ animated exercises, sorting by rank, filters by group and muscle, per-exercise history. Search also knows English and slang names (from MoveKit). Each exercise shows which part of the muscle it emphasises most (e.g. upper chest, long head of the triceps), based on research, and you can pin a note to it (e.g. "seat on 4") that shows up in every workout.
 - **Body:** a muscle model with readiness, volume and ranks, a level with XP in its level colour, a weekly card with your goal and streak flame, badges and a monthly challenge.
 - **After a workout:** a multi-page summary: XP and level, records, new ranks with icons, muscles worked and per-exercise progress. Shareable graphics.
 - **Plan and coach tips (optional):** ready-made cycles (full body 3x, PPL 3x, upper/lower 4x) with progression and a deload week, tips from volume and plateaus. Hidden by default, switch on in Settings.
 - **Friends (with an account):** invite by code, per-exercise leaderboards, rank comparison, an activity feed with reactions and comments, a live "at the gym" status with cheering. On Android, push notifications for invites, comments, reactions and cheers even when the app is closed. Stats are visible only with mutual consent, never body weight, measurements or history. The database keeps leaderboards honest.
 - **Account (optional):** sync between phones. Delete the account in the app or on the `usun-konto.html` page, with a clear list of what is removed.
-- **History:** edit saved workouts (sets, exercises, date).
+- **History:** edit saved workouts (sets, exercises, date) and swap an exercise if you logged the wrong machine.
 - **Updates:** the Android app prompts only for important releases (see [docs/RELEASING.md](docs/RELEASING.md), in Polish).
 - **Data:** Hevy and Strong CSV import, CSV export, JSON backup, undo for deletions.
 

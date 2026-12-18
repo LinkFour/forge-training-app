@@ -7,14 +7,12 @@
 - **4.11:** cele siłowe, wyzwania sezonowe, trening na żywo z dopingiem, tryb w funtach.
 - **4.12:** nowa nawigacja (Postać, Trening, Ćwiczenia, Znajomi), wspólna ranga maszyn na stos i na talerze, karty nagród na górze ekranu, nowe podsumowanie treningu (XP, rekordy, nowe rangi, mięśnie), rozkład serii na mięśniach w trakcie treningu, kolory poziomów, odznaki w foremnym sześciokącie, wyzwania miesiąca z tierami, świąteczne akcenty, plan i podpowiedzi trenera jako opcja.
 - **4.13:** powiadomienia push od znajomych (Android, Firebase), import ze Stronga, płomień serii, usuwanie konta w aplikacji i na stronie, zabezpieczenia (CSP, ochrona przed osadzaniem w ramce, limity wzrostu poziomu i serii w bazie).
+- **4.14:** ustawienia w sekcjach, wybór serii rozgrzewkowych, notatki przypięte do ćwiczeń, zamiana ćwiczenia w zapisanym treningu, akcenty mięśni na podstawie badań, nowa partia Przywodziciele, nazwy ćwiczeń z MoveKit w wyszukiwarce, chowany pasek trwającego treningu.
 
 ## Teraz (kolejność ustalona)
-1. Dokumentacja i księga znaku.
-2. Ustawienia z sekcjami, ustawienie rozgrzewki.
-3. Notatki przypięte do ćwiczeń, podmiana ćwiczenia w zapisanym treningu (gdy pomyliła się maszyna).
-4. Widżety na ekran główny w kilku rozmiarach (grafiki z ChatGPT).
-5. Superserie i dropsety bez zaśmiecania treningu.
-6. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
+1. Widżety na ekran główny w kilku rozmiarach (grafiki z ChatGPT).
+2. Superserie i dropsety bez zaśmiecania treningu.
+3. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
 
 ## Do zapamiętania
 - Przed Sklepem Google Play: plik AAB, formularz bezpieczeństwa danych, moderacja (zgłoś post, komentarz i osobę, blokowanie), dopiero potem posty publiczne.
