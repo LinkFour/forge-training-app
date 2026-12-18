@@ -223,6 +223,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
   assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
   await b.page.evaluate(() => { location.hash = '#trening'; });
+  await b.page.waitForSelector('[data-a^="tpl:"]');
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
   const act = await b.page.evaluate(() => S.active && S.active.ex.map((x) => [x.id, x.s.length, x.s[0].kg, x.s[0].r]));
   assert.deepEqual(act, [['bench', n0, 100, 8]]);
@@ -1139,5 +1140,110 @@ test('powiadomienia push: sekcja w Ustawieniach, rodzaje i wyrejestrowanie przy 
   assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer', 'wyłączone reakcje nie idą na serwer');
   await page.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'acclogout'; document.body.appendChild(b); b.click(); });
   await page.waitForFunction(() => window.__p.some((x) => x[0] === 'off') && !sbS);
+  assert.deepEqual(errors, []);
+});
+
+test('ustawienia: sekcje i serie rozgrzewkowe (bez, przy ciężkich, przy każdym)', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#wiecej'; });
+  await page.waitForSelector('.sgt');
+  const heads = await page.$$eval('.sgt', (h) => h.map((x) => x.textContent));
+  assert.deepEqual(heads.slice(0, 4), ['Ty', 'Trening', 'Powiadomienia', 'Wygląd']);
+  const warm = (mode) => page.evaluate((m) => {
+    S.set.wu = m;
+    const iso = Object.keys(LIB).find((id) => LIB[id].t === 'i' && LIB[id].cv !== 'bw' && suggestFor(LIB[id]).w);
+    return planFor([iso])[0].sets.filter((x) => x.k === 'w').length;
+  }, mode);
+  assert.equal(await warm('off'), 0, 'bez rozgrzewki');
+  assert.equal(await warm('all'), 1, 'przy każdym ćwiczeniu jedna seria');
+  await page.click('[data-a="wu:all"]');
+  assert.equal(await page.evaluate(() => S.set.wu), 'all');
+  await page.waitForSelector('[data-a="wu:all"].on');
+  assert.deepEqual(errors, []);
+});
+
+test('notatka przypięta do ćwiczenia i zamiana ćwiczenia w zapisanym treningu', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('A', ['bench']); S.set.notes = { bench: 'Ławka w 3 dziurce' }; renderTrening(); });
+  await page.waitForSelector('.pinn');
+  assert.match(await page.textContent('.pinn'), /Ławka w 3 dziurce/);
+  await page.click('.pinn');
+  await page.waitForSelector('[data-nt="0"]');
+  await page.fill('[data-nt="0"]', 'Ławka w 4 dziurce');
+  await page.evaluate(() => document.activeElement.blur());
+  await page.waitForSelector('.pinn');
+  assert.equal(await page.evaluate(() => S.set.notes.bench), 'Ławka w 4 dziurce');
+  // opis ćwiczenia pokazuje notatkę i pozwala ją zmienić
+  await page.evaluate(() => exInfo('bench'));
+  await page.click('#exnt');
+  await page.fill('#nt_t', 'Uchwyt szeroki');
+  await page.click('#nt_s');
+  assert.equal(await page.evaluate(() => S.set.notes.bench), 'Uchwyt szeroki');
+  // zapisany trening: zamiana maszyny, serie zostają
+  await page.evaluate(() => { closeSheet(); S.active.ex[0].s.forEach((q) => { q.kg = 80; q.r = 8; q.done = true; }); save(); finish(); });
+  for (let i = 0; i < 8 && await page.isVisible('#pop #ok'); i++) { await page.click('#pop #ok'); await page.waitForTimeout(250); }
+  await page.evaluate(() => { try { closeSheet(); } catch (e) {} const W = S.user[S.user.length - 1]; editWorkout(wkey(W)); });
+  await page.click('[data-ew="swpx"]');
+  await page.fill('#q', 'smith');
+  await page.click('#pl .li[data-id]');
+  const nid = await page.evaluate(() => EW.w.e[0].n);
+  assert.notEqual(nid, await page.evaluate(() => LIB.bench.h));
+  await page.click('[data-ew="save"]');
+  const after = await page.evaluate(() => { const W = S.user[S.user.length - 1]; return { n: W.e[0].n, s: W.e[0].s.length, kg: W.e[0].s[0][0] }; });
+  assert.equal(after.n, nid);
+  assert.equal(after.kg, 80);
+  assert.ok(after.s >= 1);
+  assert.deepEqual(errors, []);
+});
+
+test('akcenty mięśni i przywodziciele', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const bad = Object.keys(AKX).filter((id) => !LIB[id]);
+    const ms = musOf([{ e: LIB.inclinebb, n: 4 }, { e: LIB.bench, n: 4 }, { e: LIB.calfseat, n: 3 }]);
+    return { bad, up: ms._rg.chest.up, mid: ms._rg.chest.mid, sol: ms._rg.calves.sol, chest: ms.chest,
+      squatHams: LIB.squat.se.includes('hams'), squatAdd: LIB.squat.se.includes('adduct'), hipadd: LIB.hipadd.pr.join(),
+      body: BODYP.f.filter((p) => p[0] === 'adduct').length, parts: Object.keys(MU).length };
+  });
+  assert.deepEqual(r.bad, []);
+  assert.equal(r.chest, 8);
+  assert.ok(r.up > 3.5 && r.up < 4, 'skos daje więcej górnej klatki');
+  assert.ok(r.sol > 2.5, 'wspięcia siedząc to głównie płaszczkowaty');
+  assert.equal(r.squatHams, false, 'przysiad nie liczy się do dwugłowych');
+  assert.equal(r.squatAdd, true);
+  assert.equal(r.hipadd, 'adduct');
+  assert.equal(r.body, 6);
+  assert.equal(r.parts, 17);
+  await page.evaluate(() => exInfo('ohtri'));
+  assert.match(await page.textContent('.akl'), /Akcent: głowa długa tricepsa/);
+  assert.deepEqual(errors, []);
+});
+
+test('pasek trwającego treningu da się schować do powrotu na Trening', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); location.hash = '#znajomi'; });
+  await page.waitForSelector('#actbar.on .abx', { timeout: 3000 });
+  await page.click('#actbar .abx');
+  assert.equal(await page.evaluate(() => location.hash), '#znajomi', 'krzyżyk nie przenosi do treningu');
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false);
+  assert.ok(await page.evaluate(() => document.querySelector('nav a[data-v="trening"]').classList.contains('actdot')), 'kropka na zakładce Trening');
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForTimeout(1200);
+  assert.equal(await page.evaluate(() => document.querySelector('#actbar').classList.contains('on')), false, 'zostaje schowany na innych zakładkach');
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { location.hash = '#postac'; });
+  await page.waitForSelector('#actbar.on', { timeout: 3000 });
+  assert.deepEqual(errors, []);
+});
+
+test('długa nazwa treningu nie wypycha przycisku Zakończ', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Pull ZiNaOrZeLbLeJzUZiNaOrZeLbLeJzU', ['pullup']); renderTrening(); });
+  await page.waitForSelector('[data-a="finish"]');
+  const r = await page.evaluate(() => { const f = document.querySelector('[data-a="finish"]').getBoundingClientRect(); return { right: f.right, w: innerWidth, width: f.width }; });
+  assert.ok(r.right <= r.w && r.width > 50, 'Zakończ w całości na ekranie');
   assert.deepEqual(errors, []);
 });
