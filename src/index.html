@@ -584,6 +584,7 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 nav a.actdot{position:relative}nav a.actdot::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
 .wthd{flex-wrap:nowrap;gap:8px}.wthd .wtt{flex:1;min-width:0}.wthd .wtt h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wthd>.btn{flex:none}.wthd>.sp{display:none}.wthd .wtt h1.brk{word-break:break-all;font-size:24px}
 body{overflow-wrap:break-word}
+.flm.fli{vertical-align:-3px}.flm img{width:100%;height:100%;display:block}.flm.hot img{animation:flk 2.4s ease-in-out infinite;transform-origin:50% 90%}@media (prefers-reduced-motion:reduce){.flm.hot img{animation:none}}
 </style>
 </head>
 <body>
@@ -3292,7 +3293,8 @@ function extrasPostep(v){
 }
 /* 4.13: płomień serii tygodni z celem. Od 2 tygodni, rośnie i zmienia kolor co kilka tygodni, bez fajerwerków. */
 const FLT=[[2,'#e9a35b',14],[4,'#f0873a',15],[8,'#ef6a3a',16],[16,'#6aa8ff',17],[26,'#b98aff',18]];
-function flame(w,k){w=+w||0;if(w<2)return '';let t=FLT[0];FLT.forEach(x=>{if(w>=x[0])t=x});const z=Math.round(t[2]*(k||1));
+function flame(w,k){w=+w||0;if(w<2)return '';let t=FLT[0],n=1;FLT.forEach((x,i)=>{if(w>=x[0]){t=x;n=i+1}});const z=Math.round(t[2]*(k||1));
+  const im=UI['fl'+n];if(im)return `<span class="flm fli${w>=8?' hot':''}" style="width:${z+3}px;height:${z+3}px" aria-hidden="true"><img src="${im}" alt=""></span>`;
   return `<span class="flm${w>=8?' hot':''}" style="--fc:${t[1]};width:${z}px;height:${z}px" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c1.2 3.6 5.4 5.6 5.4 10.6A5.4 5.4 0 0 1 6.6 12.6c0-2.1 1-3.8 2.5-4.9.2 1.8 1.1 3 2.1 3.4C11 8.6 11.3 5 12 2z"/><path class="fi" d="M12 13.2c.6 1.4 2.2 2.2 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .5-1.7 1.1-2.2.1.6.4 1 .8 1.2-.1-1.1.1-2 .3-3z"/></svg></span>`}
 function streakChip(){const s=streaks();return s.cur?`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal}, ${flame(s.cur)}cel trzymasz od ${s.cur} ${s.cur===1?'tygodnia':'tygodni'}</div>`:`<div class="sub h1s">W tym tygodniu ${s.thisWk}/${s.goal} treningów</div>`}
 /* 4.12: rozkład pracy na mięśnie (jak „muscle distribution”): serie robocze, mięśnie pomocnicze liczą się w połowie */

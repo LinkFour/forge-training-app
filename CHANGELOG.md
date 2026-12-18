@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Zmienione
+- Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki.
 
 ## [4.14.0] - 2026-12-18
 ### Zmienione
