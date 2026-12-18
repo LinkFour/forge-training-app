@@ -1,12 +1,14 @@
 {
-  "v": "4.13.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.13.0/forge-v4.13.0.apk",
+  "v": "4.14.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.14.0/forge-v4.14.0.apk",
   "notes": [
-    "Powiadomienia od znajomych przy zamkniętej aplikacji",
-    "Import treningów ze Stronga",
-    "Płomień przy serii tygodni z celem",
-    "Usuwanie konta z jasnym opisem, co znika",
-    "Znajomy po treningu nie wisi już jako „ćwiczy”",
-    "Lepsze zabezpieczenia konta i rankingu"
+    "Akcenty mięśni oparte na badaniach, np. górna klatka czy długa głowa tricepsa",
+    "Nowa partia: Przywodziciele",
+    "Notatka przypięta do ćwiczenia, np. „siedzisko na 4”",
+    "Zamiana ćwiczenia w zapisanym treningu",
+    "Ustawienia w sekcjach i wybór serii rozgrzewkowych",
+    "Pasek trwającego treningu da się schować",
+    "Wyszukiwarka zna ponad 1000 nowych nazw ćwiczeń",
+    "Długa nazwa treningu nie zasłania już przycisku Zakończ"
   ]
 }
