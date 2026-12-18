@@ -704,15 +704,42 @@ test('przypomnienie o celu tygodnia: dzień i treść, tylko w aplikacji natywne
   assert.deepEqual(errors, []);
 });
 
-test('widżet: plan na dziś i cel tygodnia', async () => {
+test('widżety: dane na teraz i od poniedziałku, obrazki w rozmiarze widżetu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.set.goal = 5; S.user = [];
+    // 3 tygodnie po 2 treningi: seria 3 mimo celu 5
+    for (let w = 0; w < 3; w++) for (let j = 0; j < 2; j++) { const t = Date.now() - w * 7 * 864e5 - j * 3600e3; S.user.push({ d: dstr(t), ts: t, t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80 - w * 5, 8, 'n']] }] }); }
+    S.user.sort((x, y) => x.ts - y.ts); save(); build();
+    const a = wgData(), b = wgData(true);
+    const sz = {};
+    for (const [k, w, h] of [['s', 160, 160], ['m', 330, 160], ['l', 330, 330], ['c', 250, 70]]) { const c = await wgDraw(k, w, h, 2.5, a); sz[k] = [c.width, c.height]; }
+    startCopy('Push A', [['bench', 1, 80, 8]]); const act = wgData(); S.active = null; save();
+    return { a, b, sz, act };
+  });
+  assert.equal(r.a.cur, 3, 'seria za 2 treningi w tygodniu, niezależnie od celu 5');
+  assert.equal(r.a.goal, 5); assert.equal(r.a.thisWk, 2);
+  assert.equal(r.a.days.reduce((x, y) => x + y, 0) >= 1, true);
+  assert.equal(r.b.thisWk, 0, 'od poniedziałku postęp od zera'); assert.equal(r.b.cur, 3, 'seria zostaje, bo w tym tygodniu są 2 treningi');
+  assert.deepEqual(r.b.days, [0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(r.sz, { s: [400, 400], m: [825, 400], l: [825, 825], c: [625, 175] });
+  assert.equal(r.act.lab, 'Trwa trening'); assert.equal(r.act.btn, 'Wróć');
+  assert.ok(r.a.rec && /kg × 8$/.test(r.a.rec.v), 'ostatni rekord z ciężarem i powtórzeniami');
+  assert.deepEqual(errors, []);
+});
+
+test('seria: tydzień z 1 treningiem ją przerywa, odznaka nie spada przy celu 1', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
-    S.set.goal = 3; S.user = [{ d: dstr(Date.now()), t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
-    const a = widgetData(); startCopy('Push A', [['bench', 1, 80, 8]]); const b = widgetData(); S.active = null; save();
-    return { a, b };
+    S.set.goal = 1; S.user = [];
+    // ten tydzień 2, poprzedni 1, wcześniej 3 tygodnie po 2
+    const add = (w, n) => { for (let j = 0; j < n; j++) { const t = Date.now() - w * 7 * 864e5 - j * 3600e3; S.user.push({ d: dstr(t), ts: t, t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); } };
+    add(0, 2); add(1, 1); add(2, 2); add(3, 2); add(4, 2);
+    S.user.sort((x, y) => x.ts - y.ts); save(); build();
+    const s = streaks(), g = streaks(1), st = cats().find((c) => c.id === 'st');
+    return { cur: s.cur, best: s.best, gBest: g.best, val: st.val };
   });
-  assert.match(r.a.big, /^(Na dziś|Dziś): /); assert.match(r.a.sub, /W tym tygodniu 1 z 3/);
-  assert.equal(r.b.big, 'Trwa trening: Push A');
+  assert.equal(r.cur, 1); assert.equal(r.best, 3); assert.equal(r.gBest, 5); assert.equal(r.val, 5);
   assert.deepEqual(errors, []);
 });
 
@@ -1078,8 +1105,9 @@ test('import ze Stronga: średniki, rozgrzewki, funty i nazwy ćwiczeń', async 
 
 test('płomień serii: od 2 tygodni z celem, bez niego przy pierwszym', async () => {
   const { page, errors } = await openApp(browser);
-  const r = await page.evaluate(() => [flame(1), flame(2), flame(9), flame(30)].map((h) => (h.match(/--fc:([^;]+)/) || [])[1] || ''));
+  const r = await page.evaluate(() => [flame(1), flame(2), flame(9), flame(30), flame(52)].map((h) => (h.match(/--fc:([^;]+)/) || [])[1] || ''));
   assert.equal(r[0], ''); assert.ok(r[1] && r[2] && r[3]); assert.notEqual(r[1], r[3]);
+  assert.equal(r[4], '#3fd592', 'zielony płomień po roku');
   assert.deepEqual(errors, []);
 });
 

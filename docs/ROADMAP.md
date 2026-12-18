@@ -10,9 +10,11 @@
 - **4.14:** ustawienia w sekcjach, wybór serii rozgrzewkowych, notatki przypięte do ćwiczeń, zamiana ćwiczenia w zapisanym treningu, akcenty mięśni na podstawie badań, nowa partia Przywodziciele, nazwy ćwiczeń z MoveKit w wyszukiwarce, chowany pasek trwającego treningu.
 
 ## Teraz (kolejność ustalona)
-1. Widżety na ekran główny w kilku rozmiarach (grafiki z ChatGPT).
-2. Superserie i dropsety bez zaśmiecania treningu.
-3. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
+1. Widżety na ekran główny w trzech rozmiarach, seria za 2 treningi w tygodniu (niezależnie od celu), zielony płomień po roku.
+2. „Możesz znać”: podpowiedzi znajomych znajomych (tylko za zgodą), zaproszenie linkiem i kodem QR.
+3. Ekipy: małe grupy z rankingiem tygodnia i wspólnym celem.
+4. Superserie i dropsety bez zaśmiecania treningu.
+5. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
 
 ## Do zapamiętania
 - Przed Sklepem Google Play: plik AAB, formularz bezpieczeństwa danych, moderacja (zgłoś post, komentarz i osobę, blokowanie), dopiero potem posty publiczne.

@@ -3,7 +3,11 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Widżety na ekran główny w trzech rozmiarach (Android): seria z płomieniem; ten tydzień z następnym treningiem i przyciskiem Start; to samo plus ranga, poziom i ostatni rekord. Rysuje je aplikacja, w rozmiarze widżetu, a w poniedziałek same pokazują nowy tydzień.
+- Zielony płomień po roku serii (52 tygodnie).
 ### Zmienione
+- Seria liczy każdy tydzień z co najmniej 2 treningami, niezależnie od celu tygodnia. Cel dalej widać osobno, a odznaka „Nie odpuszczam” nie traci zdobytych progów.
 - Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki.
 
 ## [4.14.0] - 2026-12-18
