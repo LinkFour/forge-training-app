@@ -223,6 +223,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
   assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
   await b.page.evaluate(() => { location.hash = '#trening'; });
+  await b.page.waitForSelector('[data-a^="tpl:"]');
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
   const act = await b.page.evaluate(() => S.active && S.active.ex.map((x) => [x.id, x.s.length, x.s[0].kg, x.s[0].r]));
   assert.deepEqual(act, [['bench', n0, 100, 8]]);
@@ -1234,5 +1235,15 @@ test('pasek trwającego treningu da się schować do powrotu na Trening', async 
   await page.waitForTimeout(300);
   await page.evaluate(() => { location.hash = '#postac'; });
   await page.waitForSelector('#actbar.on', { timeout: 3000 });
+  assert.deepEqual(errors, []);
+});
+
+test('długa nazwa treningu nie wypycha przycisku Zakończ', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.evaluate(() => { location.hash = '#trening'; startWorkout('Pull ZiNaOrZeLbLeJzUZiNaOrZeLbLeJzU', ['pullup']); renderTrening(); });
+  await page.waitForSelector('[data-a="finish"]');
+  const r = await page.evaluate(() => { const f = document.querySelector('[data-a="finish"]').getBoundingClientRect(); return { right: f.right, w: innerWidth, width: f.width }; });
+  assert.ok(r.right <= r.w && r.width > 50, 'Zakończ w całości na ekranie');
   assert.deepEqual(errors, []);
 });

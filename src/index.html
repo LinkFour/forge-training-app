@@ -582,6 +582,8 @@ body.nton #toast.on{top:calc(98px + env(safe-area-inset-top))}
 .akl{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);font-size:var(--t3);line-height:1.4}.akl b{display:block;color:var(--tx);font-weight:600}.akl span{color:var(--mu)}.mbr{font-size:var(--t2);color:var(--mu);margin-top:3px}
 #actbar .abx{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-right:-6px;border-radius:9px;color:var(--mu)}#actbar .abx .ico{width:16px;height:16px;fill:currentColor}#actbar .abx:active{background:#ffffff14}
 nav a.actdot{position:relative}nav a.actdot::after{content:'';position:absolute;top:6px;left:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--bg)}
+.wthd{flex-wrap:nowrap;gap:8px}.wthd .wtt{flex:1;min-width:0}.wthd .wtt h1{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.wthd>.btn{flex:none}.wthd>.sp{display:none}.wthd .wtt h1.brk{word-break:break-all;font-size:24px}
+body{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -1694,7 +1696,7 @@ function renderTrening(){
     return;
   }
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
-  v.innerHTML=`<div class="row"><div><h1 data-a="ren" style="cursor:pointer">${esc(a.title)} <span style="color:var(--mu)">${ic('edytuj','ii')}</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn ghost sm musb" data-a="musd" aria-label="Mięśnie w tym treningu"><i class="nvi" style="--m:url(${UI.nav_postac||''})"></i>Mięśnie</button><button class="btn sm" data-a="finish">Zakończ</button></div>
+  v.innerHTML=`<div class="row wthd"><div class="wtt"><h1 data-a="ren"${/\S{13,}/.test(a.title)?' class="brk"':''} style="cursor:pointer">${esc(a.title)} <span style="color:var(--mu)">${ic('edytuj','ii')}</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn ghost sm musb" data-a="musd" aria-label="Mięśnie w tym treningu"><i class="nvi" style="--m:url(${UI.nav_postac||''})"></i>Mięśnie</button><button class="btn sm" data-a="finish">Zakończ</button></div>
   <div class="livefrom" id="livefrom"${LIVE.from&&LIVE.from.length?'':' hidden'}><b>Doping</b> Dopingują Cię: <span>${esc((LIVE.from||[]).join(', '))}</span></div>
   ${actStale(a)?`<div class="tip" style="margin-top:10px">Ten trening chyba się skończył, tylko nikt nie kliknął Zakończ. Po zakończeniu zapiszemy go z dniem i godziną ostatniej serii, a nie z dzisiejszą.</div>`:''}
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>

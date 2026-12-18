@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.14.0] - 2026-12-18
 ### Zmienione
 - Przysiady i suwnice nie liczą się już do dwugłowych uda, a przywodzenie nóg do pośladków (zgodnie z badaniami przyrostu mięśni).
 - Ustawienia w sekcjach: Ty, Trening, Powiadomienia, Znajomi, Wygląd i Dane. Bez zagnieżdżonego „Ustawienia” w Ustawieniach, wszystkie przełączniki od razu na wierzchu.
@@ -16,6 +18,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Zamiana ćwiczenia w zapisanym treningu, gdy pomyliła się maszyna: Edytuj trening, Zamień. Serie zostają, rangi i rekordy liczą się od nowa.
 - Serie rozgrzewkowe do wyboru: bez, przy ciężkich (jak dotąd) albo przed każdym ćwiczeniem z obciążeniem.
 ### Poprawione
+- Długa nazwa treningu bez spacji nie wypycha już przycisku Zakończ poza ekran. Nazwa zawija się najwyżej w dwie linie, na każdym telefonie.
 - Status „ćwiczy” znika po godzinie bez nowej serii, także gdy ktoś porzucił trening w starej wersji aplikacji (wcześniej po 3 godzinach).
 - Powiadomienia push: baza podaje funkcji telefony odbiorcy i wysyła klucz publiczny wymagany przez Supabase.
 
