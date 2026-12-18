@@ -14,4 +14,5 @@ Normy rang są wyliczane z publicznie dostępnych zestawień wyników (Strength 
 |---|---|---|
 | [Supabase](https://supabase.com/) (region UE, Frankfurt) | konta, synchronizacja, znajomi i rankingi | tylko po zalogowaniu |
 | [GitHub Pages](https://pages.github.com/) | wersja na iPhone'a i przeglądarkę, plik `update.json` | przy otwieraniu strony i sprawdzaniu aktualizacji |
+| [MoveKit exercise database](https://github.com/movekit-dev/exercise-database) | CC BY 4.0 (dane w `data/`) | inne nazwy ćwiczeń po polsku i angielsku w wyszukiwarce (`src/syn.json`); w aplikacji podpis w Ustawieniach. Exercise data by MoveKit, licensed under CC BY 4.0. |
 | GitHub Releases | pliki APK do pobrania | przy aktualizacji na Androidzie |

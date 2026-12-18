@@ -3,7 +3,22 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [4.14.0] - 2026-12-18
+### Zmienione
+- Przysiady i suwnice nie liczą się już do dwugłowych uda, a przywodzenie nóg do pośladków (zgodnie z badaniami przyrostu mięśni).
+- Ustawienia w sekcjach: Ty, Trening, Powiadomienia, Znajomi, Wygląd i Dane. Bez zagnieżdżonego „Ustawienia” w Ustawieniach, wszystkie przełączniki od razu na wierzchu.
+### Dodane
+- Pasek trwającego treningu na innych zakładkach ma krzyżyk: chowa się, a o trwającym treningu przypomina kropka na zakładce Trening. Pasek wraca po wejściu w Trening.
+- Wyszukiwarka zna ok. 1100 nowych nazw ćwiczeń, po polsku i angielsku, np. „OHP”, „żołnierskie”, „bułgary”, „allahy”, „szrugsy” (dane MoveKit, CC BY 4.0).
+- Akcenty mięśni oparte na badaniach: w opisie ćwiczenia widać, którą część partii rozwija najbardziej (np. skos to górna część klatki, prostowanie nad głową to głowa długa tricepsa, wspięcia siedząc to płaszczkowaty). Pod przyciskiem Mięśnie i w podsumowaniu serie dzielą się na części. Ranga partii bez zmian.
+- Nowa partia: Przywodziciele, z rangą i miejscem na sylwetce. Liczą się do niej przywodzenie na maszynie i deska Copenhagen, a pomocniczo przysiady i przysiad sumo.
+- Podpowiedzi trenera o częściach mięśni, gdy przez 4 tygodnie prawie nie ma np. górnej klatki albo prostego uda.
+- Notatka przypięta do ćwiczenia (np. „siedzisko na 4”): widać ją na górze ćwiczenia w każdym treningu i w opisie ćwiczenia, dotknięcie pozwala ją zmienić.
+- Zamiana ćwiczenia w zapisanym treningu, gdy pomyliła się maszyna: Edytuj trening, Zamień. Serie zostają, rangi i rekordy liczą się od nowa.
+- Serie rozgrzewkowe do wyboru: bez, przy ciężkich (jak dotąd) albo przed każdym ćwiczeniem z obciążeniem.
 ### Poprawione
+- Długa nazwa treningu bez spacji nie wypycha już przycisku Zakończ poza ekran. Nazwa zawija się najwyżej w dwie linie, na każdym telefonie.
 - Status „ćwiczy” znika po godzinie bez nowej serii, także gdy ktoś porzucił trening w starej wersji aplikacji (wcześniej po 3 godzinach).
 - Powiadomienia push: baza podaje funkcji telefony odbiorcy i wysyła klucz publiczny wymagany przez Supabase.
 
