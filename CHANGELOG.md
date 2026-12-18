@@ -10,6 +10,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Zmienione
 - Seria liczy każdy tydzień z co najmniej 2 treningami, niezależnie od celu tygodnia. Cel dalej widać osobno, a odznaka „Nie odpuszczam” nie traci zdobytych progów.
 - Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki, wyrównane do środka tekstu.
+- Emblemat rangi na Postaci mniejszy i z większym odstępem od krawędzi karty.
 
 ## [4.14.0] - 2026-12-18
 ### Zmienione
