@@ -1,0 +1,7254 @@
+[
+{
+"url": "http://CrossFitLomianki.pl",
+"osm": [
+"n5083267878"
+],
+"blad": "URLError"
+},
+{
+"url": "http://arkanafit.pl",
+"osm": [
+"n8865393974"
+],
+"blad": "robots"
+},
+{
+"url": "http://bodysmile.pl",
+"osm": [
+"n5218892121"
+],
+"karty": {},
+"tytul": "Body Smile Studio"
+},
+{
+"url": "http://centrumzorza.pl/silownia",
+"osm": [
+"n4814225759"
+],
+"blad": "HTTPError"
+},
+{
+"url": "http://dakoklub.pl",
+"osm": [
+"n13585505953"
+],
+"blad": "robots"
+},
+{
+"url": "http://dorianfitnessclub.pl",
+"osm": [
+"n7875044257"
+],
+"blad": "robots"
+},
+{
+"url": "http://dragon.lublin.pl",
+"osm": [
+"n5927401886"
+],
+"blad": "URLError"
+},
+{
+"url": "http://edifit.pl",
+"osm": [
+"n9330510733"
+],
+"blad": "URLError"
+},
+{
+"url": "http://elflexstudio.pl",
+"osm": [
+"n13397833301"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "ElFlex Studio"
+},
+{
+"url": "http://fit4living.pl / https://4living.pl",
+"osm": [
+"w544747486"
+],
+"blad": "InvalidURL"
+},
+{
+"url": "http://fitness-boronow.pl",
+"osm": [
+"n5629403022"
+],
+"blad": "URLError"
+},
+{
+"url": "http://fitrose.szczecin.pl",
+"osm": [
+"n6496368516"
+],
+"blad": "URLError"
+},
+{
+"url": "http://gdynia.saturn-fitness.pl",
+"osm": [
+"n3335075914"
+],
+"blad": null
+},
+{
+"url": "http://gohel.pl/portal.php?pokazg=yes&idg=300",
+"osm": [
+"n2722205554"
+],
+"blad": "HTTPError"
+},
+{
+"url": "http://goodluckclub.pl/starogard",
+"osm": [
+"n3984427006"
+],
+"blad": "HTTPError"
+},
+{
+"url": "http://grycmacher.pl",
+"osm": [
+"n5935549773"
+],
+"karty": {},
+"tytul": "Akademia Tańca Grycmacher :: Home"
+},
+{
+"url": "http://jkdpoland.pl",
+"osm": [
+"n8044105117"
+],
+"blad": "robots"
+},
+{
+"url": "http://jogakatowice.pl",
+"osm": [
+"n10105411587"
+],
+"karty": {},
+"tytul": "JOGA-ASHTANGA"
+},
+{
+"url": "http://joganadmotlawa.pl",
+"osm": [
+"n10299221621"
+],
+"blad": "URLError"
+},
+{
+"url": "http://jurafit.pl",
+"osm": [
+"n7366543304"
+],
+"karty": {},
+"tytul": "JuraFit - CF Zawiercie zaprasza na zajęcia grupowe cross fitness oraz treningi personalne."
+},
+{
+"url": "http://kasprzak-kregoslup.pl/yoga.php",
+"osm": [
+"n12091540392"
+],
+"karty": {},
+"tytul": "Oferta domeny kasprzak-kregoslup.pl"
+},
+{
+"url": "http://kolodziejczyk.club",
+"osm": [
+"n11235222942"
+],
+"blad": "URLError"
+},
+{
+"url": "http://krajewskiego.spartan.wroc.pl",
+"osm": [
+"w235233686"
+],
+"blad": "robots"
+},
+{
+"url": "http://lokomotive.pl",
+"osm": [
+"w653789120"
+],
+"blad": "robots"
+},
+{
+"url": "http://mastergym.pl",
+"osm": [
+"n3208047530"
+],
+"karty": {},
+"tytul": "Siłownia Master Gym w Ząbkach i Radzyminie - zapraszamy!"
+},
+{
+"url": "http://mrgym.pl",
+"osm": [
+"w306028681"
+],
+"blad": "URLError"
+},
+{
+"url": "http://odnowa-puls.pl",
+"osm": [
+"n1924416955"
+],
+"blad": "URLError"
+},
+{
+"url": "http://panorama-fitness.pl",
+"osm": [
+"w201606320"
+],
+"blad": "robots"
+},
+{
+"url": "http://perfektfit.pl",
+"osm": [
+"w147111161"
+],
+"blad": "robots"
+},
+{
+"url": "http://ramstraininghouse.pl",
+"osm": [
+"n5184733334"
+],
+"blad": "URLError"
+},
+{
+"url": "http://tonezone.eu",
+"osm": [
+"n4463516863"
+],
+"blad": null
+},
+{
+"url": "http://www.angie.com.pl/silownia",
+"osm": [
+"n6680192813"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.bodybeautyfitness.pl",
+"osm": [
+"n13036388388"
+],
+"karty": {
+"multisport": "i dawać podopiecznym wiarę w to co robią. Akceptujemy karty MULTISPORT, OK SYSTEM oraz FITPROFIT i FITSPORT BODY BEAUTY FITNESS BO",
+"fitprofit": "w to co robią. Akceptujemy karty MULTISPORT, OK SYSTEM oraz FITPROFIT i FITSPORT BODY BEAUTY FITNESS BODY BEAUTY FITNESS TELIGI 2",
+"ok_system": "piecznym wiarę w to co robią. Akceptujemy karty MULTISPORT, OK SYSTEM oraz FITPROFIT i FITSPORT BODY BEAUTY FITNESS BODY BEAUTY F"
+},
+"tytul": "Body Beauty Fitness"
+},
+{
+"url": "http://www.bodyfan.info",
+"osm": [
+"n2093411665"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.bodyparadise.pl",
+"osm": [
+"n5612582021"
+],
+"karty": {},
+"tytul": "bodyparadise.pl"
+},
+{
+"url": "http://www.bodystudio.biz",
+"osm": [
+"n2807582761"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.bursa-schronisko.pl/sport-i-rekreacja",
+"osm": [
+"n4660920737"
+],
+"karty": {},
+"tytul": "Sport i rekreacja"
+},
+{
+"url": "http://www.butterfly-fitness.com.pl",
+"osm": [
+"n5518083683"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.crdrzewozycia.pl",
+"osm": [
+"n10812629967"
+],
+"blad": "HTTPError"
+},
+{
+"url": "http://www.crossfithussars.pl",
+"osm": [
+"n3779408843"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.evitka.pl",
+"osm": [
+"n14480508861"
+],
+"karty": {},
+"tytul": "Gym &amp; Wellness Evitka - Siłownia Evitka w Sokołowie Małopolskim"
+},
+{
+"url": "http://www.fitforza.pl",
+"osm": [
+"n2788349440"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.fitness.torun.pl",
+"osm": [
+"n3951749279"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.fitnessforma.pl/fitness",
+"osm": [
+"n7984559360"
+],
+"karty": {},
+"tytul": "Zajęcia grupowe - Fitness Klub Forma"
+},
+{
+"url": "http://www.fitplace.pl/zabki",
+"osm": [
+"n4804091322"
+],
+"karty": {},
+"tytul": "Weryfikacja bezpiecze&#324;stwa &middot; JDM Shield"
+},
+{
+"url": "http://www.fortfitness.pl",
+"osm": [
+"n4358647289"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.fusgym.pl",
+"osm": [
+"n12521245878"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "FusGym Siłownia  i Fitness Hammer Strength Training Center Ożarów Mazowiecki ul.Poznańska  250/252 - Home"
+},
+{
+"url": "http://www.grafit.tarnow.pl",
+"osm": [
+"n8568822669"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Strona główna - Grafit Akademia Sportu"
+},
+{
+"url": "http://www.gymcity.pl",
+"osm": [
+"n6720689785"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.halanysa.pl",
+"osm": [
+"n14084845158"
+],
+"karty": {},
+"tytul": "Hala Nysa"
+},
+{
+"url": "http://www.intime20.pl",
+"osm": [
+"n1879719178"
+],
+"karty": {
+"multisport": "me! Czytaj 2024-10-01 Poznaj korzyści dla użytkowników kart Multisport w studio in.Time! Czytaj 2024-02-13 Dodatkowe korzyści z ka",
+"medicover": "tudio in.Time! Czytaj 2024-02-13 Dodatkowe korzyści z kartą Medicover Sport? Już teraz w studio in.Time! Czytaj Zainwestuj w zdrowy biz",
+"fitprofit": "MS Przeczytaj nasze arytkuły i porady 2024-10-01 Masz kartę FitProfit? Poznaj korzyści treningu EMS w studio In.Time! Czytaj 2024"
+},
+"tytul": "Trening EMS. Elektrostymulacja Mięśni. Trening 20 Minutowy - in.Time"
+},
+{
+"url": "http://www.jogamed.pl",
+"osm": [
+"n6732007597"
+],
+"karty": {},
+"tytul": "Joga Med"
+},
+{
+"url": "http://www.liderclub.pl/pl",
+"osm": [
+"n2146194584"
+],
+"blad": "robots"
+},
+{
+"url": "http://www.makeyourbody.pl",
+"osm": [
+"n7237042666"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.mcgym.pl",
+"osm": [
+"n1110996489"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.mosir.ostrowiec.pl",
+"osm": [
+"w366821266",
+"w370162685"
+],
+"karty": {},
+"tytul": "MOSiR - Miejski Ośrodek Sportu i Rekreacji w Ostrowcu Świętokrzyskim"
+},
+{
+"url": "http://www.newagefitness.pl",
+"osm": [
+"w133654438",
+"w133654444"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"fitprofit": "(grafika: FitProfit)"
+},
+"tytul": "Centrum Sportu i Rekreacji na Białołęce &ndash; New Age Fitness"
+},
+{
+"url": "http://www.onewayfitness.pl",
+"osm": [
+"n3244490175"
+],
+"blad": "robots"
+},
+{
+"url": "http://www.opokatrzebinia.pl",
+"osm": [
+"w351530327"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.paco.pl",
+"osm": [
+"w55446152"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Aktualności Klub Sportowy Paco"
+},
+{
+"url": "http://www.reformastf.pl",
+"osm": [
+"n4007463212"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.rockstep.pl/fitness",
+"osm": [
+"n8188072020"
+],
+"blad": "HTTPError"
+},
+{
+"url": "http://www.silowniagladiator.com",
+"osm": [
+"n3163679213"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.spaorkana.lublin.pl",
+"osm": [
+"w229615305"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.sport.szklarskaporeba.pl",
+"osm": [
+"n6174906986"
+],
+"karty": {},
+"tytul": "Sport Szklarska Poręba &#8211; Obiekty sportowe w Szklarskiej Porębie. Najwyżej położony stadion w Polsce."
+},
+{
+"url": "http://www.sportway.com.pl",
+"osm": [
+"n4791453359"
+],
+"karty": {
+"multisport": "yjemnością Sprawdź Honorujemy karty Posiadasz kartę Benefit MultiSport, PZU Sport, Madicover Sport, FitProfit lub FitSport? Możesz",
+"fitprofit": "adasz kartę Benefit MultiSport, PZU Sport, Madicover Sport, FitProfit lub FitSport? Możesz korzystać z usług naszego klubu!!!! Sp",
+"pzu": "prawdź Honorujemy karty Posiadasz kartę Benefit MultiSport, PZU Sport, Madicover Sport, FitProfit lub FitSport? Możesz korzystać"
+},
+"tytul": "Sportway - Twoja droga do celu"
+},
+{
+"url": "http://www.squash.rybnik.pl",
+"osm": [
+"n8822231406"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.studio3k.eu/index.php/pl",
+"osm": [
+"w700652927"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.stufit.pl",
+"osm": [
+"n4016808247"
+],
+"blad": "robots"
+},
+{
+"url": "http://www.tokiofitnessclub.pl",
+"osm": [
+"n2477461626"
+],
+"blad": "URLError"
+},
+{
+"url": "http://www.unia-raciborz.pl",
+"osm": [
+"w215463375"
+],
+"blad": "robots"
+},
+{
+"url": "http://xsstudio.pl",
+"osm": [
+"n12357748486"
+],
+"blad": "URLError"
+},
+{
+"url": "http://xtremepark.pl",
+"osm": [
+"w870825558"
+],
+"karty": {},
+"tytul": "Xtreme Park Wieliczka – Park Linowy | Trasy dla Dzieci i Dorosłych"
+},
+{
+"url": "http://yankes.pl",
+"osm": [
+"n3984427009"
+],
+"blad": "robots"
+},
+{
+"url": "http://zaklad-energetyczny.pl",
+"osm": [
+"n8633563670"
+],
+"karty": {},
+"tytul": "Aftermarket.pl :: domena zaklad-energetyczny.pl"
+},
+{
+"url": "https://2b-active.pl",
+"osm": [
+"n6747053507"
+],
+"blad": "robots"
+},
+{
+"url": "https://2bstudioems.pl/sokolow-malopolski",
+"osm": [
+"n2610955127"
+],
+"karty": {
+"multisport": "nie musisz opłacać całego pakietu z góry. Honorujemy karty MultiSport, Medicover Sport, PZU Sport oraz FitProfit. *Cena 89 zł uwz",
+"medicover": "opłacać całego pakietu z góry. Honorujemy karty MultiSport, Medicover Sport, PZU Sport oraz FitProfit. *Cena 89 zł uwzględnia maksymaln",
+"fitprofit": "onorujemy karty MultiSport, Medicover Sport, PZU Sport oraz FitProfit. *Cena 89 zł uwzględnia maksymalny rabat 30 zł z wybranej k",
+"pzu": "kietu z góry. Honorujemy karty MultiSport, Medicover Sport, PZU Sport oraz FitProfit. *Cena 89 zł uwzględnia maksymalny rabat 30"
+},
+"tytul": "Trening EMS w Sokołowie Małopolskim | 2B Studio"
+},
+{
+"url": "https://36minut.pl",
+"osm": [
+"n7864524855",
+"n9373376285"
+],
+"karty": {
+"multisport": "otyczące zalecanej aktywności. Czy 36 MINUT akceptuje karty Multisport/ Benefit / Medicover Sport/ Fitprofit? Jesteśmy butikowym s",
+"medicover": "ywności. Czy 36 MINUT akceptuje karty Multisport/ Benefit / Medicover Sport/ Fitprofit? Jesteśmy butikowym studiem treningowym i nie dz",
+"fitprofit": "INUT akceptuje karty Multisport/ Benefit / Medicover Sport/ Fitprofit? Jesteśmy butikowym studiem treningowym i nie działamy maso"
+},
+"tytul": "36 MINUT – Czas na Twój ruch"
+},
+{
+"url": "https://36minut.pl/clubs/36-minut-kolobrzeg",
+"osm": [
+"n9206285732"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://36minut.pl/project/36-minut-mielec",
+"osm": [
+"n13719407351"
+],
+"karty": {},
+"tytul": "36 MINUT Mielec - 36 MINUT"
+},
+{
+"url": "https://4emkastudio.com",
+"osm": [
+"n13502658903"
+],
+"blad": "robots"
+},
+{
+"url": "https://4fitt.klodzko.pl",
+"osm": [
+"w396504086"
+],
+"blad": "URLError"
+},
+{
+"url": "https://72d.pl",
+"osm": [
+"n4356501471"
+],
+"blad": "robots"
+},
+{
+"url": "https://abctreningu.pl",
+"osm": [
+"n6498297326"
+],
+"blad": "TimeoutError"
+},
+{
+"url": "https://activepniewy.pl",
+"osm": [
+"n8117692449"
+],
+"blad": "URLError"
+},
+{
+"url": "https://activezone.fit",
+"osm": [
+"n12198495890"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: FitProfit)"
+},
+"tytul": "ActiveZone - siłownia i fitness: Mokotów, Wola i Ursus - Active Zone - siłownia i fitness: Mokotów, Wola, Ursus"
+},
+{
+"url": "https://addfit.pl",
+"osm": [
+"n12345835285"
+],
+"karty": {},
+"tytul": "Add Fit - Studio treningu personalnego i zajęć fitness"
+},
+{
+"url": "https://akademia-fitness.eu",
+"osm": [
+"n4977416048"
+],
+"karty": {},
+"tytul": "Klub fitness oferujący treningi grupowe, personalne oraz porady dietetyczne."
+},
+{
+"url": "https://akademiaruchu-jakubkozak.pl",
+"osm": [
+"n11776284236"
+],
+"blad": "URLError"
+},
+{
+"url": "https://akademiaruchu.com.pl",
+"osm": [
+"n6372779285"
+],
+"karty": {},
+"tytul": "Beata Darowska - nauczyciel Ashtanga Vinyasa Jogi we Wrocławiu"
+},
+{
+"url": "https://aktywna.waw.pl",
+"osm": [
+"n4796300078"
+],
+"karty": {},
+"tytul": "Aktywna Strefa &#8211; Wyznajemy zasadę, która nigdy nas nie zawiodła – holistyczną dbałość o zdrowie. Gwarancja szczupł"
+},
+{
+"url": "https://akwenczerwonak.pl/akwen-silownia",
+"osm": [
+"n9651843631"
+],
+"karty": {
+"medicover": "sie pływalni lub online (Strefa klienta). Akceptowane karty Medicover Sport sp. z o.o. (dawniej OK System) Vanity style sp. z o.o. Pozn",
+"ok_system": "nta). Akceptowane karty Medicover Sport sp. z o.o. (dawniej OK System) Vanity style sp. z o.o. Poznaj naszych instruktorów Łukasz"
+},
+"tytul": "Siłownia w Koziegłowach &#8211; Centrum Rozwoju Kultury Fizycznej  w Czerwonaku – 100% AKWENości"
+},
+{
+"url": "https://allsportsgym.pl",
+"osm": [
+"n12297786672"
+],
+"karty": {
+"multisport": "órzy skończyli studia z fizjoterapii. Czy honorujecie karty Multisport, Medicover, FitProfit? Nie, żeby trenować w All Sports musi",
+"fitprofit": "fizjoterapii. Czy honorujecie karty Multisport, Medicover, FitProfit? Nie, żeby trenować w All Sports musisz opłacić naszą skład"
+},
+"tytul": "Klub Sportowy All Sports Suchy Las/Poznań"
+},
+{
+"url": "https://alltimefitness.eu",
+"osm": [
+"n12400928760"
+],
+"karty": {},
+"tytul": "Home -"
+},
+{
+"url": "https://alphagym.pl",
+"osm": [
+"n5390998028"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Zielona Góra | Alpha Gym"
+},
+{
+"url": "https://altraclub.pl",
+"osm": [
+"n5139712829"
+],
+"blad": "URLError"
+},
+{
+"url": "https://altusfitness.pl",
+"osm": [
+"n6374145431"
+],
+"karty": {
+"multisport": "ROCZNEJ, • MIŁĄ I&nbsp;ZARADNĄ OBSŁUGĘ, • HONORUJEMY KARTY MultiSport, Medicover Sport, FitProfit, PZU Sport! &nbsp; Klub fitness",
+"medicover": "MIŁĄ I&nbsp;ZARADNĄ OBSŁUGĘ, • HONORUJEMY KARTY MultiSport, Medicover Sport, FitProfit, PZU Sport! &nbsp; Klub fitness i&nbsp;siłownia",
+"fitprofit": "NĄ OBSŁUGĘ, • HONORUJEMY KARTY MultiSport, Medicover Sport, FitProfit, PZU Sport! &nbsp; Klub fitness i&nbsp;siłownia w&nbsp;Kato",
+"pzu": "• HONORUJEMY KARTY MultiSport, Medicover Sport, FitProfit, PZU Sport! &nbsp; Klub fitness i&nbsp;siłownia w&nbsp;Katowicach Chce"
+},
+"tytul": "Altus Fitness Nowa | Klub fitness i siłownia"
+},
+{
+"url": "https://amanitastudio.pl",
+"osm": [
+"n9228337767"
+],
+"blad": "URLError"
+},
+{
+"url": "https://antidotum.opoczno.pl",
+"osm": [
+"n6807452285"
+],
+"blad": "robots"
+},
+{
+"url": "https://anyayoga.pl",
+"osm": [
+"n12479575950"
+],
+"karty": {},
+"tytul": "Anya Yoga | Joga, pilates, kursy nauczycielskie, wyjazdy jogowe Warszawa"
+},
+{
+"url": "https://app.fitssey.com/4219283641/frontoffice",
+"osm": [
+"n12288610328"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/NurtPilates/frontoffice",
+"osm": [
+"n13808235037"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/StudioPilatesReformer",
+"osm": [
+"n13686336289"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/Wakeupstudio_smolec/frontoffice",
+"osm": [
+"n13897812745"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/asanka_studio-jogi/frontoffice",
+"osm": [
+"n14501186906"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/bazagym/frontoffice",
+"osm": [
+"n12789644961"
+],
+"blad": "robots"
+},
+{
+"url": "https://app.fitssey.com/bestfitnessfriends/frontoffice",
+"osm": [
+"n13513104601"
+],
+"blad": "robots"
+},
+{
+"url": "https://aquastar.stargard.pl",
+"osm": [
+"w194696086"
+],
+"karty": {
+"medicover": "Fitness Strefa Siłowni Strefa Saun Weterani Nasi partnerzy Medicover Sport FitProfit Benefit System - MutliSport PZU Sport Urodziny Ur",
+"fitprofit": "Siłowni Strefa Saun Weterani Nasi partnerzy Medicover Sport FitProfit Benefit System - MutliSport PZU Sport Urodziny Urodziny w A",
+"pzu": "nerzy Medicover Sport FitProfit Benefit System - MutliSport PZU Sport Urodziny Urodziny w Aquastar Cennik Cennik ogólny Strefa kl"
+},
+"tytul": "strona główna |"
+},
+{
+"url": "https://arkonpark.dobryhotel.com/1216/arkon-squash--gym",
+"osm": [
+"n6399528341"
+],
+"blad": "robots"
+},
+{
+"url": "https://atlanticsports.pl",
+"osm": [
+"n9052054748"
+],
+"karty": {
+"multisport": "z sauną. Akceptujemy popularne pakiety sportowe, takie jak MultiSport oraz Medicover Sport , co czyni nas jedną z najbardziej dos",
+"medicover": "ujemy popularne pakiety sportowe, takie jak MultiSport oraz Medicover Sport , co czyni nas jedną z najbardziej dostępnych całodobowych"
+},
+"tytul": "Atlantic Sports Kraków – Fitness, Siłownia i Squash w Centrum"
+},
+{
+"url": "https://atlasfc.pl",
+"osm": [
+"n2876101474"
+],
+"karty": {},
+"tytul": "Atlas Fitness Club Wojciech Wiśniewski- ATLAS FC"
+},
+{
+"url": "https://avanportgdynia.pl",
+"osm": [
+"n13823736401"
+],
+"karty": {},
+"tytul": "Trening funkcjonalny i BJJ – AVANPORT Gdynia"
+},
+{
+"url": "https://babygym.pl/lokalizacje/maslice-wroclaw",
+"osm": [
+"n13383826172"
+],
+"karty": {},
+"tytul": "Zajęcia dla dzieci Wrocław - Maślice"
+},
+{
+"url": "https://basecenter.pl",
+"osm": [
+"n4693789756"
+],
+"karty": {},
+"tytul": "Centrum Treningowe Base Training Center | Milanówek, Grodzisk Maz."
+},
+{
+"url": "https://beargym.pl",
+"osm": [
+"n13898168717"
+],
+"karty": {
+"multisport": "JEMY&#xa0; KARTY PARTNERSKIE! &#xa0; &#xa0;MEDICOVER SPORT, MULTISPORT, PZU SPORT, FITPROFIT!&#xa0; &#xa0; &#xa0; &#xa0; &#xa0;&#x",
+"medicover": "7 347 887 AKCEPTUJEMY&#xa0; KARTY PARTNERSKIE! &#xa0; &#xa0;MEDICOVER SPORT, MULTISPORT, PZU SPORT, FITPROFIT!&#xa0; &#xa0; &#xa0; &#xa",
+"fitprofit": "RSKIE! &#xa0; &#xa0;MEDICOVER SPORT, MULTISPORT, PZU SPORT, FITPROFIT!&#xa0; &#xa0; &#xa0; &#xa0; &#xa0;&#xa0; &#xa0;&#xa0; UMÓW",
+"pzu": "ARTY PARTNERSKIE! &#xa0; &#xa0;MEDICOVER SPORT, MULTISPORT, PZU SPORT, FITPROFIT!&#xa0; &#xa0; &#xa0; &#xa0; &#xa0;&#xa0; &#xa0;&"
+},
+"tytul": "BEAR GYM – Siłownia i Fitness w Strzelcach Opolskich | Trening, Dieta, Motywacja"
+},
+{
+"url": "https://befit.andrychow.pl",
+"osm": [
+"n4866271101"
+],
+"blad": "URLError"
+},
+{
+"url": "https://behappy.asysto.pl",
+"osm": [
+"n9049237248"
+],
+"karty": {},
+"tytul": "Be Happy - FITNESS BE HAPPY - Klub Fitness"
+},
+{
+"url": "https://bemorestudio.pl",
+"osm": [
+"n13724279102"
+],
+"karty": {},
+"tytul": "HOME - BE.MORE STUDIO"
+},
+{
+"url": "https://bestgymfitness.pl",
+"osm": [
+"n12691364456",
+"n12691737448",
+"n13371600909",
+"n13432899649"
+],
+"karty": {
+"medicover": "(grafika: Medicover sport)",
+"fitprofit": "(grafika: Fit Profit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Best Gym Fitness &#8211; Miejsce tworzone z pasją | Nasze kluby znajdują się w średniej wielkości miastach i zapewniają "
+},
+{
+"url": "https://bestgymfitness.pl/klub/rabien",
+"osm": [
+"n13713900530"
+],
+"karty": {
+"medicover": "(grafika: Medicover sport)",
+"fitprofit": "(grafika: Fit Profit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Best Gym Fitness &#8211; Miejsce tworzone z pasją |   Rąbień"
+},
+{
+"url": "https://bestselfstudio.pl",
+"osm": [
+"n11787418383"
+],
+"karty": {},
+"tytul": "BestSelf Studio — Trener Personalny Gdańsk | Studio Fitness"
+},
+{
+"url": "https://bezwymowek.com",
+"osm": [
+"n12301390208"
+],
+"karty": {},
+"tytul": "Bez Wymówek Gym | Trening personalny | Mokotów, Warszawa"
+},
+{
+"url": "https://bhatayoga.pl",
+"osm": [
+"n11053005249"
+],
+"karty": {},
+"tytul": "Bhata Yoga - Szczecin - Studio Jogi"
+},
+{
+"url": "https://bielskojoga.pl",
+"osm": [
+"n6011028185"
+],
+"blad": "URLError"
+},
+{
+"url": "https://bloniasport.pl",
+"osm": [
+"w1393656550"
+],
+"karty": {},
+"tytul": "Błonia Sport Kraków"
+},
+{
+"url": "https://body-coach.pl",
+"osm": [
+"n11141663166"
+],
+"karty": {},
+"tytul": "Trener personalny - Agnieszka Celej - Wrocław Jagodno"
+},
+{
+"url": "https://body-work.com.pl",
+"osm": [
+"n8760343355"
+],
+"karty": {},
+"tytul": "BODYWORK Poznań: Centrum BODYWORK, Akademia Szkoleniowa, Alfabet Ruchu | BODYWORK"
+},
+{
+"url": "https://bodybest.pl",
+"osm": [
+"n12160432300"
+],
+"karty": {},
+"tytul": "BodyBest"
+},
+{
+"url": "https://bodyinmotion.pl",
+"osm": [
+"n12897013576"
+],
+"karty": {},
+"tytul": "Trener personalny i fizjoterapia Ruda Śląska, Mikołów, Katowice | Body in Motion"
+},
+{
+"url": "https://bodylab24.pl",
+"osm": [
+"n14173707722"
+],
+"karty": {},
+"tytul": "BodyLab 24/7 siłownia w Działoszynie"
+},
+{
+"url": "https://bodymental.pl",
+"osm": [
+"n11324061530"
+],
+"karty": {},
+"tytul": "Akademia Body Mental"
+},
+{
+"url": "https://bodymovement.pl/lokalizacje/mokotow",
+"osm": [
+"n13524233402"
+],
+"karty": {},
+"tytul": "Trener personalny Mokotów – Body Movement"
+},
+{
+"url": "https://bodymystic.pl",
+"osm": [
+"n9111708475"
+],
+"karty": {},
+"tytul": "Bodymystic Studio: Barre, Yoga, Pilates, Taniec, Fitness na Mokotowie - Bodymystic"
+},
+{
+"url": "https://bodyprogress.pl",
+"osm": [
+"n14331541101"
+],
+"karty": {},
+"tytul": "Klub Sportowy Body Progress - Twój cel, nasza strategia"
+},
+{
+"url": "https://bodyset.pl",
+"osm": [
+"n13665637479"
+],
+"karty": {},
+"tytul": "Trener personalny Wrocław | BODYSET Krzyki Klecina"
+},
+{
+"url": "https://booksy.com/pl-pl/329899_dopamine-training-studio_trening-i-dieta_8820_krakow?do=invite",
+"osm": [
+"n14017461601"
+],
+"karty": {},
+"tytul": "Dopamine Training Studio - Kraków - Zarezerwuj Wizytę Online - Ceny, opinie, zdjęcia"
+},
+{
+"url": "https://boso.com.pl",
+"osm": [
+"n5118154057"
+],
+"blad": "robots"
+},
+{
+"url": "https://brooklyngym.pl",
+"osm": [
+"w1030089678"
+],
+"karty": {
+"multisport": "(grafika: multi sport)"
+},
+"tytul": "Plan zajęć w siłowni Brooklyn Gym w Raciborzu - aktualności, blog"
+},
+{
+"url": "https://californiafit.pl",
+"osm": [
+"n8319793412"
+],
+"blad": "URLError"
+},
+{
+"url": "https://calisthenicsacademy.pl",
+"osm": [
+"n5620229202"
+],
+"karty": {},
+"tytul": "Treningi kalisteniki, plany i rozwój sprawności - Calisthenics Academy"
+},
+{
+"url": "https://centrumrekreacjioborniki.pl",
+"osm": [
+"w318129566"
+],
+"karty": {},
+"tytul": "CRO OBORNIKI"
+},
+{
+"url": "https://centrumtreningowe-goscinna.cms.efitness.com.pl/kalendarz-zajec",
+"osm": [
+"n14185410010"
+],
+"karty": {},
+"tytul": "Kalendarz zajęć"
+},
+{
+"url": "https://checkingym.pl",
+"osm": [
+"n14482456546"
+],
+"karty": {},
+"tytul": "Siłownia Check in Gym Załuskiego"
+},
+{
+"url": "https://chinchillajoga.com",
+"osm": [
+"n12473253582"
+],
+"karty": {},
+"tytul": "Chinchilla Joga &#8211; Studio Jogi w Gdańsku"
+},
+{
+"url": "https://chorzow.saturn-fitness.pl",
+"osm": [
+"n10267682973"
+],
+"blad": "URLError"
+},
+{
+"url": "https://cityfit.pl",
+"osm": [
+"n4781606382",
+"n9553711362"
+],
+"karty": {
+"multisport": "y sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany",
+"medicover": "Zajęcia Grafik zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej",
+"fitprofit": "zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu S",
+"pzu": "Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany dietetycz"
+},
+"tytul": "CityFit – nowoczesny klub fitness i siłownie 24/7 w całej Polsce"
+},
+{
+"url": "https://cityfit.pl/kluby/chorzow-aks",
+"osm": [
+"w517039191"
+],
+"karty": {
+"multisport": "y sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany",
+"medicover": "Zajęcia Grafik zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej",
+"fitprofit": "zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu S",
+"pzu": "Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany dietetycz"
+},
+"tytul": "Siłownia Chorzów 24/7 CH AKS | CityFit Chorzów"
+},
+{
+"url": "https://cityfit.pl/kluby/gliwice",
+"osm": [
+"n6522294687"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://cityfit.pl/kluby/katowice",
+"osm": [
+"n4598769586"
+],
+"karty": {
+"multisport": "y sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany",
+"medicover": "Zajęcia Grafik zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej",
+"fitprofit": "zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu S",
+"pzu": "Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany dietetycz"
+},
+"tytul": "Siłownia Katowice 24/7 Rynek | CityFit Katowice"
+},
+{
+"url": "https://cityfit.pl/kluby/krakow-principio",
+"osm": [
+"n13813323663"
+],
+"karty": {
+"multisport": "y sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany",
+"medicover": "Zajęcia Grafik zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej",
+"fitprofit": "zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu S",
+"pzu": "Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany dietetycz"
+},
+"tytul": "Siłownia Kraków 24/7 Principio | CityFit Kraków"
+},
+{
+"url": "https://cityfit.pl/kluby/lublin-plaza",
+"osm": [
+"n6483733892"
+],
+"karty": {
+"multisport": "y sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany",
+"medicover": "Zajęcia Grafik zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej",
+"fitprofit": "zajęć Karty sportowe Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu S",
+"pzu": "Karty sportowe Submenu Medicover Sport FitProfit MultiSport PZU Sport O nas Introfit Więcej Więcej Submenu Strefy Plany dietetycz"
+},
+"tytul": "Siłownia Plaza 24/7 Lublin | CityFit Lublin"
+},
+{
+"url": "https://cityfit.pl/kluby/warszawa-targowek/dojazd",
+"osm": [
+"n5109221107"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://club-imperium.pl",
+"osm": [
+"w1085670538"
+],
+"karty": {
+"multisport": "ą kartę Współpracujemy z popularnymi programami sportowymi. MultiSport Plus MultiSport Classic MultiSport Light MultiSport Student",
+"medicover": "tiSport Senior MultiSport Kids FitProfit FitSport PZU Sport Medicover Sport MultiSport Kids FitProfit FitSport PZU Sport Medicover Spor",
+"fitprofit": "Light MultiSport Student MultiSport Senior MultiSport Kids FitProfit FitSport PZU Sport Medicover Sport MultiSport Kids FitProfi",
+"pzu": "tudent MultiSport Senior MultiSport Kids FitProfit FitSport PZU Sport Medicover Sport MultiSport Kids FitProfit FitSport PZU Spor"
+},
+"tytul": "Fitness Club Imperium Otwock — siłownia, fitness i sauna"
+},
+{
+"url": "https://cornergym.pl/rydlowka",
+"osm": [
+"n14432653180"
+],
+"karty": {
+"multisport": "e honorujecie? We wszystkich klubach Corner Gym honorujemy: MultiSport Plus, MultiSport Classic, MultiSport Light, FitProfit i Med",
+"medicover": "ort Plus, MultiSport Classic, MultiSport Light, FitProfit i Medicover Sport. Zobacz instrukcje wejścia → Inne lokalizacje Pozostałe sił",
+"fitprofit": "emy: MultiSport Plus, MultiSport Classic, MultiSport Light, FitProfit i Medicover Sport. Zobacz instrukcje wejścia → Inne lokaliz"
+},
+"tytul": "Siłownia Kraków Mateczny — Corner Gym, ul. Rydlówka 38 | już otwarte"
+},
+{
+"url": "https://crossfitelektromoc.pl",
+"osm": [
+"n5335200241"
+],
+"karty": {},
+"tytul": "CrossFit ELEKTROMOC Warszawa Bielany Pierwszy trening gratis!"
+},
+{
+"url": "https://crossfitmagazyn38.pl",
+"osm": [
+"n11034836168"
+],
+"karty": {},
+"tytul": "Magazyn 38 | Siłownia i treningi z trenerem | Piaseczno"
+},
+{
+"url": "https://crossrage.pl",
+"osm": [
+"n12313916023"
+],
+"blad": "robots"
+},
+{
+"url": "https://cs-blonie.pl",
+"osm": [
+"n12669061017"
+],
+"karty": {},
+"tytul": "Strona główna | Centrum sportu w Błoniu"
+},
+{
+"url": "https://cs-blonie.pl/obiekty/silownie/%20silownia-grodziska",
+"osm": [
+"n12671904221"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://csszamotuly.pl/sport/silownia",
+"osm": [
+"n4659931907"
+],
+"karty": {},
+"tytul": "Siłownia &#8211; Centrum Sportu Szamotuły"
+},
+{
+"url": "https://cube-club.pl",
+"osm": [
+"n1857509439"
+],
+"karty": {},
+"tytul": "Siłownie i kluby fitness w Lubelskiem – sport, fitness, squash &#8211; Znajdź najlepsze siłownie i kluby fitness w woj. "
+},
+{
+"url": "https://cube-club.pl/cube-slawin",
+"osm": [
+"n10885477527"
+],
+"karty": {},
+"tytul": "Siłownie i kluby fitness w Lubelskiem – sport, fitness, squash &#8211; Znajdź najlepsze siłownie i kluby fitness w woj. "
+},
+{
+"url": "https://cube-club.pl/grafik-swidnik",
+"osm": [
+"n10886286150"
+],
+"karty": {},
+"tytul": "Siłownie i kluby fitness w Lubelskiem – sport, fitness, squash &#8211; Znajdź najlepsze siłownie i kluby fitness w woj. "
+},
+{
+"url": "https://cubeclub.pl",
+"osm": [
+"n12639116199",
+"w1373714590"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"medicover": "(grafika: Medicover Sport)",
+"fitprofit": "(grafika: Fit Profit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Cube Fitness – najlepsze kluby fitness i siłownie - Cube Fitness"
+},
+{
+"url": "https://czuledrogi.pl",
+"osm": [
+"n10967767714"
+],
+"blad": "URLError"
+},
+{
+"url": "https://darefitness.eu",
+"osm": [
+"n10116204643"
+],
+"blad": "robots"
+},
+{
+"url": "https://decepticongym.pl",
+"osm": [
+"n13684155501"
+],
+"karty": {},
+"tytul": "Decepticon Gym · Klub treningowy w Warszawie · Marysin i Wesoła"
+},
+{
+"url": "https://dharmayoga.pl",
+"osm": [
+"n12060013478"
+],
+"karty": {},
+"tytul": "Dharma Yoga Studio &#183; Ashtanga joga Wrocław"
+},
+{
+"url": "https://dreambody.studio",
+"osm": [
+"n11083069347"
+],
+"karty": {},
+"tytul": "Strona główna - Dream Body –  Wzorcowe Studio EMS"
+},
+{
+"url": "https://dreambody.studio/nasze-studia/sudio-dream-body-ems-bialystok-wygoda.html",
+"osm": [
+"n11922819340"
+],
+"karty": {},
+"tytul": "STUDIO Dream Body EMS - Białystok Wygoda  - Dream Body –  Wzorcowe Studio EMS"
+},
+{
+"url": "https://drzewo-zycia.pl",
+"osm": [
+"n4712868200"
+],
+"blad": "URLError"
+},
+{
+"url": "https://dsteam-wolow.pl",
+"osm": [
+"n12389965110"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "DS Team &#8211; Fitness przyszłości"
+},
+{
+"url": "https://duszniki.cos.pl",
+"osm": [
+"n12435053843"
+],
+"karty": {},
+"tytul": "COS OPO Duszniki-Zdrój"
+},
+{
+"url": "https://easygym.fit/wadowice",
+"osm": [
+"n13069784322"
+],
+"karty": {},
+"tytul": "easygym Wadowice - siłownia 24/7"
+},
+{
+"url": "https://electrogymfit.pl",
+"osm": [
+"n11003319653"
+],
+"karty": {},
+"tytul": "Trening EMS - Elektostymulacja mięsni Ursynów - Electro Gym Fit"
+},
+{
+"url": "https://emilbekier.pl",
+"osm": [
+"n12357748457"
+],
+"karty": {},
+"tytul": "Home 1 - Trener personalny i fizjoterapeuta Szczecin"
+},
+{
+"url": "https://ems-fitfactory.pl",
+"osm": [
+"n10946814857"
+],
+"karty": {},
+"tytul": "Najlepsze Studia EMS Premium"
+},
+{
+"url": "https://ems-fitfactory.pl/warszawa-zoliborz",
+"osm": [
+"n12163077621"
+],
+"karty": {
+"multisport": "orem EMS: 200 PLN Zakup stroju: 150 zł Honorujemy: *z kartą Multisport każdy trening 15 zł taniej Umówmy się na&nbsp;trening próbn"
+},
+"tytul": "Warszawa - Żoliborz | EMS Fitfactory"
+},
+{
+"url": "https://emsbodyline.com.pl/zabki",
+"osm": [
+"n9777774334"
+],
+"karty": {
+"multisport": "ening Zniżki dla posiadaczy kart sportowych Posiadasz kartę Multisport, FitProfit lub Medicover Sport? Przygotowaliśmy specjalne r",
+"medicover": "y kart sportowych Posiadasz kartę Multisport, FitProfit lub Medicover Sport? Przygotowaliśmy specjalne rabaty dla użytkowników programó",
+"fitprofit": "dla posiadaczy kart sportowych Posiadasz kartę Multisport, FitProfit lub Medicover Sport? Przygotowaliśmy specjalne rabaty dla u"
+},
+"tytul": "Ząbki &#8211; EMS BodyLine"
+},
+{
+"url": "https://emsgetfit.booksy.com",
+"osm": [
+"n12653521845"
+],
+"karty": {},
+"tytul": "Booksy for Customers"
+},
+{
+"url": "https://endorfina-fitness.pl",
+"osm": [
+"n1889646125",
+"n12149706334",
+"n13006077071",
+"w1552515987"
+],
+"karty": {
+"multisport": "ę wellness & spa. Jesteśmy wieloletnim partnerem programów: MultiSport, Medicover Sport, Fit Profit, PZU Sport oraz Fit Sport. Two",
+"medicover": "spa. Jesteśmy wieloletnim partnerem programów: MultiSport, Medicover Sport, Fit Profit, PZU Sport oraz Fit Sport. Tworzymy przestrzeni",
+"fitprofit": "eloletnim partnerem programów: MultiSport, Medicover Sport, Fit Profit, PZU Sport oraz Fit Sport. Tworzymy przestrzenie, które odp",
+"pzu": "rtnerem programów: MultiSport, Medicover Sport, Fit Profit, PZU Sport oraz Fit Sport. Tworzymy przestrzenie, które odpowiadają na"
+},
+"tytul": "Endorfina Platinium Home - Nowoczesna siłownia i fitness klub"
+},
+{
+"url": "https://endorfina-fitness.pl/endorfina-rzeszow-przemyslowa",
+"osm": [
+"w229786626"
+],
+"karty": {},
+"tytul": "Endorfina Rzeszów Przemysłowa - Nowoczesna siłownia i fitness klub"
+},
+{
+"url": "https://endorfina-kielce.pl",
+"osm": [
+"n8521723831"
+],
+"blad": "URLError"
+},
+{
+"url": "https://endorfina-lublin.pl",
+"osm": [
+"n10911708547"
+],
+"karty": {},
+"tytul": "Endorfina Platinium Lublin Diamentowa - Nowoczesna siłownia i fitness klub"
+},
+{
+"url": "https://endorfina.pl",
+"osm": [
+"n12407790945"
+],
+"blad": "robots"
+},
+{
+"url": "https://energy-club.pl",
+"osm": [
+"n3698776957"
+],
+"karty": {},
+"tytul": "Energy-Club"
+},
+{
+"url": "https://energy-club.pl/kluby-fitness/gdynia-wendy",
+"osm": [
+"n10004489042"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"fitprofit": "(grafika: FitProfit)"
+},
+"tytul": "Wendy &#8211; Energy-Club"
+},
+{
+"url": "https://energyfitness.pl/lodz-fabryczna.php",
+"osm": [
+"w109354148"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: MEDICOVER SPORT)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "ŁÓDŹ FABRYCZNA - Energy Fitness"
+},
+{
+"url": "https://fabryka-ciala.pl",
+"osm": [
+"n13342935304"
+],
+"blad": "robots"
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/katowice-3-stawy",
+"osm": [
+"n8341886346"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/poznan-a2",
+"osm": [
+"n4914450027"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/poznan-korty-arena",
+"osm": [
+"w883853296"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/poznan-mallwowa",
+"osm": [
+"n10155074125"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/poznan-posnania",
+"osm": [
+"n13438080901"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/sosnowiec-boleslawa-prusa",
+"osm": [
+"n11904571223"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby-fitness/stargard-starowka",
+"osm": [
+"n1744103383"
+],
+"blad": null
+},
+{
+"url": "https://fabryka-formy.pl/kluby/tychy",
+"osm": [
+"n6518483761"
+],
+"blad": null
+},
+{
+"url": "https://fahve.pl",
+"osm": [
+"n10584261059"
+],
+"karty": {},
+"tytul": "Warsaw Fahve | Zacznij od siły, zacznij od sztangi!"
+},
+{
+"url": "https://falapilates.pl",
+"osm": [
+"n14330534445"
+],
+"karty": {},
+"tytul": "FALA PILATES KOŁOBRZEG - Studio Pilates Reformer, Joga i Stretching"
+},
+{
+"url": "https://fbodystudio.pl",
+"osm": [
+"n10542113124"
+],
+"karty": {},
+"tytul": "Functional Body Studio - studio treningowe"
+},
+{
+"url": "https://fdfclub.pl",
+"osm": [
+"w1058100054"
+],
+"karty": {},
+"tytul": "Klub sportowy FDF Club – siłownia, szkoła i sztuki walki: boks, kickboxing, Muay Thai, aikido Józefów, Otwock"
+},
+{
+"url": "https://femistudio.pl",
+"osm": [
+"n13970092796"
+],
+"blad": "robots"
+},
+{
+"url": "https://fightfitness.pl",
+"osm": [
+"n12311542172"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "Fight Fitness | Siłownia | Fitness Klub | Siłownia Ciechanów"
+},
+{
+"url": "https://finezz.pl",
+"osm": [
+"w1235808274"
+],
+"blad": "URLError"
+},
+{
+"url": "https://fit30studio.pl/klub-chwaliszewo",
+"osm": [
+"n14350255548"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "FIT:30 Studio Chwaliszewo Poznań – Godziny Otwarcia, Adres, Kontakt"
+},
+{
+"url": "https://fit30studio.pl/klub-giant",
+"osm": [
+"n14350255549"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "FIT:30 Studio Giant Poznań – Godziny Otwarcia, Adres, Kontakt"
+},
+{
+"url": "https://fit30studio.pl/klub-greenday",
+"osm": [
+"n14297794486"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "FIT:30 Studio Green Day Wrocław – Godziny Otwarcia, Adres, Kontakt"
+},
+{
+"url": "https://fit30studio.pl/klub-murawa",
+"osm": [
+"n14350255550"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "FIT:30 Studio Murawa Poznań – Godziny Otwarcia, Adres, Kontakt"
+},
+{
+"url": "https://fit30studio.pl/klub-wilda",
+"osm": [
+"n7026217366"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "FIT:30 Studio Wilda Poznań – Godziny Otwarcia, Adres, Kontakt"
+},
+{
+"url": "https://fit4living.pl",
+"osm": [
+"w544747394"
+],
+"karty": {},
+"tytul": "FIT4Living | Katy Wrocławskie"
+},
+{
+"url": "https://fitandgym.pl",
+"osm": [
+"n9966342906"
+],
+"karty": {
+"fitprofit": "(grafika: FitProfit)"
+},
+"tytul": "Front Page - Fit And Gym Club Lubartów Siłownia Fitness"
+},
+{
+"url": "https://fitdancefun.pl",
+"osm": [
+"n14206685033"
+],
+"karty": {},
+"tytul": "FitDanceFun &#8211; Klub Fitness Fordon oraz Błonie &#8211; Kluby fitness inne niż wszystkie. Zajęcia na trampolinach, Z"
+},
+{
+"url": "https://fitfabric.pl/kluby-fitness/lodz-matejki",
+"osm": [
+"n12496090333"
+],
+"blad": null
+},
+{
+"url": "https://fitfabric.pl/kluby-fitness/lodz-rewolucji",
+"osm": [
+"n11903340178"
+],
+"blad": null
+},
+{
+"url": "https://fitfabric.pl/kluby-fitness/lodz-teofilow",
+"osm": [
+"n13945017348"
+],
+"blad": null
+},
+{
+"url": "https://fitfabric.pl/kluby/fitfabric-port",
+"osm": [
+"w441837059"
+],
+"blad": null
+},
+{
+"url": "https://fitfizjoteam.pl",
+"osm": [
+"n13185812883"
+],
+"karty": {
+"multisport": "dopasować plan do Twoich celów. Czy honorujecie karty typu MultiSport itp.? Nie &#8211; rozliczamy się bez programów kart partner"
+},
+"tytul": "Trener personalny Gdańsk - Fit and fizjo Studio - Fit&amp;Fizjo Team"
+},
+{
+"url": "https://fitness-academy.com.pl/kluby-fitness/wroclaw-rogowska",
+"osm": [
+"n11176019199"
+],
+"blad": null
+},
+{
+"url": "https://fitness-zalasewo.pl",
+"osm": [
+"w581707361"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)"
+},
+"tytul": "Fitness Zalasewo, Fitness dla Kobiet &#8211; Klub inny niż wszystkie"
+},
+{
+"url": "https://fitnessforlife.pl/baranowka-4",
+"osm": [
+"n12189144445"
+],
+"blad": "URLError"
+},
+{
+"url": "https://fitnessforlife.pl/galeria-rzeszow",
+"osm": [
+"n10314520883"
+],
+"blad": "URLError"
+},
+{
+"url": "https://fitnessgraviton.pl",
+"osm": [
+"n4246903937"
+],
+"blad": "robots"
+},
+{
+"url": "https://fitnessgravitonwadowice.pl",
+"osm": [
+"n11579591623"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Graviton Fitness Siłownia Wadowice"
+},
+{
+"url": "https://fitnessmlyn.pl",
+"osm": [
+"n1861988992"
+],
+"blad": "robots"
+},
+{
+"url": "https://fitnesspalladium.pl",
+"osm": [
+"n14006098851"
+],
+"karty": {
+"medicover": "z z treningów również z kartami BenefitSystems, FitProfit i Medicover Sport. Kup karnet Obserwuj nas Godziny otwarcia Poniedziałek 6:00",
+"fitprofit": "m skorzystasz z treningów również z kartami BenefitSystems, FitProfit i Medicover Sport. Kup karnet Obserwuj nas Godziny otwarcia"
+},
+"tytul": "Odkryj nowy wymiar treningu - Siłownia i klub fitness Palladium Kraków"
+},
+{
+"url": "https://fitnesspiekary.pl",
+"osm": [
+"n5623044521"
+],
+"karty": {},
+"tytul": "Fitness piekary | Siłownia, treningi, boks"
+},
+{
+"url": "https://fitnessplatinium.pl/zamosc",
+"osm": [
+"n4724499989"
+],
+"blad": "robots"
+},
+{
+"url": "https://fitnow.pl",
+"osm": [
+"n11673405838"
+],
+"karty": {
+"medicover": "y otwarcia pon.-pt.: 6.30-22 sobota: 8-12 Akceptujemy karty Medicover Sport POMYSŁ NA PREZENT Trening personalny? A co to takiego? Jak"
+},
+"tytul": "Trener Personalny Kraków - FitNow - studio treningów"
+},
+{
+"url": "https://fitplus-club.pl",
+"osm": [
+"n12836764959",
+"n13838884584"
+],
+"karty": {},
+"tytul": "fit+ Polska - Zostań klubowiczem"
+},
+{
+"url": "https://fitpoint.com.pl",
+"osm": [
+"w866593465"
+],
+"karty": {},
+"tytul": "Fit Point - Siłownia - Nowoczesne Centrum Sportowo Rekreacyjne » Strona główna"
+},
+{
+"url": "https://fitstudio.com.pl",
+"osm": [
+"n14219178067"
+],
+"blad": "robots"
+},
+{
+"url": "https://fitstyle.com.pl/klub-dzierzoniow",
+"osm": [
+"n14489175530"
+],
+"karty": {},
+"tytul": "Klub Dzierżoniów - Fit Style - nowoczesna siłownia i klub fitness"
+},
+{
+"url": "https://fitstyle.com.pl/klub-zielona-gora",
+"osm": [
+"w1589904886"
+],
+"karty": {},
+"tytul": "Klub Zielona Góra - Fit Style - nowoczesna siłownia i klub fitness"
+},
+{
+"url": "https://fitswim.pl",
+"osm": [
+"n3059124627"
+],
+"karty": {},
+"tytul": "Basen Poznań - pływalnia dla dzieci | Centrum Pływania FitSwim"
+},
+{
+"url": "https://fitwoman.com.pl",
+"osm": [
+"n9001150236"
+],
+"blad": "URLError"
+},
+{
+"url": "https://fly-park.eu/jaworzno",
+"osm": [
+"n7857657663"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://fly-park.eu/radlin",
+"osm": [
+"n6720689806"
+],
+"karty": {},
+"tytul": "Strona główna - FlyPark - Radlin"
+},
+{
+"url": "https://forfit.pl/index-chelm.html",
+"osm": [
+"n10709139736"
+],
+"blad": "robots"
+},
+{
+"url": "https://forma.czest.pl",
+"osm": [
+"w851786308"
+],
+"blad": "URLError"
+},
+{
+"url": "https://formakartuzy.pl",
+"osm": [
+"n10661051341"
+],
+"karty": {},
+"tytul": "Strona główna - Forma Fitness Club Kartuzy"
+},
+{
+"url": "https://formaklub.pl/minsk-mazowiecki",
+"osm": [
+"n12570699105"
+],
+"karty": {},
+"tytul": "Forma Klub Mińsk Mazowiecki"
+},
+{
+"url": "https://formaklub.pl/zielonka",
+"osm": [
+"n9702611102"
+],
+"karty": {},
+"tytul": "Forma Klub &#8211; Fitness klub premium"
+},
+{
+"url": "https://formamovementstudio.pl",
+"osm": [
+"n14283410576"
+],
+"karty": {},
+"tytul": "FORMA Movement Studio | Stretching i aerostretching w Warszawie"
+},
+{
+"url": "https://formasieradz.pl",
+"osm": [
+"n6670684297"
+],
+"karty": {},
+"tytul": "Home - Fitness Forma"
+},
+{
+"url": "https://formastudiofitness.com",
+"osm": [
+"n13749133824"
+],
+"blad": "URLError"
+},
+{
+"url": "https://fujisan.pl/kontakt",
+"osm": [
+"n14299310269"
+],
+"karty": {},
+"tytul": "Weryfikacja bezpiecze&#324;stwa &middot; JDM Shield"
+},
+{
+"url": "https://funfitgym.pl",
+"osm": [
+"n6831593567"
+],
+"karty": {},
+"tytul": "Fun Fit Gym - BLOG"
+},
+{
+"url": "https://futurebody.net",
+"osm": [
+"n6723419185",
+"w1444385387"
+],
+"karty": {
+"multisport": "Radosław Słodkiewicz Simon Teichmann --> Honorujemy karty: multisport, medicoversport, vanitystyle. Skontaktuj się z nami! Nie od",
+"medicover": "odkiewicz Simon Teichmann --> Honorujemy karty: multisport, medicoversport, vanitystyle. Skontaktuj się z nami! Nie odkładaj treningu"
+},
+"tytul": "FutureBody - Kluby treningowe w Kołobrzegu"
+},
+{
+"url": "https://futurebody.net/mazowiecka-park.html",
+"osm": [
+"n8641525575"
+],
+"karty": {},
+"tytul": "FutureBody Mazowiecka Park"
+},
+{
+"url": "https://galeriacopernicus.pl/najemcy/uslugi/zdrofit-pl?Kategoria=fitness-club&location=f1_room_1",
+"osm": [
+"n10083414785"
+],
+"karty": {},
+"tytul": "| Galeria Copernicus"
+},
+{
+"url": "https://gardenclinic.pl",
+"osm": [
+"n10654575850"
+],
+"karty": {},
+"tytul": "Centrum zdrowia i urody | Garden Clinic Gdańsk"
+},
+{
+"url": "https://gimpoint.pl",
+"osm": [
+"w677922669"
+],
+"karty": {},
+"tytul": "AKROBATYKA DLA DZIECI I MŁODZIEŻY"
+},
+{
+"url": "https://goldenfit.pl",
+"osm": [
+"n2478273060"
+],
+"blad": "URLError"
+},
+{
+"url": "https://goldenlevel99.pl",
+"osm": [
+"n12574236410"
+],
+"blad": "robots"
+},
+{
+"url": "https://gorismove.pl",
+"osm": [
+"n12231849701"
+],
+"karty": {
+"multisport": "erem (4, 8 i 12 treningów) masz go w cenie. Czy honorujecie Multisport / FitProfit? + Nie współpracujemy z kartami Multisport ani",
+"fitprofit": "12 treningów) masz go w cenie. Czy honorujecie Multisport / FitProfit? + Nie współpracujemy z kartami Multisport ani FitProfit -"
+},
+"tytul": "Gorismove - Trening personalny i fizjoterapia | Gdańsk Przymorze"
+},
+{
+"url": "https://goslawsportcenter.pl",
+"osm": [
+"n6720634583"
+],
+"blad": "URLError"
+},
+{
+"url": "https://grand-house.pl",
+"osm": [
+"w679218558"
+],
+"karty": {},
+"tytul": "Grand House - Restauracja | Hotel | Przedszkole | Fitness | Mogilany : Grand House"
+},
+{
+"url": "https://gym-mate.pl",
+"osm": [
+"n12058715067"
+],
+"blad": "robots"
+},
+{
+"url": "https://gym4you.pl",
+"osm": [
+"w439328160"
+],
+"karty": {},
+"tytul": "Siłownia Staszów - GYM4YOU"
+},
+{
+"url": "https://gymakers.pl",
+"osm": [
+"n11638687724"
+],
+"karty": {},
+"tytul": "Gymakers – Trening inny niż wszystkie"
+},
+{
+"url": "https://gymbee.pl",
+"osm": [
+"n10572357975"
+],
+"karty": {},
+"tytul": "GYMbee | Gimnastyka dla dzieci w Gdańsku"
+},
+{
+"url": "https://gymeltoro.pl",
+"osm": [
+"w228199299"
+],
+"blad": "robots"
+},
+{
+"url": "https://gymfactory.pl",
+"osm": [
+"n3784918461"
+],
+"blad": "robots"
+},
+{
+"url": "https://gymforyou.pl/katowice",
+"osm": [
+"n10308456452"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "GymForYou Katowice - ćwicz w centrum miasta"
+},
+{
+"url": "https://gymness.pl",
+"osm": [
+"w1000769918"
+],
+"karty": {
+"multisport": "oznałem się z regulaminem siłowni. Wyślij AKCEPTUJEMY KARTY Multisport, Fitprofit, Medicover Sport i PZU Sport KONTAKT Z NAMI ul.",
+"medicover": "em siłowni. Wyślij AKCEPTUJEMY KARTY Multisport, Fitprofit, Medicover Sport i PZU Sport KONTAKT Z NAMI ul. Nowa 27 62-065 Grodzisk Wiel",
+"fitprofit": "z regulaminem siłowni. Wyślij AKCEPTUJEMY KARTY Multisport, Fitprofit, Medicover Sport i PZU Sport KONTAKT Z NAMI ul. Nowa 27 62-",
+"pzu": "AKCEPTUJEMY KARTY Multisport, Fitprofit, Medicover Sport i PZU Sport KONTAKT Z NAMI ul. Nowa 27 62-065 Grodzisk Wielkopolski +48"
+},
+"tytul": "Reśliński Gymness"
+},
+{
+"url": "https://gymroom.pl",
+"osm": [
+"n5801784712"
+],
+"karty": {},
+"tytul": "GymRoom"
+},
+{
+"url": "https://gymspace.pl",
+"osm": [
+"n13230165289"
+],
+"karty": {},
+"tytul": "Centrum gimnastyki i akrobatyki GYMSPACE Kraków"
+},
+{
+"url": "https://hala-sportowa.pl",
+"osm": [
+"w101570645"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://halkownia.pl",
+"osm": [
+"n10908423735"
+],
+"karty": {},
+"tytul": "SIŁOWNIA POZNAŃ"
+},
+{
+"url": "https://hangarklub.pl",
+"osm": [
+"w301208986"
+],
+"karty": {},
+"tytul": "Hangar – klub fitness i siłownia"
+},
+{
+"url": "https://hartpro.pl",
+"osm": [
+"n11421541748"
+],
+"karty": {
+"multisport": "–22:00, po wcześniejszej rezerwacji. Czy akceptujecie karty Multisport? Nie, nie akceptujemy kart Multisport. Studia Dwa studia na"
+},
+"tytul": "Trening personalny i fizjoterapia Kraków | Hart Pro | HartPro"
+},
+{
+"url": "https://hartrok.pl",
+"osm": [
+"n11132002624"
+],
+"blad": "URLError"
+},
+{
+"url": "https://homeofbody.pl",
+"osm": [
+"n10674650555"
+],
+"karty": {
+"multisport": "uty, i od czego zacząć. Czy honorujecie karty sportowe (np. Multisport)? Nie. Liczba karnetów jest ograniczona, żeby na sali było"
+},
+"tytul": "Home of Body Poznań - siłownia 24h, trenerzy, fizjoterapia"
+},
+{
+"url": "https://i-gym.pl",
+"osm": [
+"n12604723232"
+],
+"blad": "robots"
+},
+{
+"url": "https://imperiumfitness.pl",
+"osm": [
+"n12076741902"
+],
+"karty": {
+"medicover": "1; Niedziela recepcja nieczynna DLA KLUBOWICZÓW Dostęp 24/7 MEDICOVER SPORT Dostęp 24/7 IMPERIUM FITNESS CLUB ul. Radłowska 17 63-400 O"
+},
+"tytul": "Imperium Centrum Fitness Ostrów Wielkopolski"
+},
+{
+"url": "https://impulsstudio.pl",
+"osm": [
+"n4707307489"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://infiniti-fit.pl",
+"osm": [
+"n4505200616"
+],
+"blad": "robots"
+},
+{
+"url": "https://intime.pl",
+"osm": [
+"n8429269005"
+],
+"karty": {
+"multisport": "me! Czytaj 2024-10-01 Poznaj korzyści dla użytkowników kart Multisport w studio in.Time! Czytaj 2024-02-13 Dodatkowe korzyści z ka",
+"medicover": "tudio in.Time! Czytaj 2024-02-13 Dodatkowe korzyści z kartą Medicover Sport? Już teraz w studio in.Time! Czytaj Zainwestuj w zdrowy biz",
+"fitprofit": "MS Przeczytaj nasze arytkuły i porady 2024-10-01 Masz kartę FitProfit? Poznaj korzyści treningu EMS w studio In.Time! Czytaj 2024"
+},
+"tytul": "Trening EMS. Elektrostymulacja Mięśni. Trening 20 Minutowy - in.Time"
+},
+{
+"url": "https://invernofitness.pl",
+"osm": [
+"n5792746485"
+],
+"karty": {
+"multisport": "25.0 – 29.9 Nadwaga 30.0 i więcej Otyłość Honorujemy karty Multisport, Multisport Clasic, Multisport Plus, Multisport Activ, Mult",
+"fitprofit": "Plus, Multisport Activ, Multisport Kids, Multisport Senior, Fit Profit Inverno Fitness Club akceptuje wszystkie rodzaje kart Multi"
+},
+"tytul": "Inverno Fitness Club"
+},
+{
+"url": "https://inyoga.pl",
+"osm": [
+"n11736557573"
+],
+"karty": {},
+"tytul": "Joga Białołęka i Tarchomin – studio jogi i masażu | INYOGA"
+},
+{
+"url": "https://ironmanathleticclub.pl",
+"osm": [
+"n13762029673"
+],
+"karty": {
+"multisport": "ć grupowych 3 Nowoczesny sprzęt i przestrzeń 4 Akceptujemy: Multisport, Medicover i inne 5 Silna społeczność NASZA OFERTA Poznaj n"
+},
+"tytul": "Ironman Athletic Club - Siłownia Gryfino | Fitness, Boks &amp; Treningi Personalne"
+},
+{
+"url": "https://joga-gliwice.eu",
+"osm": [
+"n12615866986"
+],
+"karty": {},
+"tytul": "Zajęcia, szkoła jogi i medytacja w Gliwicach - Joga Gliwice"
+},
+{
+"url": "https://jogalates.pl",
+"osm": [
+"n6235708426"
+],
+"karty": {},
+"tytul": "Studio jogi i pilates — Warszawa Wawer | Jogalates"
+},
+{
+"url": "https://joganadmalta.pl",
+"osm": [
+"n9481264808"
+],
+"karty": {},
+"tytul": "Joga nad Maltą"
+},
+{
+"url": "https://jogapurusza.pl",
+"osm": [
+"n4434302503"
+],
+"blad": "URLError"
+},
+{
+"url": "https://jogarytm.pl",
+"osm": [
+"n6516972985"
+],
+"karty": {},
+"tytul": "Joga Rytm | z pasją do jogi"
+},
+{
+"url": "https://jogawlesnicy.pl",
+"osm": [
+"n10849938290"
+],
+"karty": {
+"multisport": "ą zajęcia? Czy macie vouchery podarunkowe? Czy akceptujecie multisport? Opisy zajęć RODZAJE ZAJĘĆ JOGI Kurs Joga Pierwszy Krok Roc"
+},
+"tytul": "Joga Wrocław Leśnica | Portal Mocy"
+},
+{
+"url": "https://jogawstodole.pl",
+"osm": [
+"n12101033479"
+],
+"karty": {},
+"tytul": "Joga Olsztyn – studio jogi, kursy i zajęcia | Joga w Stodole"
+},
+{
+"url": "https://jogazycia.pl",
+"osm": [
+"n2122612990"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)"
+},
+"tytul": "Joga Życia – joga w Katowicach"
+},
+{
+"url": "https://jogostan.pl",
+"osm": [
+"n10142723361"
+],
+"karty": {},
+"tytul": "Jogostan - Strefa Jogi i Medytacji"
+},
+{
+"url": "https://jump4u.pl/wroclaw",
+"osm": [
+"n11092212189"
+],
+"karty": {},
+"tytul": "Jump 4U - Park Trampolin Wrocław - Jump4U - Park Trampolin"
+},
+{
+"url": "https://jumphall.pl",
+"osm": [
+"n10251619542"
+],
+"blad": "robots"
+},
+{
+"url": "https://juraclub.pl",
+"osm": [
+"n12177096269"
+],
+"karty": {},
+"tytul": "Splash screen"
+},
+{
+"url": "https://justfitlancut.pl",
+"osm": [
+"n11207141534"
+],
+"karty": {},
+"tytul": "JustFit-Łańcut"
+},
+{
+"url": "https://justgym.pl",
+"osm": [
+"n8225369833",
+"n13551127624",
+"n13552203361"
+],
+"karty": {
+"multisport": "YM. Dodatkowo, w wybranych klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez",
+"medicover": "w Twojej pracy. POZNAJ OFERTĘ Just Partnerzy Just GYM 24H z Medicover Sport Wejdź do klubu o dowolnej porze dnia i nocy – dzięki pakiet",
+"fitprofit": "o, w wybranych klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez dodatkowych",
+"pzu": "klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez dodatkowych opłat. Z Medic"
+},
+"tytul": "Just GYM – nowoczesne siłownie 24/7 bez umów i haczyków"
+},
+{
+"url": "https://justgym.pl/nasze-kluby/krakow",
+"osm": [
+"n5263654708"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/nasze-kluby/lodz",
+"osm": [
+"n7610496867"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/nasze-kluby/plock",
+"osm": [
+"n9370928675"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/nasze-kluby/warszawa-ul-rosola",
+"osm": [
+"n8842592927"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/silownia/poznan/szwajcarska",
+"osm": [
+"n9779300219"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/silownie/gniezno/skladowa",
+"osm": [
+"w1395309988"
+],
+"karty": {
+"multisport": "inowych. W tej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez",
+"medicover": "ów w grupie. Just Partnerzy Just GYM GNIEZNO SIŁOWNIA 24H z Medicover Sport Wejdź do klubu Just GYM w Gnieźnie o dowolnej porze dnia i",
+"fitprofit": "ej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych",
+"pzu": "możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych opłat. Z Medic"
+},
+"tytul": "Siłownie Gniezno 24h - Just GYM"
+},
+{
+"url": "https://justgym.pl/silownie/lublin/lublin-weglinpark",
+"osm": [
+"n12297232009"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://justgym.pl/silownie/ruda-slaska/ruda",
+"osm": [
+"n12248603990"
+],
+"karty": {
+"multisport": "inowych. W tej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez",
+"medicover": "grupie. Just Partnerzy Just GYM RUDA ŚLĄSKA SIŁOWNIA 24H z Medicover Sport Wejdź do klubu Just GYM Ruda Śląska o dowolnej porze dnia i",
+"fitprofit": "ej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych",
+"pzu": "możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych opłat. Z Medic"
+},
+"tytul": "Siłownie Ruda Śląska 24h - Just GYM"
+},
+{
+"url": "https://justgym.pl/silownie/wroclaw/francuska",
+"osm": [
+"n10754570745"
+],
+"karty": {
+"multisport": "inowych. W tej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez",
+"medicover": "Just Partnerzy Just GYM BIELANY WROCŁAWSKIE SIŁOWNIA 24H z Medicover Sport Wejdź do klubu Just GYM Bielany Wrocławskie o dowolnej porz",
+"fitprofit": "ej lokalizacji możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych",
+"pzu": "możesz korzystać również z kart: Multisport, FitProfit oraz PZU Sport – dzięki nim także trenujesz bez dodatkowych opłat. Z Medic"
+},
+"tytul": "Siłownia Bielany Wrocławskie 24h - Just GYM"
+},
+{
+"url": "https://justworkout.pl",
+"osm": [
+"n13977540995"
+],
+"karty": {
+"multisport": "olegliwości zwykle poradzi sobie sama. Czy mogę korzystać z Multisportu lub innych kart sportowych? Nie potrzebujesz żadnej karty"
+},
+"tytul": "Trener personalny Kraków - studio Just Workout 1:1"
+},
+{
+"url": "https://karateklubgdynia.pl",
+"osm": [
+"n11421406469"
+],
+"karty": {},
+"tytul": "Karate Klub Gdynia"
+},
+{
+"url": "https://kilergym-warszawa.cms.efitness.com.pl",
+"osm": [
+"n13684136703"
+],
+"karty": {},
+"tytul": "Strona główna"
+},
+{
+"url": "https://klubarena.pl",
+"osm": [
+"n12288279164"
+],
+"karty": {},
+"tytul": "Klub Arena Fitness &amp; Squash Legnica | Fitness dla kobiet"
+},
+{
+"url": "https://klubfitness.njn.pl",
+"osm": [
+"n1880981423"
+],
+"karty": {},
+"tytul": "Klub Fitness NJN"
+},
+{
+"url": "https://klubhawana.pl",
+"osm": [
+"n2714729942"
+],
+"blad": "robots"
+},
+{
+"url": "https://klubmega.pl",
+"osm": [
+"n7235336986"
+],
+"blad": "URLError"
+},
+{
+"url": "https://klubmilona.ckir.wschowa.pl",
+"osm": [
+"n5999042233"
+],
+"karty": {},
+"tytul": "Klub Milona -Siłownia CKiR we Wschowie"
+},
+{
+"url": "https://klubprogym.pl",
+"osm": [
+"n1723241326"
+],
+"karty": {},
+"tytul": "ProGym Nisko – Siłownia i Klub Fitness"
+},
+{
+"url": "https://kolektyw.ninja",
+"osm": [
+"w1469494735"
+],
+"karty": {},
+"tytul": "KolekTYw Ninja - sala Ninja w Gdańsku"
+},
+{
+"url": "https://kolobrzeg.fitness-energy.pl",
+"osm": [
+"n3215404369"
+],
+"karty": {},
+"tytul": "Fitness Energy - Kołobrzeg"
+},
+{
+"url": "https://krakow2.gojump.pl",
+"osm": [
+"n5167090758"
+],
+"karty": {},
+"tytul": "Park Atrakcji - GOjump MEGApark Mateczny Kraków"
+},
+{
+"url": "https://kuterport.pl/rekreacja/silownia",
+"osm": [
+"n13990378860"
+],
+"karty": {
+"multisport": "ta Wszystkie oferty specjalne Vouchery Karty sportowe Karty MultiSport Karty FitProfit Karty Medicover Sesje fotograficzne Zimowa",
+"fitprofit": "ty specjalne Vouchery Karty sportowe Karty MultiSport Karty FitProfit Karty Medicover Sesje fotograficzne Zimowa Plaża Praca Kont"
+},
+"tytul": "Siłownia &#8211; Rekreacja &#8211; Kuter Port"
+},
+{
+"url": "https://kuzniasylwetkiwielun.pl",
+"osm": [
+"n11819336695"
+],
+"blad": "TimeoutError"
+},
+{
+"url": "https://lakshmi-joga.pl",
+"osm": [
+"n12410050012"
+],
+"karty": {},
+"tytul": "Lakshmi Yoga &amp; Wellness - joga, pilates, masaż Opole"
+},
+{
+"url": "https://lapalestra.pl",
+"osm": [
+"n14001114601"
+],
+"karty": {},
+"tytul": "La Palestra — Trening Mobilności i Wydolności | Warszawa"
+},
+{
+"url": "https://lemonfitness.pl",
+"osm": [
+"n10785292860"
+],
+"karty": {
+"medicover": "nami jesteś Zobacz więcej Akceptujemy karty Benefit System, Medicover Sport, Fit Profit Jesteś posiadaczem jednej z tych kart? Skorzyst",
+"fitprofit": "z więcej Akceptujemy karty Benefit System, Medicover Sport, Fit Profit Jesteś posiadaczem jednej z tych kart? Skorzystaj z naszej"
+},
+"tytul": "Lemon Fitness Kraków &#8211; Basen siłownia sauna fitness"
+},
+{
+"url": "https://linktr.ee/fabrykaciao",
+"osm": [
+"n12318398605"
+],
+"blad": "robots"
+},
+{
+"url": "https://loopfitness.pl/kabaty",
+"osm": [
+"n10141472459"
+],
+"karty": {},
+"tytul": "Klub Fitness - LOOP Fitness Kabaty - Warszawa Ursynów"
+},
+{
+"url": "https://lulave.pl",
+"osm": [
+"n11402795584"
+],
+"karty": {},
+"tytul": "Joga Warszawa Ochota, Włochy | Studio Jogi LULA.VE"
+},
+{
+"url": "https://maniafitnesu.pl",
+"osm": [
+"w425762131"
+],
+"karty": {
+"multisport": "- Pt: 13 30 - 21 30 Czynne 24h/7 Medicover - wejście 24h/7 Multisport - wejście w godzinach pracy recepcji Karnety Online Zamów s",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "&quot;Fitmania Siłownia i Fitness&quot; 24h/7 Kłobuck - ManiaFitnesu.pl"
+},
+{
+"url": "https://manomani.pl",
+"osm": [
+"n6364601085"
+],
+"karty": {},
+"tytul": "Manomani &#8211; Szkoła jogi i pilates we Wrocławiu"
+},
+{
+"url": "https://margo-fit.pl",
+"osm": [
+"n10058514697"
+],
+"karty": {
+"multisport": "(grafika: MultiSPort)",
+"fitprofit": "(grafika: FitProfit)"
+},
+"tytul": "Margo Fit - Siłownia i klub Fitness Łańcut"
+},
+{
+"url": "https://medgym.pl",
+"osm": [
+"w1015357781"
+],
+"karty": {
+"multisport": "i Polityka prywatności Honorujemy karty i pakiety sportowe: Multisport Classic Multisport Plus Multisport Light / Active Multispor",
+"medicover": "Multisport Student FitProfit (karty niebieskie i czerwone) Medicover Sport PZU Sport &copy; 2026 Medgym. Wszelkie prawa zastrzeżone. I",
+"fitprofit": "tisport Light / Active Multisport Senior Multisport Student FitProfit (karty niebieskie i czerwone) Medicover Sport PZU Sport &co",
+"pzu": "ent FitProfit (karty niebieskie i czerwone) Medicover Sport PZU Sport &copy; 2026 Medgym. Wszelkie prawa zastrzeżone. IT Personal"
+},
+"tytul": "Medgym"
+},
+{
+"url": "https://mezomorf-olecko.cms.efitness.com.pl",
+"osm": [
+"n5680050610"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://mfit-monki.pl",
+"osm": [
+"n13580422511"
+],
+"karty": {},
+"tytul": "MFit Mońki - Siłownia, Fitness i Treningi Personalne"
+},
+{
+"url": "https://michalowice.bodyart-hw.pl",
+"osm": [
+"n8837226036"
+],
+"karty": {},
+"tytul": "Body Art - Healthy Workout | Only For Ladies"
+},
+{
+"url": "https://mikolajwoch.pl",
+"osm": [
+"n13735323594"
+],
+"karty": {},
+"tytul": "Trener personalny Bielsko-Biała – Mikołaj Woch | Trening siłowy"
+},
+{
+"url": "https://mixfitness.business.site",
+"osm": [
+"w427554980"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://mocnia.com",
+"osm": [
+"n9106762041"
+],
+"karty": {},
+"tytul": "MOCNIA Trening EMS w Tarnowie | Bezprzewodowy trening EMS"
+},
+{
+"url": "https://mokotowskigym.com",
+"osm": [
+"n8890564221"
+],
+"karty": {
+"multisport": "00 zł jednorazowo klucz, czyli dostęp całodobowy Honorujemy MultiSport Plus, MultiSport Kids, FitProfit, PZU Sport, Medicover Spor",
+"medicover": "emy MultiSport Plus, MultiSport Kids, FitProfit, PZU Sport, Medicover Sport. Z kartą sportową wejście na siłownię jest bezpłatne, a zaj",
+"fitprofit": "tęp całodobowy Honorujemy MultiSport Plus, MultiSport Kids, FitProfit, PZU Sport, Medicover Sport. Z kartą sportową wejście na si",
+"pzu": "owy Honorujemy MultiSport Plus, MultiSport Kids, FitProfit, PZU Sport, Medicover Sport. Z kartą sportową wejście na siłownię jest"
+},
+"tytul": "Siłownia 24h Mokotów — kameralny fitness klub — Mokotowski Gym"
+},
+{
+"url": "https://mosir.ostrowmaz.pl",
+"osm": [
+"w331985655"
+],
+"karty": {
+"multisport": "&nbsp; -&nbsp; HONORUJEMY&nbsp; KARTY&nbsp; BENEFIT ,&nbsp; MULTISPORT&nbsp; I&nbsp; MEDICOVER &nbsp; Obiekty i Oferta Hala ul. Wa"
+},
+"tytul": "Miejski Ośrodek Sportu i Rekreacji Ostrów Mazowiecka"
+},
+{
+"url": "https://mosir.parczew.com/index.php?option=com_content&view=article&id=10&Itemid=127",
+"osm": [
+"w415863447"
+],
+"blad": "robots"
+},
+{
+"url": "https://mosrir.pl/silownia-w-szczecinskim-domu-sportu",
+"osm": [
+"n14208893997"
+],
+"karty": {},
+"tytul": "Siłownia i Fitness w Szczecińskim Domu Sportu &#8211; Miejski Ośrodek Sportu Rekreacji i Rehabilitacji"
+},
+{
+"url": "https://moveforlife.pl",
+"osm": [
+"n10013073256"
+],
+"karty": {
+"multisport": "adają Twoim potrzebom. Czy honorujecie karty benefitowe np. MultiSport lub Medicover Sport? W Move4Life stawiamy na komfort stałyc",
+"medicover": "rzebom. Czy honorujecie karty benefitowe np. MultiSport lub Medicover Sport? W Move4Life stawiamy na komfort stałych klientów - tworzym"
+},
+"tytul": "Kameralne Studio Treningu Personalnego i Fizjoterapii w Gdańsku | Siłownia 24/7 | Move4Life"
+},
+{
+"url": "https://movementmatters.pl",
+"osm": [
+"n13716235088"
+],
+"blad": "robots"
+},
+{
+"url": "https://movestudiopilates.pl",
+"osm": [
+"n14109148235"
+],
+"karty": {},
+"tytul": "Move Studio Pilates | Butikowe studio pilates w Smolcu"
+},
+{
+"url": "https://mygym24.pl",
+"osm": [
+"n14206964201"
+],
+"karty": {
+"multisport": "sprawdź zasady wejścia z kartą sportową . Obsługujemy karty MultiSport, Medicover Sport, FitProfit i PZU Sport. Siłownia Fitness S",
+"medicover": "dy wejścia z kartą sportową . Obsługujemy karty MultiSport, Medicover Sport, FitProfit i PZU Sport. Siłownia Fitness Strefa funkcjonaln",
+"fitprofit": "ą sportową . Obsługujemy karty MultiSport, Medicover Sport, FitProfit i PZU Sport. Siłownia Fitness Strefa funkcjonalna Pozostałe",
+"pzu": "Obsługujemy karty MultiSport, Medicover Sport, FitProfit i PZU Sport. Siłownia Fitness Strefa funkcjonalna Pozostałe strefy: Wię"
+},
+"tytul": "Siłownia i klub fitness Szczecin 24/7 | MY GYM"
+},
+{
+"url": "https://mygymbp.pl",
+"osm": [
+"n13342943553"
+],
+"blad": "robots"
+},
+{
+"url": "https://namasteyoga.pl",
+"osm": [
+"n12273239539"
+],
+"karty": {},
+"tytul": "Namaste &#8211; Studio Namaste Yoga"
+},
+{
+"url": "https://navayoga.eu",
+"osm": [
+"n13261356608"
+],
+"blad": "URLError"
+},
+{
+"url": "https://nawetgym.gymmanager.io",
+"osm": [
+"n13342804196"
+],
+"karty": {},
+"tytul": "Nawet Gym"
+},
+{
+"url": "https://new-body-goleniow.business.site",
+"osm": [
+"n11225381524"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://nikogym.pl",
+"osm": [
+"n11690004191"
+],
+"karty": {
+"multisport": "ś! Akceptujemy wszystkie karty partnerskie: Benefit Systems MultiSport Plus MultiSport Classic MultiActive MultiSport Light MultiS",
+"medicover": "Light KIDS MultiSport Senior VanityStyle FitProfit FitSport Medicover Sport PZU Sport Opinie o naszej siłowni Doskonała Na podstawie 73",
+"fitprofit": "e KIDS, MultiSport Light KIDS MultiSport Senior VanityStyle FitProfit FitSport Medicover Sport PZU Sport Opinie o naszej siłowni",
+"pzu": "Sport Senior VanityStyle FitProfit FitSport Medicover Sport PZU Sport Opinie o naszej siłowni Doskonała Na podstawie 73 opinii Ок"
+},
+"tytul": "Nowa Siłownia w Centrum • NikoGym Zielona Góra [bez umowy]"
+},
+{
+"url": "https://nlfit.pl",
+"osm": [
+"w1144046778"
+],
+"karty": {
+"multisport": "OBIEKTU Dla posiadaczy aktywnych karnetów MEDICOVER SPORT I MULTISPORT Poniedziałek - Piątek 05:00 - 00:00 Weekend 06:00 - 22:00 D",
+"medicover": "Godziny otwarcia OBIEKTU Dla posiadaczy aktywnych karnetów MEDICOVER SPORT I MULTISPORT Poniedziałek - Piątek 05:00 - 00:00 Weekend 06",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Next Level Fitness - Centrum Sportu - Siłownia Niepołomice"
+},
+{
+"url": "https://nolimit.fit",
+"osm": [
+"n4934585071"
+],
+"karty": {},
+"tytul": "NoLimit"
+},
+{
+"url": "https://obiektysportowe.sggw.edu.pl/silownia",
+"osm": [
+"n14308918516"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "Siłownia &#8211; Obiekty Sportowe"
+},
+{
+"url": "https://okf.lapy.pl/obiekty-sportowe/silownia-okf",
+"osm": [
+"n11495654357"
+],
+"karty": {},
+"tytul": "Siłownia OKF &#8211; OKF Łapy"
+},
+{
+"url": "https://olimpia-fitness.pl",
+"osm": [
+"n10092423382"
+],
+"karty": {},
+"tytul": "Fitness Club Olimpia"
+},
+{
+"url": "https://open-sport.club",
+"osm": [
+"n8846485421"
+],
+"karty": {
+"fitprofit": "zespół &#8211; Sandra Kliś! 2 października, 2022 Wydarzenia Fit profit 30 września, 2022 GYM WORKOUT Wakacyjny lifting naszego obi"
+},
+"tytul": "OpenSport Gliwice Siłownia Fitness &#8211; Klub sportowy gliwice, siłownia, trening personalny"
+},
+{
+"url": "https://organicfitness.pl/nasze-kluby/swarzedz",
+"osm": [
+"n4113591999"
+],
+"karty": {},
+"tytul": "Blog o fitnessie, treningu i zdrowym odżywianiu"
+},
+{
+"url": "https://pablounltd.pl",
+"osm": [
+"n1778493544"
+],
+"karty": {},
+"tytul": "MMA, Kickboxing, Boks, Treningi indywidualne - Pablo Gdańsk"
+},
+{
+"url": "https://pakerhala.pl",
+"osm": [
+"n10773534632"
+],
+"blad": "TimeoutError"
+},
+{
+"url": "https://pako-gym.business.site",
+"osm": [
+"w202343918"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://paniodpilatesu.pl",
+"osm": [
+"n9953036917",
+"n12115955222"
+],
+"karty": {},
+"tytul": "Pani od pilatesu &#8211; Kameralne studio pilates w Warszawie"
+},
+{
+"url": "https://papajgym.pl",
+"osm": [
+"n10008253800"
+],
+"blad": "robots"
+},
+{
+"url": "https://parczew.com/index.php/dla-mieszkancow/sport/basen/aktualnosci",
+"osm": [
+"w968243565"
+],
+"karty": {},
+"tytul": "Bieżące informacje"
+},
+{
+"url": "https://park.freestylepark.pl",
+"osm": [
+"w182947079"
+],
+"blad": "URLError"
+},
+{
+"url": "https://parys.nysa.pl",
+"osm": [
+"n2549575179"
+],
+"karty": {
+"multisport": "wejście jednorazowe do wszystkich stref i zajęć grupowych. MultiSport tylko w recepcji; FitProfit, Medicover i PZU po rejestracji",
+"medicover": "nicze Karty Sportowe Akceptujemy karty sportowe MultiSport, Medicover Sport, FitProfit i PZU. Możesz opłacić kartą wizytę jednorazową d",
+"fitprofit": "tkich stref i zajęć grupowych. MultiSport tylko w recepcji; FitProfit, Medicover i PZU po rejestracji — karta 24/7 i rejestracja"
+},
+"tytul": "Sport Studio Parys — siłownia i klub fitness w Nysie"
+},
+{
+"url": "https://perfectbodyfitness.pl",
+"osm": [
+"n6825327620"
+],
+"karty": {
+"fitprofit": "emy karty Benefit systems, Medicover ( dawniej Ok System ), Fit profit, PZU. Godziny otwarcia klubu Poniedziałek - piątek 6.00 - 2",
+"ok_system": "s.pl Akceptujemy karty Benefit systems, Medicover ( dawniej Ok System ), Fit profit, PZU. Godziny otwarcia klubu Poniedziałek - p"
+},
+"tytul": "Perfect Training Club | Klub treningowy we Wrześni"
+},
+{
+"url": "https://personalgymbox.pl",
+"osm": [
+"n14170792723"
+],
+"karty": {},
+"tytul": "Personal Gym Box – Zarezerwuj, Wejdź, Ćwicz!"
+},
+{
+"url": "https://planetaformy.pl",
+"osm": [
+"n8276494649"
+],
+"blad": "robots"
+},
+{
+"url": "https://platinumactive.pl",
+"osm": [
+"n11137755643"
+],
+"karty": {},
+"tytul": "Platinum Active EMS &#8211; Najlepszy EMS w Warszawie i Radomiu"
+},
+{
+"url": "https://platyna.fun",
+"osm": [
+"n1964132868"
+],
+"karty": {},
+"tytul": "Platyna &#8211; Nowoczesny fitness i kręgielnia w Radomiu &#8211; W klubie Platyna w Radomiu znajdziesz kręgielnię, 10 s"
+},
+{
+"url": "https://podkowapilates.wordpress.com",
+"osm": [
+"n12639733607"
+],
+"karty": {},
+"tytul": "Podkowa Pilates Reformer"
+},
+{
+"url": "https://pointstudio.org",
+"osm": [
+"n11201851779"
+],
+"karty": {},
+"tytul": "POINT Studio"
+},
+{
+"url": "https://polkapilates.pl",
+"osm": [
+"n11288331443"
+],
+"karty": {},
+"tytul": "Polka Pilates &#8211; Pierwsza reformerownia w Polsce"
+},
+{
+"url": "https://power4body.pl",
+"osm": [
+"n9959789050"
+],
+"karty": {},
+"tytul": "Tylko 20 minut w tygodniu &#187; Power4Body"
+},
+{
+"url": "https://pracowniaruchu.com",
+"osm": [
+"n11673405841"
+],
+"karty": {},
+"tytul": "Studio treningu personalnego i fizjoterapii Kraków | Pracownia Ruchu"
+},
+{
+"url": "https://primegym.pl/gdansk-kowale",
+"osm": [
+"n14226710589"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Prime Gym Gdańsk Kowale - Strona Główna"
+},
+{
+"url": "https://primegym.pl/reda",
+"osm": [
+"n12778517060"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Prime Gym Rumia / Reda - Strona Główna"
+},
+{
+"url": "https://profitgym.pl",
+"osm": [
+"n13993315195"
+],
+"karty": {
+"multisport": "Wejście na dowolne zajęcia lub siłownie Honorujemy również: Multisport Medicover PZU Sport FitProfit Galeria",
+"fitprofit": "siłownie Honorujemy również: Multisport Medicover PZU Sport FitProfit Galeria",
+"pzu": "jęcia lub siłownie Honorujemy również: Multisport Medicover PZU Sport FitProfit Galeria"
+},
+"tytul": "Profit Gym &#8211; Siłownia | Cardio | Cross"
+},
+{
+"url": "https://progresgym.pl",
+"osm": [
+"w1192867732"
+],
+"karty": {},
+"tytul": "PROGRES GYM – wybierz swoją lokalizację"
+},
+{
+"url": "https://progym-bialapodlaska.cms.efitness.com.pl",
+"osm": [
+"n11179581244"
+],
+"karty": {},
+"tytul": "Strona główna"
+},
+{
+"url": "https://propilates.pl",
+"osm": [
+"n14052246277"
+],
+"karty": {},
+"tytul": "Strona główna - Pilates reformer studio Katowice"
+},
+{
+"url": "https://przystan-joga.pl",
+"osm": [
+"w544956002"
+],
+"karty": {},
+"tytul": "Przystań Joga - Twoje miejsce harmonii"
+},
+{
+"url": "https://przystan.geniusfitness.pl",
+"osm": [
+"n14219297575"
+],
+"blad": "URLError"
+},
+{
+"url": "https://purestrengthclubjarocin.pl",
+"osm": [
+"n13608961990"
+],
+"blad": "URLError"
+},
+{
+"url": "https://radioactivebody.pl",
+"osm": [
+"n6358211840"
+],
+"karty": {},
+"tytul": "Poznaj studio Terningów Personalnych w Krakowie"
+},
+{
+"url": "https://rapactive.pl",
+"osm": [
+"n11736521167"
+],
+"karty": {
+"multisport": "dołączyć Karty partnerskie Karty sportowe Przyjmujemy karty MultiSport, Medicover Sport i FitProfit, z dopłatą według cennika w Fi",
+"medicover": "ty partnerskie Karty sportowe Przyjmujemy karty MultiSport, Medicover Sport i FitProfit, z dopłatą według cennika w Fitssey. Szczegóły:",
+"fitprofit": "ty sportowe Przyjmujemy karty MultiSport, Medicover Sport i FitProfit, z dopłatą według cennika w Fitssey. Szczegóły: karty sport"
+},
+"tytul": "Pilates reformer, aerial i stretching na Białołęce | RAP"
+},
+{
+"url": "https://raptorgym.pl",
+"osm": [
+"n10784777223",
+"n13570127964"
+],
+"blad": "robots"
+},
+{
+"url": "https://raptorgym.pl/lublin",
+"osm": [
+"n13722460938"
+],
+"blad": "robots"
+},
+{
+"url": "https://renovatiofitness.pl",
+"osm": [
+"n6283531892"
+],
+"karty": {},
+"tytul": "RENOVATIO"
+},
+{
+"url": "https://riotopgym.pl",
+"osm": [
+"n6326351788"
+],
+"karty": {
+"multisport": "aje karnetów dostosowane do Twoich potrzeb Honorujemy karty MultiSport Medicover Sport FitProfit 4,5 655 opinii w Google W godzina",
+"medicover": "w dostosowane do Twoich potrzeb Honorujemy karty MultiSport Medicover Sport FitProfit 4,5 655 opinii w Google W godzinach recepcji, noc",
+"fitprofit": "Twoich potrzeb Honorujemy karty MultiSport Medicover Sport FitProfit 4,5 655 opinii w Google W godzinach recepcji, nocą z karnet"
+},
+"tytul": "Siłownia Wrocław 24/7 - RIO TOP GYM, Grabiszyńska 238/240"
+},
+{
+"url": "https://rmggym.pl",
+"osm": [
+"n8561671783",
+"n9680820319",
+"n14070086301"
+],
+"blad": "robots"
+},
+{
+"url": "https://rmggym.pl/home",
+"osm": [
+"n12487871772"
+],
+"blad": "robots"
+},
+{
+"url": "https://royal-fitness.pl",
+"osm": [
+"n13929737114"
+],
+"karty": {},
+"tytul": "Siłownia &amp; Klub Fitness Bytów - Royal Fitness"
+},
+{
+"url": "https://rozkfit.pl",
+"osm": [
+"n12601940915"
+],
+"karty": {
+"multisport": "moc w osiągnięciu celu Akceptujemy karty : Medicover Profit Multisport Kup karnet Oferta Tłuszcz – ul. Reymonta 1 Klimatycznie, sw",
+"fitprofit": "e ciało Trenuj bez ograniczeń Honorujemy karty: Multisport, FitProfit, Medicover Posiadasz kartę Multisport, FitProfit lub Medico"
+},
+"tytul": "Strona główna - RozkFit Gym Siłownia Tłuszcz"
+},
+{
+"url": "https://rzezniafightgym.pl",
+"osm": [
+"n13688383961"
+],
+"blad": "robots"
+},
+{
+"url": "https://samadhijoga-kabaty.cms.efitness.com.pl",
+"osm": [
+"n12200031901"
+],
+"karty": {
+"multisport": "onkostwo Zaloguj się &raquo; Aktualności Karty Partnerskie: Multisport Plus, Fit Profit, Medicover Sport 2020-05-28 Posiadacze kar",
+"medicover": "Aktualności Karty Partnerskie: Multisport Plus, Fit Profit, Medicover Sport 2020-05-28 Posiadacze kart Multisport Plus i Medicover Spor",
+"fitprofit": "się &raquo; Aktualności Karty Partnerskie: Multisport Plus, Fit Profit, Medicover Sport 2020-05-28 Posiadacze kart Multisport Plus"
+},
+"tytul": "Strona główna"
+},
+{
+"url": "https://satwajoga.pl",
+"osm": [
+"n6210413261"
+],
+"blad": "URLError"
+},
+{
+"url": "https://savitriyoga.pl",
+"osm": [
+"n7792523051"
+],
+"karty": {},
+"tytul": "Szkoła Jogi - Joga Katowice - Savitri Yoga®"
+},
+{
+"url": "https://sbody.pl",
+"osm": [
+"n14008422647"
+],
+"blad": "robots"
+},
+{
+"url": "https://scperformance.pl",
+"osm": [
+"n7112963647"
+],
+"karty": {},
+"tytul": "Strength &amp; Conditioning Performance &#8211; SCP Wrocław"
+},
+{
+"url": "https://sfprzezmierowo.pl",
+"osm": [
+"n13019337984"
+],
+"karty": {
+"multisport": "arszczek Redukcja tkanki tłuszczowej Programy lojalnościowe Multisport (Plus, Senior, Student) Medicover Sport Karta Seniora KDR K",
+"medicover": "j Programy lojalnościowe Multisport (Plus, Senior, Student) Medicover Sport Karta Seniora KDR Karta Dużej Rodziny --> Czas na Twoją met"
+},
+"tytul": "Zabiegi modelujące sylwetkę - Odchudzanie - Studio Figura Przeźmierowo"
+},
+{
+"url": "https://silowniacentral.pl",
+"osm": [
+"n14109997791"
+],
+"karty": {},
+"tytul": "Strona główna | Fitness Klub &amp; Siłownia Konin Central"
+},
+{
+"url": "https://silowniaujacka.com",
+"osm": [
+"n14105457801"
+],
+"karty": {},
+"tytul": "Siłownia u Jacka &#8211; Siłownia u Jacka"
+},
+{
+"url": "https://silvergym.net",
+"osm": [
+"n6793878318"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: Medicover sport)",
+"fitprofit": "(grafika: Fit profit)",
+"pzu": "(grafika: Pzu sport)"
+},
+"tytul": "SilverGym - Strona główna"
+},
+{
+"url": "https://sites.google.com/view/jogaklubchyby",
+"osm": [
+"n12488282569"
+],
+"karty": {},
+"tytul": "Joga Klub Chyby"
+},
+{
+"url": "https://smartgym.club/katowice-wodospady",
+"osm": [
+"n6134553302"
+],
+"blad": "robots"
+},
+{
+"url": "https://smartgym.club/zabrze",
+"osm": [
+"n7931868693"
+],
+"blad": "robots"
+},
+{
+"url": "https://smolna10.pl",
+"osm": [
+"n7707946451"
+],
+"karty": {
+"multisport": "e diety). Honorujemy karty i kupony bez dodatkowych dopłat: MultiSport Plus firmy Benefit, Fit Flex, Fit Profit, Ok System, Benefi",
+"medicover": "Fit Profit &#9656; Fit Profit &#9656; Benefit Plus &#9656; Medicover Sport &#9656; Sodexho &#9656; MultiActive &nbsp; Projekt i wykona",
+"fitprofit": "odatkowych dopłat: MultiSport Plus firmy Benefit, Fit Flex, Fit Profit, Ok System, Benefit Plus oraz Sodexho! Serdecznie zapraszam",
+"ok_system": "opłat: MultiSport Plus firmy Benefit, Fit Flex, Fit Profit, Ok System, Benefit Plus oraz Sodexho! Serdecznie zapraszamy 7 dni w t"
+},
+"tytul": "Fitness Club &amp; Solarium w Warszawie - Smolna 10"
+},
+{
+"url": "https://speed4fit.pl",
+"osm": [
+"n8040857853"
+],
+"karty": {},
+"tytul": "Speed4Fit &#8211; Studio Modelowania Sylwetki"
+},
+{
+"url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/rozbrat-silownia",
+"osm": [
+"n11294696835"
+],
+"blad": "robots"
+},
+{
+"url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/sala-fitness-grzybowska",
+"osm": [
+"n11285299251"
+],
+"blad": "robots"
+},
+{
+"url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/sala-fitness-osrodek-inflancka",
+"osm": [
+"n11547225777"
+],
+"blad": "robots"
+},
+{
+"url": "https://sport.um.warszawa.pl/waw/aktywna-warszawa/-/silownia-inflancka",
+"osm": [
+"n11547225771"
+],
+"blad": "robots"
+},
+{
+"url": "https://sport.um.warszawa.pl/waw/park-kultury-w-powsinie/-/silownia",
+"osm": [
+"n11275931313"
+],
+"blad": "robots"
+},
+{
+"url": "https://sportlife.pl",
+"osm": [
+"w993517031"
+],
+"blad": "robots"
+},
+{
+"url": "https://staryhangar.pl",
+"osm": [
+"w178135765"
+],
+"karty": {},
+"tytul": "Strona Główna - Stary Hangar | Fitness &amp; Wellness Club"
+},
+{
+"url": "https://stgym.pl",
+"osm": [
+"n14239534462"
+],
+"karty": {
+"multisport": "z więcej Niespodziewanie dobre miejsce! Wchodziłem na kartę Multisport- wejście bez problemu. Bardzo duży wybór wolnych ciężarów ("
+},
+"tytul": "ST Gym Fitness Kiełpino – siłownia i modelowanie sylwetki"
+},
+{
+"url": "https://strefa-fitness-stara-gazownia.business.site",
+"osm": [
+"n7324135068"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://strefa3l.pl/3lkoszalin",
+"osm": [
+"n13426197940"
+],
+"blad": "URLError"
+},
+{
+"url": "https://strongschab-gdansk.cms.efitness.com.pl",
+"osm": [
+"n10050678939"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://studio.treningdlakobiet.pl",
+"osm": [
+"n12897013577"
+],
+"karty": {},
+"tytul": "Trening personalny dla Kobiet - Studio treningu osobistego"
+},
+{
+"url": "https://studiofigura.com.pl",
+"osm": [
+"n7500839779",
+"n7814533466"
+],
+"karty": {},
+"tytul": "Studio Figura – Modelowanie Sylwetki i Franczyza Beauty"
+},
+{
+"url": "https://studiofiguragruszczyn.pl",
+"osm": [
+"n11393996988"
+],
+"karty": {},
+"tytul": "Studio modelowania sylwetki i odchudzania • Studio Figura Gruszczyn"
+},
+{
+"url": "https://studiofiguraslupsk.pl",
+"osm": [
+"n13421961479"
+],
+"karty": {},
+"tytul": "Strona zamknięta"
+},
+{
+"url": "https://studiofigurazdunskawola.pl",
+"osm": [
+"n12605430351"
+],
+"karty": {},
+"tytul": "Studio Figura Zduńska Wola – Profesjonalne Odchudzanie i Modelowanie Sylwetki"
+},
+{
+"url": "https://studiojogapark.pl",
+"osm": [
+"n6192227766"
+],
+"karty": {
+"multisport": "zący: Patrycja Bernacka-Rubik UWAGA! Wejście w ramach karty Multisport Plus możliwe jest kilka razy dziennie podczas każdej wizyty"
+},
+"tytul": "Joga Park - STUDIO JOGI | Gdańsk Wrzeszcz | AIR JOGA | SIVANANDA | VINJASA | IYENGAR | KUNDALINI | ASHTANGA"
+},
+{
+"url": "https://studiokameralni.pl",
+"osm": [
+"n13346596001"
+],
+"karty": {},
+"tytul": "Kameralni &#8211; Studio treningu i masażu"
+},
+{
+"url": "https://studiopilateskielce.pl",
+"osm": [
+"n13716944351"
+],
+"karty": {},
+"tytul": "Studio Pilates &#8211; by Dream Team"
+},
+{
+"url": "https://studiopower.pl",
+"osm": [
+"n14041903265"
+],
+"karty": {},
+"tytul": "O nas - Studio Treningowe Zielonka | POWER PERFORMANCE"
+},
+{
+"url": "https://studiosynergy.pl/studio/poznan-ul-zwierzyniecka-20",
+"osm": [
+"n13971944333"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://studioyourtime.pl",
+"osm": [
+"n7427493067"
+],
+"blad": "URLError"
+},
+{
+"url": "https://studiozdrofit.pl",
+"osm": [
+"n11700300336"
+],
+"blad": null
+},
+{
+"url": "https://studiozdrofit.pl/kluby-fitness/wroclaw-bulvary",
+"osm": [
+"n13389576384"
+],
+"blad": null
+},
+{
+"url": "https://sukhavati.center",
+"osm": [
+"w460873811"
+],
+"karty": {},
+"tytul": "Centrum SUKHAVATI | Gądków Wielki"
+},
+{
+"url": "https://swierkowa.com.pl",
+"osm": [
+"n11749711815"
+],
+"blad": "URLError"
+},
+{
+"url": "https://tarnowskie-termy.pl/pl/klub-fitness/strona-glowna-fitness",
+"osm": [
+"n4799682913"
+],
+"karty": {},
+"tytul": "Tarnowskie Termy"
+},
+{
+"url": "https://thebeastgym.com",
+"osm": [
+"n6394936946",
+"n12033029772"
+],
+"karty": {},
+"tytul": "Treningi personalne Kraków - The Beast Gym"
+},
+{
+"url": "https://thepilatesstudiowarsaw.pl",
+"osm": [
+"n13299587473"
+],
+"karty": {},
+"tytul": "Strona główna - The Pilates Studio Warsaw - Studio Pilatesu Warszawa"
+},
+{
+"url": "https://thepole.pl/studio.html",
+"osm": [
+"n9004247471"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://treningstudio.pl",
+"osm": [
+"n4997624534"
+],
+"blad": "robots"
+},
+{
+"url": "https://trenujdalej.pl",
+"osm": [
+"n8095042423"
+],
+"blad": "robots"
+},
+{
+"url": "https://trenujewcocoonie.pl",
+"osm": [
+"n6534448845"
+],
+"karty": {},
+"tytul": "Cocoon Academy - Odkryj swoje ukryte możliwości. Z nami NIEMOŻLIWE NIE ISTNIEJE! Dołącz do nas."
+},
+{
+"url": "https://trzcianka.fitplus-club.pl",
+"osm": [
+"n1510096593"
+],
+"karty": {},
+"tytul": "fit+ Trzcianka - Twoje studio fitness. Uzyskaj informacje już teraz."
+},
+{
+"url": "https://ultimategym.pl",
+"osm": [
+"n9283713850"
+],
+"blad": "URLError"
+},
+{
+"url": "https://up-fit.pl/up-wroclaw-infinity",
+"osm": [
+"n11871807305"
+],
+"karty": {
+"medicover": "dynamicznego ruchu. GALERIA KLUBU HONORUJEMY KARTY* *Karty Medicover Sport, FitProfit, PZU Sport oraz Benefit honorowane są w klubach:",
+"fitprofit": "hu. GALERIA KLUBU HONORUJEMY KARTY* *Karty Medicover Sport, FitProfit, PZU Sport oraz Benefit honorowane są w klubach: UP Grudzią",
+"pzu": "KLUBU HONORUJEMY KARTY* *Karty Medicover Sport, FitProfit, PZU Sport oraz Benefit honorowane są w klubach: UP Grudziądz ZODIAK,"
+},
+"tytul": "Siłownia Wrocław – UP Infinity | Klub Fitness Legnicka 16"
+},
+{
+"url": "https://upgradegdynia.pl",
+"osm": [
+"n12599986756"
+],
+"karty": {},
+"tytul": "Upgrade Gdynia - UPGRADE"
+},
+{
+"url": "https://v8-gym.pl",
+"osm": [
+"n11479295208"
+],
+"blad": "robots"
+},
+{
+"url": "https://vikingfightclub.pl",
+"osm": [
+"n14174282811"
+],
+"karty": {},
+"tytul": "Viking Fight Club &#8211; Białystok"
+},
+{
+"url": "https://vita-sport.pl",
+"osm": [
+"w215417234"
+],
+"karty": {},
+"tytul": "vita-sport.pl"
+},
+{
+"url": "https://vivo-shopping.com/pl/stalowa-wola/rozrywka/xtreme-fitness-gyms",
+"osm": [
+"n12201817546"
+],
+"karty": {},
+"tytul": "Xtreme Fitness Gyms"
+},
+{
+"url": "https://warszawskaszkolaboksu.pl",
+"osm": [
+"n9969238610"
+],
+"karty": {},
+"tytul": "Strona główna - Warszawska Szkoła Boksu"
+},
+{
+"url": "https://warsztat-formy.pl",
+"osm": [
+"n13234094127"
+],
+"karty": {
+"multisport": "bsp;pobrania z&nbsp;GooglePlay lub AppStore. Wejście z&nbsp;Multisport, PZU Sport, Fit Profit możliwe jest wyłącznie w&nbsp;godzin",
+"fitprofit": "glePlay lub AppStore. Wejście z&nbsp;Multisport, PZU Sport, Fit Profit możliwe jest wyłącznie w&nbsp;godzinach pracy Recepcji. Wyb",
+"pzu": "z&nbsp;GooglePlay lub AppStore. Wejście z&nbsp;Multisport, PZU Sport, Fit Profit możliwe jest wyłącznie w&nbsp;godzinach pracy R"
+},
+"tytul": "Wpadnij na trening! - Warsztat Formy - Siłownia &amp; Fitness - Niepołomice"
+},
+{
+"url": "https://wellfitness.pl/silownia",
+"osm": [
+"n10050614971"
+],
+"karty": {},
+"tytul": "Nasze placówki - Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/belchatow",
+"osm": [
+"n11143989475"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Bełchatów 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/bialystok",
+"osm": [
+"n6261801688"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Białystok 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/bielsko-biala",
+"osm": [
+"n9785317674"
+],
+"karty": {
+"multisport": "acji Bielsko-Biała honorujemy karty Medicover Sport . Karty MultiSport, FitProfit oraz PZU Sport nie są obecnie obsługiwane w tym",
+"medicover": "y partnerskie? W lokalizacji Bielsko-Biała honorujemy karty Medicover Sport . Karty MultiSport, FitProfit oraz PZU Sport nie są obecnie",
+"fitprofit": "-Biała honorujemy karty Medicover Sport . Karty MultiSport, FitProfit oraz PZU Sport nie są obecnie obsługiwane w tym klubie. Czy",
+"pzu": "my karty Medicover Sport . Karty MultiSport, FitProfit oraz PZU Sport nie są obecnie obsługiwane w tym klubie. Czy zajęcia fitnes"
+},
+"tytul": "Klub fitness i Siłownia Bielsko-Biała 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/boleslawiec",
+"osm": [
+"w1305447944"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Bolesławiec 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/bydgoszcz",
+"osm": [
+"n11787140138"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Bydgoszcz honoruje karty MultiSport? Nie. W klubie Well Fitness Bydgoszcz (Zielone Arkady) nie",
+"medicover": "Well Fitness akceptowane są natomiast karnety klubowe oraz Medicover Sport. Jak działa wejście do klubu 24/7? Wejście działa przez apl"
+},
+"tytul": "Fitness klub i Siłownia 24/7 Bydgoszcz | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/bytom",
+"osm": [
+"n8289096958"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Bytom 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/ciechanow",
+"osm": [
+"n13704195622"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Ciechanów 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/czechowice-dziedzice",
+"osm": [
+"n8934017455"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Czechowice-Dziedzice 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/czeladz",
+"osm": [
+"n7098359086"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Czeladź 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/czestochowa",
+"osm": [
+"n8934017855"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Częstochowa 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/elblag",
+"osm": [
+"n11065694614"
+],
+"karty": {
+"multisport": "tania Czy Well Fitness przy ul. Grottgera 53 honoruje karty MultiSport? Tak, w lokalizacji przy ul. Grottgera 53 honorujemy kartę",
+"medicover": "a 53 honorujemy kartę MultiSport. Akceptujemy również karty Medicover Sport, VanityStyle, PZU oraz karnety klubowe. Jak działa wejście"
+},
+"tytul": "Klub fitness i Siłownia Elbląg 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/gdansk/oliwa",
+"osm": [
+"n13703987496"
+],
+"karty": {
+"multisport": "aplikacji). W lokalizacji w Oliwie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Oliwa? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "W lokalizacji w Oliwie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "w Oliwie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub Fitness i Siłownia Oliwa 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/gdansk/orunia",
+"osm": [
+"n13703987497"
+],
+"karty": {
+"medicover": "wowym partnerem zewnętrznym w naszym gdańskim klubie będzie Medicover Sport . Nie znalazł_ś odpowiedzi na swoje pytanie? Skontaktuj się"
+},
+"tytul": "Siłownia Orunia 24/7 | Well Fitness Gdańsk"
+},
+{
+"url": "https://wellfitness.pl/silownia/gdansk/osowa",
+"osm": [
+"n5336787441"
+],
+"karty": {
+"multisport": "aplikacji). W lokalizacji na Osowej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Osowa? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "W lokalizacji na Osowej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "na Osowej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (m."
+},
+"tytul": "Klub Fitness i Siłownia Osowa 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/gdynia",
+"osm": [
+"n12099665983"
+],
+"karty": {
+"multisport": "y wejściu. Czy Well Fitness Gdynia – Dąbrowa honoruje karty MultiSport? Tak. Klub honoruje karty MultiSport. Wejście z kartą jest",
+"medicover": "żliwe w godzinach pracy recepcji. Akceptujemy również karty Medicover Sport, VanityStyle, PZU oraz karnety klubowe. Czy w klubie jest s"
+},
+"tytul": "Klub fitness i Siłownia Gdynia 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/glogow/glogovia",
+"osm": [
+"n9505635490"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "ogovia? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (li"
+},
+"tytul": "Klub fitness i Siłownia Glogovia 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/glogow/gwiazdzista",
+"osm": [
+"n9341289873"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "dzista? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do siłowni przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (m."
+},
+"tytul": "Klub fitness i Siłownia Gwiaździsta 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/glogow/multibox",
+"osm": [
+"n8818972161"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "ltibox? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (np"
+},
+"tytul": "Klub fitness i Siłownia Multibox 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/jastrzebie-zdroj",
+"osm": [
+"n13704106196"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Jastrzębie-Zdrój 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/jelenia-gora/pasaz-grodzki",
+"osm": [
+"n4066870038"
+],
+"karty": {
+"multisport": "ch jego otwarcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "rodzki? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mogą korzystać z obiektu w godzinach",
+"fitprofit": "rcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (li"
+},
+"tytul": "Klub fitness i Siłownia Pasaż Grodzki I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/jelenia-gora/zabobrze",
+"osm": [
+"n8933916652"
+],
+"karty": {
+"multisport": "likacji). W lokalizacji na Zabobrzu nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "bobrze? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "lokalizacji na Zabobrzu nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "Zabobrzu nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (m."
+},
+"tytul": "Klub fitness i Siłownia Zabobrze 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/kalisz",
+"osm": [
+"n8934045440"
+],
+"karty": {
+"multisport": ", wliczając niedziele niehandlowe i święta. Czy honorujecie MultiSport? Nie, w Kaliszu akceptujemy karty Medicover Sport oraz karn",
+"medicover": "zy honorujecie MultiSport? Nie, w Kaliszu akceptujemy karty Medicover Sport oraz karnety własne. Jak działa parking? Masz 4h darmowego"
+},
+"tytul": "Klub fitness i Siłownia Kalisz 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/katowice/korfantego",
+"osm": [
+"n13704118909"
+],
+"karty": {
+"multisport": "kacji). W lokalizacji na Korfantego nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "zwiększa elastyczność. Płatne dodatkowo (59 zł). Z pakietem Medicover Sport bez dopłat. Dowiedz się więcej Dlaczego warto spróbować Pil",
+"fitprofit": "kalizacji na Korfantego nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "orfantego nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Korfantego 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/katowice/manhattan",
+"osm": [
+"n8934037413"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "hattan? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Manhattan 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/katowice/wroclawska",
+"osm": [
+"n9776417208"
+],
+"karty": {
+"multisport": "cji). W lokalizacji na Wrocławskiej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "ławska? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "lizacji na Wrocławskiej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "cławskiej nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Wrocławska 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/aleja-pokoju",
+"osm": [
+"w137068998"
+],
+"karty": {},
+"tytul": "Siłownia Aleja Pokoju (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/aleksandry",
+"osm": [
+"n4221540590"
+],
+"karty": {},
+"tytul": "Siłownia Aleksandry (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/azbud",
+"osm": [
+"n13354912554"
+],
+"karty": {
+"multisport": "R w aplikacji). W lokalizacji Azbud nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Azbud? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "i). W lokalizacji Azbud nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "cji Azbud nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Siłownia Azbud 24/7 | HYROX | Well Fitness Kraków"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/bratyslawska",
+"osm": [
+"n13703324572"
+],
+"karty": {},
+"tytul": "Siłownia Bratysławska (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/broniewskiego",
+"osm": [
+"n4483826391"
+],
+"karty": {
+"multisport": "aplikacji). W lokalizacji DH Wanda nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "zwiększa elastyczność. Płatne dodatkowo (59 zł). Z pakietem Medicover Sport bez dopłat. Dowiedz się więcej Dlaczego warto spróbować Pil",
+"fitprofit": "W lokalizacji DH Wanda nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "DH Wanda nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Fitness klub i Siłownia DH Wanda 24/7 | Well Fitness Kraków"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/klimeckiego",
+"osm": [
+"n13703324571"
+],
+"karty": {},
+"tytul": "Siłownia Klimeckiego 24h (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/reymonta",
+"osm": [
+"n12138674819"
+],
+"karty": {},
+"tytul": "Siłownia Reymonta (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/stawowa",
+"osm": [
+"n4148643146"
+],
+"karty": {},
+"tytul": "Siłownia Stawowa (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/zachodnia",
+"osm": [
+"n1882727028"
+],
+"karty": {},
+"tytul": "Siłownia Zachodnia Kraków (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/krakow/zakopianska",
+"osm": [
+"n4148643153"
+],
+"karty": {},
+"tytul": "Siłownia Solvay Park (dawniej Fitness Platinium) | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/lebork",
+"osm": [
+"w905012355"
+],
+"karty": {
+"multisport": "dostępne bez limitu. Czy Well Fitness Lębork honoruje karty MultiSport? Tak, w lokalizacji przy ul. Olimpijczyków 1 honorujemy kar",
+"medicover": "ów 1 honorujemy kartę MultiSport. Akceptujemy również karty Medicover Sport, VanityStyle, PZU oraz karnety klubowe. Czy w klubie dostęp"
+},
+"tytul": "Klub fitness i Siłownia Lębork 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/legionowo",
+"osm": [
+"n12755453467"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Legionowo honoruje karty MultiSport? Nie, w lokalizacji przy ul. Jagiellońskiej nie akceptujemy",
+"medicover": "nie akceptujemy kart MultiSport. Honorujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu 24/7? Wejście odby"
+},
+"tytul": "Klub fitness i Siłownia Legionowo 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/legnica/galeria-ferio",
+"osm": [
+"n5246493135"
+],
+"karty": {
+"multisport": "cji). W lokalizacji w Galerii Ferio nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Ferio? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez całą do",
+"fitprofit": "lizacji w Galerii Ferio nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "rii Ferio nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Galeria Ferio 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/legnica/marsa",
+"osm": [
+"n11804869321"
+],
+"karty": {
+"multisport": "aplikacji). W lokalizacji na Marsa nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Marsa? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "W lokalizacji na Marsa nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "na Marsa nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (np"
+},
+"tytul": "Klub fitness i Siłownia Marsa 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/brama-miasta",
+"osm": [
+"n9684699001"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Brama Miasta 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/chojny",
+"osm": [
+"n13703678418"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Chojny 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/chojny-2",
+"osm": [
+"w104182630"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Chojny 2 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/gorna",
+"osm": [
+"n13703678409"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Górna 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/imagine",
+"osm": [
+"n13703678406"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Imagine 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/ksiezy-mlyn",
+"osm": [
+"n13703642699"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Księży Młyn 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/lisciasta",
+"osm": [
+"n13703654386"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Bałuty Liściasta 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/ogrody-geyera",
+"osm": [
+"n9565993811"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Ogrody Geyera 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/teofilow",
+"osm": [
+"w106789716"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Teofilów 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lodz/widzew",
+"osm": [
+"n4748247034"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Widzew 24/7 | Well Fitness Łódź"
+},
+{
+"url": "https://wellfitness.pl/silownia/lomianki",
+"osm": [
+"w1104019489"
+],
+"karty": {
+"medicover": "(grafika: Medicover Sport)"
+},
+"tytul": "Klub fitness i Siłownia Łomianki 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/lubin/cuprum-arena",
+"osm": [
+"n5123135189"
+],
+"karty": {
+"multisport": "ch jego otwarcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Arena? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mogą korzystać z obiektu w godzinach",
+"fitprofit": "rcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (m."
+},
+"tytul": "Siłownia z Basenem Lubin Cuprum Arena I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/lubin/indomo",
+"osm": [
+"n11804869317"
+],
+"karty": {
+"multisport": "w aplikacji). W lokalizacji Indomo nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Indomo? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "). W lokalizacji Indomo nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "ji Indomo nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Indomo 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/lubin/leszczynowa",
+"osm": [
+"n11804869320"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "zynowa? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Leszczynowa 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/marki",
+"osm": [
+"w1423017161"
+],
+"karty": {
+"multisport": "q Najczęstsze pytania Czy Well Fitness Marki honoruje karty MultiSport? Nie, w lokalizacji przy al. Piłsudskiego 1 nie honorujemy",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu w Markach poza god"
+},
+"tytul": "Klub fitness i Siłownia Marki 24/7 | HYORX | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/piaseczno",
+"osm": [
+"n13704084559"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Piaseczno honoruje karty MultiSport? Nie, w lokalizacji przy ul. Puławskiej 37 nie honorujemy k",
+"medicover": "wskiej 37 nie honorujemy kart MultiSport. Akceptujemy karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Piaseczno 24/7 | HYROX | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/polkowice",
+"osm": [
+"n13704084517"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Polkowice honoruje karty MultiSport? Nie, w lokalizacji przy ul. Głogowskiej nie honorujemy kar",
+"medicover": "nie honorujemy kart MultiSport. Zapraszamy posiadaczy kart Medicover Sport oraz osoby zainteresowane karnetami klubowymi. Jak wejść do"
+},
+"tytul": "Klub fitness i Siłownia Polkowice 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/poznan/business-garden",
+"osm": [
+"n13703540938"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Garden? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do siłowni przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Business Garden 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/poznan/niku",
+"osm": [
+"n13703540937"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "s Niku? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do siłowni przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Niku 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/poznan/pixel",
+"osm": [
+"n7124561858"
+],
+"karty": {
+"multisport": "R w aplikacji). W lokalizacji Pixel nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Pixel? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mogą korzystać z siłowni przez 24 go",
+"fitprofit": "i). W lokalizacji Pixel nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "cji Pixel nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Pixel 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/poznan/polwiejska",
+"osm": [
+"n5942439645"
+],
+"karty": {
+"multisport": "kodu QR w aplikacji). W tym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "iejska? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "plikacji). W tym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "ym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Półwiejska 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/pruszcz-gdanski",
+"osm": [
+"n14059781938"
+],
+"karty": {
+"medicover": "dański? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz"
+},
+"tytul": "Klub fitness i Siłownia Pruszcz Gdański 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/raciborz",
+"osm": [
+"n4969672235"
+],
+"karty": {
+"multisport": "ajczęstsze pytania Czy Well Fitness Racibórz honoruje karty MultiSport? Nie, w lokalizacji przy ul. Eichendorffa nie honorujemy ka",
+"medicover": "endorffa nie honorujemy kart MultiSport. Zapraszamy z kartą Medicover Sport lub do skorzystania z naszych karnetów klubowych. Jak wejść"
+},
+"tytul": "Klub fitness i Siłownia Racibórz 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/rawa-mazowiecka",
+"osm": [
+"n9592826075"
+],
+"karty": {
+"multisport": "sze pytania Czy Well Fitness Rawa Mazowiecka honoruje karty MultiSport? Nie, w lokalizacji przy ul. Jerozolimskiej nie honorujemy",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Rawa Mazowiecka 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/rumia",
+"osm": [
+"n4914467821"
+],
+"karty": {
+"multisport": "q Najczęstsze pytania Czy Well Fitness Rumia honoruje karty MultiSport? Tak, w lokalizacji przy ul. Dębogórskiej honorujemy kartę",
+"medicover": "ejście w godzinach pracy recepcji). Akceptujemy także karty Medicover Sport oraz karnety klubowe Well Fitness. Jak wejść do klubu poza",
+"beactive": "e i poprawiaj koordynację. Intensywność Czas trwania 55 min BE ACTIVE Zajęcia grupowe o średniej intensywności, stworzone z myślą"
+},
+"tytul": "Klub fitness i Siłownia Rumia 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/siedlce",
+"osm": [
+"n13703875834"
+],
+"karty": {
+"multisport": "Najczęstsze pytania Czy Well Fitness Siedlce honoruje karty MultiSport? Tak, w lokalizacji przy ul. Starowiejskiej honorujemy kart",
+"medicover": "kiej honorujemy karty MultiSport. Akceptujemy również karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Siedlce 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/slupsk",
+"osm": [
+"n10006741895"
+],
+"karty": {
+"multisport": "Najczęstsze pytania Czy Well Fitness Słupsk honoruje karty MultiSport? Tak, w lokalizacji przy ul. Wspólnej 1 honorujemy kartę Mu",
+"medicover": "ej 1 honorujemy kartę MultiSport. Akceptujemy również karty Medicover Sport, VanityStyle, PZU oraz karnety klubowe. Jak wejść do klubu"
+},
+"tytul": "Klub fitness i Siłownia Słupsk 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/sosnowiec",
+"osm": [
+"n6574765600"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Sosnowiec honoruje karty MultiSport? Nie, w lokalizacji przy ul. Teatralnej nie honorujemy kart",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Sosnowiec 24/7 I HYROX | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/stargard",
+"osm": [
+"n13704002481"
+],
+"karty": {},
+"tytul": "Siłownia Stargard 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/starogardgdanski",
+"osm": [
+"n13703987498"
+],
+"karty": {
+"multisport": "lub infrared – w cenie karnetu. Karty sportowe Akceptujemy Multisport i Medicover Sport – wpadaj z kartą i ćwicz bez ograniczeń.",
+"medicover": "– w cenie karnetu. Karty sportowe Akceptujemy Multisport i Medicover Sport – wpadaj z kartą i ćwicz bez ograniczeń. Analiza składu cia"
+},
+"tytul": "Klub fitness i Siłownia Starogard Gdański 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/sulejowek",
+"osm": [
+"n13703861124"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Sulejówek honoruje karty MultiSport? Nie, w lokalizacji przy placu Czarnieckiego 1 nie honoruje",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Sulejówek 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/swarzedz",
+"osm": [
+"n13704069822"
+],
+"karty": {
+"multisport": "ajczęstsze pytania Czy Well Fitness Swarzędz honoruje karty MultiSport? Nie, w lokalizacji przy ul. Poznańskiej 6 nie honorujemy k",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe. Jak wejść do klubu poza godzinami pra"
+},
+"tytul": "Klub fitness i Siłownia Swarzędz 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/swidnica",
+"osm": [
+"n5775037004"
+],
+"karty": {
+"multisport": "ajczęstsze pytania Czy Well Fitness Świdnica honoruje karty MultiSport? Nie, w lokalizacji w Galerii Świdnickiej nie honorujemy ka",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe Well Fitness. Jak wejść do klubu poza"
+},
+"tytul": "Klub fitness i Siłownia Świdnica 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/swiebodzin",
+"osm": [
+"n6403197187"
+],
+"karty": {
+"multisport": "częstsze pytania Czy Well Fitness Świebodzin honoruje karty MultiSport? Nie, w lokalizacji przy ul. Słowiańskiej 1 nie honorujemy",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe Well Fitness. Jak wejść do klubu poza"
+},
+"tytul": "Klub fitness i Siłownia Świebodzin 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/szczecin/hanza",
+"osm": [
+"n13704002483"
+],
+"karty": {
+"multisport": "R w aplikacji). W lokalizacji Hanza nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "Hanza? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "i). W lokalizacji Hanza nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "cji Hanza nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci (np"
+},
+"tytul": "Klub fitness i Siłownia Hanza 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/szczecin/sloneczne",
+"osm": [
+"n13704002482"
+],
+"karty": {
+"multisport": "QR w aplikacji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "neczne? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport . Posiadacze tej karty mają dostęp do obiektu przez 24 godz",
+"fitprofit": "cji). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Słoneczne 24/7 | HYROX | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/walbrzych",
+"osm": [
+"n8934058327"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Wałbrzych honoruje karty MultiSport? Nie, w lokalizacji przy ul. Długiej 5a nie honorujemy kart",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe Well Fitness. Jak wejść do klubu poza"
+},
+"tytul": "Klub fitness i Siłownia Wałbrzych 24/7 I Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/bemowo",
+"osm": [
+"n740852271"
+],
+"karty": {},
+"tytul": "Siłownia Bemowo 24/7 | Strefa Fight | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/browary-warszawskie",
+"osm": [
+"n8980222617"
+],
+"karty": {},
+"tytul": "Siłownia Browary Warszawskie 24/7 | Sauna | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/goclaw",
+"osm": [
+"n11697797338"
+],
+"karty": {},
+"tytul": "Siłownia Praga-Południe 24/7 | HYROX | Well Fitness Warszawa Gocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/grochow",
+"osm": [
+"n13703861125"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Grochów 24/7 | Well Fitness Warszawa"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/nowy-swiat",
+"osm": [
+"n3983135056"
+],
+"karty": {},
+"tytul": "Siłownia Nowy Świat 24/7 | Well Fitness Warszawa Śródmieście"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/plac-zawiszy",
+"osm": [
+"n6518179113"
+],
+"karty": {
+"medicover": "zwiększa elastyczność. Płatne dodatkowo (59 zł). Z pakietem Medicover Sport bez dopłat. Dowiedz się więcej Dlaczego warto spróbować Pil"
+},
+"tytul": "Siłownia Ochota 24/7 | Well Fitness Plac Zawiszy"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/skorosze",
+"osm": [
+"n1161940274"
+],
+"karty": {},
+"tytul": "Klub fitness i Siłownia Skorosze 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/ursynow",
+"osm": [
+"w437107129"
+],
+"karty": {},
+"tytul": "Siłownia i klub fitness Ursynów 24/7 | Well Fitness Warszawa"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/woloska",
+"osm": [
+"n5824357717"
+],
+"karty": {},
+"tytul": "Siłownia Mokotów 24/7 | Well Fitness Wołoska"
+},
+{
+"url": "https://wellfitness.pl/silownia/warszawa/zlote-tarasy",
+"osm": [
+"n13703861126"
+],
+"karty": {},
+"tytul": "Well Fitness Złote Tarasy 24/7 | Siłownia w Centrum Warszawy"
+},
+{
+"url": "https://wellfitness.pl/silownia/wejherowo",
+"osm": [
+"n9410389256"
+],
+"karty": {
+"multisport": "jczęstsze pytania Czy Well Fitness Wejherowo honoruje karty MultiSport? Tak, w lokalizacji przy ul. Przemysłowej 1 honorujemy kart",
+"medicover": "ej 1 honorujemy karty MultiSport. Akceptujemy również karty Medicover Sport, VanityStyle, PZU oraz karnety klubowe. Jak wejść do klubu"
+},
+"tytul": "Klub fitness i Siłownia Wejherowo 24/7 | Well Fitness"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/astra",
+"osm": [
+"n13148031467"
+],
+"karty": {
+"multisport": "ą kodu QR w aplikacji. W tym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "ra? W tej lokalizacji podstawowym pakietem partnerskim jest Medicover Sport . Użytkownicy tej karty mają dostęp do klubu przez 24 godzi",
+"fitprofit": "aplikacji. W tym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "ym klubie nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Klub fitness i Siłownia Astra 24/7 I HYROX | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/biskupin",
+"osm": [
+"n8753703840"
+],
+"karty": {
+"multisport": "ji partnerskiej). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "iskupin? W tym klubie podstawowym pakietem partnerskim jest Medicover Sport . Użytkownicy tej karty mogą trenować u nas 24 godziny na d",
+"fitprofit": "iej). W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Siłownia i klub fitness Biskupin 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/ferio-gaj",
+"osm": [
+"r11998392"
+],
+"karty": {},
+"tytul": "Siłownia i Klub Fitness Ferio Gaj 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/grabiszyn",
+"osm": [
+"n6205889763"
+],
+"karty": {
+"medicover": "nia także bezpłatny parking oraz akceptuje pakiety sportowe Medicover Sport i PZU Sport . KARNETY W STAŁEJ OFERCIE Karnety Siłownia Gra",
+"pzu": "y parking oraz akceptuje pakiety sportowe Medicover Sport i PZU Sport . KARNETY W STAŁEJ OFERCIE Karnety Siłownia Grabiszyn Trenu"
+},
+"tytul": "Klub fitness i Siłownia Grabiszyn 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/karlowice",
+"osm": [
+"n8895475221"
+],
+"karty": {},
+"tytul": "Siłownia Karłowice 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/kleczkow",
+"osm": [
+"n2714916812"
+],
+"karty": {},
+"tytul": "Siłownia Kleczków 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/ovo",
+"osm": [
+"n13703439371"
+],
+"karty": {
+"multisport": "ch jego otwarcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybra",
+"medicover": "le OVO? Podstawowym partnerem zewnętrznym w tym klubie jest Medicover Sport. Posiadacze tej karty mogą korzystać z obiektu w godzinach",
+"fitprofit": "rcia. W tej lokalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placów",
+"pzu": "kalizacji nie są honorowane karty MultiSport, FitProfit ani PZU Sport – są one akceptowane tylko w wybranych placówkach sieci poz"
+},
+"tytul": "Siłownia z Basenem Podwale OVO | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/wroclaw/teczowa",
+"osm": [
+"n7075558016"
+],
+"karty": {},
+"tytul": "Siłownia Tęczowa 24/7 | Well Fitness Wrocław"
+},
+{
+"url": "https://wellfitness.pl/silownia/zary",
+"osm": [
+"n13703477986"
+],
+"karty": {
+"multisport": "aq Najczęstsze pytania Czy Well Fitness Żary honoruje karty MultiSport? Nie, w lokalizacji przy ul. Serbskiej 4a nie honorujemy ka",
+"medicover": "nie honorujemy kart MultiSport. Akceptujemy natomiast karty Medicover Sport oraz karnety klubowe Well Fitness. Jak wejść do klubu poza"
+},
+"tytul": "Klub fitness i Siłownia Żary 24/7 I Well Fitness"
+},
+{
+"url": "https://wodnik-paniowki.pl",
+"osm": [
+"w122705003"
+],
+"karty": {},
+"tytul": "Strona główna - Pływalnia Wodnik w Pani&oacute;wkach - Pływalnia, Basen, Siłownia, Sauny"
+},
+{
+"url": "https://wowstudiotreningowe.pl",
+"osm": [
+"n8668993599"
+],
+"karty": {},
+"tytul": "Pilates i ćwiczenia dla ciała | aurastudiososnowiec.pl"
+},
+{
+"url": "https://www.1move.pl",
+"osm": [
+"w672813777"
+],
+"karty": {},
+"tytul": "Producent trampolin, sprzęt street workout, parkour, siłownie zewnętrzne - 1Move"
+},
+{
+"url": "https://www.7fit.com.pl",
+"osm": [
+"n4039610823"
+],
+"karty": {
+"multisport": "cenie Brak wpisowego KUP KARNET PZU, FIT Profit, FIT Sport, MultiSport, Medicover HONORUJEMY BENEFITY: Kup dziś. Zapłać później Wy",
+"fitprofit": "itów Zajęcia grupowe w cenie Brak wpisowego KUP KARNET PZU, FIT Profit, FIT Sport, MultiSport, Medicover HONORUJEMY BENEFITY: Kup"
+},
+"tytul": "Home"
+},
+{
+"url": "https://www.activefit.pl",
+"osm": [
+"n2881588329"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)",
+"ok_system": "(grafika: oksystem)"
+},
+"tytul": "Siłownia i fitness klub Activefit.pl |"
+},
+{
+"url": "https://www.activklub.pl",
+"osm": [
+"n2673193953"
+],
+"karty": {
+"multisport": "KORZYSTAJ SWOJĄ KARTĘ I ĆWICZ RAZEM Z NAMI Honorujemy karty MultiSport oraz FitProfit , MEDICOVER,PZU SPORT . Nie czekaj, wybierz",
+"fitprofit": "KARTĘ I ĆWICZ RAZEM Z NAMI Honorujemy karty MultiSport oraz FitProfit , MEDICOVER,PZU SPORT . Nie czekaj, wybierz zajęcia dla sie",
+"pzu": "NAMI Honorujemy karty MultiSport oraz FitProfit , MEDICOVER,PZU SPORT . Nie czekaj, wybierz zajęcia dla siebie! Znajdź siłownię N"
+},
+"tytul": "Activ Studio Rekreacji - siłownia i fitness - Gdynia - Gdańsk."
+},
+{
+"url": "https://www.airjoga.pl",
+"osm": [
+"w1196400144"
+],
+"karty": {},
+"tytul": "Aerial Joga Wrocław — chusty, zajęcia i kurs nauczycielski | AirJoga"
+},
+{
+"url": "https://www.akademos.net.pl",
+"osm": [
+"n7200745312"
+],
+"karty": {},
+"tytul": "Edukacja na najwyższym poziomie | Akademos | akademos.net.pl"
+},
+{
+"url": "https://www.anytimefitness.pl",
+"osm": [
+"n4931722544"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.arena.lublin.pl",
+"osm": [
+"n10822761499"
+],
+"karty": {
+"multisport": "IEŻ ŚWIĘTA - 24 h/7 !!! ArenA Siłownia 24 h/7 Strona główna Multisport Medicover Pzu Sport Fitprofit Kup Karnet on-line Cennik OTW",
+"fitprofit": "iłownia 24 h/7 Strona główna Multisport Medicover Pzu Sport Fitprofit Kup Karnet on-line Cennik OTWARTE 24 H Zawieszanie Karnetów",
+"pzu": "!! ArenA Siłownia 24 h/7 Strona główna Multisport Medicover Pzu Sport Fitprofit Kup Karnet on-line Cennik OTWARTE 24 H Zawieszani",
+"beactive": "(grafika: beactive)",
+"ok_system": "(grafika: oksystem)"
+},
+"tytul": "ArenA Siłownia 24 h/7"
+},
+{
+"url": "https://www.astanga.pl",
+"osm": [
+"n11486617587"
+],
+"karty": {
+"multisport": "udio | Ashtanga Joga Warszawa top of page O nas Nauczyciele Multisport / Medicover / FitProfit Oferta dla firm Zajęcia Jak zacząć?",
+"fitprofit": "zawa top of page O nas Nauczyciele Multisport / Medicover / FitProfit Oferta dla firm Zajęcia Jak zacząć? Multisport/ Medicover/"
+},
+"tytul": "Astanga Yoga Studio | Ashtanga Joga Warszawa"
+},
+{
+"url": "https://www.atlantisfitness.pl/fit/index.php",
+"osm": [
+"n6044643505"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.atletic-siedlce.pl",
+"osm": [
+"n7837879948"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.atrassquash.pl",
+"osm": [
+"w161666779"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.aurostudio.pl",
+"osm": [
+"n11718010597"
+],
+"karty": {},
+"tytul": "Auro"
+},
+{
+"url": "https://www.avangarda.pulawy.pl",
+"osm": [
+"n3485190180"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"fitprofit": "(grafika: FitProfit)",
+"pzu": "(grafika: pzusport)"
+},
+"tytul": "Avangarda - fitness&amp;spa | fitness&amp;spa"
+},
+{
+"url": "https://www.b2fitness.pl",
+"osm": [
+"n9486948729"
+],
+"karty": {
+"multisport": "dobnie najlepszy klub w twojej okolicy :) akceptujemy karty multisport: PLUS, Classic, Active, Light, Student, Senior fitprofit Me",
+"medicover": "rt: PLUS, Classic, Active, Light, Student, Senior fitprofit MedicoverSport! #cardio #ladyfitness #gym Copyright 2022 B2 fitness www.b2",
+"fitprofit": "y multisport: PLUS, Classic, Active, Light, Student, Senior fitprofit MedicoverSport! #cardio #ladyfitness #gym Copyright 2022 B2"
+},
+"tytul": "B2 fitness"
+},
+{
+"url": "https://www.bestfitclub.pl",
+"osm": [
+"w1025419481"
+],
+"karty": {},
+"tytul": "BestFit Klub Sportowy"
+},
+{
+"url": "https://www.bluefit.pl",
+"osm": [
+"n12177099040"
+],
+"karty": {},
+"tytul": "Bluefit - Centrum Zdrowej Sylwetki"
+},
+{
+"url": "https://www.body4soul.pl",
+"osm": [
+"n8072192227"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.bodyclub.com.pl",
+"osm": [
+"w102706808"
+],
+"karty": {},
+"tytul": "Body Club Gdańsk"
+},
+{
+"url": "https://www.bodyshape.waw.pl",
+"osm": [
+"n8340228675"
+],
+"karty": {},
+"tytul": "Siłownia Ursynów, Kabaty - Klub Fitness BodyShape Aqua Spa"
+},
+{
+"url": "https://www.bodyteka.pl",
+"osm": [
+"n12890620902"
+],
+"karty": {},
+"tytul": "Bodyteka | Masaże, trening EMS i fizjoterapia w Ząbkach"
+},
+{
+"url": "https://www.calypso.com.pl",
+"osm": [
+"n3802003395"
+],
+"karty": {},
+"tytul": "Calypso Fitness Club - siłownia i klub fitness"
+},
+{
+"url": "https://www.calypso.com.pl/klub/calypso-fitness-elk",
+"osm": [
+"n3020336498"
+],
+"karty": {
+"beactive": "(grafika: BeActive)"
+},
+"tytul": "Siłownia Ełk | Calypso fitness Klub"
+},
+{
+"url": "https://www.calypso.com.pl/klub/calypso-fitness-gdansk-przymorze",
+"osm": [
+"n8417919415"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.calypso.com.pl/klub/calypso-fitness-warszawa-galeria-mokotow",
+"osm": [
+"n8465735769"
+],
+"karty": {},
+"tytul": "Warszawa - Calypso Fitness S.A."
+},
+{
+"url": "https://www.calypso.com.pl/klub/calypso-warszawa-nowoursynowska/aktualnosci",
+"osm": [
+"n4031895438"
+],
+"karty": {},
+"tytul": "Siłownia Warszawa Nowoursynowska | Calypso fitness Klub"
+},
+{
+"url": "https://www.cassiopeia-art.pl",
+"osm": [
+"n3488026208"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.championtorun.pl",
+"osm": [
+"n10980783789"
+],
+"karty": {},
+"tytul": "Siłownia Toruń, Fitness &#8211; Champion Gym&amp;Fitness &#8211; Najlepszy klub fitness w Toruniu."
+},
+{
+"url": "https://www.citygym.pl",
+"osm": [
+"n6844554882",
+"n6845289687"
+],
+"karty": {},
+"tytul": "CityGYM"
+},
+{
+"url": "https://www.citygymchojnice.pl",
+"osm": [
+"w67169520"
+],
+"karty": {
+"multisport": "aga / kg Wiek Mężczyzna Kobieta Oblicz bmi HONORUJEMY KARTĘ multisport, MEDICOVER SPORT, FitProfit i FitSport CENNIK USŁUG Jednora",
+"medicover": "k Mężczyzna Kobieta Oblicz bmi HONORUJEMY KARTĘ multisport, MEDICOVER SPORT, FitProfit i FitSport CENNIK USŁUG Jednorazowa opłata aktyw",
+"fitprofit": "ta Oblicz bmi HONORUJEMY KARTĘ multisport, MEDICOVER SPORT, FitProfit i FitSport CENNIK USŁUG Jednorazowa opłata aktywacyjna wyno"
+},
+"tytul": "CITY GYM - CHOJNICE"
+},
+{
+"url": "https://www.citysports.com.pl",
+"osm": [
+"n3059608012"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "City Sports | FITNESS | BADMINTON | SQUASH | TENIS STOŁOWY"
+},
+{
+"url": "https://www.copacabana.pl",
+"osm": [
+"n12288930122"
+],
+"karty": {},
+"tytul": "COPACABANA"
+},
+{
+"url": "https://www.crossboxolesnica.pl",
+"osm": [
+"n12145690136"
+],
+"karty": {},
+"tytul": "Trener personalny | Trening Crossfit Oleśnica - CrossBoxOlesnica"
+},
+{
+"url": "https://www.crosscoregdansk.com",
+"osm": [
+"n4079672877"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.crossfitursynow.pl",
+"osm": [
+"w96107907"
+],
+"karty": {},
+"tytul": "CrossFit Ursynów- Warszawa: Dołącz i Zmień Swoje Życie!"
+},
+{
+"url": "https://www.cubeclub.pl",
+"osm": [
+"n13383444722"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"medicover": "(grafika: Medicover Sport)",
+"fitprofit": "(grafika: Fit Profit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Cube Fitness – najlepsze kluby fitness i siłownie - Cube Fitness"
+},
+{
+"url": "https://www.efc.pl",
+"osm": [
+"n11415711326"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.elflexstudio.pl",
+"osm": [
+"n13614304474"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "ElFlex Studio"
+},
+{
+"url": "https://www.emsbodyline.com.pl",
+"osm": [
+"n14265500428"
+],
+"karty": {},
+"tytul": "EMS BodyLine"
+},
+{
+"url": "https://www.endorfina.studio",
+"osm": [
+"n9537694917"
+],
+"karty": {},
+"tytul": "Start"
+},
+{
+"url": "https://www.energyfitness.pl",
+"osm": [
+"n4352828689",
+"n11659376970"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: MEDICOVER SPORT)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Energy Fitness - Strona główna"
+},
+{
+"url": "https://www.energyfitness.pl/warszawa-ursus.php",
+"osm": [
+"n8979094663"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: MEDICOVER SPORT)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "WARSZAWA URSUS Klub tylko dla kobiet - Energy Fitness"
+},
+{
+"url": "https://www.energym.com.pl",
+"osm": [
+"n11081791839"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: medicover sport)",
+"fitprofit": "(grafika: Fit Profit)",
+"pzu": "(grafika: Pzu sport)"
+},
+"tytul": "Siłownia i zajęcia fitness Kraków - Energym"
+},
+{
+"url": "https://www.evolutiongym-kalisz.com",
+"osm": [
+"n12643174571"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.fit-expert.pl",
+"osm": [
+"n12941306833"
+],
+"karty": {
+"multisport": "AKCEPTUJEMY KARTY SPORTOWE PZU Sport OK SYSTEM - MEDICOVER MULTISPORT BENEFIT Fit Sport GYM Sala do ćwiczeń siłowych przeznaczona",
+"pzu": ".&nbsp; SERDECZNIE ZAPRASZAMY :) AKCEPTUJEMY KARTY SPORTOWE PZU Sport OK SYSTEM - MEDICOVER MULTISPORT BENEFIT Fit Sport GYM Sala",
+"ok_system": "RDECZNIE ZAPRASZAMY :) AKCEPTUJEMY KARTY SPORTOWE PZU Sport OK SYSTEM - MEDICOVER MULTISPORT BENEFIT Fit Sport GYM Sala do ćwicze"
+},
+"tytul": "gymSPOT"
+},
+{
+"url": "https://www.fit-max.eu",
+"osm": [
+"n4791453360"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "Fit Max Gym &#8211; najpopularniejsza siłownia w Bydgoszczy"
+},
+{
+"url": "https://www.fit4all.pl",
+"osm": [
+"n12537187512"
+],
+"karty": {
+"multisport": ", w tym obsługę popularnych pakietów sportowych, takich jak Multisport, FitProfit i Medicover Sport. Bez długoterminowych zobowiąz",
+"medicover": "ych pakietów sportowych, takich jak Multisport, FitProfit i Medicover Sport. Bez długoterminowych zobowiązań – ćwiczysz, kiedy chcesz i",
+"fitprofit": "ugę popularnych pakietów sportowych, takich jak Multisport, FitProfit i Medicover Sport. Bez długoterminowych zobowiązań – ćwiczy"
+},
+"tytul": "Siłownia i fitness - Fit4All"
+},
+{
+"url": "https://www.fitart.com.pl",
+"osm": [
+"n6362139025"
+],
+"karty": {},
+"tytul": "FitART"
+},
+{
+"url": "https://www.fitfunclub.pl",
+"osm": [
+"n6690901716"
+],
+"karty": {
+"multisport": "4.6 /5, na podstawie 71 opinii Partnerzy Honorujemy pakiet Multisport na zajęciach grupowych oraz w godzinach pracy managera FitF",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Fit Fun Club - Fitness Słupca"
+},
+{
+"url": "https://www.fitmilenium.pl",
+"osm": [
+"w1122596356"
+],
+"karty": {},
+"tytul": "MILENIUM Klub Fitness &#8211; Kołobrzeg &#8211; MILENIUM Klub Fitness &#8211; Kołobrzeg"
+},
+{
+"url": "https://www.fitnesscube.pl",
+"osm": [
+"n14306644788"
+],
+"karty": {},
+"tytul": "Strona główna - FitnessCUBE"
+},
+{
+"url": "https://www.fitnessworld-polska.pl",
+"osm": [
+"n8933978831",
+"n8934036161"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.fitolka.pl",
+"osm": [
+"n6679776758"
+],
+"karty": {},
+"tytul": "Fitolka"
+},
+{
+"url": "https://www.fizjo-strefa.pl",
+"osm": [
+"n3179634172"
+],
+"karty": {},
+"tytul": "Gabinet fizjoterapii Fizjo-strefa &#8211; Gabinet fizjoterapii, HIFU, USG dna miednicy, USG powłok brzusznych, USG kresy"
+},
+{
+"url": "https://www.focusstation.pl",
+"osm": [
+"n12898235104"
+],
+"karty": {
+"multisport": "ualnie do potrzeb. ‍ Jak działa zniżka dla posiadaczy Karty Multisport lub Karty FitProfit? Każde wejście z aktywną kartą Multispo",
+"fitprofit": "Jak działa zniżka dla posiadaczy Karty Multisport lub Karty FitProfit? Każde wejście z aktywną kartą Multisport lub FitProfit jes"
+},
+"tytul": "Focusstation.pl Studio Pilatesu"
+},
+{
+"url": "https://www.fscomplex.pl",
+"osm": [
+"n12227768654"
+],
+"karty": {
+"multisport": "ess Siłownia Squash Tenis stołowy Honorujemy karty sportowe MultiSport, Medicover&nbsp;Sport, PZU&nbsp;Sport, FitProfit i&nbsp;Fit",
+"fitprofit": "sportowe MultiSport, Medicover&nbsp;Sport, PZU&nbsp;Sport, FitProfit i&nbsp;FitSport Recepcja 883 079 079 Godziny otwarcia Pon.–"
+},
+"tytul": "F&amp;S Complex Głogów – rezerwacje i kontakt z recepcją"
+},
+{
+"url": "https://www.fsti.pl",
+"osm": [
+"n12982967700"
+],
+"karty": {},
+"tytul": "FALCON Strength Training Institute - Warszawa"
+},
+{
+"url": "https://www.funfit2.pl/pod-topolami",
+"osm": [
+"n12231369709"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: Medicover Sport)",
+"fitprofit": "(grafika: FitProfit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Pod Topolami Zielona Góra - klub Funfit II 24/7"
+},
+{
+"url": "https://www.greenup-fit.pl",
+"osm": [
+"n7959964427"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.gryfit.pulawy.pl",
+"osm": [
+"n10707505980",
+"n12343952550"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)",
+"fitprofit": "(grafika: fitprofit)",
+"beactive": "(grafika: Beactive)"
+},
+"tytul": "GryFit &#8211; Najlepsza siłownia w Puławach &#8211; SIŁOWNIA PUŁAWY :  Lubelska 59  Crossfit Ciężarownia / G&oacute;rna"
+},
+{
+"url": "https://www.gtgym.pl",
+"osm": [
+"n9097470290"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.gym-time.pl",
+"osm": [
+"n13370739212"
+],
+"karty": {
+"multisport": "2 484 262 Mail biuro@gym-time.pl Partnerzy (wyłącznie karty Multisport Plus oraz Multisport Senior) Regulamin klubu Polityka Prywa"
+},
+"tytul": "Siłownia Gym Time w Libiążu"
+},
+{
+"url": "https://www.gymno1.pl",
+"osm": [
+"n14184601638"
+],
+"karty": {
+"multisport": "a. We wszystkich klubach Gym No.1 honorujemy karty sportowe MultiSport, Medicover Sport, FitProfit oraz FitSport. Posiadacze kart",
+"medicover": "kich klubach Gym No.1 honorujemy karty sportowe MultiSport, Medicover Sport, FitProfit oraz FitSport. Posiadacze kart sportowych mogą k",
+"fitprofit": "No.1 honorujemy karty sportowe MultiSport, Medicover Sport, FitProfit oraz FitSport. Posiadacze kart sportowych mogą korzystać z"
+},
+"tytul": "Gym No.1 | Siłownia 24/7"
+},
+{
+"url": "https://www.hangar646.pl",
+"osm": [
+"n3724586293"
+],
+"karty": {},
+"tytul": "Hangar646"
+},
+{
+"url": "https://www.hardywyzszaforma.pl",
+"osm": [
+"n6995756328"
+],
+"karty": {},
+"tytul": "Hardy. Wyższa Forma – treningi z trenerem we Wrocławiu"
+},
+{
+"url": "https://www.hellgym.pl",
+"osm": [
+"n12045214440"
+],
+"karty": {},
+"tytul": "Hell Gym - piekielnie dobra siłownia i fitness w Rzeszowie"
+},
+{
+"url": "https://www.ifitt.pl",
+"osm": [
+"n7853354755"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.instytutpilates.pl",
+"osm": [
+"n10820107062"
+],
+"karty": {},
+"tytul": "Najlepszy pilates wrocław- Studio STOTT PILATES"
+},
+{
+"url": "https://www.interfitclub.pl",
+"osm": [
+"n11456400504"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.intime.pl/trening-ems-wieliczka",
+"osm": [
+"n12291639074"
+],
+"karty": {},
+"tytul": "Trening EMS Wieliczka. Trening Personalny Wieliczka - in.Time"
+},
+{
+"url": "https://www.invernofitness.pl",
+"osm": [
+"n5792164000"
+],
+"karty": {
+"multisport": "25.0 – 29.9 Nadwaga 30.0 i więcej Otyłość Honorujemy karty Multisport, Multisport Clasic, Multisport Plus, Multisport Activ, Mult",
+"fitprofit": "Plus, Multisport Activ, Multisport Kids, Multisport Senior, Fit Profit Inverno Fitness Club akceptuje wszystkie rodzaje kart Multi"
+},
+"tytul": "Inverno Fitness Club"
+},
+{
+"url": "https://www.joga-studio.pl",
+"osm": [
+"n11623680754"
+],
+"karty": {},
+"tytul": "Joga studio"
+},
+{
+"url": "https://www.jogasztukazycia.pl",
+"osm": [
+"n4557867389"
+],
+"karty": {},
+"tytul": "Joga Sztuka Życia - Warszawska szkoła jogi"
+},
+{
+"url": "https://www.jumpworld.pl/wrzesnia",
+"osm": [
+"n5827917721"
+],
+"karty": {},
+"tytul": "JumpWorld - największa sieć Parków Trampolin w Polsce!"
+},
+{
+"url": "https://www.justgym.pl",
+"osm": [
+"n10236288553"
+],
+"karty": {
+"multisport": "YM. Dodatkowo, w wybranych klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez",
+"medicover": "w Twojej pracy. POZNAJ OFERTĘ Just Partnerzy Just GYM 24H z Medicover Sport Wejdź do klubu o dowolnej porze dnia i nocy – dzięki pakiet",
+"fitprofit": "o, w wybranych klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez dodatkowych",
+"pzu": "klubach honorujemy również karty Multisport, FitProfit oraz PZU Sport – dzięki nim możesz trenować bez dodatkowych opłat. Z Medic"
+},
+"tytul": "Just GYM – nowoczesne siłownie 24/7 bez umów i haczyków"
+},
+{
+"url": "https://www.kamionfit.pl",
+"osm": [
+"n11290632462"
+],
+"karty": {},
+"tytul": "Siłownia Kamion Fitness Club | Kameralna atmosfera, bez kolejek."
+},
+{
+"url": "https://www.kkswlokniarz.pl",
+"osm": [
+"w501000211"
+],
+"karty": {},
+"tytul": "KKS WŁÓKNIARZ Konstantynów Łódzki"
+},
+{
+"url": "https://www.klubfitness.njn.pl",
+"osm": [
+"w152508113"
+],
+"karty": {},
+"tytul": "Klub Fitness NJN"
+},
+{
+"url": "https://www.klubstrefa.com",
+"osm": [
+"n5819754864"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.kotleszkagym.pl",
+"osm": [
+"n13464117482"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.kroplapotu.pl",
+"osm": [
+"n13180487222"
+],
+"karty": {},
+"tytul": "Kropla Potu - Butikowe Studio Treningu w Olsztynie"
+},
+{
+"url": "https://www.ksw-gym.pl",
+"osm": [
+"n11033719167"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.latajacyspodek.pl/fitness",
+"osm": [
+"n11964372970"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.lipowa.com.pl",
+"osm": [
+"w781422080"
+],
+"karty": {},
+"tytul": "Zdrowy kręgosłup i pilates w Piasecznie | Lipowa Sport &amp; Health"
+},
+{
+"url": "https://www.madej.opole.pl",
+"osm": [
+"n4777647980"
+],
+"karty": {},
+"tytul": "Studio jogi Małgorzaty Madej &#8211; wg metody B.K.S. Iyengara"
+},
+{
+"url": "https://www.marina-squash.pl",
+"osm": [
+"n2721715418"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.mariogym.pl",
+"osm": [
+"n10032387445"
+],
+"karty": {},
+"tytul": "MARIOGYM | Siłownia Sierakowice 24/7 | Zajęcia Fitness | treningi personalne"
+},
+{
+"url": "https://www.mcfit.com/pl",
+"osm": [
+"n5715133125"
+],
+"karty": {},
+"tytul": "McFIT Łódź  – Siłownia i Klub Fitness 24/7"
+},
+{
+"url": "https://www.mcfit.com/pl/silownie/silownie/silownie/studio/szczecin",
+"osm": [
+"n496239882"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.mcfit.com/pl/silownie/silownie/silownie/studio/wroclaw-stare-miasto",
+"osm": [
+"n4732863437"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.minigym.club",
+"osm": [
+"n14225966278"
+],
+"karty": {},
+"tytul": "SIŁOWNIA &#8211; STUDIO TRENINGOWE &#8211; WYNAJMIJ NA WYŁĄCZNOŚĆ I TRENUJ!"
+},
+{
+"url": "https://www.mocyprzybywaj.pl",
+"osm": [
+"n10946045110"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.mrssporty.pl/club/zamosc",
+"osm": [
+"n4724496790"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.mrssporty.pl/club526",
+"osm": [
+"n3293559111"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.multifit.com.pl",
+"osm": [
+"n5264495154"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"fitprofit": "(grafika: fitsport)",
+"beactive": "(grafika: BeActive)",
+"ok_system": "(grafika: OK System)"
+},
+"tytul": "Start"
+},
+{
+"url": "https://www.myfitnessplace.pl",
+"osm": [
+"n5051626160"
+],
+"blad": null
+},
+{
+"url": "https://www.njoystudio.pl",
+"osm": [
+"n13506214772"
+],
+"karty": {},
+"tytul": "N&#039;Joy Studio Lublin | Trening Personalny, Energy &amp; Balance"
+},
+{
+"url": "https://www.nowa-forma.pl",
+"osm": [
+"n12941306834"
+],
+"karty": {},
+"tytul": "Nowa Forma - Studio Treningu - Trener Personalny Poznań"
+},
+{
+"url": "https://www.olimpia-mielec.pl",
+"osm": [
+"w359235544"
+],
+"karty": {
+"multisport": "BOSU Piłka balansowa Bosu firmy Bauer... Akceptujemy karty Multisport, Fit Profit, FitFlex, OK System – bez dopłat, bez ogranicze",
+"fitprofit": "balansowa Bosu firmy Bauer... Akceptujemy karty Multisport, Fit Profit, FitFlex, OK System – bez dopłat, bez ograniczeń W Olimpia",
+"ok_system": "Bauer... Akceptujemy karty Multisport, Fit Profit, FitFlex, OK System – bez dopłat, bez ograniczeń W Olimpia Fitness & Siłownia a"
+},
+"tytul": ""
+},
+{
+"url": "https://www.olimpikpark.pl",
+"osm": [
+"w1113762426"
+],
+"karty": {},
+"tytul": "Olimpik Park - Klub Fitness: siłownia, sqash, joga, zumba - Marki, Białołęka, Warszawa"
+},
+{
+"url": "https://www.olymp.org.pl",
+"osm": [
+"n13033445643"
+],
+"karty": {
+"beactive": "(grafika: beactive)"
+},
+"tytul": "Strona główna |"
+},
+{
+"url": "https://www.openfit.pl/about-1",
+"osm": [
+"n14089131433"
+],
+"karty": {
+"multisport": "razem z dowodem tożsamości i ciesz się darmowym treningiem. MultiSport Karta Multisport to klucz do r&oacute;żnorodności aktywnośc",
+"medicover": "acute;rzy cenią sobie r&oacute;żnorodność trening&oacute;w. Medicover Sport Karta Medicover Sport otwiera drzwi do zdrowego stylu życia",
+"fitprofit": "opieką medyczną, dba o Twoje zdrowie fizyczne i psychiczne. FitProfit FitProfit to karta dla tych, kt&oacute;rzy łączą korzyści z"
+},
+"tytul": "Kamień | Openfit"
+},
+{
+"url": "https://www.perzcourt.pl",
+"osm": [
+"n2180054762"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.pilateshe.pl",
+"osm": [
+"n14059250202"
+],
+"karty": {},
+"tytul": "Strona główna - PilateSHE"
+},
+{
+"url": "https://www.platiniumgym.pl/gym_15sierpnia/platiniumpage.php",
+"osm": [
+"n2894403378"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.provital.club",
+"osm": [
+"n10642622458"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.rbrn.pl",
+"osm": [
+"n8017408310"
+],
+"blad": "URLError"
+},
+{
+"url": "https://www.rehabilitacjadzieciom.eu",
+"osm": [
+"n5342103921"
+],
+"karty": {},
+"tytul": ""
+},
+{
+"url": "https://www.remplus.pl",
+"osm": [
+"n13438125501"
+],
+"karty": {},
+"tytul": "Remplus RehaFitness - Centrum Fitness i Klinika Rehabilitacji sportowej Poznań"
+},
+{
+"url": "https://www.rik-fitness.pl",
+"osm": [
+"n12543511999"
+],
+"karty": {
+"medicover": "(grafika: Medicover Sport)",
+"fitprofit": "(grafika: fitprofit)",
+"pzu": "(grafika: PZU Sport)"
+},
+"tytul": "Feel the power - R&amp;K"
+},
+{
+"url": "https://www.rmggym.pl",
+"osm": [
+"n13984164850"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.shogun-kielce.pl",
+"osm": [
+"n9517053756"
+],
+"karty": {},
+"tytul": "Fitness Gym Club Shogun"
+},
+{
+"url": "https://www.silowniadynamis.pl",
+"osm": [
+"w964965620"
+],
+"karty": {},
+"tytul": "Si&#322;ownia - DZIKa - Si&#322;ownia - Dynamis"
+},
+{
+"url": "https://www.spektrumsportu.pl",
+"osm": [
+"w1026411734"
+],
+"karty": {
+"multisport": "Spektrum Sportu. Klub multisportowy Legionowo. &#8211; Godziny otwarcia: pon-pt: 8:00-22:00,"
+},
+"tytul": "Spektrum Sportu. Klub multisportowy Legionowo. &#8211; Godziny otwarcia: pon-pt: 8:00-22:00, sob-niedz: 9:00-19:00, tel."
+},
+{
+"url": "https://www.sscstudio.pl",
+"osm": [
+"n6753926100"
+],
+"karty": {},
+"tytul": "SSC Studio - Studio Sprawnego Ciała w Warszawie - trening personalny, trening usprawniający, trening medyczny"
+},
+{
+"url": "https://www.stolicaruchu.pl",
+"osm": [
+"n10283057882"
+],
+"karty": {},
+"tytul": "Start | Stolica Ruchu | Studio Treningu Personalnego i Fizjoterapii | Ordona, Warszawa Wola"
+},
+{
+"url": "https://www.strefa-formy.pl",
+"osm": [
+"n6586519824"
+],
+"karty": {
+"multisport": "tujemy karty partnerskie: Medicover Sport, Benefit Systems (MultiSport) oraz FitProfit. Zdrowa regeneracja po treningu Po udanym t",
+"medicover": "esz karnet na wybrany okres. Akceptujemy karty partnerskie: Medicover Sport, Benefit Systems (MultiSport) oraz FitProfit. Zdrowa regene",
+"fitprofit": "nerskie: Medicover Sport, Benefit Systems (MultiSport) oraz FitProfit. Zdrowa regeneracja po treningu Po udanym treningu odwiedź"
+},
+"tytul": "Siłownia i Fitness Warszawa Włochy / Ursus / Bemowo | Strefa Formy"
+},
+{
+"url": "https://www.strefaruchu.com",
+"osm": [
+"n5506003540"
+],
+"karty": {},
+"tytul": "Strefa Ruchu"
+},
+{
+"url": "https://www.strefazdrowia.sanok.pl",
+"osm": [
+"n9945771950"
+],
+"karty": {
+"multisport": "(grafika: multisport)"
+},
+"tytul": "Klub Fitness &amp; Siłownia Sanok | Strefa Zdrowia"
+},
+{
+"url": "https://www.studio-harmonia.pl",
+"osm": [
+"n13236576701"
+],
+"karty": {},
+"tytul": "O mnie - Studio Harmonia Joanna Górna"
+},
+{
+"url": "https://www.studiofigurabemowo.pl",
+"osm": [
+"n14068174801"
+],
+"karty": {
+"multisport": "(grafika: multisport)",
+"medicover": "(grafika: Medicover Sport)",
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "Modelowanie sylwetki & Odchudzanie - Studio Figura Warszawa Bemowo"
+},
+{
+"url": "https://www.studiomeetfit.pl",
+"osm": [
+"n8521441431",
+"n10563233940"
+],
+"karty": {},
+"tytul": "MeetFit - klub fitness i treningi personalne Kielce"
+},
+{
+"url": "https://www.studiomocy.pl",
+"osm": [
+"n10214909447"
+],
+"karty": {},
+"tytul": "Siłownia Fitness Treningi Personalne Kolbuszowa &#8211; Studio Mocy"
+},
+{
+"url": "https://www.studiowuef.pl",
+"osm": [
+"n14501581849"
+],
+"karty": {},
+"tytul": "Studio Wuef &#8211; Kameralne studio treningowe"
+},
+{
+"url": "https://www.the-body.pl",
+"osm": [
+"n13762029672"
+],
+"karty": {},
+"tytul": "The Body Fitness Club  - Gryfino Pyrzyce"
+},
+{
+"url": "https://www.totalfitness.com.pl/silownia-gdansk-grunwaldzka",
+"osm": [
+"n10005041361"
+],
+"blad": null
+},
+{
+"url": "https://www.totalfitness.com.pl/silownia-piaseczno",
+"osm": [
+"n10801700707"
+],
+"blad": null
+},
+{
+"url": "https://www.towergym.pl",
+"osm": [
+"w266138893"
+],
+"karty": {},
+"tytul": "Tower Gym - siłownia w Radomsku"
+},
+{
+"url": "https://www.treningmam.pl",
+"osm": [
+"n2467327861"
+],
+"karty": {},
+"tytul": "joga pilates gimnastyka kobieca we Wrocławiu Krzyki Borek  dla kobiet w ciąży i po ciąży | Studio jogi pilatesu i aerial"
+},
+{
+"url": "https://www.trifectagym.pl",
+"osm": [
+"n12451134246"
+],
+"karty": {},
+"tytul": "Trifecta Gym &#8211; Siłownia Ostrów Wielkopolski &#8211; Świadomy trening. Sprawniejsze ciało. Trwała zmiana."
+},
+{
+"url": "https://www.verasport.pl",
+"osm": [
+"n12232407557"
+],
+"karty": {
+"fitprofit": "(grafika: fitprofit)"
+},
+"tytul": "VeraSport - największe centrum sportu w Łodzi."
+},
+{
+"url": "https://www.voyaform.com",
+"osm": [
+"n13017172691"
+],
+"karty": {
+"multisport": "(grafika: MultiSport)"
+},
+"tytul": "Reformer Pilates in English in Warsaw | VOYAFORM"
+},
+{
+"url": "https://www.widzispace.pl",
+"osm": [
+"n12862560632"
+],
+"karty": {},
+"tytul": "Widzi Space"
+},
+{
+"url": "https://www.wielkielapy.pl",
+"osm": [
+"n14481632202"
+],
+"karty": {},
+"tytul": "Wielkie Łapy - Moc i Zdrowie"
+},
+{
+"url": "https://www.wildpowergym.pl",
+"osm": [
+"n1390993696"
+],
+"blad": "robots"
+},
+{
+"url": "https://www.wolskigym.pl",
+"osm": [
+"n11378098890"
+],
+"karty": {},
+"tytul": "Home"
+},
+{
+"url": "https://www.wroxgym.pl",
+"osm": [
+"w101349195"
+],
+"karty": {},
+"tytul": "WroxGym Wrocław – BJJ, MMA, boks i treningi personalne"
+},
+{
+"url": "https://www.xtremefitness.pl",
+"osm": [
+"n11085586586",
+"n13068217811",
+"n13477040238"
+],
+"karty": {
+"multisport": "coś dla siebie. Dodatkowy plus za możliwość wejścia z kartą Multisport. Cieszę się ogromnie, że w końcu otwarto oddział w Krakowie",
+"medicover": "ajpopularniejsze rodzaje kart sportowych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fi",
+"fitprofit": "rt sportowych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fitness 239 klubów w ca",
+"pzu": "ych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fitness 239 klubów w całej polsce"
+},
+"tytul": "Strona główna - Xtreme Fitness"
+},
+{
+"url": "https://www.xtremefitness.pl/bialystok-jasminowa",
+"osm": [
+"w635206655"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Białystok"
+},
+{
+"url": "https://www.xtremefitness.pl/buskozdroj",
+"osm": [
+"n8420566917"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 19 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 19",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 19 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 19 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Busko"
+},
+{
+"url": "https://www.xtremefitness.pl/chrzanow",
+"osm": [
+"n3992044015"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Chrzanów"
+},
+{
+"url": "https://www.xtremefitness.pl/gliwice",
+"osm": [
+"n8066306333"
+],
+"blad": "HTTPError"
+},
+{
+"url": "https://www.xtremefitness.pl/gorzowwielkopolski-s1",
+"osm": [
+"w1367381892"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Gorzów Wlkp"
+},
+{
+"url": "https://www.xtremefitness.pl/jaworzno",
+"osm": [
+"n6800352693"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Jaworzno"
+},
+{
+"url": "https://www.xtremefitness.pl/jedrzejow",
+"osm": [
+"w892770047"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 12 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 12",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 12 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 12 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Jędrzejów"
+},
+{
+"url": "https://www.xtremefitness.pl/kielce",
+"osm": [
+"n8420382707"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 48 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 48",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 48 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 48 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Kielce"
+},
+{
+"url": "https://www.xtremefitness.pl/kluby/XF_Bytow",
+"osm": [
+"n13929740238"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Bytów"
+},
+{
+"url": "https://www.xtremefitness.pl/kluby/XF_Czestochowa",
+"osm": [
+"w313944132"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 16 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 16",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 16 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 16 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Częstochowa"
+},
+{
+"url": "https://www.xtremefitness.pl/kluby/XF_Klobuck",
+"osm": [
+"n13801916481"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Kłobuck"
+},
+{
+"url": "https://www.xtremefitness.pl/kluby/XF_Konin",
+"osm": [
+"n14270485533"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Konin"
+},
+{
+"url": "https://www.xtremefitness.pl/knurow",
+"osm": [
+"n9600886674"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Knurów"
+},
+{
+"url": "https://www.xtremefitness.pl/przemysl/kontakt",
+"osm": [
+"n6393837821"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Przemyśl"
+},
+{
+"url": "https://www.xtremefitness.pl/rokietnica",
+"osm": [
+"n13430026751"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 22 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Rokietnica"
+},
+{
+"url": "https://www.xtremefitness.pl/wadowice",
+"osm": [
+"n5884634341"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Wadowice"
+},
+{
+"url": "https://www.xtremefitness.pl/warszawa-cybernetyki/o-nas",
+"osm": [
+"n11151044647"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Warszawa Cybernetyki"
+},
+{
+"url": "https://www.xtremefitness.pl/wegrow",
+"osm": [
+"n13873450981"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 60 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 60",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 60 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 60 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Węgrów"
+},
+{
+"url": "https://www.xtremefitness.pl/wejherowo-wejherpark",
+"osm": [
+"n5730382639"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Wejherowo"
+},
+{
+"url": "https://www.yogasocialclub.pl",
+"osm": [
+"n12653255400"
+],
+"karty": {},
+"tytul": "Yoga Social Club — kameralne studio jogi w Warszawie"
+},
+{
+"url": "https://www.zdrofit.pl",
+"osm": [
+"w1205328510"
+],
+"blad": null
+},
+{
+"url": "https://wygoda-fitness.pl",
+"osm": [
+"n14336133392"
+],
+"karty": {},
+"tytul": "Wygoda Fitness Club &#8211; Fitness Club Bialystok"
+},
+{
+"url": "https://xfg.pl/chorzow",
+"osm": [
+"n9354092870"
+],
+"blad": "robots"
+},
+{
+"url": "https://xtremefitness.pl",
+"osm": [
+"n13234534837",
+"n14427141613"
+],
+"karty": {
+"multisport": "coś dla siebie. Dodatkowy plus za możliwość wejścia z kartą Multisport. Cieszę się ogromnie, że w końcu otwarto oddział w Krakowie",
+"medicover": "ajpopularniejsze rodzaje kart sportowych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fi",
+"fitprofit": "rt sportowych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fitness 239 klubów w ca",
+"pzu": "ych! HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Znajdź swój klub fitness 239 klubów w całej polsce"
+},
+"tytul": "Strona główna - Xtreme Fitness"
+},
+{
+"url": "https://xtremefitness.pl/aleksandrowlodzki",
+"osm": [
+"w106947973"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Aleksandrów Łódzki"
+},
+{
+"url": "https://xtremefitness.pl/andrychow",
+"osm": [
+"n13116316698"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Andrychów"
+},
+{
+"url": "https://xtremefitness.pl/bilgoraj",
+"osm": [
+"n13233298300"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 23 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Biłgoraj"
+},
+{
+"url": "https://xtremefitness.pl/dabrowatarnowska",
+"osm": [
+"w766449675"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Dąbrowa Tarnowska"
+},
+{
+"url": "https://xtremefitness.pl/gorakalwaria/kup-online",
+"osm": [
+"w1396172028"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Góra Kalwaria"
+},
+{
+"url": "https://xtremefitness.pl/jaslo",
+"osm": [
+"n11241573712"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 13 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 13",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 13 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 13 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Jasło"
+},
+{
+"url": "https://xtremefitness.pl/kluby/XF_Pobiedziska",
+"osm": [
+"n14335040864"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 25 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Pobiedziska"
+},
+{
+"url": "https://xtremefitness.pl/krasnik",
+"osm": [
+"w1464218099"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 14 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Kraśnik"
+},
+{
+"url": "https://xtremefitness.pl/krasnystaw",
+"osm": [
+"n5848779957"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Krasnystaw"
+},
+{
+"url": "https://xtremefitness.pl/mragowo",
+"osm": [
+"w1365681935"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Mrągowo"
+},
+{
+"url": "https://xtremefitness.pl/ostrowiecswietokrzyski",
+"osm": [
+"n10067018250"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 18 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Ostrowiec"
+},
+{
+"url": "https://xtremefitness.pl/ropczyce",
+"osm": [
+"n12000477793"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 20 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Ropczyce"
+},
+{
+"url": "https://xtremefitness.pl/skarzyskokamienna",
+"osm": [
+"n12707679650"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 34 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 34",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 34 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 34 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Skarżysko-Kamienna"
+},
+{
+"url": "https://xtremefitness.pl/staszow",
+"osm": [
+"n11795742410"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 30 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 30",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 30 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 30 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Staszów"
+},
+{
+"url": "https://xtremefitness.pl/szprotawa",
+"osm": [
+"n13416256512"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Szprotawa"
+},
+{
+"url": "https://xtremefitness.pl/tarnow-blonie",
+"osm": [
+"n9268719112"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 27 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Klub fitness z siłownią Xtreme Fitness Tarnów Błonie"
+},
+{
+"url": "https://xtremefitness.pl/tarnow-widok",
+"osm": [
+"n8565849290"
+],
+"karty": {
+"multisport": "trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zaj",
+"medicover": "W Xtreme zrobisz trening z kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15",
+"fitprofit": "kartą sportową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafi",
+"pzu": "tową HONORUJEMY KARTY: Medicover SPORT MultiSport FitProfit PZU Sport FitSport Zajęcia grupowe 15 różnych zajęć w grafiku w cenie"
+},
+"tytul": "Xtreme Fitness Tarnów Widok"
+},
+{
+"url": "https://xxsgymzablocie-krakow.cms.efitness.com.pl",
+"osm": [
+"n11697811657"
+],
+"karty": {},
+"tytul": "Strona główna"
+},
+{
+"url": "https://z16.pl/kontakt",
+"osm": [
+"n8240538699"
+],
+"blad": "robots"
+},
+{
+"url": "https://zdrofit.pl",
+"osm": [
+"n13992705001",
+"w168768959",
+"w216203664",
+"w1331148506"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/bielany",
+"osm": [
+"n4625835263"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness",
+"osm": [
+"n4404230209"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/bemowo-swietlikow",
+"osm": [
+"n13724795628"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/gdansk-ch-rental-park",
+"osm": [
+"n1713202476"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/kielce-galeria-korona",
+"osm": [
+"n13233509429"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-czerwone-maki",
+"osm": [
+"n12198962946"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-dytmara",
+"osm": [
+"n4148643148"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-galeria-kazimierz",
+"osm": [
+"n13369519853"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-galicyjska",
+"osm": [
+"w1327828630"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-high5ive",
+"osm": [
+"n12092262863"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-mogilska",
+"osm": [
+"n4148643151"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-mogilska-70",
+"osm": [
+"n3408292471"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-mozaika",
+"osm": [
+"n13598151029"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-os-na-lotnisku",
+"osm": [
+"n8269365821"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-os-na-stoku",
+"osm": [
+"n3035570663"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-puszkarska",
+"osm": [
+"n13014456348"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-ruczaj-2",
+"osm": [
+"n10602004756"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-saska",
+"osm": [
+"n11396453318"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-szlak-77",
+"osm": [
+"n12468814182"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-wadowicka",
+"osm": [
+"n4148652855"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/krakow-zakopianska",
+"osm": [
+"n4148652854"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/podium-park",
+"osm": [
+"n12897996363"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/pruszkow-ch-nowa-stacja",
+"osm": [
+"w1485824404"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/pruszkow-miry-ziminskiej-sygietynskiej",
+"osm": [
+"n9945710278"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/rzeszow-hetmanska",
+"osm": [
+"n7956322529"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/sadyba-naleczowska",
+"osm": [
+"n6964108201"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/szczecin-galaxy",
+"osm": [
+"n5405905632"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/szczecin-kaskada",
+"osm": [
+"n5413299121"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/szczecin-outlet-park",
+"osm": [
+"n5835107109"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/szczecin-piastow-office-center",
+"osm": [
+"n2856789504"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/ursynow-konski-jar",
+"osm": [
+"n6779462310"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-adgar-plaza",
+"osm": [
+"n11831623516"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo-lazurowa",
+"osm": [
+"n13724795625"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo-warszawska",
+"osm": [
+"n14185418264"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka",
+"osm": [
+"w115406797"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-mochtynska",
+"osm": [
+"w1458571245"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-modlinska",
+"osm": [
+"w132674068"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-skarbka-z-gor",
+"osm": [
+"n12387862401"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bielany-arkuszowa",
+"osm": [
+"n4293150546"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-bielany-przy-agorze",
+"osm": [
+"n4402701961"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-centrum-krucza",
+"osm": [
+"n6419761570"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-centrum-rondo-onz",
+"osm": [
+"n9008613917"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ch-plac-unii",
+"osm": [
+"n13724795623"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-fort-wola",
+"osm": [
+"w1249407654"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-galeria-mlociny",
+"osm": [
+"n6497283201"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-galeria-mokotow",
+"osm": [
+"n5376806493"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-goclaw-generala-fieldorfa",
+"osm": [
+"n5875436528"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-grochow-kobielska",
+"osm": [
+"n7868680979"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-metro-dw-gdanski",
+"osm": [
+"n5063926484"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-metro-swietokrzyska",
+"osm": [
+"n8936301206"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-bobrowiecka",
+"osm": [
+"n12260996419"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-konstruktorska",
+"osm": [
+"n5376784364"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-modern",
+"osm": [
+"n13724795624"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-wilanowska",
+"osm": [
+"n13724795620"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-adgar",
+"osm": [
+"n13724256606"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-aleja-bohaterow-wrzesnia",
+"osm": [
+"n4405674590"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-grojecka",
+"osm": [
+"n7865795714"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-poludnie-arabska",
+"osm": [
+"n13724795622"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-poludnie-ch-szembeka",
+"osm": [
+"n10021359448"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-tarchomin-swiatowida",
+"osm": [
+"n6052608021"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-atrium",
+"osm": [
+"n13724795626"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-dalanowska",
+"osm": [
+"n2092711146"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-galeria-renova",
+"osm": [
+"n13724795621"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ursus-dzieci-warszawy",
+"osm": [
+"n11818246334"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ursynow-pulawska",
+"osm": [
+"n10761967192"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-ursynow-puszczyka",
+"osm": [
+"w99232826"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wesola-trakt-brzeski",
+"osm": [
+"n6736465810"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wilanow-aleja-rzeczypospolitej",
+"osm": [
+"n6479058072"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wilanow-syta",
+"osm": [
+"n13724795618"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wlochy-krakowiakow",
+"osm": [
+"n11259642437"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wlochy-zwirki-i-wigury",
+"osm": [
+"n13724795616"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-jana-kazimierza",
+"osm": [
+"n4624893600"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-park",
+"osm": [
+"n10984439652"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-warsaw-spire",
+"osm": [
+"n12149541252"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-wolska-88",
+"osm": [
+"n12842606267"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-zoliborz-hubnera",
+"osm": [
+"n13724795617"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/warszawa-zoliborz-wojska-polskiego",
+"osm": [
+"n3602191796"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-bema-plaza",
+"osm": [
+"n13381466865"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-bialoskornicza",
+"osm": [
+"n13337224647"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-borek",
+"osm": [
+"n6184124451"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-domar",
+"osm": [
+"n6140653724"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-family-point",
+"osm": [
+"n7508746438"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-gagarina",
+"osm": [
+"n5428458659"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-galeria-dominikanska",
+"osm": [
+"n9777916006"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-jupiter",
+"osm": [
+"n12371885737"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-korona",
+"osm": [
+"n2723902600"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-marino",
+"osm": [
+"n12371885738"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-maslicka",
+"osm": [
+"n11983456186"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-pasaz",
+"osm": [
+"n2999738439"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-renoma",
+"osm": [
+"n3771255884"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-sky-tower",
+"osm": [
+"n11509695406"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-strzegomska",
+"osm": [
+"n12371885739"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-swobodna-spot",
+"osm": [
+"n14356717546"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/wroclaw-szybowcowa",
+"osm": [
+"n12292650338"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/zdrofit-homepark-targowek",
+"osm": [
+"n1950404852"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/zdrofit-warszawa-wilanow-rzeczypospolitej",
+"osm": [
+"n13724795619"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/kluby-fitness/zdrofit-warszawa-wola-mennica-legacy-tower",
+"osm": [
+"n10940551829"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/legionowo-zegrzynska",
+"osm": [
+"n6283251849"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/lokalizacja/warszawa_bemowo",
+"osm": [
+"n3024500792"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/wawer-ferio",
+"osm": [
+"n4110433588"
+],
+"blad": null
+},
+{
+"url": "https://zdrofit.pl/wloclawek-wzorcownia",
+"osm": [
+"w1374363775"
+],
+"blad": null
+},
+{
+"url": "https://zenpilates.studio",
+"osm": [
+"n14118714408"
+],
+"blad": "robots"
+},
+{
+"url": "https://zwycieska-fitness.pl",
+"osm": [
+"n14281932336"
+],
+"karty": {
+"multisport": "oinformować, że honorujemy w naszym obiekcie karty: &#8211; Multisport &#8211; Plus, Senior, Student, Classic i Light, &#8211; Med",
+"medicover": "ort &#8211; Plus, Senior, Student, Classic i Light, &#8211; Medicover Sport, &#8211; FitProfit i FitSport, &#8211; PZU Sport. Facebook-",
+"fitprofit": "Student, Classic i Light, &#8211; Medicover Sport, &#8211; FitProfit i FitSport, &#8211; PZU Sport. Facebook-f Instagram GODZINY",
+"pzu": "211; Medicover Sport, &#8211; FitProfit i FitSport, &#8211; PZU Sport. Facebook-f Instagram GODZINY OTWARCIA Poniedziałek - piąte"
+},
+"tytul": "Zwycięska Fitness"
+},
+{
+"url": "https://zywiecfitness.pl",
+"osm": [
+"n7522733370"
+],
+"karty": {},
+"tytul": "Forma Fitness Club w Żywcu"
+}
+]
