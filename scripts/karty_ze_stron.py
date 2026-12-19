@@ -2,7 +2,8 @@
 """Sprawdza na stronach siłowni (z OpenStreetMap), czy klub sam pisze, że przyjmuje karty sportowe.
 Szanuje robots.txt, jedno zapytanie na domenę co 3 s. Zapisuje tylko: adres strony, znalezione karty i krótki fragment tekstu do weryfikacji."""
 import json, re, time, urllib.parse, urllib.robotparser, sys
-import urllib.request
+import urllib.request, socket
+socket.setdefaulttimeout(15)  # robots.txt i strony: bez wiszenia na martwych serwerach
 UA = 'ForgeGymCheck/1.0 (+https://github.com/LinkFour/forge-training-app)'
 KARTY = {
   'multisport': r'multi\s?sport',
@@ -73,7 +74,7 @@ def main():
         if h: row['karty'], row['tytul'] = scan(h)
         else: row['blad'] = err
         res.append(row)
-        if i % 50 == 0: print(i, len(urls), file=sys.stderr)
+        if i % 50 == 0: print(i, len(urls), file=sys.stderr, flush=True)
     json.dump(res, open('data/karty-ze-stron.json', 'w'), ensure_ascii=False, indent=0)
     ok = [r for r in res if r.get('karty')]
     print('stron', len(res), 'z kartami', len(ok))
