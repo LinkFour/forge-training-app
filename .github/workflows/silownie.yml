@@ -1,0 +1,25 @@
+name: Siłownie z OpenStreetMap
+# Jednorazowe pobranie siłowni w Polsce z OpenStreetMap (Overpass API, licencja ODbL) na tę gałąź.
+on:
+  push:
+    branches: [data/silownie]
+    paths: ['.github/workflows/silownie.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz z Overpass
+        run: |
+          mkdir -p data
+          Q='[out:json][timeout:300];area["ISO3166-1"="PL"][admin_level=2]->.pl;(nwr["leisure"="fitness_centre"](area.pl);nwr["leisure"="sports_centre"]["sport"~"fitness|weightlifting|crossfit|bodybuilding"](area.pl););out center tags;'
+          for u in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter; do
+            curl -sS --fail --max-time 400 -A "Forge gym list (github.com/LinkFour/forge-training-app)" --data-urlencode "data=$Q" "$u" -o data/osm-silownie.json && break
+          done
+          python3 -c "import json;d=json.load(open('data/osm-silownie.json'));print(len(d['elements']))"
+      - name: Zapisz
+        run: |
+          git config user.name "forge-bot"; git config user.email "forge-bot@users.noreply.github.com"
+          git add data/osm-silownie.json; git commit -m "Siłownie z OpenStreetMap (ODbL)"; git push
