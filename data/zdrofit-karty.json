@@ -1,0 +1,2190 @@
+{
+ "zrodlo": "zdrofit.pl, strony klubów (obrazki kart przy klubie)",
+ "sprawdzone": "2026-12-19",
+ "kluby": [
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/banino-pszenna/",
+   "nazwa": "Banino  ul. Północna 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bemowo-swietlikow/",
+   "nazwa": "Warszawa Bemowo Świetlików ul. Świetlików 3",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bialystok-baranowicka/",
+   "nazwa": "Nowy klub fitness I siłownia: Zdrofit  Białystok Baranowicka 121",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bialystok-wroclawska/",
+   "nazwa": "Białystok Wrocławska ul. Wrocławska 51b",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bielsko-biala-galeria-sfera/",
+   "nazwa": "Bielsko Biała Galeria Sfera  ul. Mostowa 5",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bielsko-biala-partyzantow/",
+   "nazwa": "Bielsko Biała Partyzantów ul. Partyzantów 22",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bielsko-biala-sarni-stok/",
+   "nazwa": "Bielsko Biała Sarni Stok ul. Sarni Stok 2",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/blonie-galeria-blonie/",
+   "nazwa": "Nowy klub fitness I siłownia: Zdrofit  Galeria Błonie",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bydgoszcz-balaton/",
+   "nazwa": "Bydgoszcz Balaton ul. Marii Skłodowskiej Curie 33",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bydgoszcz-focus/",
+   "nazwa": "Bydgoszcz Focus. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bydgoszcz-immobile/",
+   "nazwa": "Bydgoszcz Immobile K3 ul. Plac Kościeleckich 3",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bydgoszcz-luczniczka/",
+   "nazwa": "Bydgoszcz Łuczniczka  Toruńska 59",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bydgoszcz-miedzyn/",
+   "nazwa": "Bydgoszcz Miedzyń Nakielska 86",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bytom-agora/",
+   "nazwa": "Zdrofit Bytom Agora Plac Tadeusza Kościuszki 1 | fitness klub i siłownia",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/bytom-square/",
+   "nazwa": "Bytom Square ul. Wrocławska 32/34",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/chelmza-3-maja/",
+   "nazwa": "Chełmża 3 Maja 3 Maja",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/chorzow-silesia-office-center/",
+   "nazwa": "Chorzów Silesia Office  ul. Katowicka 47",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/chorzow-stefana-batorego/",
+   "nazwa": "Chorzów Batorego ul. Batorego 29a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/czestochowa-piastowska/",
+   "nazwa": "Częstochowa Piastowska ul. Piastowska 225",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/dabrowa-gornicza-grynia/",
+   "nazwa": "Dąbrowa Górnicza Grynia ul. Grynia 6",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/dabrowa-gornicza-reymonta/",
+   "nazwa": "Dąbrowa Górnicza Reymonta ul. Reymonta 29",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/dabrowka-ch-aurora/",
+   "nazwa": "Dąbrówka CH Aurora. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/dawidy-bankowe-dluga/",
+   "nazwa": "Dawidy Bankowe ul. Długa 15",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/elblag-nowowiejska/",
+   "nazwa": "Elbląg Nowowiejska ul. Nowowiejska 1a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-alchemia/",
+   "nazwa": "Zdrofit Gdańsk Alchemia al. Grunwaldzka 411 | fitness klub i siłownia",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-ch-manhattan/",
+   "nazwa": "Gdańsk CH Manhattan al. Grunwaldzka 82",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-ch-rental-park/",
+   "nazwa": "Gdańsk CH Rental Park ul. Przywidzka 9",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-chelm/",
+   "nazwa": "Gdańsk Chełm ul. Cieszyńskiego 1B",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-galeria-metropolia/",
+   "nazwa": "Gdańsk Galeria Metropolia ul. Jana Kilińskiego 4",
+   "karty": [
+    "multisport",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-garnizon/",
+   "nazwa": "Gdańsk Garnizon ul. Słonimskiego 8",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-grunwaldzka/",
+   "nazwa": "Gdańsk Grunwaldzka al. Grunwaldzka 229",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-kowale/",
+   "nazwa": "Gdańsk Kowale ul. Staropolska 32",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-madison/",
+   "nazwa": "Gdańsk Madison ul. Rajska 10",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-morena/",
+   "nazwa": "Gdańsk Morena ul. Schuberta 102 A",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-nieborowska/",
+   "nazwa": "Gdańsk Nieborowska ul. Nieborowska 10",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-obroncow-wybrzeza/",
+   "nazwa": "Gdańsk Galeria Przymorze. Klub fitness 24/7",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-orzechowa/",
+   "nazwa": "Gdańsk Orzechowa ul. Orzechowa 7",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-pastelowa/",
+   "nazwa": "Gdańsk Pastelowa. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-przymorze/",
+   "nazwa": "Gdańsk Przymorze ul. Prezydenta Lecha Kaczyńskiego 20",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-rzeczypospolitej/",
+   "nazwa": "Gdańsk Rzeczypospolitej al. Rzeczypospolitej 8",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-suchanino/",
+   "nazwa": "Gdańsk Suchanino ul. Zygmunta Noskowskiego 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdansk-zaspa/",
+   "nazwa": "Gdańsk Zaspa al. Rzeczypospolitej 33",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-ch-riviera/",
+   "nazwa": "Gdynia CH Riviera ul. Kazimierza Górskiego 2",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-chwarzno/",
+   "nazwa": "Gdynia Chwarzno ul. Czesława Niemena 2",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-galeria-szperk/",
+   "nazwa": "Gdynia Galeria Szperk ul. płk. Stanisława Dąbka 338",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-karwiny/",
+   "nazwa": "Gdynia Karwiny ul. Nowowiczlińska 35",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-klif/",
+   "nazwa": "Gdynia Klif al. Zwycięstwa 256",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gdynia-plac-kaszubski/",
+   "nazwa": "Gdynia Plac Kaszubski Plac Kaszubski 17",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gliwice-andersa-park/",
+   "nazwa": "Gliwice Andersa. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gliwice-labedzka/",
+   "nazwa": "Gliwice Łabędzka ul. Łabędzka 26",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gorzow-nova-park/",
+   "nazwa": "Gorzów Wielkopolski NoVa Park ul. Przemysłowa 2",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gorzow-panorama/",
+   "nazwa": "Gorzów Wielkopolski Panorama  ul. Górczyńska 23",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/gorzow-wlkp-slowianka/",
+   "nazwa": "Gorzów Wielkopolski Słowianka ul. Słowiańska 14",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/jaworzno-galena/",
+   "nazwa": "Jaworzno Galena ul. Grunwaldzka 59",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/kalisz-galeria-amber/",
+   "nazwa": "Kalisz Galeria Amber ul. Górnośląska 82",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-3-stawy/",
+   "nazwa": "Zdrofit Katowice 3 Stawy ul. Gen. Kazimierza Pułaskiego 60 | fitness klub i siłownia",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-brynowska/",
+   "nazwa": "Katowice Brynowska  ul. Brynowska 52",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-ktw/",
+   "nazwa": "Katowice KTW Aleja Walentego Roździeńskiego 1",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-libero/",
+   "nazwa": "Katowice Libero ul. Kościuszki 229",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-silesia/",
+   "nazwa": "Katowice Silesia  ul. Chorzowska 111",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/katowice-supersam/",
+   "nazwa": "Katowice Supersam ul. Piotra Skargi 6a",
+   "karty": [
+    "multisport",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/kielce-galeria-echo/",
+   "nazwa": "Kielce Galeria Echo ul. Świętokrzyska 20",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/kielce-galeria-korona/",
+   "nazwa": "Kielce Galeria Korona ul. Warszawska 26",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/konstancin-jeziorna-faktoria/",
+   "nazwa": "Konstancin – Jeziorna Faktoria Al. Wojska Polskiego 4",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/koszalin-atrium-koszalin/",
+   "nazwa": "Koszalin Forum Koszalin ul. Paderewskiego 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/koszalin-galeria-kosmos/",
+   "nazwa": "Koszalin Galeria Kosmos ul. Stefana Okrzei 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-columbus/",
+   "nazwa": "Kraków Columbus Os. Bohaterów Września 82",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-czerwone-maki/",
+   "nazwa": "Kraków Czerwone Maki ul. Czerwone Maki 83",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-dytmara/",
+   "nazwa": "Kraków Dytmara ul. Sołtysa Dytmara 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-galeria-kazimierz/",
+   "nazwa": "Kraków Galeria Kazimierz ul.Podgórska 34",
+   "karty": [
+    "multisport",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-galeria-krakowska/",
+   "nazwa": "Kraków Galeria Krakowska ul. Pawia 5",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-galicyjska/",
+   "nazwa": "Siłownia całodobowa Zdrofit Kraków Atut Galicyjska. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-garden-residence/",
+   "nazwa": "Kraków Garden Residence ul. Przemysłowa 4",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-high5ive/",
+   "nazwa": "Kraków High 5ive ul. Pawia 21",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-jasnogorska/",
+   "nazwa": "Kraków Jasnogórska. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-kapelanka/",
+   "nazwa": "Kraków Kapelanka Kapelanka 42a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-krowoderskich-zuchow/",
+   "nazwa": "Kraków Krowoderskich Zuchów ul. Krowoderskich Zuchów 12",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-lindego/",
+   "nazwa": "Kraków Lindego ul. Lindego 1C",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-mogilska/",
+   "nazwa": "Kraków Factory Park Mogilska ul. Mogilska 97",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-mogilska-70/",
+   "nazwa": "Kraków Mogilska 70 ul. Mogilska 70",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-mozaika/",
+   "nazwa": "Kraków Mozaika ul. Wielicka 259",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-os-na-lotnisku/",
+   "nazwa": "Kraków Os. Na Lotnisku Os. na lotnisku 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-os-na-stoku/",
+   "nazwa": "Kraków Os. Na Stoku Os. Na Stoku 53",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-przybyszewskiego/",
+   "nazwa": "Kraków Przybyszewskiego . Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-puszkarska/",
+   "nazwa": "Kraków Bonarka for Business ul. Puszkarska 7G",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-ruczaj-2/",
+   "nazwa": "Siłownia całodobowa Zdrofit Kraków Atut Ruczaj 2. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-saska/",
+   "nazwa": "Kraków Saska ul. Saska 25",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-szlak-77/",
+   "nazwa": "Kraków Szlak ul. Szlak 77",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-wadowicka/",
+   "nazwa": "Kraków Wadowicka ul. Wadowicka 6",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/krakow-zakopianska/",
+   "nazwa": "Kraków Zakopiańska ul. Zakopiańska 62",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/legionowo-ch-maxim/",
+   "nazwa": "Legionowo CH Maxim ul. Siwińskiego 2",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/legionowo-zegrzynska/",
+   "nazwa": "Legionowo Zegrzyńska ul. Zegrzyńska 1D",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/lubin-lukasiewicza/",
+   "nazwa": "Lubin Łukasiewicza. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/lublin-batorego/",
+   "nazwa": "Lublin Batory al. Kraśnicka 31",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/lublin-galeria-gala/",
+   "nazwa": "Lublin Galeria Gala ul. Fabryczna 2",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/lublin-galeria-olimp/",
+   "nazwa": "Lublin Galeria Olimp al. Spółdzielczości Pracy 34",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/mokotow-mangalia/",
+   "nazwa": "Warszawa Mokotów Mangalia 2a ul. Mangalia 2a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/mokotow-pulawska/",
+   "nazwa": "Warszawa Mokotów Puławska ul. Puławska 39",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/myslowice-bonczyka/",
+   "nazwa": "Mysłowice Bończyka ul. Bończyka 80",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/nowy-sacz-europa-plaza/",
+   "nazwa": "Nowy Sącz Europa II Plaza Nawojowska 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/nowy-sacz-lwowska/",
+   "nazwa": "Nowy Sącz Lwowska Lwowska 101",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/olsztyn-galeria-warminska/",
+   "nazwa": "Olsztyn Galeria Warmińska Tuwima 26",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/olsztyn-pilsudskiego/",
+   "nazwa": "Olsztyn Piłsudskiego Piłsudskiego 44a",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/olsztyn-wilczynskiego/",
+   "nazwa": "Olsztyn Wilczyńskiego Bp. T. Wilczyńskiego 29",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/opole-kubatura/",
+   "nazwa": "Opole Kubatura ul. Oleska 102",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/opole-niemodlinska/",
+   "nazwa": "Opole Niemodlińska Niemodlińska 77",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/otwock-kollataja/",
+   "nazwa": "Otwock Kołłątaja ul. Kołłątaja 4",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/ozarow-mazowiecki-atut/",
+   "nazwa": "Ożarów Mazowiecki ATUT. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/piaseczno-pawia/",
+   "nazwa": "Piaseczno Pawia ul. Pawia 11",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/piaseczno-pulawska/",
+   "nazwa": "Piaseczno Puławska ul. Puławska 44D",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/piastow-pasaz-warszawska/",
+   "nazwa": "Piastów Pasaż Warszawska ul. Warszawska 43",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/plock-galeria-mazovia/",
+   "nazwa": "Płock Galeria Mazovia ul. Wyszogrodzka 127",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/podium-park/",
+   "nazwa": "Kraków Podium Park al. Jana Pawła II 43 a",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-a2/",
+   "nazwa": "Zdrofit Poznań A2 ul. Głogowska 440, 442 | fitness klub i siłownia",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-baltyk/",
+   "nazwa": "Poznań Bałtyk ul. Franklina Roosevelta 22",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-green-point/",
+   "nazwa": "Poznań Green Point ul. Hetmańska 91",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-jutrzenka/",
+   "nazwa": "Poznań Jutrzenka ul. Jutrzenka 8",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-kinepolis/",
+   "nazwa": "Poznań Kinepolis ul. B. Krzywoustego 72",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-king-cross-marcelin/",
+   "nazwa": "Poznań King Cross Marcelin. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-korty-arena/",
+   "nazwa": "Poznań Korty Arena ul. Reymonta 35",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-mallwowa/",
+   "nazwa": "Poznań Mallwowa ul. Malwowa 162",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-malta-house/",
+   "nazwa": "Poznań Malta House ul. Baraniaka 6",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-pasaz-rondo/",
+   "nazwa": "Poznań Pasaż Rondo ul. Zamenhofa 133",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-plaza/",
+   "nazwa": "Poznań Plaza ul. Drużbickiego 2",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-posnania/",
+   "nazwa": "Poznań Posnania ul. Pleszewska 1",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-strzeszynska/",
+   "nazwa": "Poznań Strzeszyńska ul. Strzeszyńska 61",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-suchy-las/",
+   "nazwa": "Suchy Las Galeria Sucholeska ul. Obornicka 85",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-termy-maltanskie/",
+   "nazwa": "Poznań Termy Maltańskie. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/poznan-wilczak/",
+   "nazwa": "Poznań Wilczak. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/pruszcz-gdanski-domeyki/",
+   "nazwa": "Pruszcz Gdański Domeyki ul. Domeyki 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/pruszcz-gdanski-kasprowicza/",
+   "nazwa": "Pruszcz Gdański Kasprowicza ul. Kasprowicza 52",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/pruszkow-ch-nowa-stacja/",
+   "nazwa": "Pruszków CH Nowa Stacja ul. Sienkiewicza 19",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/pruszkow-miry-ziminskiej-sygietynskiej/",
+   "nazwa": "Pruszków Miry Zimińskiej Sygietyńskiej ul. Miry Zimińskiej Sygietyńskiej 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/radom-wernera/",
+   "nazwa": "Radom Wernera ul. Wernera 10",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/ruda-slaska/",
+   "nazwa": "Ruda Śląska Obrońców Westerplatte ul. Obrońców Westerplatte 29",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rybnik-energia/",
+   "nazwa": "Rybnik Obwiednia Południowa ul. Obwiednia Południowa 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rybnik-plaza/",
+   "nazwa": "Rybnik Plaza ul. Raciborska 16",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-capital-park/",
+   "nazwa": "Rzeszów Capital Park Rejtana 23",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-galeria-rzeszow/",
+   "nazwa": "Rzeszów Galeria Rzeszów Piłsudskiego 44",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-hetmanska/",
+   "nazwa": "Rzeszów Hetmańska Hetmańska 40",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-lwowska/",
+   "nazwa": "Rzeszów Lwowska Lwowska 6",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-obroncow-poczty-gdanskiej/",
+   "nazwa": "Rzeszów Obrońców Poczty Gdańskiej Obrońców Poczty Gdańskiej 14",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-odrzykonska/",
+   "nazwa": "Rzeszów Odrzykońska Odrzykońska 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-stara-szwalnia/",
+   "nazwa": "Rzeszów Stara Szwalnia Okulickiego 10",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-stara-szwalnia-office/",
+   "nazwa": "Rzeszów Stara Szwalnia Office Okulickiego 12",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/rzeszow-witolda/",
+   "nazwa": "Rzeszów Witolda Witolda 32",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/sadyba-naleczowska/",
+   "nazwa": "Warszawa Sadyba Nałęczowska ul. Nałęczowska 19",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/sopot-sikorskiego/",
+   "nazwa": "Sopot Sikorskiego. Klub fitness 24/7",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/sosnowiec-boleslawa-prusa/",
+   "nazwa": "Sosnowiec Bolesława Prusa ul. Prusa 53",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/sosnowiec-narutowicza/",
+   "nazwa": "Sosnowiec Narutowicza ul. Narutowicza 51a",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/sosnowiec-sezam/",
+   "nazwa": "Sosnowiec Sezam ul. 3-go Maja 14",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/stara-iwiczna-npark/",
+   "nazwa": "NPark Stara Iwiczna ul. Nowa 4",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/stargard-starowka/",
+   "nazwa": "Stargard Starówka ul. B. Chrobrego 8",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/stargard-zodiak/",
+   "nazwa": "Stargard Zodiak ul. Kardynała Stefana Wyszyńskiego 12-15a",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/swarzedz-tysiaclecia/",
+   "nazwa": "Swarzędz Tysiąclecia ul. Tysiąclecia 17",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/szczecin-fabryka-wody/",
+   "nazwa": "Szczecin Fabryka Wody. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/szczecin-galaxy/",
+   "nazwa": "Szczecin Galaxy al. Wyzwolenia 18/20",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/szczecin-kaskada/",
+   "nazwa": "Szczecin Kaskada al. Niepodległości 36",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/szczecin-outlet-park/",
+   "nazwa": "Szczecin Outlet Park ul. Andrzeja Struga 42",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/szczecin-piastow-office-center/",
+   "nazwa": "Szczecin Piastów Office Center al. Piastów 30",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/torun-atrium-copernicus/",
+   "nazwa": "Toruń Galeria Copernicus ul. Żółkiewskiego 15",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/torun-rydygiera/",
+   "nazwa": "Toruń Rydygiera ul. Rydygiera 30/32",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/torun-wrzosy/",
+   "nazwa": "Toruń Wrzosy  Orląt Lwowskich 9/11",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/torun-zolkiewskiego/",
+   "nazwa": "Toruń Żółkiewskiego 8 Żółkiewskiego 8",
+   "karty": [
+    "multisport",
+    "fitprofit",
+    "medicover",
+    "pzu"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/tychy-gemini-park/",
+   "nazwa": "Tychy Gemini Park. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/tychy-stadion/",
+   "nazwa": "Tychy Stadion ul. Edukacji 7",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/ursus-puzaka/",
+   "nazwa": "Warszawa Ursus Pużaka ul. Pużaka 1",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/ursynow-konski-jar/",
+   "nazwa": "Warszawa Ursynów Koński Jar ul. Koński Jar 6",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-adgar-plaza/",
+   "nazwa": "Warszawa Adgar Plaza ul. Postępu 17 A",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo/",
+   "nazwa": "Warszawa Bemowo. Klub fitness 24/7",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo-lazurowa/",
+   "nazwa": "Warszawa Bemowo Lazurowa ul. Lazurowa 71A",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo-powstancow-slaskich/",
+   "nazwa": "Express Warszawa Bemowo Powstańców Śląskich Powstańców Śląskich 106 lok.6",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bemowo-warszawska/",
+   "nazwa": "Warszawa Bemowo Warszawska ul. Warszawska 3a",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka/",
+   "nazwa": "Warszawa Białołęka Modlińska 256 ul. Modlińska 256 - zjazd za przystankiem",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-mochtynska/",
+   "nazwa": "Warszawa Białołęka Mochtyńska ul. Mochtyńska 75",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-modlinska/",
+   "nazwa": "Warszawa Białołęka Modlińska 168 ul. Modlińska 168",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-ruskowy-brod/",
+   "nazwa": "Nowy klub fitness I siłownia: Zdrofit  Białołęka Ruskowy Bród",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bialoleka-skarbka-z-gor/",
+   "nazwa": "Warszawa Białołęka Skarbka z Gór ul. Skarbka z Gór 8",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bielany/",
+   "nazwa": "Warszawa Bielany Marymoncka ul. Marymoncka 34",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bielany-arkuszowa/",
+   "nazwa": "Warszawa Bielany Arkuszowa ul. Arkuszowa 18",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-bielany-przy-agorze/",
+   "nazwa": "Warszawa Bielany Przy Agorze ul. Przy Agorze 22",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-centrum-krucza/",
+   "nazwa": "Warszawa Centrum Krucza ul. Krucza 50",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-centrum-rondo-onz/",
+   "nazwa": "Warszawa Centrum Rondo ONZ Rondo ONZ 1",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ch-plac-unii/",
+   "nazwa": "Warszawa CH Plac Unii ul. Puławska 2",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-fort-wola/",
+   "nazwa": "Warszawa Fort Wola ul. Połczyńska 4",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-galeria-mlociny/",
+   "nazwa": "Warszawa Galeria Młociny ul. Zgrupowania AK \"Kampinos\" 15",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-galeria-mokotow/",
+   "nazwa": "Warszawa Westfield Mokotów (d. Galeria Mokotów) ul. Wołoska 12",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-goclaw/",
+   "nazwa": "Warszawa Gocław ul. Ostrobramska 101",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-goclaw-atrium-promenada/",
+   "nazwa": "Warszawa Gocław G City Promenada ul. Ostrobramska 75c",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-goclaw-generala-fieldorfa/",
+   "nazwa": "Warszawa Gocław Gen. Fieldorfa „Nila” ul. gen. Fieldorfa „Nila” 11",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-grochow-kobielska/",
+   "nazwa": "Warszawa Grochów Kobielska ul. Kobielska 23",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-marynarska/",
+   "nazwa": "Warszawa Marynarska ul. Marynarska 15, klatka B, I piętro",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-metro-dw-gdanski/",
+   "nazwa": "Warszawa Metro Dw. Gdański ul. Inflancka 4c, Budynek D",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-metro-swietokrzyska/",
+   "nazwa": "Warszawa Środmieście Metro Świętokrzyska ul. Marszałkowska 126/134",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-bobrowiecka/",
+   "nazwa": "Warszawa Mokotów Bobrowiecka ul. Bobrowiecka 8",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-europlex/",
+   "nazwa": "Warszawa Mokotów Europlex ul. Puławska 17",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-konstruktorska/",
+   "nazwa": "Warszawa Mokotów Konstruktorska ul. Konstruktorska 13",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-metro/",
+   "nazwa": "Warszawa Mokotów Bukowińska ul. Bukowińska 22",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-modern/",
+   "nazwa": "Warszawa Mokotów Modern  ul. Fabryki \"Tewa\" 5",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-warszawianka/",
+   "nazwa": "Warszawa Mokotów Warszawianka ul. Merliniego 4",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-mokotow-wilanowska/",
+   "nazwa": "Warszawa Mokotów Wilanowska al. Wilanowska 361",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-adgar/",
+   "nazwa": "Warszawa Ochota Adgar Al. Jerozolimskie 181B",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-aleja-bohaterow-wrzesnia/",
+   "nazwa": "Warszawa Ochota Aleja Bohaterów Września al. Bohaterów Września 9",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-grojecka/",
+   "nazwa": "Warszawa Ochota Grójecka ul. Grójecka 208",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ochota-jerozolimskie/",
+   "nazwa": "Zdrofit Warszawa Ochota Jerozolimskie Al. Jerozolimskie 100 | fitness klub i siłownia",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-koneser/",
+   "nazwa": "Warszawa Praga Koneser Plac Konesera 5",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-polnoc-bohema/",
+   "nazwa": "Warszawa Praga-Północ Bohema",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-poludnie-arabska/",
+   "nazwa": "Warszawa Praga Południe Arabska ul. Arabska 7a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-poludnie-ch-szembeka/",
+   "nazwa": "Warszawa Praga Południe CH Szembeka ul. Zamieniecka 80",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-praga-pzo/",
+   "nazwa": "Warszawa PZO ul. Grochowska 312",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-srodmiescie-ch-arkadia/",
+   "nazwa": "Warszawa Śródmieście CH Arkadia al. Jana Pawła II 82",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-srodmiescie-metro-politechnika/",
+   "nazwa": "Warszawa Śródmieście Metro Politechnika ul. Polna 11",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-stegny-stara-mangalia/",
+   "nazwa": "Warszawa Stegny Mangalia ul. Mangalia 4",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-tarchomin-galeria-polnocna/",
+   "nazwa": "Warszawa Tarchomin Galeria Północna ul. Światowida 17",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-tarchomin-swiatowida/",
+   "nazwa": "Warszawa Tarchomin Światowida ul. Trakt Nadwiślański 14",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-atrium/",
+   "nazwa": "Warszawa G City Targówek ul. Głębocka 15",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-ch-lodygowa/",
+   "nazwa": "Warszawa Targówek CH Łodygowa . Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-dalanowska/",
+   "nazwa": "Warszawa Targówek Dalanowska ul. Dalanowska 46/U3",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-targowek-galeria-renova/",
+   "nazwa": "Warszawa Targówek Galeria Renova ul. Rembielińska 20",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ursus-dzieci-warszawy/",
+   "nazwa": "Warszawa Ursus Dzieci Warszawy ul. Dzieci Warszawy 4",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ursus-leszczynskiego/",
+   "nazwa": "Warszawa Ursus Leszczyńskiego ul. Leszczyńskiego 40a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ursynow-klobucka/",
+   "nazwa": "Warszawa Ursynów Kłobucka. Klub fitness 24/7",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ursynow-pulawska/",
+   "nazwa": "Warszawa Ursynów Puławska ul. Puławska 427",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-ursynow-puszczyka/",
+   "nazwa": "Warszawa Ursynów Puszczyka ul. Puszczyka 7",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-varso/",
+   "nazwa": "Warszawa Varso ul. Chmielna 71",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wawer-ch-ferio/",
+   "nazwa": "Warszawa Wawer CH Ferio ul. Szpotańskiego 4",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wesola-trakt-brzeski/",
+   "nazwa": "Warszawa Wesoła Trakt Brzeski al. Marszałka Józefa Piłsudskiego 2",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wilanow-aleja-rzeczypospolitej/",
+   "nazwa": "Warszawa Wilanów Aleja Rzeczypospolitej 14 al. Rzeczypospolitej 14",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wilanow-syta/",
+   "nazwa": "Warszawa Wilanów Syta ul. Syta 83",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wlochy-krakowiakow/",
+   "nazwa": "Warszawa Włochy Krakowiaków ul. Krakowiaków 46",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wlochy-zwirki-i-wigury/",
+   "nazwa": "Warszawa Włochy Żwirki i Wigury ul. Żwirki i Wigury 16",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-forest/",
+   "nazwa": "Warszawa Wola Forest ul. Burakowska 14",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-jana-kazimierza/",
+   "nazwa": "Warszawa Wola Jana Kazimierza ul. Jana Kazimierza 3",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-park/",
+   "nazwa": "Warszawa Wola Park ul. Górczewska 124",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-skierniewicka/",
+   "nazwa": "Warszawa Wola Skierniewicka ul. Skierniewicka 16/20",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-the-warsaw-hub/",
+   "nazwa": "Warszawa Wola The Warsaw HUB Rondo Daszyńskiego 2",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-warsaw-spire/",
+   "nazwa": "Warszawa Wola Warsaw Spire Plac Europejski 1",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-wolska/",
+   "nazwa": "Warszawa Wola Wolska ul. Wolska 71/72",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-wola-wolska-88/",
+   "nazwa": "Warszawa Wola Wolska 88 ul. Wolska 88",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-zoliborz-hubnera/",
+   "nazwa": "Warszawa Żoliborz Hubnera ul. Hübnera 3",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-zoliborz-szamocka/",
+   "nazwa": "Warszawa Żoliborz Szamocka ul. Szamocka 10 C",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/warszawa-zoliborz-wojska-polskiego/",
+   "nazwa": "Warszawa Żoliborz Wojska Polskiego  ul. Wojska Polskiego 41",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wloclawek-wzorcownia/",
+   "nazwa": "Włocławek Wzorcownia ul. Kilińskiego 3",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wodzislaw-slaski/",
+   "nazwa": "Wodzisław Śląski Armii Krajowej ul. Armii Krajowej 5",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wolomin/",
+   "nazwa": "Wołomin Geodetów ul. Geodetów 2",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-awicenny/",
+   "nazwa": "Wrocław Skwer Awicenny ul. Awicenny 53",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-bema-plaza/",
+   "nazwa": "Wrocław Bema Plaza ul. Bolesława Prusa 1",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-bialoskornicza/",
+   "nazwa": "Wrocław Białoskórnicza ul. Białoskórnicza 1",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-bielany/",
+   "nazwa": "Zdrofit Wrocław Aleja Bielany ul. Czekoladowa 5-22 | fitness klub i siłownia",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-borek/",
+   "nazwa": "Wrocław Borek ul. Gen. J. Hallera 52",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-domar/",
+   "nazwa": "Wrocław Domar ul. Braniborska 14",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-family-point/",
+   "nazwa": "Wrocław Family Point ul. Krakowska 53",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-gagarina/",
+   "nazwa": "Wrocław N-Park Gagarina  ul. Gagarina 27",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-galeria-dominikanska/",
+   "nazwa": "Wrocław Galeria Dominikańska Plac Dominikański 3",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-jupiter/",
+   "nazwa": "Wrocław Jupiter ul. Brzoskwiniowa 8A",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-korona/",
+   "nazwa": "Wrocław Korona ul. Krzywoustego 126",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-marino/",
+   "nazwa": "Wrocław Marino ul. Paprotna 7",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-maslicka/",
+   "nazwa": "Wrocław N-Park Maślicka ul. Maślicka 216",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-pasaz/",
+   "nazwa": "Wrocław Pasaż Grunwaldzki Plac Grunwaldzki 22",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-przyjazni-2/",
+   "nazwa": "Wrocław Przyjaźni",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-renoma/",
+   "nazwa": "Wrocław Renoma ul. Świdnicka 40",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-rogowska/",
+   "nazwa": "Wrocław Rogowska  ul. Rogowska 52 A",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-sky-tower/",
+   "nazwa": "Wrocław Sky Tower ul. Powstańców Śląskich 95",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-strzegomska/",
+   "nazwa": "Wrocław Strzegomska ul. Strzegomska 210-212",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-swobodna-spot/",
+   "nazwa": "Wrocław Swobodna Spot Swobodna 60",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/wroclaw-szybowcowa/",
+   "nazwa": "Wrocław Szybowcowa ul. Szybowcowa 31",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zabierzow/",
+   "nazwa": "Zabierzów Eximius Park ul. Krakowska 280",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zabki-skrajna/",
+   "nazwa": "Ząbki Skrajna",
+   "karty": []
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zabrze/",
+   "nazwa": "Zabrze Galeria Zabrze ul. Wolności 273",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zawiercie-gornoslaska/",
+   "nazwa": "Zawiercie Górnośląska ul. Górnośląska 8",
+   "karty": [
+    "multisport",
+    "beactive",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zdrofit-homepark-janki/",
+   "nazwa": "Homepark Janki Plac Szwedzki 3",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zdrofit-homepark-targowek/",
+   "nazwa": "Warszawa HOMEPARK Targówek  ul. Malborska 39 lok. A4/5",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zdrofit-warszawa-wilanow-rzeczypospolitej/",
+   "nazwa": "Warszawa Wilanów Rzeczypospolitej al. Rzeczypospolitej 1",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zdrofit-warszawa-wola-mennica-legacy-tower/",
+   "nazwa": "Warszawa Wola Mennica Towers ul. Prosta 18",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zdrofit-witawa/",
+   "nazwa": "Gdynia Witawa ul. Wielkokacka 2",
+   "karty": [
+    "multisport",
+    "mylife",
+    "beactive"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zerniki-wroclawskie-zasluczanska/",
+   "nazwa": "Żerniki Wrocławskie Zasłuczańska 2a Zasłuczańska 2a",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zgorzelec-plaza/",
+   "nazwa": "Zgorzelec Plaza ul. Armii krajowej 52",
+   "karty": [
+    "multisport",
+    "fitprofit"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zielona-gora-alpha/",
+   "nazwa": "Zdrofit Zielona Góra Alpha ul. Wrocławska 17b | fitness klub i siłownia",
+   "karty": [
+    "multisport"
+   ]
+  },
+  {
+   "url": "https://zdrofit.pl/kluby-fitness/zory-zjednoczonej-europy/",
+   "nazwa": "Żory Zjednoczonej Europy al. Zjednoczonej Europy 39",
+   "karty": [
+    "multisport"
+   ]
+  }
+ ]
+}
