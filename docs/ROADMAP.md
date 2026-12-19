@@ -12,9 +12,10 @@
 ## Teraz (kolejność ustalona)
 1. Widżety na ekran główny w trzech rozmiarach, seria za 2 treningi w tygodniu (niezależnie od celu), zielony płomień po roku.
 2. „Możesz znać”: podpowiedzi znajomych znajomych (tylko za zgodą), zaproszenie linkiem i kodem QR.
-3. Ekipy: małe grupy z rankingiem tygodnia i wspólnym celem.
-4. Superserie i dropsety bez zaśmiecania treningu.
-5. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
+3. Ekipy (od 10 poziomu): herb (kształt, kolor, znak albo własne zdjęcie), wspólny cel i seria ekipy, ranking tygodnia w ekipie i ranking ekip (średnio na osobę), dodawanie znajomych z ekipy jednym przyciskiem, prywatność (tylko z zaproszenia albo na prośbę, każdy sam wybiera, co ekipa widzi z jego treningów), admini.
+4. Czat ekipy i wiadomości prywatne (od znajomych albo osób z ekip, do wyboru), filtr tylko najcięższych wulgaryzmów i obelg, zgłaszanie i blokowanie przed wydaniem.
+5. Superserie i dropsety bez zaśmiecania treningu.
+6. Trening z kumplem: wspólny trening na żywo, seria kumpla na ekranie, wspólne podsumowanie i odznaka.
 
 ## Do zapamiętania
 - Przed Sklepem Google Play: plik AAB, formularz bezpieczeństwa danych, moderacja (zgłoś post, komentarz i osobę, blokowanie), dopiero potem posty publiczne.
