@@ -1,0 +1,21 @@
+name: Położenie klubów Zdrofit
+# Jednorazowo: współrzędne i adresy klubów Zdrofit spoza OpenStreetMap, ze stron klubów (przeglądarka bez okna).
+on:
+  push:
+    branches: [data/silownie]
+    paths: ['scripts/zdrofit_polozenie.js', '.github/workflows/zdrofit-polozenie.yml']
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/zdrofit_polozenie.js
+      - run: |
+          git config user.name "forge-bot"; git config user.email "forge-bot@users.noreply.github.com"
+          git add data/zdrofit-polozenie.json; git commit -m "Położenie klubów Zdrofit spoza OSM"; git pull --rebase; git push
