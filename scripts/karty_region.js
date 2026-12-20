@@ -22,6 +22,7 @@ async function allowed(page, u) {
   const p = new URL(u).pathname; return !dis.some((d) => p.startsWith(d));
 }
 async function scan(page, u) {
+  try { new URL(u); } catch (e) { return { url: u, blad: 'zly adres' }; }
   if (!(await allowed(page, u))) return { url: u, blad: 'robots' };
   try {
     await page.goto(u, { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -46,7 +47,7 @@ async function scan(page, u) {
   const out = []; const seen = new Set();
   const save = () => fs.writeFileSync('data/karty-region.json', JSON.stringify(out, null, 0));
   for (const [u, ids] of Object.entries(region)) {
-    const r = await scan(page, u); delete r.linki; r.osm = ids; out.push(r); seen.add(u); await page.waitForTimeout(2000);
+    const r = await scan(page, u.split(/[;\s]/)[0]); delete r.linki; r.osm = ids; out.push(r); if (out.length % 20 === 0) save(); seen.add(u); await page.waitForTimeout(2000);
   }
   save(); console.log('region stron', out.length);
   for (const s of SIECI) {
