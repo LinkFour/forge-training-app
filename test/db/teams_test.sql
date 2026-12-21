@@ -55,6 +55,10 @@ select set_config('request.uid', :'e', false) \gset
 select t.ok(team_friend(:'tid', :'g') = 'accepted', 'odwzajemnione zaproszenie od razu przyjęte');
 select t.ok(team_invite(:'tid', :'j') = 'notfriend', 'zaprosić można tylko znajomego');
 select t.ok(team_invite(:'tid', :'h') = 'sent', 'Herszt zaprasza znajomego');
+select t.ok(jsonb_array_length(team_get(:'tid')->'requests') = 0 and jsonb_array_length(team_get(:'tid')->'invited') = 1, 'wysłane zaproszenie nie udaje prośby o dołączenie');
+select t.ok(team_answer(:'tid', :'h', true) = 'notfound', 'zaproszenia nie da się przyjąć za kogoś');
+select t.ok(team_uninvite(:'tid', :'h') = 'ok' and jsonb_array_length(team_get(:'tid')->'invited') = 0, 'cofnięcie zaproszenia');
+select t.ok(team_invite(:'tid', :'h') = 'sent', 'ponowne zaproszenie');
 select set_config('request.uid', :'h', false) \gset
 select t.ok((select count(*) = 1 from team_invites() where team_id = :'tid'), 'zaproszony widzi zaproszenie');
 select t.ok(team_invite_answer(:'tid', true) = 'joined', 'przyjęcie zaproszenia działa');
@@ -70,14 +74,16 @@ select set_config('request.uid', :'e', false) \gset
 select t.ok(team_update(:'tid', null, null, null, 'request') = 'ok', 'Herszt zmienia prywatność');
 select set_config('request.uid', :'j', false) \gset
 select t.ok((select count(*) = 0 from team_discover()), 'ekipę na prośbę widzą tylko znajomi członków');
-select t.ok(team_ask(:'tid') = 'notfound', 'obcy nie prosi o dołączenie');
+select t.ok((select count(*) = 1 from team_all() where id = :'tid' and not mine), 'ekipa na prośbę jest na liście wszystkich ekip');
+select t.ok(team_ask(:'tid') = 'sent', 'każdy może poprosić o dołączenie do ekipy na prośbę');
 select set_config('request.uid', :'f', false) \gset
 select t.ok((select count(*) = 1 from team_discover() where id = :'tid'), 'znajomy członka widzi ekipę na prośbę');
 select t.ok(team_ask(:'tid') = 'sent', 'prośba o dołączenie wysłana');
 select set_config('request.uid', :'h', false) \gset
 select t.ok(team_answer(:'tid', :'f', true) = 'perm', 'Rekrut nie przyjmuje próśb');
 select set_config('request.uid', :'e', false) \gset
-select t.ok(jsonb_array_length(team_get(:'tid')->'requests') = 1, 'Herszt widzi prośbę');
+select t.ok(jsonb_array_length(team_get(:'tid')->'requests') = 2, 'Herszt widzi prośby');
+select t.ok(team_answer(:'tid', :'j', false) = 'declined', 'Herszt odrzuca prośbę');
 select t.ok(team_answer(:'tid', :'f', true) = 'joined', 'Herszt przyjmuje prośbę');
 select t.ok((team_get(:'tid')->'members') @> jsonb_build_array(jsonb_build_object('nick', 'Ekipa_F')), 'nowa osoba na liście członków');
 
@@ -99,8 +105,11 @@ select set_config('request.uid', :'f', false) \gset
 select t.ok((team_get(:'tid')->>'my_rank')::int = 1, 'Rekrut po tygodniu jest Członkiem');
 
 \warn '--- ekipy: cel i seria'
+reset role; update team_members set joined_at = now() - interval '8 days' where team_id = :'tid'; set role authenticated;
 select set_config('request.uid', :'e', false) \gset
-select t.ok(team_update(:'tid', null, null, 3, null) = 'ok', 'Herszt ustawia cel tygodnia');
+select t.ok(team_update(:'tid', null, null, 9, null) = 'goal', 'cel na osobę najwyżej 7 treningów');
+select t.ok(team_update(:'tid', null, null, 1, null) = 'ok', 'Herszt ustawia treningi na osobę');
+select t.ok((select goal = 3 and total = 0 from team_mine() where id = :'tid'), 'cel ekipy = treningi na osobę × liczba osób');
 reset role; select t.age(:'e', 10); set role authenticated;
 update profiles set wk = 50 where user_id = :'e';
 select t.ok((select wk = 3 from profiles where user_id = :'e'), 'treningi rosną najwyżej o 3 na zapis');
@@ -110,6 +119,29 @@ insert into team_weeks (team_id, wk, total, goal) values (:'tid', team_week() - 
 set role authenticated;
 select t.ok((select streak = 2 from team_mine() where id = :'tid'), 'seria liczy tygodnie z rzędu i przerywa się na tygodniu bez celu');
 select t.ok((select (m->>'wk')::int = 3 from jsonb_array_elements(team_get(:'tid')->'members') m where m->>'nick' = 'Ekipa_E'), 'ranking ekipy widzi treningi w tygodniu');
+reset role;
+alter table profiles disable trigger user; update profiles set wk = 2, wkd = team_week() where user_id = :'h'; alter table profiles enable trigger user;
+select team_add(:'tid', :'h');
+update team_members set joined_at = team_w0() + interval '1 day' where team_id = :'tid' and user_id = :'h';
+set role authenticated;
+select t.ok((select goal = 3 from team_mine() where id = :'tid'), 'po zrobionym celu nowa osoba go nie podnosi');
+select t.ok((select (m->>'wk')::int = 0 from jsonb_array_elements(team_get(:'tid')->'members') m where m->>'nick' = 'Ekipa_H'), 'treningi sprzed dołączenia się nie liczą');
+reset role;
+alter table profiles disable trigger user; update profiles set wk = 3, wkd = team_week() where user_id = :'h'; update profiles set wk = 1 where user_id = :'e'; alter table profiles enable trigger user;
+delete from team_weeks where team_id = :'tid' and wk = team_week();
+set role authenticated;
+select t.ok((select goal = 4 and total = 2 from team_mine() where id = :'tid'), 'przed zrobieniem celu nowa osoba podnosi go o swoją część, liczą się jej treningi od dołączenia');
+reset role;
+update team_members set joined_at = team_w0() + interval '5 days 1 hour' where team_id = :'tid' and user_id = :'h';
+delete from team_weeks where team_id = :'tid' and wk = team_week();
+set role authenticated;
+select t.ok((select goal = 3 and total = 1 from team_mine() where id = :'tid'), 'dołączenie od soboty: bez udziału w tym tygodniu');
+select set_config('request.uid', :'h', false) \gset
+select t.ok((select not my_in from team_mine() where id = :'tid'), 'aplikacja wie, że ta osoba dołączyła pod koniec tygodnia');
+select t.ok(team_score(:'tid', 10, null) is null, 'dołączający od soboty nie zbiera punktów w wyzwaniu');
+select t.ok(team_leave(:'tid') = 'left', 'wyjście');
+reset role; alter table profiles disable trigger user; update profiles set wk = 3 where user_id = :'e'; alter table profiles enable trigger user; delete from team_weeks where team_id = :'tid' and wk = team_week(); set role authenticated;
+select set_config('request.uid', :'e', false) \gset
 
 \warn '--- ekipy: wyzwanie tygodnia'
 select t.ok((select ch_part is not null and ch_mod is not null from team_mine() where id = :'tid'), 'partia i bonus ustalone, zanim ktokolwiek zakręci');
@@ -138,7 +170,7 @@ select t.ok((team_spin(:'tid')->>'part') not in ('klata', 'plecy'), 'partia nie 
 select t.ok((team_get(:'tid')->'prev'->'top'->0->>'pts')::int = 55, 'wyniki poprzedniego tygodnia do ceremonii');
 
 \warn '--- ekipy: herb i znaki tylko dla wybranych'
-select t.fails($q$select team_create('Druga', '{"s":"shield","c":"pink","y":"pig"}')$q$, 'crest', 'świnka niedostępna przy zakładaniu');
+select t.fails($q$select team_create('Druga', '{"s":"shield","c":"copper","y":"wolf"}')$q$, 'limit', 'jedna ekipa na osobę');
 reset role; insert into team_syms values ('y:pig', :'tid'), ('c:pink', :'tid'); set role authenticated;
 select t.ok(team_update(:'tid', null, '{"s":"round","c":"pink","y":"pig"}', null, null) = 'ok', 'ekipa z przydziałem może mieć świnkę');
 select t.ok(team_update(:'tid', null, '{"s":"hex","c":"gold","img":"0123456789abcdef","fit":"fit"}', null, null) = 'ok', 'herb z własnym zdjęciem');
@@ -167,3 +199,44 @@ select t.ok(not feed_valid('{"occ":{"k":"king","p":"plecy","t":"Wilki","pts":88,
 select t.ok(not feed_valid('{"occ":{"k":"hack","p":"plecy","t":"Wilki","pts":88,"c":{}}}'), 'tylko znane rodzaje wpisów');
 select t.ok(not feed_valid('{"occ":{"k":"king","p":"<b>x</b>","t":"Wilki","pts":88,"c":{}}}'), 'partia tylko jako krótki kod');
 select t.ok(feed_valid('{"min":30,"sets":10,"vol":1000,"ex":[],"prs":[]}'), 'zwykły trening dalej przechodzi');
+
+\warn '--- ekipy: czat'
+reset role;
+delete from team_members where user_id in (:'e', :'f', :'g', :'h', :'j');
+alter table profiles disable trigger user; update profiles set lvl = 12 where user_id = :'h'; alter table profiles enable trigger user;
+set role authenticated;
+select set_config('request.uid', :'e', false) \gset
+select t.fails($q$select team_create('Druga', '{"s":"shield","c":"pink","y":"pig"}')$q$, 'crest', 'świnka niedostępna przy zakładaniu');
+select team_create('Czatownicy', '{"s":"hex","c":"blue","y":"bolt"}') as cid \gset
+select t.ok(team_invite(:'cid', :'f') = 'sent', 'zaproszenie do drugiej ekipy');
+select set_config('request.uid', :'f', false) \gset
+select t.ok(team_invite_answer(:'cid', true) = 'joined', 'dołączenie');
+select t.ok((select count(*) = 1 from jsonb_array_elements(team_chat(:'cid', 0)) m where m->>'k' = 'sys' and m->>'b' = 'join' and m->>'n' = 'Ekipa_F'), 'w czacie wpis o dołączeniu');
+select team_say(:'cid', '  Cześć ekipa!  ') as m1 \gset
+select t.ok((select m->>'b' = 'Cześć ekipa!' from jsonb_array_elements(team_chat(:'cid', 0)) m where (m->>'id')::bigint = :m1), 'wiadomość zapisana bez spacji na brzegach');
+select t.ok(jsonb_array_length(team_chat(:'cid', :m1)) = 0, 'odczyt tylko nowszych');
+select t.fails(format('select team_say(%L, %L)', :'cid', repeat('x', 501)), 'long', 'za długa wiadomość');
+select team_say(:'cid', $x$'); drop table team_msgs; --$x$) as mi \gset
+select t.ok((select m->>'b' = $x$'); drop table team_msgs; --$x$ from jsonb_array_elements(team_chat(:'cid', 0)) m where (m->>'id')::bigint = :mi), 'tekst w stylu SQL zapisany dosłownie, nic się nie wykonuje');
+select team_say(:'cid', E'ab\u202Ecd\u0007ef') as mb \gset
+select t.ok((select m->>'b' = 'abcdef' from jsonb_array_elements(team_chat(:'cid', 0)) m where (m->>'id')::bigint = :mb), 'znaki sterujące i odwracanie tekstu usunięte');
+select t.fails(format('select team_say(%L, %L)', :'cid', '   '), 'empty', 'pusta wiadomość');
+select set_config('request.uid', :'j', false) \gset
+select t.ok(team_chat(:'cid', 0) is null, 'obcy nie czyta czatu');
+select t.fails(format('select team_say(%L, %L)', :'cid', 'spam'), 'perm', 'obcy nie pisze');
+select set_config('request.uid', :'e', false) \gset
+select t.ok((select last_msg = :mb from team_mine() where id = :'cid'), 'lista ekip zna ostatnią wiadomość');
+select t.ok(team_msg_del(:'cid', :m1) = 'ok', 'Herszt usuwa wiadomość Rekruta');
+select set_config('request.uid', :'f', false) \gset
+select team_say(:'cid', 'druga') as m2 \gset
+select set_config('request.uid', :'e', false) \gset
+select team_say(:'cid', 'od szefa') as m3 \gset
+select set_config('request.uid', :'f', false) \gset
+select t.ok(team_msg_del(:'cid', :m3) = 'perm', 'Rekrut nie usuwa cudzej wiadomości');
+select t.ok(team_msg_del(:'cid', :m2) = 'ok', 'autor usuwa swoją');
+select t.fails(format('select count(team_say(%L, %L)) from generate_series(1, 20)', :'cid', 'flood'), 'slow', 'limit 15 wiadomości na minutę');
+select set_config('request.uid', :'e', false) \gset
+select t.ok(team_set_rank(:'cid', :'f', 3) = 'ok', 'awans');
+select t.ok((select count(*) = 1 from jsonb_array_elements(team_chat(:'cid', 0)) m where m->>'k' = 'sys' and m->>'b' = 'rank:3'), 'w czacie wpis o awansie');
+select t.fails('select team_sys(gen_random_uuid(), null, $$x$$)', 'permission denied', 'wpisów systemowych nie da się dodać z aplikacji');
+reset role;

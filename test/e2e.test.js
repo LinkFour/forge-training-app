@@ -435,7 +435,7 @@ test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Po
     S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
     save(); build();
     const q = A.q.cur;
-    return { n: q.L.length, first: q.L[0].k, xp: A.xp - (A.axp || 0) - (A.sxp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+    return { n: q.L.length, first: q.L.some((x) => x.k === 'tr') ? 'tr' : q.L[0].k, xp: A.xp - (A.axp || 0) - (A.sxp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
   });
   assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
   assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
@@ -1276,34 +1276,45 @@ test('długa nazwa treningu nie wypycha przycisku Zakończ', async () => {
   assert.deepEqual(errors, []);
 });
 
-test('ekipy: lista, widok ekipy, zaproszenie z QR i dołączanie kodem', async () => {
+test('ekipy: baner, zakładki Ekipa, Czat i Wszystkie ekipy, zaproszenie z QR, prośby, kod', async () => {
   const { page, errors } = await openApp(browser);
   await page.evaluate(() => {
     const me = '00000000-0000-0000-0000-000000000001';
     sbS = { id: me, email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14;
     FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }; FR.list = [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }]; FR.t = Date.now(); FR.inv = [];
     const team = { id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' }, privacy: 'invite', goal: 10, created_at: '2026-11-03T10:00:00Z', code: 'WATAHA7', code_exp: new Date(Date.now() + 5 * 864e5).toISOString(), streak: 3, my_rank: 4, my_perms: 127, ranks: [], syms: [],
-      members: [{ user_id: me, nick: 'Kuba', lvl: 14, strk: 3, wk: 4, rank: 4, joined_at: '2026-11-03T10:00:00Z' }, { user_id: 'x2', nick: '<b>Ola</b>', lvl: 9, strk: 0, wk: 2, rank: 0, friend: false, joined_at: '2026-12-18T10:00:00Z' }], requests: [] };
-    window.__calls = [];
+      members: [{ user_id: me, nick: 'Kuba', lvl: 14, strk: 3, wk: 4, rank: 4, joined_at: '2026-11-03T10:00:00Z' }, { user_id: 'x2', nick: '<b>Ola</b>', lvl: 9, strk: 0, wk: 2, rank: 0, friend: false, joined_at: '2026-12-18T10:00:00Z' }],
+      requests: [{ user_id: 'q1', nick: 'Tomek', lvl: 3 }], invited: [{ user_id: 'f9', nick: 'Zaproszona', lvl: 2 }] };
+    window.__calls = []; window.__msgs = [{ id: 1, u: 'x2', n: 'Ola', k: 'sys', b: 'join', at: new Date().toISOString() }, { id: 2, u: 'x2', n: 'Ola', k: 'msg', b: 'Kurwa, ale dziś było ciężko', at: new Date().toISOString() }];
     window.sbRest = async (m, p, b) => { window.__calls.push([p, b]);
-      if (p === 'rpc/team_mine') return [{ id: 't1', name: 'Wilki', crest: team.crest, members: 2, total: 6, goal: 10, streak: 3, my_rank: 4, nicks: ['Ola'] }];
+      if (p === 'rpc/team_mine') return [{ id: 't1', name: 'Wilki', crest: team.crest, members: 2, total: 6, goal: 10, streak: 3, my_rank: 4, nicks: ['Ola'], last_msg: 2 }];
       if (p === 'rpc/team_invites' || p === 'rpc/team_discover') return [];
+      if (p === 'rpc/team_all') return [{ id: 't9', name: 'Byki', crest: { s: 'round', c: 'red', y: 'bull' }, members: 6, avg: 3.2, mine: false, asked: false, friends: [] }, { id: 't1', name: 'Wilki', crest: team.crest, members: 2, avg: 3, mine: true, asked: false, friends: [] }];
       if (p === 'rpc/team_get') return JSON.parse(JSON.stringify(team));
       if (p === 'rpc/team_join') return { r: 'expired' };
       if (p === 'rpc/team_friend') return 'sent';
+      if (p === 'rpc/team_answer') return 'joined';
+      if (p === 'rpc/team_uninvite') return 'ok';
+      if (p === 'rpc/team_chat') return window.__msgs.filter((x) => x.id > (b.p_after || 0));
+      if (p === 'rpc/team_say') { window.__msgs.push({ id: 3, u: me, n: 'Kuba', k: 'msg', b: b.p_body, at: new Date().toISOString() }); return 3; }
       if (p.startsWith('profiles?select')) return [{ nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }];
       if (p === 'rpc/fr_list') return [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }];
       return null; };
     S._zt = 'team'; location.hash = '#znajomi'; renderZnajomi();
   });
-  await page.waitForSelector('.tmcard');
-  assert.match(await page.textContent('.tmcard'), /Wilki/);
-  assert.match(await page.textContent('.tmcard'), /Ty i Ola/);
-  await page.click('.tmcard');
+  await page.waitForSelector('.tmban');
+  assert.match(await page.textContent('.tmban'), /Wilki/);
+  assert.ok(!(await page.$('[data-tm="new"]')), 'w ekipie nie ma przycisku Załóż ekipę');
+  assert.ok(!(await page.$('[data-tm="back"]')), 'bez cofania, ekipa jest od razu');
   await page.waitForSelector('.tmrk');
-  const txt = await page.textContent('#v-znajomi');
-  assert.match(txt, /Brakuje 4 do niedzieli/, 'cel liczy treningi członków');
+  assert.match(await page.textContent('#v-znajomi'), /Brakuje 4 do niedzieli/);
   assert.ok(!(await page.$('#v-znajomi .tmrk b b')), 'nick z kodem HTML nie wstrzykuje znaczników');
+  assert.match(await page.textContent('#v-znajomi'), /Chcą dołączyć[\s\S]*Tomek/);
+  assert.match(await page.textContent('#v-znajomi'), /Zaproszeni[\s\S]*Zaproszona/, 'wysłane zaproszenia osobno, nie jako prośby');
+  await page.click('[data-tm="qyes"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_answer' && c[1].p_user === 'q1'));
+  await page.click('[data-tm="uninv"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_uninvite' && c[1].p_user === 'f9'));
   await page.click('[data-tm="fr"]');
   await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_friend' && c[1].p_user === 'x2'));
   await page.click('[data-tm="invite"]');
@@ -1311,11 +1322,37 @@ test('ekipy: lista, widok ekipy, zaproszenie z QR i dołączanie kodem', async (
   assert.match(await page.textContent('#sheet'), /WATAHA7/);
   assert.equal(await page.evaluate(() => qrMake('https://linkfour.github.io/forge-training-app/?ekipa=WATAHA7').length), 33, 'QR wersji 4');
   await page.click('#sheet .tmpick'); assert.match(await page.textContent('#tm_inv'), /Zaproś 1 osobę/);
-  await page.evaluate(() => { closeSheet(); tmCodeSheet('ZLYKOD1'); });
+  await page.evaluate(() => closeSheet()); await page.waitForTimeout(300);
+  await page.click('[data-tm="tv"][data-k="chat"]');
+  await page.waitForSelector('.tmb');
+  const chat = await page.textContent('#tmmsgs');
+  assert.match(chat, /Ola dołącza do ekipy/); assert.match(chat, /K\*+, ale dziś było ciężko/, 'najcięższe słowa zasłonięte');
+  await page.fill('#tm_msg', 'Jutro 18:00?');
+  await page.click('[data-tm="say"]');
+  await page.waitForFunction(() => /Jutro 18:00\?/.test(document.getElementById('tmmsgs').textContent));
+  assert.equal(await page.inputValue('#tm_msg'), '');
+  await page.click('[data-tm="tv"][data-k="all"]');
+  await page.waitForSelector('.tmall');
+  assert.match(await page.textContent('.tmall'), /Byki[\s\S]*Wilki/); assert.match(await page.textContent('.tmall'), /Wasza/);
+  assert.ok(!(await page.$('.tmall [data-tm="ask"]')), 'w ekipie nie prosisz o drugą');
+  await page.evaluate(() => { tmChatStop(); closeSheet(); tmCodeSheet('ZLYKOD1'); });
   await page.click('[data-tm="join"]');
   await page.waitForFunction(() => /wygasł/.test(document.getElementById('fr_err').textContent));
-  await page.evaluate(() => { closeSheet(); A.lvl = 4; S._tm = null; renderZnajomi(); });
-  await page.waitForTimeout(400);
+  assert.deepEqual(errors, []);
+});
+
+test('ekipy: bez ekipy widać zaproszenia, założenie od 10 poziomu, dołączanie i listę ekip', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 4;
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 4, strk: 0 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    window.sbRest = async (m, p) => p === 'rpc/team_mine' ? [] : p === 'rpc/team_invites' ? [{ team_id: 't3', name: 'Byki', crest: { s: 'round', c: 'red', y: 'bull' }, members: 6, by_nick: 'Marek' }] : p === 'rpc/team_all' ? [{ id: 't9', name: 'Orły', crest: { s: 'hex', c: 'blue', y: 'eagle' }, members: 3, avg: 2, mine: false, asked: false, friends: ['Iza'] }] : [];
+    S._zt = 'team'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tminv');
+  await page.waitForSelector('.tmall');
+  assert.ok(await page.$('.tmall [data-tm="ask"]'), 'można poprosić o dołączenie');
+  assert.match(await page.textContent('#v-znajomi'), /od 10 poziomu/);
   await page.click('[data-tm="new"]');
   assert.ok(!(await page.$('#tm_name')), 'poniżej 10 poziomu kreator się nie otwiera');
   assert.deepEqual(errors, []);
@@ -1409,5 +1446,30 @@ test('przełączanie zakładek w odznakach nie przewija na górę', async () => 
   assert.ok(after > 100 && seg >= segB - 4, `zostaje przy odznakach (${before} -> ${after}, przełącznik ${segB} -> ${seg}px)`);
   await page.evaluate(() => { location.hash = '#trening'; });
   await page.waitForFunction(() => $('main').scrollTop === 0);
+  assert.deepEqual(errors, []);
+});
+
+test('czat ekipy: żadna wiadomość ani nick nie wstrzyknie kodu', async () => {
+  const { page, errors } = await openApp(browser);
+  const dialogs = []; page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
+  const P = ['<img src=x onerror="window.__pwn=1">', '"><script>window.__pwn=1</script>', "'><svg onload=window.__pwn=1>", '<a href="javascript:window.__pwn=1">klik</a>', '${window.__pwn=1}', '<iframe srcdoc="<script>parent.__pwn=1</script>">', 'ab\u202Ecd', '<style>*{display:none}</style>'];
+  await page.evaluate((P) => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14; FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    const msgs = P.map((b, i) => ({ id: i + 1, u: 'x' + i, n: P[(i + 1) % P.length], av: '"><img src=x onerror=window.__pwn=1>', k: 'msg', b, at: new Date().toISOString() }));
+    msgs.push({ id: 99, u: 'x1', n: '<b onmouseover=window.__pwn=1>Ola</b>', k: 'sys', b: 'rank:3"><img src=x onerror=window.__pwn=1>', at: new Date().toISOString() });
+    window.sbRest = async (m, p, b) => p === 'rpc/team_mine' ? [{ id: 't1', name: '<img src=x onerror=window.__pwn=1>', crest: { s: 'shield', c: 'copper', y: 'wolf' }, members: 2, total: 0, goal: 4, streak: 0, my_rank: 0, last_msg: 99 }]
+      : p === 'rpc/team_chat' ? msgs.filter((x) => x.id > (b.p_after || 0)) : p === 'rpc/team_get' ? { id: 't1', name: '<img src=x onerror=window.__pwn=1>', crest: { s: 'shield', c: 'copper', y: 'wolf' }, members: [], ranks: [{ rank: 3, name: '<img src=x onerror=window.__pwn=1>', perms: 0 }], my_rank: 0, my_perms: 0, goal: 4, created_at: new Date().toISOString() } : [];
+    S._zt = 'team'; S._tv = 'chat'; location.hash = '#znajomi'; renderZnajomi();
+  }, P);
+  await page.waitForSelector('.tmb');
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => ({ pwn: window.__pwn, bad: document.querySelectorAll('#v-znajomi script, #v-znajomi iframe, #v-znajomi style, #v-znajomi [onerror], #v-znajomi [onload], #v-znajomi [onmouseover], #v-znajomi a[href^="javascript"]').length,
+    txt: document.getElementById('tmmsgs').textContent, bidi: /\u202E/.test(document.getElementById('tmmsgs').textContent) }));
+  assert.equal(r.pwn, undefined, 'żaden kod się nie wykonał');
+  assert.equal(r.bad, 0, 'brak wstrzykniętych elementów');
+  assert.match(r.txt, /<img src=x onerror/, 'treść widać jako zwykły tekst');
+  assert.equal(r.bidi, false, 'znak odwracania tekstu usunięty');
+  assert.deepEqual(dialogs, []);
+  await page.evaluate(() => tmChatStop());
   assert.deepEqual(errors, []);
 });

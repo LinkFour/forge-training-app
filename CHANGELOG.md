@@ -14,6 +14,14 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ceremonia na początku tygodnia: podium z koroną dla Króla partii oraz tytuły Rekordzista i Wszechstronny. Król partii dostaje wpis okolicznościowy w Aktywności, który znajomi mogą polubić i skomentować.
 - Zadania tygodnia z rzadkością (od tygodnia 21 grudnia): zwykłe +60 XP, rzadkie +90, epickie +130 i rzadko trafiające się legendarne +180. Więcej rodzajów zadań (21 zamiast 7), m.in. trening w weekend, dwa dni z rzędu, serie z masą ciała, push, pull i nogi w jednym tygodniu, rekordy w kilku ćwiczeniach, więcej podniesionych ton niż zwykle. Zadania są ułożone od łatwych do trudnych i oznaczone kolorem.
 - Raz w tygodniu jedno niezrobione zadanie możesz zamienić na inne. Nowe może wypaść z innej rzadkości.
+- Zakładka Ekipy jak w grach: baner ekipy (herb, skład, seria, cel, miejsce w rankingu) i trzy okna: Ekipa, Czat i Wszystkie ekipy. Jesteś w jednej ekipie naraz, więc ekipa otwiera się od razu, bez cofania.
+- Czat ekipy z wpisami o dołączeniu i awansach. Najcięższe przekleństwa zasłonięte, wiadomości znikają po 90 dniach, a kod wklejony w wiadomość nigdy się nie wykona.
+- Wszystkie ekipy: ranking ekip otwartych na prośby według średniej treningów na osobę. Do takiej ekipy może poprosić każdy.
+- Cel ekipy rośnie ze składem: treningi na osobę (domyślnie 2) razy liczba osób. Kto dołączy w trakcie tygodnia, liczy się od dołączenia i podnosi cel o swoją część, chyba że cel już zrobiony. Kto dołączy od soboty, bierze udział od poniedziałku.
+- Zadanie z treningami ma rzadkość zależną od liczby: 1 trening to zwykłe, 3 rzadkie, 4 epickie, 5 legendarne.
+- Duży przycisk Nowy trening na środku ekranu Trening. Bez przycisku Powtórz ostatni.
+### Poprawione
+- Wysłane zaproszenia do ekipy pokazywały się jako prośby o dołączenie, których nie dało się przyjąć.
 ### Zmienione
 - Głośniejszy i wyraźniejszy dźwięk końca przerwy: dzwonek dwa razy po trzy tony zamiast cichego piknięcia. Przełącznik w Ustawieniach obejmuje też dźwięki losowania i od razu daje posłuchać.
 - Seria liczy każdy tydzień z co najmniej 2 treningami, niezależnie od celu tygodnia. Cel dalej widać osobno, a odznaka „Nie odpuszczam” nie traci zdobytych progów.
