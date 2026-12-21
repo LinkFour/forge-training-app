@@ -3905,7 +3905,7 @@ function lvB(l){l=+l||0;if(l<1)return '';return `<span class="chip lvb" style="-
 /* seria: tygodnie z rzędu z co najmniej 3 treningami */
 const myStrk=()=>streaks().cur;
 function strkFor(uid,v){if(sbS&&uid===sbS.id)return myStrk();const f=(FR.list||[]).find(x=>x.user_id===uid);return (f&&f.strk)||v||0}
-function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} ${plN(w,'tydzień','tygodnie','tygodni')} z rzędu po co najmniej 3 treningi">${w} tyg.</span>`}
+function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} ${plN(w,'tydzień','tygodnie','tygodni')} z rzędu po co najmniej 2 treningi">${w} tyg.</span>`}
 /* krótki, spokojny opis osoby: poziom i seria */
 function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?(w>=2?flame(w,.9):'')+'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
 function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
