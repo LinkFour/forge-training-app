@@ -9,6 +9,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Podium w rankingu znajomych pokazuje serię (płomień i liczbę) nad awatarem i poziom na stopniu.
 - Ekipy (zakładka w Znajomych): paczki do 10 osób z herbem (4 kształty, 7 kolorów, 12 znaków albo własne zdjęcie), wspólnym celem tygodnia, serią ekipy i rankingiem tygodnia. Zakładanie od 10 poziomu, dołączanie od razu: kodem ważnym 7 dni, kodem QR, linkiem albo z zaproszenia od znajomego. Ekipa tylko z zaproszenia albo także na prośbę znajomych członków.
 - Rangi w ekipie: Herszt, Trener, Weteran, Członek i Rekrut, z własnymi nazwami i uprawnieniami do włączania. Rekrut po tygodniu sam awansuje na Członka. Osoby z ekipy dodasz do znajomych jednym dotknięciem.
+- Wyzwanie tygodnia w ekipie: w poniedziałek ktoś z ekipy kręci losowaniem partii (animacja z kartami sylwetek), a potem odsłania się bonus tygodnia o różnej rzadkości, np. Polowanie na rekordy albo legendarny Złoty tydzień. Punkty za serie, różne ćwiczenia, rekordy (procent poprawy własnego wyniku) i komplet części partii. Po każdej serii wyskakuje, ile punktów wpadło.
+- Ceremonia na początku tygodnia: podium z koroną dla Króla partii oraz tytuły Rekordzista i Wszechstronny.
 ### Zmienione
 - Seria liczy każdy tydzień z co najmniej 2 treningami, niezależnie od celu tygodnia. Cel dalej widać osobno, a odznaka „Nie odpuszczam” nie traci zdobytych progów.
 - Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki, wyrównane do środka tekstu.

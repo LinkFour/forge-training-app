@@ -1,7 +1,7 @@
 /* Przeklikanie aplikacji jak użytkownik: trening, historia, zakładki, konto i znajomi (na atrapie serwera). */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { launch, openApp } = require('./helpers');
+const { launch, openApp, seed, workout } = require('./helpers');
 const { createMock } = require('./mock-supabase');
 
 let browser;
@@ -1329,5 +1329,42 @@ test('ekipy: herb z maską, ramką i znakiem albo zdjęciem', async () => {
     return { n: a.querySelectorAll('.crs').length, sy: !!a.querySelector('.s-hex .crsy'), ph: (a.querySelector('.s-round .crf img') || {}).className, bad: a.querySelectorAll('script').length, fr: !!a.querySelector('.crfr') };
   });
   assert.equal(r.n, 3); assert.ok(r.sy); assert.equal(r.ph, 'fit'); assert.equal(r.bad, 0); assert.ok(r.fr, 'ramka z grafik');
+  assert.deepEqual(errors, []);
+});
+
+test('wyzwanie ekipy: punkty za serie, ćwiczenia, rekordy i komplet partii', async () => {
+  const { page, errors } = await openApp(browser);
+  const day = (n) => page.evaluate((n) => dstr(new Date(mondayKey(Date.now()) + 'T12:00:00').getTime() + n * DAY), n);
+  const old = await page.evaluate(() => dstr(Date.now() - 30 * DAY));
+  await seed(page, [
+    await workout(page, old, [['pulldown', [[60, 8]]]]),
+    await workout(page, await day(0), [['pulldown', [[65, 8], [60, 8], [55, 10]]], ['bbrow', [[60, 8], [60, 8]]], ['backext', [[0, 12]]], ['bench', [[80, 5]]]]),
+  ]);
+  const r = await page.evaluate(() => ({ k: tmScore('plecy', 'klasyk'), rek: tmScore('plecy', 'rekordy').pts, zl: tmScore('plecy', 'zloty').pts, kl: tmScore('klata', 'klasyk') }));
+  assert.equal(r.k.s, 6, 'serie na plecy, bez klatki');
+  assert.equal(r.k.e, 3);
+  assert.equal(r.k.r, 1, 'rekord tylko w ćwiczeniu z wcześniejszym wynikiem');
+  assert.equal(r.k.a, 1, 'komplet: szerokie, środek i dolne plecy');
+  assert.equal(r.k.pts, 12 + 30 + 25 + 20);
+  assert.equal(r.rek, 12 + 30 + 50 + 20, 'bonus rekordy podwaja punkty za rekordy');
+  assert.equal(r.zl, 24 + 30 + 25 + 20, 'złoty tydzień: 4 pkt za serię');
+  assert.equal(r.kl.s, 1); assert.equal(r.kl.a, 0, 'klatka: komplet dopiero od 3 ćwiczeń');
+  assert.match(await page.evaluate(() => tmPartImg('plecy')), /^(blob:|data:image\/svg)/);
+  assert.deepEqual(errors, []);
+});
+
+test('wyzwanie ekipy: losowanie kończy się na wyniku z bazy i pokazuje bonus', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; S.set.snd = 0;
+    window.sbRest = async (m, p) => p === 'rpc/team_spin' ? { part: 'nogi', mod: 'odkrywca', mine: true, by_nick: 'Kuba' } : null;
+    tmSpin({ id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' } }, null);
+  });
+  await page.click('.spgo');
+  await page.waitForSelector('.spc.win', { timeout: 9000 });
+  assert.match(await page.textContent('.spc.win'), /Nogi/);
+  await page.waitForSelector('.spok', { timeout: 6000 });
+  assert.match(await page.textContent('.spfr'), /Odkrywca/);
+  assert.match(await page.textContent('.spfoot'), /Królem Nóg/);
   assert.deepEqual(errors, []);
 });

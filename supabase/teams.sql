@@ -98,6 +98,30 @@ create table if not exists public.team_log (
 );
 create index if not exists team_log_user on public.team_log (user_id, at);
 
+-- Wyzwanie tygodnia: partia losowana raz na tydzień (kto pierwszy otworzy ekipę, ten kręci) i bonus tygodnia.
+create table if not exists public.team_ch (
+  team_id uuid        not null references public.teams (id) on delete cascade,
+  wk      date        not null,
+  part    text        not null check (part in ('klata', 'plecy', 'barki', 'rece', 'nogi', 'tyl', 'brzuch')),
+  mod     text        not null check (mod in ('klasyk', 'rekordy', 'odkrywca', 'razem', 'zloty')),
+  by_user uuid        references auth.users (id) on delete set null,
+  at      timestamptz not null default now(),
+  primary key (team_id, wk)
+);
+-- Punkty w wyzwaniu: liczy je aplikacja z treningów tygodnia, baza pilnuje granic.
+create table if not exists public.team_pts (
+  team_id uuid        not null references public.teams (id) on delete cascade,
+  wk      date        not null,
+  user_id uuid        not null references auth.users (id) on delete cascade,
+  pts     smallint    not null default 0 check (pts between 0 and 400),
+  d       jsonb,
+  at      timestamptz not null default now(),
+  primary key (team_id, wk, user_id)
+);
+alter table public.team_ch enable row level security;
+alter table public.team_pts enable row level security;
+revoke all on public.team_ch, public.team_pts from anon, authenticated;
+
 alter table public.teams enable row level security;
 alter table public.team_members enable row level security;
 alter table public.team_ranks enable row level security;
@@ -220,9 +244,10 @@ begin
   return t;
 end $$;
 
+drop function if exists public.team_mine();
 -- Moje ekipy: herb, liczba osób, treningi w tym tygodniu, cel i seria ekipy.
 create or replace function public.team_mine()
-returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[])
+returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[], ch_part text, ch_mod text)
 language sql stable security definer set search_path = '' as $$
   select t.id, t.name, t.crest,
          (select count(*)::int from public.team_members m where m.team_id = t.id),
@@ -230,7 +255,9 @@ language sql stable security definer set search_path = '' as $$
             from public.team_members m join public.profiles p on p.user_id = m.user_id where m.team_id = t.id),
          t.goal, public.team_streak(t.id), public.team_rank_of(t.id, auth.uid()),
          array(select p.nick from public.team_members m join public.profiles p on p.user_id = m.user_id
-                where m.team_id = t.id and m.user_id <> auth.uid() order by m.rank desc, m.joined_at limit 3)
+                where m.team_id = t.id and m.user_id <> auth.uid() order by m.rank desc, m.joined_at limit 3),
+         (select c.part from public.team_ch c where c.team_id = t.id and c.wk = public.team_week()),
+         (select c.mod from public.team_ch c where c.team_id = t.id and c.wk = public.team_week())
   from public.teams t
   where exists (select 1 from public.team_members m where m.team_id = t.id and m.user_id = auth.uid())
   order by t.created_at;
@@ -251,6 +278,14 @@ begin
     'ranks', (select coalesce(jsonb_agg(jsonb_build_object('rank', r.rank, 'name', r.name, 'perms', r.perms) order by r.rank), '[]'::jsonb)
                 from public.team_ranks r where r.team_id = t.id),
     'syms', (select coalesce(jsonb_agg(s.sym), '[]'::jsonb) from public.team_syms s where s.team_id = t.id),
+    'ch', (select jsonb_build_object('part', c.part, 'mod', c.mod, 'at', c.at, 'by_nick', (select p.nick from public.profiles p where p.user_id = c.by_user))
+             from public.team_ch c where c.team_id = t.id and c.wk = w),
+    'pts', (select coalesce(jsonb_agg(jsonb_build_object('user_id', x.user_id, 'pts', x.pts, 'd', x.d)), '[]'::jsonb)
+              from public.team_pts x where x.team_id = t.id and x.wk = w),
+    'prev', (select jsonb_build_object('wk', c.wk, 'part', c.part, 'mod', c.mod,
+               'top', (select coalesce(jsonb_agg(jsonb_build_object('user_id', x.user_id, 'nick', p.nick, 'av', p.av, 'lvl', p.lvl, 'pts', x.pts, 'd', x.d) order by x.pts desc, x.at), '[]'::jsonb)
+                         from public.team_pts x join public.profiles p on p.user_id = x.user_id where x.team_id = t.id and x.wk = c.wk and x.pts > 0))
+             from public.team_ch c where c.team_id = t.id and c.wk = w - 7),
     'members', (select coalesce(jsonb_agg(jsonb_build_object(
         'user_id', p.user_id, 'nick', p.nick, 'lvl', p.lvl, 'strk', p.strk, 'av', p.av,
         'wk', case when p.wkd = w then coalesce(p.wk, 0) else 0 end,
@@ -528,6 +563,42 @@ grant execute on function public.team_create(text, jsonb), public.team_mine(), p
   public.team_invite_answer(uuid, boolean), public.team_discover(), public.team_update(uuid, text, jsonb, int, text),
   public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
   public.team_kick(uuid, uuid), public.team_leave(uuid), public.team_friend(uuid, uuid) to authenticated;
+
+-- Losowanie: partia inna niż w dwóch poprzednich tygodniach, bonus z rzadkością (55% klasyk, po 15% rekordy i odkrywca, 10% razem, 5% złoty).
+create or replace function public.team_spin(p_team uuid) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); w date := public.team_week(); v_part text; v_mod text; r float8; c public.team_ch;
+begin
+  if public.team_rank_of(p_team, me) is null then return null; end if;
+  select * into c from public.team_ch x where x.team_id = p_team and x.wk = w;
+  if not found then
+    select p into v_part from unnest(array['klata', 'plecy', 'barki', 'rece', 'nogi', 'tyl', 'brzuch']) p
+      where p not in (select x.part from public.team_ch x where x.team_id = p_team and x.wk >= w - 14 and x.wk < w) order by random() limit 1;
+    r := random();
+    v_mod := case when r < .55 then 'klasyk' when r < .70 then 'rekordy' when r < .85 then 'odkrywca' when r < .95 then 'razem' else 'zloty' end;
+    insert into public.team_ch (team_id, wk, part, mod, by_user) values (p_team, w, v_part, v_mod, me) on conflict do nothing;
+    select * into c from public.team_ch x where x.team_id = p_team and x.wk = w;
+  end if;
+  return jsonb_build_object('part', c.part, 'mod', c.mod, 'at', c.at, 'mine', c.by_user = me,
+    'by_nick', (select p.nick from public.profiles p where p.user_id = c.by_user));
+end $$;
+
+-- Zapis punktów: tylko członek, tylko w tygodniu z wylosowaną partią, najwyżej +150 na jeden zapis.
+create or replace function public.team_score(p_team uuid, p_pts int, p_d jsonb) returns int
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); w date := public.team_week(); old int; v int;
+begin
+  if public.team_rank_of(p_team, me) is null then return null; end if;
+  if not exists (select 1 from public.team_ch x where x.team_id = p_team and x.wk = w) then return null; end if;
+  if p_d is not null and (jsonb_typeof(p_d) <> 'object' or octet_length(p_d::text) > 300) then p_d := null; end if;
+  select x.pts into old from public.team_pts x where x.team_id = p_team and x.wk = w and x.user_id = me;
+  v := greatest(0, least(coalesce(p_pts, 0), 400, coalesce(old, 0) + 150));
+  insert into public.team_pts (team_id, wk, user_id, pts, d, at) values (p_team, w, me, v, p_d, now())
+    on conflict (team_id, wk, user_id) do update set pts = excluded.pts, d = excluded.d, at = now();
+  return v;
+end $$;
+revoke all on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) from public, anon;
+grant execute on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) to authenticated;
 
 -- Storage: publiczny kubełek na zdjęcia herbów (JPEG do 100 KB), folder ekipy, najwyżej 3 pliki na ekipę.
 -- Wgrywa i usuwa osoba z uprawnieniem 16 (herb i nazwa). Na czystym PostgreSQL (testy) ten fragment się pomija.

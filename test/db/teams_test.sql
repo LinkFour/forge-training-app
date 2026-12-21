@@ -111,6 +111,29 @@ set role authenticated;
 select t.ok((select streak = 2 from team_mine() where id = :'tid'), 'seria liczy tygodnie z rzędu i przerywa się na tygodniu bez celu');
 select t.ok((select (m->>'wk')::int = 3 from jsonb_array_elements(team_get(:'tid')->'members') m where m->>'nick' = 'Ekipa_E'), 'ranking ekipy widzi treningi w tygodniu');
 
+\warn '--- ekipy: wyzwanie tygodnia'
+select t.ok(team_score(:'tid', 10, null) is null, 'bez losowania nie ma punktów');
+select team_spin(:'tid') as sp \gset
+select t.ok((:'sp'::jsonb->>'mine')::boolean and (:'sp'::jsonb->>'part') is not null, 'losowanie zapisuje partię i bonus');
+select set_config('request.uid', :'f', false) \gset
+select t.ok((team_spin(:'tid')->>'part') = (:'sp'::jsonb->>'part') and not (team_spin(:'tid')->>'mine')::boolean, 'druga osoba widzi to samo losowanie');
+select t.ok(team_score(:'tid', 999, '{"s":3}') = 150, 'punkty rosną najwyżej o 150 na zapis');
+select t.ok(team_score(:'tid', 999, null) = 300, 'kolejny zapis dalej z limitem');
+select t.ok(team_score(:'tid', 40, null) = 40, 'punkty mogą spaść po usunięciu treningu');
+select t.ok((select (x->>'pts')::int = 40 from jsonb_array_elements(team_get(:'tid')->'pts') x where x->>'user_id' = :'f'), 'ekipa widzi punkty');
+select t.ok((select ch_part = (:'sp'::jsonb->>'part') from team_mine() where id = :'tid'), 'lista ekip zna partię tygodnia');
+select set_config('request.uid', :'j', false) \gset
+select t.ok(team_spin(:'tid') is null, 'obcy nie losuje');
+select t.ok(team_score(:'tid', 10, null) is null, 'obcy nie dopisuje punktów');
+reset role;
+delete from team_ch where team_id = :'tid';
+insert into team_ch (team_id, wk, part, mod) values (:'tid', team_week() - 7, 'klata', 'klasyk'), (:'tid', team_week() - 14, 'plecy', 'klasyk');
+insert into team_pts (team_id, wk, user_id, pts) values (:'tid', team_week() - 7, :'f', 55);
+set role authenticated;
+select set_config('request.uid', :'e', false) \gset
+select t.ok((team_spin(:'tid')->>'part') not in ('klata', 'plecy'), 'partia nie powtarza się z dwóch poprzednich tygodni');
+select t.ok((team_get(:'tid')->'prev'->'top'->0->>'pts')::int = 55, 'wyniki poprzedniego tygodnia do ceremonii');
+
 \warn '--- ekipy: herb i znaki tylko dla wybranych'
 select t.fails($q$select team_create('Druga', '{"s":"shield","c":"pink","y":"pig"}')$q$, 'crest', 'świnka niedostępna przy zakładaniu');
 reset role; insert into team_syms values ('y:pig', :'tid'), ('c:pink', :'tid'); set role authenticated;
