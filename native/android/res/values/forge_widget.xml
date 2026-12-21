@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="forge_widget_desc">Plan na dziś i cel tygodnia</string>
+    <string name="forge_widget_desc">Ten tydzień, seria i następny trening</string>
+    <string name="fw_s_desc">Seria tygodni i postęp tygodnia</string>
+    <string name="fw_l_desc">Tydzień, ranga z poziomem i ostatni rekord</string>
+    <string name="fw_s_label">Forge: seria</string>
+    <string name="fw_m_label">Forge: tydzień</string>
+    <string name="fw_l_label">Forge: wszystko</string>
+    <string name="fw_empty">Otwórz aplikację, żeby zobaczyć serię</string>
+    <string name="fw_desc">Forge, seria i postęp tygodnia</string>
+    <string name="fw_go">Zacznij trening</string>
 </resources>

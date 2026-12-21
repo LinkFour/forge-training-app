@@ -1,7 +1,7 @@
 /* Przeklikanie aplikacji jak użytkownik: trening, historia, zakładki, konto i znajomi (na atrapie serwera). */
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
-const { launch, openApp } = require('./helpers');
+const { launch, openApp, seed, workout } = require('./helpers');
 const { createMock } = require('./mock-supabase');
 
 let browser;
@@ -435,7 +435,7 @@ test('zadania tygodniowe: liczą się z historii, dają XP i pokazują się w Po
     S.user.push({ d: day(0), t: '10:00', w: 'B', e: [{ n: LIB.squat.h, s: [[80, 8, 'n'], [80, 8, 'n']] }] });
     save(); build();
     const q = A.q.cur;
-    return { n: q.L.length, first: q.L[0].k, xp: A.xp - (A.axp || 0) - (A.sxp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
+    return { n: q.L.length, first: q.L.some((x) => x.k === 'tr') ? 'tr' : q.L[0].k, xp: A.xp - (A.axp || 0) - (A.sxp || 0) - xp0, qxp: q.xp, same: JSON.stringify(questsAll(A.ex, A.prs).cur.L.map((x) => x.k)) === JSON.stringify(q.L.map((x) => x.k)) };
   });
   assert.equal(r.n, 3); assert.equal(r.first, 'tr'); assert.ok(r.same, 'te same zadania przy ponownym liczeniu');
   assert.equal(r.xp, 40 + 20 + r.qxp, 'XP za trening, serie i zadania');
@@ -704,15 +704,42 @@ test('przypomnienie o celu tygodnia: dzień i treść, tylko w aplikacji natywne
   assert.deepEqual(errors, []);
 });
 
-test('widżet: plan na dziś i cel tygodnia', async () => {
+test('widżety: dane na teraz i od poniedziałku, obrazki w rozmiarze widżetu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    S.set.goal = 5; S.user = [];
+    // 3 tygodnie po 2 treningi: seria 3 mimo celu 5
+    for (let w = 0; w < 3; w++) for (let j = 0; j < 2; j++) { const t = Date.now() - w * 7 * 864e5 - j * 3600e3; S.user.push({ d: dstr(t), ts: t, t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80 - w * 5, 8, 'n']] }] }); }
+    S.user.sort((x, y) => x.ts - y.ts); save(); build();
+    const a = wgData(), b = wgData(true);
+    const sz = {};
+    for (const [k, w, h] of [['s', 160, 160], ['m', 330, 160], ['l', 330, 330], ['c', 250, 70]]) { const c = await wgDraw(k, w, h, 2.5, a); sz[k] = [c.width, c.height]; }
+    startCopy('Push A', [['bench', 1, 80, 8]]); const act = wgData(); S.active = null; save();
+    return { a, b, sz, act };
+  });
+  assert.equal(r.a.cur, 3, 'seria za 2 treningi w tygodniu, niezależnie od celu 5');
+  assert.equal(r.a.goal, 5); assert.equal(r.a.thisWk, 2);
+  assert.equal(r.a.days.reduce((x, y) => x + y, 0) >= 1, true);
+  assert.equal(r.b.thisWk, 0, 'od poniedziałku postęp od zera'); assert.equal(r.b.cur, 3, 'seria zostaje, bo w tym tygodniu są 2 treningi');
+  assert.deepEqual(r.b.days, [0, 0, 0, 0, 0, 0, 0]);
+  assert.deepEqual(r.sz, { s: [400, 400], m: [825, 400], l: [825, 825], c: [625, 175] });
+  assert.equal(r.act.lab, 'Trwa trening'); assert.equal(r.act.btn, 'Wróć');
+  assert.ok(r.a.rec && /kg × 8$/.test(r.a.rec.v), 'ostatni rekord z ciężarem i powtórzeniami');
+  assert.deepEqual(errors, []);
+});
+
+test('seria: tydzień z 1 treningiem ją przerywa, odznaka nie spada przy celu 1', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
-    S.set.goal = 3; S.user = [{ d: dstr(Date.now()), t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }]; save(); build();
-    const a = widgetData(); startCopy('Push A', [['bench', 1, 80, 8]]); const b = widgetData(); S.active = null; save();
-    return { a, b };
+    S.set.goal = 1; S.user = [];
+    // ten tydzień 2, poprzedni 1, wcześniej 3 tygodnie po 2
+    const add = (w, n) => { for (let j = 0; j < n; j++) { const t = Date.now() - w * 7 * 864e5 - j * 3600e3; S.user.push({ d: dstr(t), ts: t, t: '09:00', w: 'A', e: [{ n: LIB.bench.h, s: [[80, 8, 'n']] }] }); } };
+    add(0, 2); add(1, 1); add(2, 2); add(3, 2); add(4, 2);
+    S.user.sort((x, y) => x.ts - y.ts); save(); build();
+    const s = streaks(), g = streaks(1), st = cats().find((c) => c.id === 'st');
+    return { cur: s.cur, best: s.best, gBest: g.best, val: st.val };
   });
-  assert.match(r.a.big, /^(Na dziś|Dziś): /); assert.match(r.a.sub, /W tym tygodniu 1 z 3/);
-  assert.equal(r.b.big, 'Trwa trening: Push A');
+  assert.equal(r.cur, 1); assert.equal(r.best, 3); assert.equal(r.gBest, 5); assert.equal(r.val, 5);
   assert.deepEqual(errors, []);
 });
 
@@ -1078,8 +1105,9 @@ test('import ze Stronga: średniki, rozgrzewki, funty i nazwy ćwiczeń', async 
 
 test('płomień serii: od 2 tygodni z celem, bez niego przy pierwszym', async () => {
   const { page, errors } = await openApp(browser);
-  const r = await page.evaluate(() => [flame(1), flame(2), flame(9), flame(30)].map((h) => (h.match(/--fc:([^;]+)/) || [])[1] || ''));
+  const r = await page.evaluate(() => [flame(1), flame(2), flame(9), flame(30), flame(52)].map((h) => (h.match(/--fc:([^;]+)/) || [])[1] || ''));
   assert.equal(r[0], ''); assert.ok(r[1] && r[2] && r[3]); assert.notEqual(r[1], r[3]);
+  assert.equal(r[4], '#3fd592', 'zielony płomień po roku');
   assert.deepEqual(errors, []);
 });
 
@@ -1245,5 +1273,203 @@ test('długa nazwa treningu nie wypycha przycisku Zakończ', async () => {
   await page.waitForSelector('[data-a="finish"]');
   const r = await page.evaluate(() => { const f = document.querySelector('[data-a="finish"]').getBoundingClientRect(); return { right: f.right, w: innerWidth, width: f.width }; });
   assert.ok(r.right <= r.w && r.width > 50, 'Zakończ w całości na ekranie');
+  assert.deepEqual(errors, []);
+});
+
+test('ekipy: baner, zakładki Ekipa, Czat i Wszystkie ekipy, zaproszenie z QR, prośby, kod', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    const me = '00000000-0000-0000-0000-000000000001';
+    sbS = { id: me, email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14;
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }; FR.list = [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }]; FR.t = Date.now(); FR.inv = [];
+    const team = { id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' }, privacy: 'invite', goal: 10, created_at: '2026-11-03T10:00:00Z', code: 'WATAHA7', code_exp: new Date(Date.now() + 5 * 864e5).toISOString(), streak: 3, my_rank: 4, my_perms: 127, ranks: [], syms: [],
+      members: [{ user_id: me, nick: 'Kuba', lvl: 14, strk: 3, wk: 4, rank: 4, joined_at: '2026-11-03T10:00:00Z' }, { user_id: 'x2', nick: '<b>Ola</b>', lvl: 9, strk: 0, wk: 2, rank: 0, friend: false, joined_at: '2026-12-18T10:00:00Z' }],
+      requests: [{ user_id: 'q1', nick: 'Tomek', lvl: 3 }], invited: [{ user_id: 'f9', nick: 'Zaproszona', lvl: 2 }] };
+    window.__calls = []; window.__msgs = [{ id: 1, u: 'x2', n: 'Ola', k: 'sys', b: 'join', at: new Date().toISOString() }, { id: 2, u: 'x2', n: 'Ola', k: 'msg', b: 'Kurwa, ale dziś było ciężko', at: new Date().toISOString() }];
+    window.sbRest = async (m, p, b) => { window.__calls.push([p, b]);
+      if (p === 'rpc/team_mine') return [{ id: 't1', name: 'Wilki', crest: team.crest, members: 2, total: 6, goal: 10, streak: 3, my_rank: 4, nicks: ['Ola'], last_msg: 2 }];
+      if (p === 'rpc/team_invites' || p === 'rpc/team_discover') return [];
+      if (p === 'rpc/team_all') return [{ id: 't9', name: 'Byki', crest: { s: 'round', c: 'red', y: 'bull' }, members: 6, avg: 3.2, mine: false, asked: false, friends: [] }, { id: 't1', name: 'Wilki', crest: team.crest, members: 2, avg: 3, mine: true, asked: false, friends: [] }];
+      if (p === 'rpc/team_get') return JSON.parse(JSON.stringify(team));
+      if (p === 'rpc/team_join') return { r: 'expired' };
+      if (p === 'rpc/team_friend') return 'sent';
+      if (p === 'rpc/team_answer') return 'joined';
+      if (p === 'rpc/team_uninvite') return 'ok';
+      if (p === 'rpc/team_chat') return window.__msgs.filter((x) => x.id > (b.p_after || 0));
+      if (p === 'rpc/team_say') { window.__msgs.push({ id: 3, u: me, n: 'Kuba', k: 'msg', b: b.p_body, at: new Date().toISOString() }); return 3; }
+      if (p.startsWith('profiles?select')) return [{ nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }];
+      if (p === 'rpc/fr_list') return [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }];
+      return null; };
+    S._zt = 'team'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tmban');
+  assert.match(await page.textContent('.tmban'), /Wilki/);
+  assert.ok(!(await page.$('[data-tm="new"]')), 'w ekipie nie ma przycisku Załóż ekipę');
+  assert.ok(!(await page.$('[data-tm="back"]')), 'bez cofania, ekipa jest od razu');
+  await page.waitForSelector('.tmrk');
+  assert.match(await page.textContent('#v-znajomi'), /Brakuje 4 do niedzieli/);
+  assert.ok(!(await page.$('#v-znajomi .tmrk b b')), 'nick z kodem HTML nie wstrzykuje znaczników');
+  assert.match(await page.textContent('#v-znajomi'), /Chcą dołączyć[\s\S]*Tomek/);
+  assert.match(await page.textContent('#v-znajomi'), /Zaproszeni[\s\S]*Zaproszona/, 'wysłane zaproszenia osobno, nie jako prośby');
+  await page.click('[data-tm="qyes"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_answer' && c[1].p_user === 'q1'));
+  await page.click('[data-tm="uninv"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_uninvite' && c[1].p_user === 'f9'));
+  await page.click('[data-tm="fr"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_friend' && c[1].p_user === 'x2'));
+  await page.click('[data-tm="invite"]');
+  await page.waitForSelector('#sheet .qr');
+  assert.match(await page.textContent('#sheet'), /WATAHA7/);
+  assert.equal(await page.evaluate(() => qrMake('https://linkfour.github.io/forge-training-app/?ekipa=WATAHA7').length), 33, 'QR wersji 4');
+  await page.click('#sheet .tmpick'); assert.match(await page.textContent('#tm_inv'), /Zaproś 1 osobę/);
+  await page.evaluate(() => closeSheet()); await page.waitForTimeout(300);
+  await page.click('[data-tm="tv"][data-k="chat"]');
+  await page.waitForSelector('.tmb');
+  const chat = await page.textContent('#tmmsgs');
+  assert.match(chat, /Ola dołącza do ekipy/); assert.match(chat, /K\*+, ale dziś było ciężko/, 'najcięższe słowa zasłonięte');
+  await page.fill('#tm_msg', 'Jutro 18:00?');
+  await page.click('[data-tm="say"]');
+  await page.waitForFunction(() => /Jutro 18:00\?/.test(document.getElementById('tmmsgs').textContent));
+  assert.equal(await page.inputValue('#tm_msg'), '');
+  await page.click('[data-tm="tv"][data-k="all"]');
+  await page.waitForSelector('.tmall');
+  assert.match(await page.textContent('.tmall'), /Byki[\s\S]*Wilki/); assert.match(await page.textContent('.tmall'), /Wasza/);
+  assert.ok(!(await page.$('.tmall [data-tm="ask"]')), 'w ekipie nie prosisz o drugą');
+  await page.evaluate(() => { tmChatStop(); closeSheet(); tmCodeSheet('ZLYKOD1'); });
+  await page.click('[data-tm="join"]');
+  await page.waitForFunction(() => /wygasł/.test(document.getElementById('fr_err').textContent));
+  assert.deepEqual(errors, []);
+});
+
+test('ekipy: bez ekipy widać zaproszenia, założenie od 10 poziomu, dołączanie i listę ekip', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 4;
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 4, strk: 0 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    window.sbRest = async (m, p) => p === 'rpc/team_mine' ? [] : p === 'rpc/team_invites' ? [{ team_id: 't3', name: 'Byki', crest: { s: 'round', c: 'red', y: 'bull' }, members: 6, by_nick: 'Marek' }] : p === 'rpc/team_all' ? [{ id: 't9', name: 'Orły', crest: { s: 'hex', c: 'blue', y: 'eagle' }, members: 3, avg: 2, mine: false, asked: false, friends: ['Iza'] }] : [];
+    S._zt = 'team'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tminv');
+  await page.waitForSelector('.tmall');
+  assert.ok(await page.$('.tmall [data-tm="ask"]'), 'można poprosić o dołączenie');
+  assert.match(await page.textContent('#v-znajomi'), /od 10 poziomu/);
+  await page.click('[data-tm="new"]');
+  assert.ok(!(await page.$('#tm_name')), 'poniżej 10 poziomu kreator się nie otwiera');
+  assert.deepEqual(errors, []);
+});
+
+test('ekipy: herb z maską, ramką i znakiem albo zdjęciem', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const a = document.createElement('div'); a.innerHTML = tmCrest({ s: 'hex', c: 'blue', y: 'eagle' }, 64) + tmCrest({ s: 'round', c: 'gold', y: 'wolf', img: '0123456789abcdef', fit: 'fit' }, 64, 't1') + tmCrest({ s: 'x"><script>', c: 'zly', y: '../' }, 40);
+    document.body.appendChild(a);
+    return { n: a.querySelectorAll('.crs').length, sy: !!a.querySelector('.s-hex .crsy'), ph: (a.querySelector('.s-round .crf img') || {}).className, bad: a.querySelectorAll('script').length, fr: !!a.querySelector('.crfr') };
+  });
+  assert.equal(r.n, 3); assert.ok(r.sy); assert.equal(r.ph, 'fit'); assert.equal(r.bad, 0); assert.ok(r.fr, 'ramka z grafik');
+  assert.deepEqual(errors, []);
+});
+
+test('wyzwanie ekipy: punkty za serie, ćwiczenia, rekordy i komplet partii', async () => {
+  const { page, errors } = await openApp(browser);
+  const day = (n) => page.evaluate((n) => dstr(new Date(mondayKey(Date.now()) + 'T12:00:00').getTime() + n * DAY), n);
+  const old = await page.evaluate(() => dstr(Date.now() - 30 * DAY));
+  await seed(page, [
+    await workout(page, old, [['pulldown', [[60, 8]]]]),
+    await workout(page, await day(0), [['pulldown', [[65, 8], [60, 8], [55, 10]]], ['bbrow', [[60, 8], [60, 8]]], ['backext', [[0, 12]]], ['bench', [[80, 5]]]]),
+  ]);
+  const r = await page.evaluate(() => ({ k: tmScore('plecy', 'klasyk'), rek: tmScore('plecy', 'rekordy').pts, zl: tmScore('plecy', 'zloty').pts, kl: tmScore('klata', 'klasyk') }));
+  assert.equal(r.k.s, 6, 'serie na plecy, bez klatki');
+  assert.equal(r.k.e, 3);
+  assert.equal(r.k.r, 1, 'rekord tylko w ćwiczeniu z wcześniejszym wynikiem');
+  assert.equal(r.k.a, 1, 'komplet: szerokie, środek i dolne plecy');
+  assert.equal(r.k.pts, 12 + 30 + 25 + 20);
+  assert.equal(r.rek, 12 + 30 + 50 + 20, 'bonus rekordy podwaja punkty za rekordy');
+  assert.equal(r.zl, 24 + 30 + 25 + 20, 'złoty tydzień: 4 pkt za serię');
+  assert.equal(r.kl.s, 1); assert.equal(r.kl.a, 0, 'klatka: komplet dopiero od 3 ćwiczeń');
+  assert.match(await page.evaluate(() => tmPartImg('plecy')), /^(blob:|data:image\/svg)/);
+  assert.deepEqual(errors, []);
+});
+
+test('wyzwanie ekipy: losowanie kończy się na wyniku z bazy i pokazuje bonus', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; S.set.snd = 0;
+    window.sbRest = async (m, p) => p === 'rpc/team_spin' ? { part: 'nogi', mod: 'odkrywca', mine: true, by_nick: 'Kuba' } : null;
+    tmSpin({ id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' } });
+  });
+  await page.click('.spgo');
+  await page.waitForSelector('.spc.win', { timeout: 9000 });
+  assert.match(await page.textContent('.spc.win'), /Nogi/);
+  await page.waitForSelector('.spok', { timeout: 6000 });
+  assert.match(await page.textContent('.spfr'), /Odkrywca/);
+  assert.match(await page.textContent('.spfoot'), /Królem Nóg/);
+  assert.deepEqual(errors, []);
+});
+
+test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana w tygodniu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const W = [], key = '2026-12-28', ws = Date.parse(key + 'T00:00:00');
+    const q1 = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []), q1b = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []);
+    const tiers = q1.L.map((x) => QTO.indexOf(x.tier));
+    const famOk = new Set(q1.ks.map((k) => QD2[k].f)).size === 3;
+    A = Object.assign({}, A, { q: { cur: q1 } });
+    const old = q1.L.find((x) => x.k !== 'tr').k, nk = questSwap(old);
+    const q2 = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []);
+    A.q.cur = q2;const again = questSwap(q2.L.find((x) => !x.done).k);
+    const xps = Object.values(QT).map((t) => t.xp);
+    return { same: JSON.stringify(q1.ks) === JSON.stringify(q1b.ks), sorted: tiers.every((t, i) => i === 0 || t >= tiers[i - 1]), famOk, nk, has: q2.ks.includes(nk) && !q2.ks.includes(old), used: q2.swUsed, again, xps,
+      v1: questsWeek('2026-12-14', [], [], {}, []).L.every((x) => x.xp === QXP) };
+  });
+  assert.ok(r.same, 'te same zadania na każdym urządzeniu');
+  assert.ok(r.sorted, 'posortowane od zwykłych do legendarnych');
+  assert.ok(r.famOk, 'bez dwóch zadań tego samego rodzaju');
+  assert.ok(r.nk && r.has, 'zamiana podmienia jedno zadanie');
+  assert.ok(r.used); assert.equal(r.again, null, 'druga zamiana w tym samym tygodniu nie działa');
+  assert.deepEqual(r.xps, [60, 90, 130, 180]);
+  assert.ok(r.v1, 'wcześniejsze tygodnie liczą XP po staremu');
+  assert.deepEqual(errors, []);
+});
+
+test('przełączanie zakładek w odznakach nie przewija na górę', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
+  await page.waitForSelector('[data-bt="s"]');
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { document.querySelector('[data-bt="s"]').scrollIntoView({ block: 'center' }); });
+  await page.waitForTimeout(200);
+  const before = await page.evaluate(() => $('main').scrollTop), segB = await page.evaluate(() => document.querySelector('#bdt').getBoundingClientRect().top);
+  await page.evaluate(() => document.querySelector('[data-bt="s"]').click());
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(() => $('main').scrollTop), seg = await page.evaluate(() => document.querySelector('#bdt').getBoundingClientRect().top);
+  assert.ok(before > 100, 'test zaczyna niżej na stronie');
+  assert.ok(after > 100 && seg >= segB - 4, `zostaje przy odznakach (${before} -> ${after}, przełącznik ${segB} -> ${seg}px)`);
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.waitForFunction(() => $('main').scrollTop === 0);
+  assert.deepEqual(errors, []);
+});
+
+test('czat ekipy: żadna wiadomość ani nick nie wstrzyknie kodu', async () => {
+  const { page, errors } = await openApp(browser);
+  const dialogs = []; page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
+  const P = ['<img src=x onerror="window.__pwn=1">', '"><script>window.__pwn=1</script>', "'><svg onload=window.__pwn=1>", '<a href="javascript:window.__pwn=1">klik</a>', '${window.__pwn=1}', '<iframe srcdoc="<script>parent.__pwn=1</script>">', 'ab\u202Ecd', '<style>*{display:none}</style>'];
+  await page.evaluate((P) => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14; FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    const msgs = P.map((b, i) => ({ id: i + 1, u: 'x' + i, n: P[(i + 1) % P.length], av: '"><img src=x onerror=window.__pwn=1>', k: 'msg', b, at: new Date().toISOString() }));
+    msgs.push({ id: 99, u: 'x1', n: '<b onmouseover=window.__pwn=1>Ola</b>', k: 'sys', b: 'rank:3"><img src=x onerror=window.__pwn=1>', at: new Date().toISOString() });
+    window.sbRest = async (m, p, b) => p === 'rpc/team_mine' ? [{ id: 't1', name: '<img src=x onerror=window.__pwn=1>', crest: { s: 'shield', c: 'copper', y: 'wolf' }, members: 2, total: 0, goal: 4, streak: 0, my_rank: 0, last_msg: 99 }]
+      : p === 'rpc/team_chat' ? msgs.filter((x) => x.id > (b.p_after || 0)) : p === 'rpc/team_get' ? { id: 't1', name: '<img src=x onerror=window.__pwn=1>', crest: { s: 'shield', c: 'copper', y: 'wolf' }, members: [], ranks: [{ rank: 3, name: '<img src=x onerror=window.__pwn=1>', perms: 0 }], my_rank: 0, my_perms: 0, goal: 4, created_at: new Date().toISOString() } : [];
+    S._zt = 'team'; S._tv = 'chat'; location.hash = '#znajomi'; renderZnajomi();
+  }, P);
+  await page.waitForSelector('.tmb');
+  await page.waitForTimeout(800);
+  const r = await page.evaluate(() => ({ pwn: window.__pwn, bad: document.querySelectorAll('#v-znajomi script, #v-znajomi iframe, #v-znajomi style, #v-znajomi [onerror], #v-znajomi [onload], #v-znajomi [onmouseover], #v-znajomi a[href^="javascript"]').length,
+    txt: document.getElementById('tmmsgs').textContent, bidi: /\u202E/.test(document.getElementById('tmmsgs').textContent) }));
+  assert.equal(r.pwn, undefined, 'żaden kod się nie wykonał');
+  assert.equal(r.bad, 0, 'brak wstrzykniętych elementów');
+  assert.match(r.txt, /<img src=x onerror/, 'treść widać jako zwykły tekst');
+  assert.equal(r.bidi, false, 'znak odwracania tekstu usunięty');
+  assert.deepEqual(dialogs, []);
+  await page.evaluate(() => tmChatStop());
   assert.deepEqual(errors, []);
 });

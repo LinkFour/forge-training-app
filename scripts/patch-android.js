@@ -85,10 +85,13 @@ if (!manifest.includes('.RestReceiver')) {
   manifest = manifest.replace('</application>', '        <receiver android:name=".RestReceiver" android:exported="false" />\n    </application>');
   fs.writeFileSync(manifestPath, manifest);
 }
-if (!manifest.includes('.ForgeWidget')) {
-  manifest = manifest.replace('</application>', `        <receiver android:name=".ForgeWidget" android:exported="false" android:label="Forge">
+// widżety: mały (S), średni (dawny ForgeWidget, żeby postawione widżety zostały) i duży (L)
+for (const [cls, info, label] of [['ForgeWidgetS', 'fw_s_info', 'fw_s_label'], ['ForgeWidget', 'forge_widget_info', 'fw_m_label'], ['ForgeWidgetL', 'fw_l_info', 'fw_l_label']]) {
+  manifest = fs.readFileSync(manifestPath, 'utf8');
+  if (manifest.includes(`android:name=".${cls}"`)) continue;
+  manifest = manifest.replace('</application>', `        <receiver android:name=".${cls}" android:exported="false" android:label="@string/${label}">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/forge_widget_info" />
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/${info}" />
         </receiver>
     </application>`);
   fs.writeFileSync(manifestPath, manifest);

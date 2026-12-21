@@ -111,14 +111,29 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});
 })();
 
-/* ===== widżet na ekranie głównym (4.9): teksty odświeżane przy wyjściu z aplikacji i po zmianach ===== */
+/* ===== widżety na ekranie głównym (4.15): aplikacja rysuje je w rozmiarze z telefonu (wgDraw) i oddaje jako obrazki.
+   Dwie wersje: na teraz i od najbliższego poniedziałku. Odświeżane po zmianach, przy wyjściu z aplikacji i co minutę, gdy coś się zmieniło. ===== */
 (function(){
   const C=window.Capacitor; if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
-  const W=C.Plugins&&C.Plugins.Widget; if(!W)return;
-  let last='';
-  const push=()=>{try{const d=widgetData(),k=d.big+'|'+d.sub;if(k===last)return;last=k;W.set(d).catch(()=>{})}catch(e){}};
-  setTimeout(push,2000);setInterval(push,60000);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)push()});
+  const W=C.Plugins&&C.Plugins.Widget; if(!W||!W.sizes)return;
+  let last='',busy=false;
+  const push=async()=>{if(busy||typeof wgDraw!=='function')return;busy=true;try{
+    const z=await W.sizes();const its=(z&&z.items)||[];if(!its.length){last='';return}
+    const a=wgData(),b=wgData(true),k=Math.min(3,Math.max(1.5,+z.density||2.5));
+    const key=JSON.stringify([a,b,its,k,new Date().toDateString()]);if(key===last)return;
+    const items=[];
+    for(const it of its){const kind=it.h<100?'c':it.kind,img=async d=>(await wgDraw(kind,it.w,it.h,k,d)).toDataURL('image/webp',.92).split(',')[1];
+      items.push({id:it.id,a:await img(a),b:await img(b)})}
+    const sw=new Date(mondayKey(Date.now())+'T00:00:00').getTime()+7*864e5;
+    await W.render({items,sw});last=key;
+  }catch(e){}finally{busy=false}};
+  window.forgeWidgets=()=>{last='';push()};
+  setTimeout(push,2500);setInterval(push,60000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)push();else setTimeout(push,800)});
+  // przycisk w widżecie: Start (następny trening z planu), Wróć (trwający) albo zakładka Trening
+  const act=x=>{if(x!=='start')return;try{if(!S.active&&progState())progStart();location.hash='#trening';route()}catch(e){location.hash='#trening'}};
+  W.addListener('action',e=>act(e&&e.a));
+  setTimeout(()=>W.take().then(r=>act(r&&r.a)).catch(()=>{}),1200);
 })();
 
 /* ===== 4.13: powiadomienia push od znajomych (Firebase). Tylko gdy APK zbudowano z google-services.json ===== */

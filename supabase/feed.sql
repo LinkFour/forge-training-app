@@ -12,6 +12,15 @@ create or replace function public.feed_valid(d jsonb) returns boolean language p
 declare v jsonb; n int;
 begin
   if jsonb_typeof(d) <> 'object' then return false; end if;
+  if d ? 'occ' then
+    -- 4.16: wpis okolicznościowy (Król partii w ekipie): tylko pole occ z krótkim opisem
+    v := d->'occ';
+    if exists (select 1 from jsonb_object_keys(d) x where x <> 'occ') or jsonb_typeof(v) <> 'object' or octet_length(v::text) > 400 then return false; end if;
+    if exists (select 1 from jsonb_object_keys(v) x where x not in ('k', 'p', 't', 'pts', 'c')) then return false; end if;
+    if (v->>'k') is distinct from 'king' or coalesce(v->>'p', '') !~ '^[a-z]{3,10}$' or jsonb_typeof(v->'pts') <> 'number'
+       or (v->>'pts')::numeric not between 0 and 1000 or char_length(coalesce(v->>'t', '')) not between 3 and 24 or jsonb_typeof(v->'c') <> 'object' then return false; end if;
+    return true;
+  end if;
   if exists (select 1 from jsonb_object_keys(d) x where x not in ('min', 'sets', 'vol', 'ex', 'prs')) then return false; end if;
   if jsonb_typeof(d->'min') <> 'number' or (d->>'min')::numeric not between 0 and 600 then return false; end if;
   if jsonb_typeof(d->'sets') <> 'number' or (d->>'sets')::numeric not between 0 and 200 then return false; end if;

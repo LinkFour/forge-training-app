@@ -4,6 +4,35 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.0.0] - 2026-12-21
+### Dodane
+- Widżety na ekran główny w trzech rozmiarach (Android): seria z płomieniem; ten tydzień z następnym treningiem i przyciskiem Start; to samo plus ranga, poziom i ostatni rekord. Rysuje je aplikacja, w rozmiarze widżetu, a w poniedziałek same pokazują nowy tydzień.
+- Zielony płomień po roku serii (52 tygodnie).
+- Podium w rankingu znajomych pokazuje serię (płomień i liczbę) nad awatarem i poziom na stopniu.
+- Ekipy (zakładka w Znajomych): paczki do 10 osób z herbem (4 kształty, 7 kolorów, 12 znaków albo własne zdjęcie), wspólnym celem tygodnia, serią ekipy i rankingiem tygodnia. Zakładanie od 10 poziomu, dołączanie od razu: kodem ważnym 7 dni, kodem QR, linkiem albo z zaproszenia od znajomego. Ekipa tylko z zaproszenia albo także na prośbę znajomych członków.
+- Rangi w ekipie: Herszt, Trener, Weteran, Członek i Rekrut, z własnymi nazwami i uprawnieniami do włączania. Rekrut po tygodniu sam awansuje na Członka. Osoby z ekipy dodasz do znajomych jednym dotknięciem.
+- Wyzwanie tygodnia w ekipie: partia i bonus tygodnia są ustalone dla każdej ekipy od poniedziałku, a każdy sam je odsłania, kręcąc losowaniem (animacja z kartami sylwetek, dźwiękiem i wibracjami). Potem odwraca się bonus tygodnia o różnej rzadkości, np. Polowanie na rekordy albo legendarny Złoty tydzień. Punkty za serie, różne ćwiczenia, rekordy (procent poprawy własnego wyniku) i komplet części partii. Po każdej serii wyskakuje, ile punktów wpadło.
+- Wyzwanie widać tam, gdzie trenujesz: karta na ekranie Trening (partia, miejsce, ile brakuje do osoby wyżej), znaczek „punkty dla ekipy” przy pasujących ćwiczeniach w treningu, punkty dla ekipy w podsumowaniu treningu i osobny komunikat, gdy kogoś wyprzedzasz. W poniedziałek przypomnienie, żeby zakręcić, i kropka na zakładce Znajomi.
+- Ceremonia na początku tygodnia: podium z koroną dla Króla partii oraz tytuły Rekordzista i Wszechstronny. Król partii dostaje wpis okolicznościowy w Aktywności, który znajomi mogą polubić i skomentować.
+- Zadania tygodnia z rzadkością (od tygodnia 21 grudnia): zwykłe +60 XP, rzadkie +90, epickie +130 i rzadko trafiające się legendarne +180. Więcej rodzajów zadań (21 zamiast 7), m.in. trening w weekend, dwa dni z rzędu, serie z masą ciała, push, pull i nogi w jednym tygodniu, rekordy w kilku ćwiczeniach, więcej podniesionych ton niż zwykle. Zadania są ułożone od łatwych do trudnych i oznaczone kolorem.
+- Raz w tygodniu jedno niezrobione zadanie możesz zamienić na inne. Nowe może wypaść z innej rzadkości.
+- Zakładka Ekipy jak w grach: baner ekipy (herb, skład, seria, cel, miejsce w rankingu) i trzy okna: Ekipa, Czat i Wszystkie ekipy. Jesteś w jednej ekipie naraz, więc ekipa otwiera się od razu, bez cofania.
+- Czat ekipy z wpisami o dołączeniu i awansach. Najcięższe przekleństwa zasłonięte, wiadomości znikają po 90 dniach, a kod wklejony w wiadomość nigdy się nie wykona.
+- Wszystkie ekipy: ranking ekip otwartych na prośby według średniej treningów na osobę. Do takiej ekipy może poprosić każdy.
+- Cel ekipy rośnie ze składem: treningi na osobę (domyślnie 2) razy liczba osób. Kto dołączy w trakcie tygodnia, liczy się od dołączenia i podnosi cel o swoją część, chyba że cel już zrobiony. Kto dołączy od soboty, bierze udział od poniedziałku.
+- Zadanie z treningami ma rzadkość zależną od liczby: 1 trening to zwykłe, 3 rzadkie, 4 epickie, 5 legendarne.
+- Duży przycisk Nowy trening na środku ekranu Trening. Bez przycisku Powtórz ostatni.
+### Poprawione
+- Wysłane zaproszenia do ekipy pokazywały się jako prośby o dołączenie, których nie dało się przyjąć.
+### Zmienione
+- Głośniejszy i wyraźniejszy dźwięk końca przerwy: dzwonek dwa razy po trzy tony zamiast cichego piknięcia. Przełącznik w Ustawieniach obejmuje też dźwięki losowania i od razu daje posłuchać.
+- Seria liczy każdy tydzień z co najmniej 2 treningami, niezależnie od celu tygodnia. Cel dalej widać osobno, a odznaka „Nie odpuszczam” nie traci zdobytych progów.
+- Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki, wyrównane do środka tekstu.
+- Emblemat rangi na Postaci mniejszy i z większym odstępem od krawędzi karty.
+
+### Poprawione
+- Przełączenie zakładki w Odznakach (Stałe, Sezonowe) i inne odświeżenia tej samej strony nie przerzucają już na górę ekranu.
+
 ## [4.14.0] - 2026-12-18
 ### Zmienione
 - Przysiady i suwnice nie liczą się już do dwugłowych uda, a przywodzenie nóg do pośladków (zgodnie z badaniami przyrostu mięśni).
