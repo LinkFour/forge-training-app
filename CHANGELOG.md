@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [5.0.0] - 2026-12-21
 ### Dodane
 - Widżety na ekran główny w trzech rozmiarach (Android): seria z płomieniem; ten tydzień z następnym treningiem i przyciskiem Start; to samo plus ranga, poziom i ostatni rekord. Rysuje je aplikacja, w rozmiarze widżetu, a w poniedziałek same pokazują nowy tydzień.
 - Zielony płomień po roku serii (52 tygodnie).
