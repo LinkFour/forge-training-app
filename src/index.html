@@ -1253,11 +1253,16 @@ const QD2={
  vol:{t:'r',w:.7,f:'vol',ic:'b_tonaz',n:c=>`Podnieś w tygodniu ${tonS(c.gV)} t (10% więcej niż zwykle)`,g:c=>c.gV,v:c=>c.vol,u:tonS},
  trio:{t:'r',w:.7,f:'trio',ic:'ranga',n:()=>'Push, pull i nogi w jednym tygodniu, po 6 serii',g:()=>3,v:c=>['push','pull','legs'].filter(p=>c.gSets(p)>=6).length},
  early:{t:'r',w:.4,f:'early',ic:'kalendarz',n:()=>'Zacznij trening przed 9:00',g:()=>1,v:c=>c.W.some(w=>new Date(w.ts).getHours()<9)?1:0},
+ bw:{t:'c',w:.8,f:'bw',ic:'r_muscle',n:()=>'Zrób 6 serii ćwiczeń z masą ciała (np. podciąganie, pompki, dipy)',g:()=>6,v:c=>c.bwS},
+ row2:{t:'r',w:.5,f:'row2',ic:'kalendarz',n:()=>'Trenuj dwa dni z rzędu',g:()=>1,v:c=>c.row2},
+ up30:{t:'r',w:.6,f:'grp',ic:'ranga',n:()=>'Zrób 30 serii na górę ciała (push i pull razem)',g:()=>30,v:c=>c.gSets('push')+c.gSets('pull')},
+ two15:{t:'e',w:.35,f:'big',ic:'r_muscle',n:()=>'Zrób 2 treningi, każdy z co najmniej 15 seriami',g:()=>2,v:c=>c.W.filter(w=>c.work(w)>=15).length},
  pr2:{t:'e',w:.4,f:'pr',ic:'rekord',n:()=>'Pobij rekordy w 2 różnych ćwiczeniach',g:()=>2,v:c=>c.prE},
  legs20:{t:'e',w:.4,f:'grp',ic:'ranga',n:()=>'Zrób 20 serii na nogi',g:()=>20,v:c=>c.gSets('legs')},
  sets2:{t:'e',w:.4,f:'sets',ic:'postep',n:c=>`Zrób ${c.gS2} serii roboczych`,g:c=>c.gS2,v:c=>c.sets},
  trplus:{t:'e',w:.35,f:'tr',ic:'trening',n:c=>`Zrób ${c.gT+1} treningi, jeden więcej niż zwykle`,g:c=>c.gT+1,v:c=>c.W.length},
  pr3:{t:'l',w:.12,f:'pr',ic:'rekord',n:()=>'Pobij rekordy w 3 różnych ćwiczeniach',g:()=>3,v:c=>c.prE},
+ full4:{t:'l',w:.12,f:'trio',ic:'ranga',n:()=>'Push, pull, nogi i brzuch w jednym tygodniu, po 10 serii (brzuch 6)',g:()=>4,v:c=>['push','pull','legs'].filter(p=>c.gSets(p)>=10).length+(c.gSets('core')>=6?1:0)},
  vol25:{t:'l',w:.12,f:'vol',ic:'b_tonaz',n:c=>`Podnieś w tygodniu ${tonS(c.gV2)} t (25% więcej niż zwykle)`,g:c=>c.gV2,v:c=>c.vol,u:tonS}};
 function qPick(r,ex){const pool=Object.keys(QD2).filter(k=>QD2[k].w&&!ex.includes(k)&&!ex.some(x=>QD2[x].f===QD2[k].f)),tot=pool.reduce((a,k)=>a+QD2[k].w,0);let x=r()*tot;
   for(const k of pool){x-=QD2[k].w;if(x<=0)return k}return pool[pool.length-1]}
@@ -1268,6 +1273,8 @@ function questsWeek2(key,W,prev,ex,prs){const ws=Date.parse(key+'T00:00:00'),we=
   const c={W,work,vol,sets:W.reduce((n,w)=>n+work(w),0),grpP:['push','pull','legs','core'][Math.floor(r()*4)],
     gT:Math.max(2,Math.min(5,Math.round(avgW)+(avgW>=4?0:1))),gS:Math.max(20,Math.min(120,Math.round(avgS*1.1/5)*5)),gS2:Math.max(40,Math.min(160,Math.round(avgS*1.3/5)*5)),
     gV:Math.max(3000,Math.round(avgV*1.1/100)*100),gV2:Math.max(5000,Math.round(avgV*1.25/100)*100),prN:wp.length,prE:new Set(wp.map(p=>p.n)).size,
+    bwS:W.reduce((n,w)=>n+w.e.reduce((m,x)=>{const e=libOf(x.n);return m+(e&&e.cv==='bw'?x.s.filter(s=>s[2]!=='w'&&s[1]>0).length:0)},0),0),
+    row2:(()=>{const d=[...new Set(W.map(w=>dstr(w.ts)))].sort();for(let i=1;i<d.length;i++)if(Date.parse(d[i]+'T12:00:00')-Date.parse(d[i-1]+'T12:00:00')<=864e5*1.01)return 1;return 0})(),
     gSets:p=>W.reduce((n,w)=>n+w.e.reduce((m,x)=>{const e=libOf(x.n);return m+(e&&e.pr.some(q=>GRP[p].includes(q))?x.s.filter(s=>s[2]!=='w'&&s[1]>0).length:0)},0),0),
     isCore:w=>w.e.some(x=>{const e=libOf(x.n);return e&&e.pr.some(q=>GRP.core.includes(q))&&x.s.some(s=>s[2]!=='w'&&s[1]>0)}),
     nowe:()=>{const names=new Set();W.forEach(w=>w.e.forEach(x=>names.add(x.n)));let n=0;names.forEach(k=>{const st=ex[k];if(st&&st.sess.some(z=>z.ts>=ws&&z.ts<we)&&!st.sess.some(z=>z.ts<ws&&z.ts>=ws-4*WMS))n++});return n}};
@@ -4209,8 +4216,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-tm
   if(a==='edit'){tmEditor(T);return}
   if(a==='eds'||a==='edc'||a==='edy'||a==='edf'){const E=TED;E.name=($('#tm_name')||{}).value||E.name;if(a==='eds')E.s=k;if(a==='edc')E.c=k;if(a==='edy'){E.y=k;E.src=null;E.file=null;E.img=null}if(a==='edf')E.fit=k;tmEdDraw();return}
   if(a==='invite'){tmInvite();return}
-  if(a==='spin'){tmSpin(T);return}
-  if(a==='gospin'){S._zt='team';location.hash='#znajomi';await tmOpen(k);if(TM.cur&&TM.cur.id===k)tmSpin(TM.cur);return}
+  if(a==='spin'){if(!tmSeen(T))tmSpin(T);return}
+  if(a==='gospin'){S._zt='team';location.hash='#znajomi';await tmOpen(k);if(TM.cur&&TM.cur.id===k&&!tmSeen(TM.cur))tmSpin(TM.cur);return}
   if(a==='rules'){tmRules();return}
   if(a==='set'){tmSet();return}
   if(a==='ranks'){tmRanks();return}
@@ -4365,7 +4372,7 @@ function tmChCard(T){const c=T.ch,me=sbS.id,M=T.members||[];
    <div class="sub" style="margin:8px 0 4px">${esc(Mo.d)}${c.mod==='razem'?` Trenowało już ${M.filter(m=>(pts[m.user_id]||{}).pts>0).length} z ${M.length}.`:''}</div>
    <div class="list tmchr">${R.map((x,i)=>`<div class="li"><b class="frp p${i}">${i+1}</b>${avI(x.m.user_id,x.m.nick,28,x.m.lvl)}<span class="frn"><span>${esc(x.m.nick)}${x.m.user_id===me?' <small>(Ty)</small>':''}${tit&&tit.user_id===x.m.user_id&&UI.tr_5?`<img class="tmkr" src="${UI.tr_5}" alt="Król ${esc((TMG[T.prev.part]||G).g)}" title="Król ${esc((TMG[T.prev.part]||G).g)}">`:''}</span></span><span class="tmw"><b>${x.p}</b> pkt</span></div>`).join('')}</div>
    <div class="sub tmmy">Ty: ${my.s} ${plN(my.s,'seria','serie','serii')} (${my.sp}), ${my.e} ${plN(my.e,'ćwiczenie','ćwiczenia','ćwiczeń')} (${my.ep})${my.r?`, ${my.r} ${plN(my.r,'rekord','rekordy','rekordów')} do +${String(my.b).replace('.',',')}% (${my.rp})`:''}${my.a?', komplet (20)':''}</div>
-   <div class="row" style="gap:8px;margin-top:10px"><button class="lnk" data-tm="rules">Jak liczymy punkty</button><span style="flex:1"></span><button class="lnk" data-tm="spin">Zakręć jeszcze raz</button></div></div>`}
+   <div class="row" style="gap:8px;margin-top:10px"><button class="lnk" data-tm="rules">Jak liczymy punkty</button></div></div>`}
 function tmRules(){sheet(`<h2>Wyzwanie tygodnia</h2><div class="lgl" style="margin:10px 0">
   <div><b style="width:64px">2 pkt</b><span>za każdą serię ćwiczenia na wylosowaną partię (do 40 pkt)</span></div>
   <div><b style="width:64px">10 pkt</b><span>za każde inne ćwiczenie na tę partię (do 5 ćwiczeń)</span></div>
