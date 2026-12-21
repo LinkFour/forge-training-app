@@ -1,14 +1,12 @@
 {
-  "v": "4.14.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v4.14.0/forge-v4.14.0.apk",
+  "v": "5.0.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.0.0/forge-v5.0.0.apk",
   "notes": [
-    "Akcenty mięśni oparte na badaniach, np. górna klatka czy długa głowa tricepsa",
-    "Nowa partia: Przywodziciele",
-    "Notatka przypięta do ćwiczenia, np. „siedzisko na 4”",
-    "Zamiana ćwiczenia w zapisanym treningu",
-    "Ustawienia w sekcjach i wybór serii rozgrzewkowych",
-    "Pasek trwającego treningu da się schować",
-    "Wyszukiwarka zna ponad 1000 nowych nazw ćwiczeń",
-    "Długa nazwa treningu nie zasłania już przycisku Zakończ"
+    "Ekipy: herb, wspólny cel, rangi, czat i ranking ekip",
+    "Wyzwanie tygodnia: losowanie partii, punkty po każdej serii i korona dla zwycięzcy",
+    "Widżety na ekran główny",
+    "Zadania tygodnia z rzadkością i jedną zamianą",
+    "Seria liczy się już za 2 treningi w tygodniu",
+    "Duży przycisk Nowy trening i głośniejszy dźwięk końca przerwy"
   ]
 }
