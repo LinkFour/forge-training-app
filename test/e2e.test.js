@@ -1358,7 +1358,7 @@ test('wyzwanie ekipy: losowanie kończy się na wyniku z bazy i pokazuje bonus',
   await page.evaluate(() => {
     sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; S.set.snd = 0;
     window.sbRest = async (m, p) => p === 'rpc/team_spin' ? { part: 'nogi', mod: 'odkrywca', mine: true, by_nick: 'Kuba' } : null;
-    tmSpin({ id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' } }, null);
+    tmSpin({ id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' } });
   });
   await page.click('.spgo');
   await page.waitForSelector('.spc.win', { timeout: 9000 });

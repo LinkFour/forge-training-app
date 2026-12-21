@@ -112,11 +112,12 @@ select t.ok((select streak = 2 from team_mine() where id = :'tid'), 'seria liczy
 select t.ok((select (m->>'wk')::int = 3 from jsonb_array_elements(team_get(:'tid')->'members') m where m->>'nick' = 'Ekipa_E'), 'ranking ekipy widzi treningi w tygodniu');
 
 \warn '--- ekipy: wyzwanie tygodnia'
-select t.ok(team_score(:'tid', 10, null) is null, 'bez losowania nie ma punktów');
+select t.ok((select ch_part is not null and ch_mod is not null from team_mine() where id = :'tid'), 'partia i bonus ustalone, zanim ktokolwiek zakręci');
 select team_spin(:'tid') as sp \gset
-select t.ok((:'sp'::jsonb->>'mine')::boolean and (:'sp'::jsonb->>'part') is not null, 'losowanie zapisuje partię i bonus');
+select t.ok((:'sp'::jsonb->>'part') = (select ch_part from team_mine() where id = :'tid'), 'kręcenie odsłania już ustaloną partię');
 select set_config('request.uid', :'f', false) \gset
-select t.ok((team_spin(:'tid')->>'part') = (:'sp'::jsonb->>'part') and not (team_spin(:'tid')->>'mine')::boolean, 'druga osoba widzi to samo losowanie');
+select t.ok((team_spin(:'tid')->>'part') = (:'sp'::jsonb->>'part'), 'każdy w ekipie kręci i dostaje ten sam wynik');
+select t.fails('select team_draw(gen_random_uuid())', 'permission denied', 'losowania nie da się wymusić z aplikacji');
 select t.ok(team_score(:'tid', 999, '{"s":3}') = 150, 'punkty rosną najwyżej o 150 na zapis');
 select t.ok(team_score(:'tid', 999, null) = 300, 'kolejny zapis dalej z limitem');
 select t.ok(team_score(:'tid', 40, null) = 40, 'punkty mogą spaść po usunięciu treningu');
@@ -128,6 +129,7 @@ select t.ok(team_spin(:'tid') is null, 'obcy nie losuje');
 select t.ok(team_score(:'tid', 10, null) is null, 'obcy nie dopisuje punktów');
 reset role;
 delete from team_ch where team_id = :'tid';
+delete from team_pts where team_id = :'tid';
 insert into team_ch (team_id, wk, part, mod) values (:'tid', team_week() - 7, 'klata', 'klasyk'), (:'tid', team_week() - 14, 'plecy', 'klasyk');
 insert into team_pts (team_id, wk, user_id, pts) values (:'tid', team_week() - 7, :'f', 55);
 set role authenticated;

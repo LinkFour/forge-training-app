@@ -245,8 +245,9 @@ begin
 end $$;
 
 drop function if exists public.team_mine();
+drop function if exists public.team_mine_q();
 -- Moje ekipy: herb, liczba osób, treningi w tym tygodniu, cel i seria ekipy.
-create or replace function public.team_mine()
+create or replace function public.team_mine_q()
 returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[], ch_part text, ch_mod text, board jsonb)
 language sql stable security definer set search_path = '' as $$
   select t.id, t.name, t.crest,
@@ -267,12 +268,23 @@ language sql stable security definer set search_path = '' as $$
   order by t.created_at;
 $$;
 
+-- Moje ekipy: najpierw ustala partię tygodnia tam, gdzie jej jeszcze nie ma, potem zwraca listę.
+create or replace function public.team_mine()
+returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[], ch_part text, ch_mod text, board jsonb)
+language plpgsql security definer set search_path = '' as $$
+declare t uuid;
+begin
+  for t in select m.team_id from public.team_members m where m.user_id = auth.uid() loop perform public.team_draw(t); end loop;
+  return query select * from public.team_mine_q();
+end $$;
+
 -- Ekipa: dane i członkowie (tylko dla członków). Ranking według treningów w tym tygodniu.
 create or replace function public.team_get(p_team uuid) returns jsonb
-language plpgsql stable security definer set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); t public.teams; w date := public.team_week(); out jsonb;
 begin
   if not exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = me) then return null; end if;
+  perform public.team_draw(p_team);
   select * into t from public.teams x where x.id = p_team;
   select jsonb_build_object(
     'id', t.id, 'name', t.name, 'crest', t.crest, 'privacy', t.privacy, 'goal', t.goal, 'created_at', t.created_at,
@@ -568,23 +580,28 @@ grant execute on function public.team_create(text, jsonb), public.team_mine(), p
   public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
   public.team_kick(uuid, uuid), public.team_leave(uuid), public.team_friend(uuid, uuid) to authenticated;
 
--- Losowanie: partia inna niż w dwóch poprzednich tygodniach, bonus z rzadkością (55% klasyk, po 15% rekordy i odkrywca, 10% razem, 5% złoty).
+-- Losowanie: każda ekipa ma partię i bonus ustalone na cały tydzień, zanim ktokolwiek zakręci (animacja w aplikacji tylko je odsłania).
+-- Partia inna niż w dwóch poprzednich tygodniach, bonus z rzadkością (55% klasyk, po 15% rekordy i odkrywca, 10% razem, 5% złoty).
+create or replace function public.team_draw(p_team uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare w date := public.team_week(); v_part text; v_mod text; r float8;
+begin
+  if exists (select 1 from public.team_ch x where x.team_id = p_team and x.wk = w) then return; end if;
+  select p into v_part from unnest(array['klata', 'plecy', 'barki', 'rece', 'nogi', 'tyl', 'brzuch']) p
+    where p not in (select x.part from public.team_ch x where x.team_id = p_team and x.wk >= w - 14 and x.wk < w) order by random() limit 1;
+  r := random();
+  v_mod := case when r < .55 then 'klasyk' when r < .70 then 'rekordy' when r < .85 then 'odkrywca' when r < .95 then 'razem' else 'zloty' end;
+  insert into public.team_ch (team_id, wk, part, mod) values (p_team, w, v_part, v_mod) on conflict do nothing;
+end $$;
+
 create or replace function public.team_spin(p_team uuid) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare me uuid := auth.uid(); w date := public.team_week(); v_part text; v_mod text; r float8; c public.team_ch;
+declare me uuid := auth.uid(); c public.team_ch;
 begin
   if public.team_rank_of(p_team, me) is null then return null; end if;
-  select * into c from public.team_ch x where x.team_id = p_team and x.wk = w;
-  if not found then
-    select p into v_part from unnest(array['klata', 'plecy', 'barki', 'rece', 'nogi', 'tyl', 'brzuch']) p
-      where p not in (select x.part from public.team_ch x where x.team_id = p_team and x.wk >= w - 14 and x.wk < w) order by random() limit 1;
-    r := random();
-    v_mod := case when r < .55 then 'klasyk' when r < .70 then 'rekordy' when r < .85 then 'odkrywca' when r < .95 then 'razem' else 'zloty' end;
-    insert into public.team_ch (team_id, wk, part, mod, by_user) values (p_team, w, v_part, v_mod, me) on conflict do nothing;
-    select * into c from public.team_ch x where x.team_id = p_team and x.wk = w;
-  end if;
-  return jsonb_build_object('part', c.part, 'mod', c.mod, 'at', c.at, 'mine', c.by_user = me,
-    'by_nick', (select p.nick from public.profiles p where p.user_id = c.by_user));
+  perform public.team_draw(p_team);
+  select * into c from public.team_ch x where x.team_id = p_team and x.wk = public.team_week();
+  return jsonb_build_object('part', c.part, 'mod', c.mod, 'at', c.at);
 end $$;
 
 -- Zapis punktów: tylko członek, tylko w tygodniu z wylosowaną partią, najwyżej +150 na jeden zapis.
@@ -593,7 +610,7 @@ language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); w date := public.team_week(); old int; v int;
 begin
   if public.team_rank_of(p_team, me) is null then return null; end if;
-  if not exists (select 1 from public.team_ch x where x.team_id = p_team and x.wk = w) then return null; end if;
+  perform public.team_draw(p_team);
   if p_d is not null and (jsonb_typeof(p_d) <> 'object' or octet_length(p_d::text) > 300) then p_d := null; end if;
   select x.pts into old from public.team_pts x where x.team_id = p_team and x.wk = w and x.user_id = me;
   v := greatest(0, least(coalesce(p_pts, 0), 400, coalesce(old, 0) + 150));
@@ -601,6 +618,7 @@ begin
     on conflict (team_id, wk, user_id) do update set pts = excluded.pts, d = excluded.d, at = now();
   return v;
 end $$;
+revoke all on function public.team_draw(uuid), public.team_mine_q() from public, anon, authenticated;
 revoke all on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) from public, anon;
 grant execute on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) to authenticated;
 
