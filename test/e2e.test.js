@@ -1368,3 +1368,28 @@ test('wyzwanie ekipy: losowanie kończy się na wyniku z bazy i pokazuje bonus',
   assert.match(await page.textContent('.spfoot'), /Królem Nóg/);
   assert.deepEqual(errors, []);
 });
+
+test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana w tygodniu', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const W = [], key = '2026-12-28', ws = Date.parse(key + 'T00:00:00');
+    const q1 = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []), q1b = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []);
+    const tiers = q1.L.map((x) => QTO.indexOf(x.tier));
+    const famOk = new Set(q1.ks.map((k) => QD2[k].f)).size === 3;
+    A = Object.assign({}, A, { q: { cur: q1 } });
+    const old = q1.L.find((x) => x.k !== 'tr').k, nk = questSwap(old);
+    const q2 = questsWeek2(key, W, [{ n: 3, s: 40, v: 6000 }], {}, []);
+    A.q.cur = q2;const again = questSwap(q2.L.find((x) => !x.done).k);
+    const xps = Object.values(QT).map((t) => t.xp);
+    return { same: JSON.stringify(q1.ks) === JSON.stringify(q1b.ks), sorted: tiers.every((t, i) => i === 0 || t >= tiers[i - 1]), famOk, nk, has: q2.ks.includes(nk) && !q2.ks.includes(old), used: q2.swUsed, again, xps,
+      v1: questsWeek('2026-12-21', [], [], {}, []).L.every((x) => x.xp === QXP) };
+  });
+  assert.ok(r.same, 'te same zadania na każdym urządzeniu');
+  assert.ok(r.sorted, 'posortowane od zwykłych do legendarnych');
+  assert.ok(r.famOk, 'bez dwóch zadań tego samego rodzaju');
+  assert.ok(r.nk && r.has, 'zamiana podmienia jedno zadanie');
+  assert.ok(r.used); assert.equal(r.again, null, 'druga zamiana w tym samym tygodniu nie działa');
+  assert.deepEqual(r.xps, [60, 90, 130, 180]);
+  assert.ok(r.v1, 'wcześniejsze tygodnie liczą XP po staremu');
+  assert.deepEqual(errors, []);
+});

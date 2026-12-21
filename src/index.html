@@ -365,12 +365,21 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .cmi{padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t4);overflow-wrap:anywhere}.cmi.rp{margin-left:18px;padding-left:10px;border-left:2px solid var(--line)}.cmau{margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--ac);color:var(--bg);font-size:10px;font-weight:800;vertical-align:2px}.cmrp{margin-top:8px;font-size:var(--t2);color:var(--mu)}.cmrp .lnk{margin-left:8px}.cmi .sub{font-size:var(--t2);margin-top:2px}.cmi .lnk{font-size:inherit;color:var(--mu)}
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}
+/* 4.16 Zadania z rzadkością */
+.qr[data-qk]{position:relative}.qcard .qr[class*="qt-"]{border-left:3px solid var(--qc);padding-left:10px;margin-left:-2px}.qr[class*="qt-"] .qi{color:var(--qc);background:color-mix(in srgb,var(--qc) 14%,var(--s2))}
+.qr[class*="qt-"] .qx b{color:var(--qc)}.qr.ok[class*="qt-"] .qi{background:var(--ok);color:#0b1a12}.qr[class*="qt-"] .bar i{background:var(--qc)}
+.qtier{display:flex;align-items:center;gap:12px;margin-top:8px;min-height:32px;font-size:var(--t1);font-weight:700;color:var(--qc)}
+.qt-l{background:linear-gradient(90deg,color-mix(in srgb,#f4c34f 12%,transparent),transparent 70%)}.qt-e{background:linear-gradient(90deg,color-mix(in srgb,#b88aff 9%,transparent),transparent 70%)}
+.qr[class*="qt-"] .qx{white-space:nowrap}.qswb{display:inline-flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--line);color:var(--tx);border-radius:99px;min-height:32px;padding:4px 12px 4px 10px;margin-left:auto;font:600 var(--t1) var(--fb);cursor:pointer}
+.qr.qnew{animation:qnew .7s cubic-bezier(.2,1.5,.4,1)}@keyframes qnew{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+.qr.qout{animation:qout .3s ease-in forwards}@keyframes qout{to{transform:rotateX(90deg);opacity:0}}
+.qr.qnew.qt-r,.qr.qnew.qt-e,.qr.qnew.qt-l{box-shadow:0 0 0 1px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 45%,transparent);border-radius:10px;transition:box-shadow 1.6s}
 /* 4.16 Ekipy */
-.tmtr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--pc,var(--ac)) 40%,var(--line))}
+.tmtr{display:flex;gap:14px;align-items:center;width:100%;padding:14px 16px;margin-bottom:16px;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--pc,var(--ac)) 40%,var(--line))}
 .tmtr::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 90% at 0 50%,color-mix(in srgb,var(--pc,var(--ac)) 18%,transparent),transparent 70%);pointer-events:none}
 .tmtr>*{position:relative}.tmtri{width:46px;height:62px;flex:none}.tmtrn{font:700 var(--t7)/1.05 var(--fd);color:var(--pc)}.tmtr .tmc small i{font-style:normal}
 .tmpos{display:flex;flex-direction:column;align-items:center;min-width:44px}.tmpos b{font:700 var(--t8)/1 var(--fd)}.tmpos small{color:var(--mu);font-size:var(--t1)}
-.tmtr0 b{font-size:var(--t4)}.tmgo{background:var(--ac);color:#1a0f08;font-weight:700;border-radius:12px;padding:9px 14px;font-size:var(--t3);animation:tmgo 2.4s ease-in-out infinite}
+.tmtr0 b{font-size:var(--t4)}.tmtr .tmc{gap:3px}.tmgo{flex:none;margin-left:4px;min-height:40px;display:inline-flex;align-items:center;background:var(--ac);color:#1a0f08;font-weight:700;border-radius:12px;padding:9px 14px;font-size:var(--t3);animation:tmgo 2.4s ease-in-out infinite}
 @keyframes tmgo{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
 .tmxc{display:inline-block;margin-top:4px;font-size:var(--t1);font-weight:700;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);border-radius:99px;padding:2px 9px}
 .tmsum{display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--pc) 12%,var(--s2));border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
@@ -1219,16 +1228,70 @@ function questsWeek(key,W,prev,ex,prs){const ws=Date.parse(key+'T00:00:00'),we=w
     nowe:[1,(()=>{const names=new Set();W.forEach(w=>w.e.forEach(x=>names.add(x.n)));let n=0;names.forEach(k=>{const st=ex[k];if(st&&st.sess.some(z=>z.ts>=ws&&z.ts<we)&&!st.sess.some(z=>z.ts<ws&&z.ts>=ws-4*WMS))n++});return n})()]};
   const L=['tr',...pick].map(k=>{const [g,v]=val[k];return {k,t:QDEF[k].n(g,grpP),ic:QDEF[k].ic,g,v:Math.min(v,g),done:v>=g,xp:QXP}});
   const all=L.every(q=>q.done);return {key,L,all,xp:L.filter(q=>q.done).length*QXP+(all?QBON:0),end:we}}
+
+/* zamiana zadania: dwa dotknięcia, stare odwraca się, nowe wjeżdża z kolorem rzadkości */
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a^="qswap:"]');if(!b)return;ev.stopPropagation();const k=b.dataset.a.split(':')[1];
+  if(!twoTap('qswap'+k,b,'Na pewno? Dotknij jeszcze raz'))return;const row=b.closest('.qr');if(row)row.classList.add('qout');
+  setTimeout(()=>{const nk=questSwap(k);if(!nk)return;build();route();requestAnimationFrame(()=>{const r=document.querySelector(`.qr[data-qk="${nk}"]`);if(!r)return;r.classList.add('qnew');r.scrollIntoView({block:'center',behavior:'smooth'});
+    const t=QD2[nk].t;try{navigator.vibrate&&navigator.vibrate(t==='l'?[40,40,40,40,160]:t==='e'?[30,40,90]:[25])}catch(e){}
+    if(t!=='c'){try{spHit(t==='l'?[523,659,784,1046,1319]:t==='e'?[587,740,880,1175]:[659,880,1175],.4);spBurst(r,QT[t].c,t==='l'?50:t==='e'?30:16);if(t==='l')confetti()}catch(e){}}else{try{spSnd(880,.2,.12,'triangle')}catch(e){}}
+    toast(`<b>Nowe zadanie: ${QT[t].n.toLowerCase()}</b><br>${esc(QD2[nk].n(A.q.cur.c))}, +${QT[t].xp} XP`)})},300)},true);
+/* 4.16: zadania z rzadkością (więcej XP za trudniejsze), od tygodnia QV2; raz w tygodniu można jedno zamienić */
+const QV2='2026-12-28';
+const QT={c:{n:'Zwykłe',c:'#9aa3b2',xp:60},r:{n:'Rzadkie',c:'#6cbcff',xp:90},e:{n:'Epickie',c:'#b88aff',xp:130},l:{n:'Legendarne',c:'#f4c34f',xp:180}},QTO='crel';
+const GPN={push:'push (klatka, barki, triceps)',pull:'pull (plecy, biceps)',legs:'nogi',core:'brzuch'};
+const tonS=v=>(Math.round(v/100)/10).toString().replace('.',',');
+const QD2={
+ tr:{t:'c',f:'tr',ic:'trening',n:c=>`Zrób ${c.gT} ${plN(c.gT,'trening','treningi','treningów')}`,g:c=>c.gT,v:c=>c.W.length},
+ sets:{t:'c',w:1,f:'sets',ic:'postep',n:c=>`Zrób ${c.gS} serii roboczych`,g:c=>c.gS,v:c=>c.sets},
+ grp:{t:'c',w:1,f:'grp',ic:'ranga',n:c=>`Zrób ${c.grpP==='core'?8:12} serii na ${GPN[c.grpP]}`,g:c=>c.grpP==='core'?8:12,v:c=>c.gSets(c.grpP)},
+ core2:{t:'c',w:1,f:'core',ic:'b_tonaz',n:()=>'Ćwicz brzuch na 2 różnych treningach',g:()=>2,v:c=>c.W.filter(c.isCore).length},
+ nowe:{t:'c',w:1,f:'nowe',ic:'szukaj',n:()=>'Zrób ćwiczenie, którego nie było od 4 tygodni',g:()=>1,v:c=>c.nowe()},
+ wknd:{t:'c',w:.8,f:'wknd',ic:'kalendarz',n:()=>'Zrób trening w sobotę albo w niedzielę',g:()=>1,v:c=>c.W.some(w=>[0,6].includes(new Date(w.ts).getDay()))?1:0},
+ pr:{t:'r',w:.7,f:'pr',ic:'rekord',n:()=>'Pobij dowolny rekord',g:()=>1,v:c=>c.prN},
+ big:{t:'r',w:.7,f:'big',ic:'r_muscle',n:()=>'Jeden trening z co najmniej 20 seriami',g:()=>20,v:c=>c.W.reduce((m,w)=>Math.max(m,c.work(w)),0)},
+ vol:{t:'r',w:.7,f:'vol',ic:'b_tonaz',n:c=>`Podnieś w tygodniu ${tonS(c.gV)} t (10% więcej niż zwykle)`,g:c=>c.gV,v:c=>c.vol,u:tonS},
+ trio:{t:'r',w:.7,f:'trio',ic:'ranga',n:()=>'Push, pull i nogi w jednym tygodniu, po 6 serii',g:()=>3,v:c=>['push','pull','legs'].filter(p=>c.gSets(p)>=6).length},
+ early:{t:'r',w:.4,f:'early',ic:'kalendarz',n:()=>'Zacznij trening przed 9:00',g:()=>1,v:c=>c.W.some(w=>new Date(w.ts).getHours()<9)?1:0},
+ pr2:{t:'e',w:.4,f:'pr',ic:'rekord',n:()=>'Pobij rekordy w 2 różnych ćwiczeniach',g:()=>2,v:c=>c.prE},
+ legs20:{t:'e',w:.4,f:'grp',ic:'ranga',n:()=>'Zrób 20 serii na nogi',g:()=>20,v:c=>c.gSets('legs')},
+ sets2:{t:'e',w:.4,f:'sets',ic:'postep',n:c=>`Zrób ${c.gS2} serii roboczych`,g:c=>c.gS2,v:c=>c.sets},
+ trplus:{t:'e',w:.35,f:'tr',ic:'trening',n:c=>`Zrób ${c.gT+1} treningi, jeden więcej niż zwykle`,g:c=>c.gT+1,v:c=>c.W.length},
+ pr3:{t:'l',w:.12,f:'pr',ic:'rekord',n:()=>'Pobij rekordy w 3 różnych ćwiczeniach',g:()=>3,v:c=>c.prE},
+ vol25:{t:'l',w:.12,f:'vol',ic:'b_tonaz',n:c=>`Podnieś w tygodniu ${tonS(c.gV2)} t (25% więcej niż zwykle)`,g:c=>c.gV2,v:c=>c.vol,u:tonS}};
+function qPick(r,ex){const pool=Object.keys(QD2).filter(k=>QD2[k].w&&!ex.includes(k)&&!ex.some(x=>QD2[x].f===QD2[k].f)),tot=pool.reduce((a,k)=>a+QD2[k].w,0);let x=r()*tot;
+  for(const k of pool){x-=QD2[k].w;if(x<=0)return k}return pool[pool.length-1]}
+function questsWeek2(key,W,prev,ex,prs){const ws=Date.parse(key+'T00:00:00'),we=ws+WMS,r=qRng('forge2-'+key);
+  const pw=prev.slice(-4),avgW=pw.length?pw.reduce((a,b)=>a+b.n,0)/pw.length:2,avgS=pw.length?pw.reduce((a,b)=>a+b.s,0)/pw.length:30,avgV=pw.length?pw.reduce((a,b)=>a+(b.v||0),0)/pw.length:0;
+  const work=w=>w.e.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w'&&s[1]>0).length,0),vol=W.reduce((n,w)=>n+w.e.reduce((m,x)=>m+x.s.filter(s=>s[2]!=='w').reduce((a,s)=>a+(s[0]||0)*(s[1]||0),0),0),0);
+  const wp=prs.filter(p=>p.ts>=ws&&p.ts<we);
+  const c={W,work,vol,sets:W.reduce((n,w)=>n+work(w),0),grpP:['push','pull','legs','core'][Math.floor(r()*4)],
+    gT:Math.max(2,Math.min(5,Math.round(avgW)+(avgW>=4?0:1))),gS:Math.max(20,Math.min(120,Math.round(avgS*1.1/5)*5)),gS2:Math.max(40,Math.min(160,Math.round(avgS*1.3/5)*5)),
+    gV:Math.max(3000,Math.round(avgV*1.1/100)*100),gV2:Math.max(5000,Math.round(avgV*1.25/100)*100),prN:wp.length,prE:new Set(wp.map(p=>p.n)).size,
+    gSets:p=>W.reduce((n,w)=>n+w.e.reduce((m,x)=>{const e=libOf(x.n);return m+(e&&e.pr.some(q=>GRP[p].includes(q))?x.s.filter(s=>s[2]!=='w'&&s[1]>0).length:0)},0),0),
+    isCore:w=>w.e.some(x=>{const e=libOf(x.n);return e&&e.pr.some(q=>GRP.core.includes(q))&&x.s.some(s=>s[2]!=='w'&&s[1]>0)}),
+    nowe:()=>{const names=new Set();W.forEach(w=>w.e.forEach(x=>names.add(x.n)));let n=0;names.forEach(k=>{const st=ex[k];if(st&&st.sess.some(z=>z.ts>=ws&&z.ts<we)&&!st.sess.some(z=>z.ts<ws&&z.ts>=ws-4*WMS))n++});return n}};
+  let ks=['tr'];ks.push(qPick(r,ks));ks.push(qPick(r,ks));
+  const sw=(S.set.qsw||{})[key];let swapped=null;
+  if(sw&&ks.includes(sw.o)&&QD2[sw.k]){ks=ks.map(k=>k===sw.o?sw.k:k);swapped=sw.k}
+  const L=ks.map(k=>{const d=QD2[k],g=d.g(c),v=d.v(c);return {k,t:d.n(c),ic:d.ic,g,v:Math.min(v,g),done:v>=g,xp:QT[d.t].xp,tier:d.t,u:d.u,sw:k===swapped}}).sort((a,b)=>QTO.indexOf(a.tier)-QTO.indexOf(b.tier));
+  const all=L.every(q=>q.done);return {key,L,all,xp:L.filter(q=>q.done).reduce((a,q)=>a+q.xp,0)+(all?QBON:0),end:we,v2:1,ks,c,swUsed:!!sw}}
+/* zamiana: los z tej samej puli, bez rodzin, które już są; zapis w ustawieniach (synchronizuje się z chmurą) */
+function questSwap(oldK){const q=A.q&&A.q.cur;if(!q||!q.v2||q.swUsed)return null;const it=q.L.find(x=>x.k===oldK);if(!it||it.done)return null;
+  const r=qRng('forge2-'+q.key+'-zamiana-'+oldK),nk=qPick(r,q.ks.filter(k=>k!==oldK).concat([oldK]));if(!nk)return null;
+  S.set.qsw=S.set.qsw||{};S.set.qsw[q.key]={o:oldK,k:nk};save();return nk}
 function questsAll(ex,prs){const byW={};ALL.forEach(w=>{const k=mondayKey(w.ts);(byW[k]=byW[k]||[]).push(w)});
   const cur=mondayKey(Date.now()),keys=Object.keys(byW).concat(cur).filter((k,i,a)=>a.indexOf(k)===i).sort();
   const prev=[];let xp=0,curQ=null,done=0;
-  for(const k of keys){const W=byW[k]||[];if(k>=QSTART){const q=questsWeek(k,W,prev,ex,prs);xp+=q.xp;done+=q.L.filter(x=>x.done).length;if(k===cur)curQ=q}
-    prev.push({n:W.length,s:W.reduce((n,w)=>n+w.e.reduce((m,x)=>m+x.s.filter(s=>s[2]!=='w'&&s[1]>0).length,0),0)})}
+  for(const k of keys){const W=byW[k]||[];if(k>=QSTART){const q=k>=QV2?questsWeek2(k,W,prev,ex,prs):questsWeek(k,W,prev,ex,prs);xp+=q.xp;done+=q.L.filter(x=>x.done).length;if(k===cur)curQ=q}
+    prev.push({n:W.length,s:W.reduce((n,w)=>n+w.e.reduce((m,x)=>m+x.s.filter(s=>s[2]!=='w'&&s[1]>0).length,0),0),v:W.reduce((n,w)=>n+w.e.reduce((m,x)=>m+x.s.filter(s=>s[2]!=='w').reduce((a,s)=>a+(s[0]||0)*(s[1]||0),0),0),0)})}
   return {xp,cur:curQ,done}}
-function questCard(){const q=A.q&&A.q.cur;if(!q)return '';const days=Math.max(1,Math.ceil((q.end-Date.now())/864e5)),nd=q.L.filter(x=>x.done).length;
+const SWI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>';
+function questCard(){const q=A.q&&A.q.cur;if(!q)return '';const days=Math.max(1,Math.ceil((q.end-Date.now())/864e5)),nd=q.L.filter(x=>x.done).length,v2=q.v2;
+  const prog=x=>x.g>1?(x.u?x.u(x.v)+'/'+x.u(x.g)+' t':x.v+'/'+x.g):'';
   return `<div class="card qcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Zadania tygodnia</h3><span class="sub">${days===1?'ostatni dzień':'jeszcze '+days+' dni'}</span></div>
-  ${q.L.map(x=>`<div class="qr${x.done?' ok':''}"><span class="qi">${x.done?ic('check'):ic(x.ic)}</span><div class="qb"><div class="qt">${esc(x.t)}</div><div class="bar thin"><i style="width:${x.v/x.g*100}%"></i></div></div><span class="qx">${x.g>1?x.v+'/'+x.g:''}<b>+${x.xp} XP</b></span></div>`).join('')}
-  <div class="sub qbn${q.all?' ok':''}">${q.all?'Komplet! Bonus +'+QBON+' XP wpadł.':'Za wszystkie trzy bonus +'+QBON+' XP. Zrobione: '+nd+'/3.'}</div></div>`}
+  ${q.L.map(x=>{const T=v2?QT[x.tier]:null;return `<div class="qr${x.done?' ok':''}${T?' qt-'+x.tier:''}${x.sw?' qsw':''}" data-qk="${x.k}"${T?` style="--qc:${T.c}"`:''}><span class="qi">${x.done?ic('check'):ic(x.ic)}</span><div class="qb"><div class="qt">${esc(x.t)}</div><div class="bar thin"><i style="width:${x.v/x.g*100}%"></i></div>${T?`<div class="qtier">${T.n}${v2&&!q.swUsed&&!x.done?`<button class="qswb" data-a="qswap:${x.k}" aria-label="Zamień to zadanie">${SWI}Zamień</button>`:''}</div>`:''}</div><span class="qx">${prog(x)}<b>+${x.xp} XP</b></span></div>`}).join('')}
+  <div class="sub qbn${q.all?' ok':''}">${q.all?'Komplet! Bonus +'+QBON+' XP wpadł.':'Za wszystkie trzy bonus +'+QBON+' XP. Zrobione: '+nd+'/3.'}${v2?(q.swUsed?' Zamiana na ten tydzień wykorzystana.':' Jedno zadanie możesz raz w tygodniu zamienić na inne.'):''}</div></div>`}
 const TWINS=[['chestpress','isochest'],['incpressm','incpresspl'],['shpress','shpresspl'],['pulldownm','isopulldownpl'],['rowmach','isorowpl'],['highrow','highrowpl'],['pulloverm','pulloverpl'],['lylegcurl','legcurlpl'],['lowrowm','lowrowpl'],['decpressm','decpresspl'],['legext','legextpl'],['shrugm','shrugpl'],['hipthrustm','hipthrustpl']];
 const twinOf=id=>TWINS.find(g=>g.includes(id));
 function twinHtml(id){const g=twinOf(id);if(!g)return '';
@@ -2611,8 +2674,8 @@ function finish(){
   const newPR=[...new Set(recs.map(r=>r.h))];
   const rankups=Object.keys(A.mus).filter(m=>A.mus[m].tier&&A.mus[m].tier.i>before.mus[m]&&before.mus[m]>=0);
   const sets=ex.reduce((n,x)=>n+x.s.filter(s=>s[2]!=='w').length,0), vol=ex.reduce((n,x)=>n+x.s.reduce((q,s)=>q+s[0]*s[1],0),0);
-  const qNew=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done&&!qb.includes(x.k)):[],qBon=!!(A.q&&A.q.cur&&A.q.cur.all&&!qAll),qx=qNew.length*QXP+(qBon?QBON:0);
-  if(qx)setTimeout(()=>{qNew.forEach(x=>notify({k:'quest',h:'Zadanie zaliczone',t:esc(x.t),xp:QXP,c:'#78a3cf',i:nIco('check','#78a3cf','quest')}));if(qBon)notify({k:'quest',h:'Komplet zadań',t:'Wszystkie zadania tygodnia zrobione',xp:QBON,c:'#a78fd0',i:nIco('rekord','#a78fd0','quest')})},900);
+  const qNew=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done&&!qb.includes(x.k)):[],qBon=!!(A.q&&A.q.cur&&A.q.cur.all&&!qAll),qx=qNew.reduce((a,x)=>a+(x.xp||QXP),0)+(qBon?QBON:0);
+  if(qx)setTimeout(()=>{qNew.forEach(x=>{const c=x.tier?QT[x.tier].c:'#78a3cf';notify({k:'quest',h:x.tier&&x.tier!=='c'?'Zadanie zaliczone: '+QT[x.tier].n.toLowerCase():'Zadanie zaliczone',t:esc(x.t),xp:x.xp||QXP,c,i:nIco('check',c,'quest')})});if(qBon)notify({k:'quest',h:'Komplet zadań',t:'Wszystkie zadania tygodnia zrobione',xp:QBON,c:'#a78fd0',i:nIco('rekord','#a78fd0','quest')})},900);
   const xp=sets*10+40+recs.length*60+qx, mins=Math.max(1,Math.round((te-a.t0)/60000)), W=S.user[S.user.length-1];
   if(durOk(mins,sets))W.min=mins;else{delete W.m;delete W.min}save();const canPost=sbS&&!window.claude&&FR.me!==null,prIds=newPR.map(h=>{const e=libOf(h);return e&&e.id}).filter(Boolean);let pVis=feedVis();
   const prevSame=ALL.filter(w=>w!==W&&w.w===a.title&&w.ts<Date.now()-3600e3).pop();
@@ -4226,7 +4289,7 @@ function tmOnSet(e){if(!sbS||!FR.me)return;if(!TM.list){tmLoad();return}const L=
   save();clearTimeout(TM.pt);TM.pt=setTimeout(tmPts,15000)}
 function tmPrime(){if(!TM.list)return;TM.last=TM.last||{};TM.list.forEach(t=>{if(t.ch_part)TM.last[t.id]=tmScore(t.ch_part,t.ch_mod).pts})}
 function tmPop(t,d,sc,ov){const G=TMG[t.ch_part],el=document.createElement('div');el.className='tmpop'+(ov?' big':'');el.style.setProperty('--pc',G.c);
-  document.querySelectorAll('.tmpop').forEach(x=>x.remove());el.innerHTML=ov?`${tmCrest(t.crest,34,t.id)}<span><b>${esc(ov.who)} zostaje w tyle!</b><small>${ov.pos===1?'Prowadzisz':'Jesteś '+ov.pos+'.'} w wyzwaniu ${esc(G.n)}, ${sc.pts} pkt (+${d})</small></span>`
+  document.querySelectorAll('.tmpop').forEach(x=>x.remove());{let top=innerHeight;['#rest.on','#rest','nav'].forEach(q=>{const n=document.querySelector(q);if(n&&n.offsetHeight){const r=n.getBoundingClientRect();if(r.top>innerHeight*.5&&r.top<top)top=r.top}});el.style.bottom=(innerHeight-top+12)+'px'}el.innerHTML=ov?`${tmCrest(t.crest,34,t.id)}<span><b>${esc(ov.who)} zostaje w tyle!</b><small>${ov.pos===1?'Prowadzisz':'Jesteś '+ov.pos+'.'} w wyzwaniu ${esc(G.n)}, ${sc.pts} pkt (+${d})</small></span>`
     :`${tmCrest(t.crest,30,t.id)}<span><b>+${d} pkt</b><small>${esc(G.n)}, ${esc(t.name)}: ${sc.pts} pkt</small></span>`;
   document.body.appendChild(el);if(ov){spVib([30,40,30,40,90]);spHit([784,1046,1319],.4);setTimeout(()=>spBurst(el,G.c,22),120)}else spSnd(1319,.18,.12,'triangle');setTimeout(()=>el.remove(),ov?3400:2600)}
 /* ---------- losowanie ---------- */
