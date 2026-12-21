@@ -1393,3 +1393,21 @@ test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana
   assert.ok(r.v1, 'wcześniejsze tygodnie liczą XP po staremu');
   assert.deepEqual(errors, []);
 });
+
+test('przełączanie zakładek w odznakach nie przewija na górę', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => { S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
+  await page.waitForSelector('[data-bt="s"]');
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { document.querySelector('[data-bt="s"]').scrollIntoView({ block: 'center' }); });
+  await page.waitForTimeout(200);
+  const before = await page.evaluate(() => $('main').scrollTop), segB = await page.evaluate(() => document.querySelector('#bdt').getBoundingClientRect().top);
+  await page.evaluate(() => document.querySelector('[data-bt="s"]').click());
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(() => $('main').scrollTop), seg = await page.evaluate(() => document.querySelector('#bdt').getBoundingClientRect().top);
+  assert.ok(before > 100, 'test zaczyna niżej na stronie');
+  assert.ok(after > 100 && seg >= segB - 4, `zostaje przy odznakach (${before} -> ${after}, przełącznik ${segB} -> ${seg}px)`);
+  await page.evaluate(() => { location.hash = '#trening'; });
+  await page.waitForFunction(() => $('main').scrollTop === 0);
+  assert.deepEqual(errors, []);
+});

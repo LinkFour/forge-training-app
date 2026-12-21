@@ -20,6 +20,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Nowe płomienie serii: ilustracje w kolorach kolejnych progów zamiast prostej ikonki, wyrównane do środka tekstu.
 - Emblemat rangi na Postaci mniejszy i z większym odstępem od krawędzi karty.
 
+### Poprawione
+- Przełączenie zakładki w Odznakach (Stałe, Sezonowe) i inne odświeżenia tej samej strony nie przerzucają już na górę ekranu.
+
 ## [4.14.0] - 2026-12-18
 ### Zmienione
 - Przysiady i suwnice nie liczą się już do dwugłowych uda, a przywodzenie nóg do pośladków (zgodnie z badaniami przyrostu mięśni).

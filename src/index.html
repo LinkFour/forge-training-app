@@ -3557,7 +3557,7 @@ function extrasPostep(v){
   $('#phf',v).onchange=e=>{const f=e.target.files[0];if(f)phAdd(f)};
   $$('[data-ph]',v).forEach(el=>el.onclick=()=>{const p=phLoad().find(x=>String(x.id)===el.dataset.ph);if(!p)return;sheet(`<h2>${p.d}, ${wf(p.kg,1)} ${UK()}</h2><img src="${p.img}" style="width:100%;border-radius:14px;margin:8px 0"><button class="btn ghost" style="width:100%;color:var(--bad)" id="phd">Usuń zdjęcie</button>`);$('#phd').onclick=()=>{if(twoTap('phd',$('#phd'),'Na pewno? Dotknij jeszcze raz')){phSave(phLoad().filter(x=>x.id!==p.id));closeSheet();route()}}});
   $$('[data-cat]',v).forEach(el=>el.onclick=()=>catSheet(el.dataset.cat));
-  $$('[data-bt]',v).forEach(b=>b.onclick=()=>{S._bt=b.dataset.bt;route()});
+  $$('[data-bt]',v).forEach(b=>b.onclick=()=>{S._bt=b.dataset.bt;keepPos('#bdt',route)});
 }
 /* 4.13: płomień serii tygodni z celem. Od 2 tygodni, rośnie i zmienia kolor co kilka tygodni, bez fajerwerków. */
 const FLT=[[2,'#e9a35b',14],[4,'#f0873a',15],[8,'#ef6a3a',16],[16,'#6aa8ff',17],[26,'#b98aff',18],[52,'#3fd592',19]];
@@ -4715,11 +4715,13 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('input',ev=>{const i=ev.target.dataset&&ev.target.dataset.i;if(!i||!S.active)return;const [xi,si,k]=i.split('.');const s=S.active.ex[+xi].s[+si];const val=ev.target.value.replace(',','.');s[k]=val===''?null:(k==='kg'?fromU(parseFloat(val)):parseFloat(val));if(k==='kg')s.auto=0;save();
   if(k==='kg'){const h=document.getElementById('h'+xi+'_'+si);if(h){const e=LIB[S.active.ex[xi].id];h.textContent=e.cv==='db'?(s.kg?'= '+wf(s.kg/2)+' '+UK()+' na rękę':''):plateHint(e,s.kg)}}});
+/* odświeżenie widoku bez skoku: element pod palcem zostaje w tym samym miejscu ekranu */
+function keepPos(sel,fn){const m=$('main'),a=document.querySelector(sel),t0=a?a.getBoundingClientRect().top:null;fn();const b=document.querySelector(sel);if(m&&b&&t0!=null)m.scrollTop+=b.getBoundingClientRect().top-t0}
 function route(){
   const ids=['postac','profil','trening','coach','postep','rekordy','znajomi','wiecej'];
   let v=(location.hash||'#postac').slice(1); if(v==='coach'&&!coachOn())v='postep'; const id=ids.includes(v)?v:'postac';
   $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep',profil:'postac',wiecej:'postac'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
-  ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); $('main').scrollTo(0,0);
+  ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); if(id!==route.last)$('main').scrollTo(0,0); route.last=id; // na górę tylko przy zmianie zakładki, nie przy odświeżeniu tej samej
 }
 window.addEventListener('hashchange',route);
 /* 4.12.1: trwający trening widać na każdej zakładce: pasek nad dolnym menu, dotknięcie wraca do treningu */
