@@ -1324,7 +1324,7 @@ test('ekipy: lista, widok ekipy, zaproszenie z QR i dołączanie kodem', async (
 test('ekipy: herb z maską, ramką i znakiem albo zdjęciem', async () => {
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(() => {
-    const a = document.createElement('div'); a.innerHTML = crest({ s: 'hex', c: 'blue', y: 'eagle' }, 64) + crest({ s: 'round', c: 'gold', y: 'wolf', img: '0123456789abcdef', fit: 'fit' }, 64, 't1') + crest({ s: 'x"><script>', c: 'zly', y: '../' }, 40);
+    const a = document.createElement('div'); a.innerHTML = tmCrest({ s: 'hex', c: 'blue', y: 'eagle' }, 64) + tmCrest({ s: 'round', c: 'gold', y: 'wolf', img: '0123456789abcdef', fit: 'fit' }, 64, 't1') + tmCrest({ s: 'x"><script>', c: 'zly', y: '../' }, 40);
     document.body.appendChild(a);
     return { n: a.querySelectorAll('.crs').length, sy: !!a.querySelector('.s-hex .crsy'), ph: (a.querySelector('.s-round .crf img') || {}).className, bad: a.querySelectorAll('script').length, fr: !!a.querySelector('.crfr') };
   });

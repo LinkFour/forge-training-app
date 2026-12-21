@@ -122,6 +122,7 @@ select t.ok(team_score(:'tid', 999, null) = 300, 'kolejny zapis dalej z limitem'
 select t.ok(team_score(:'tid', 40, null) = 40, 'punkty mogą spaść po usunięciu treningu');
 select t.ok((select (x->>'pts')::int = 40 from jsonb_array_elements(team_get(:'tid')->'pts') x where x->>'user_id' = :'f'), 'ekipa widzi punkty');
 select t.ok((select ch_part = (:'sp'::jsonb->>'part') from team_mine() where id = :'tid'), 'lista ekip zna partię tygodnia');
+select t.ok((select (board->0->>'p')::int = 40 and board->0->>'n' = 'Ekipa_F' from team_mine() where id = :'tid'), 'lista ekip ma tabelę punktów');
 select set_config('request.uid', :'j', false) \gset
 select t.ok(team_spin(:'tid') is null, 'obcy nie losuje');
 select t.ok(team_score(:'tid', 10, null) is null, 'obcy nie dopisuje punktów');
@@ -157,3 +158,10 @@ select t.ok((select count(*) = 0 from teams where id = :'tid'), 'zamknięta ekip
 set role anon;
 select t.fails('select team_mine()', 'permission denied', 'anon nie widzi ekip');
 reset role;
+
+\warn '--- ekipy: wpis okolicznościowy w Aktywności'
+select t.ok(feed_valid('{"occ":{"k":"king","p":"plecy","t":"Wilki","pts":88,"c":{"s":"shield","c":"copper","y":"wolf"}}}'), 'wpis Króla partii przechodzi');
+select t.ok(not feed_valid('{"occ":{"k":"king","p":"plecy","t":"Wilki","pts":88,"c":{}},"min":5}'), 'wpis okolicznościowy bez dodatkowych pól');
+select t.ok(not feed_valid('{"occ":{"k":"hack","p":"plecy","t":"Wilki","pts":88,"c":{}}}'), 'tylko znane rodzaje wpisów');
+select t.ok(not feed_valid('{"occ":{"k":"king","p":"<b>x</b>","t":"Wilki","pts":88,"c":{}}}'), 'partia tylko jako krótki kod');
+select t.ok(feed_valid('{"min":30,"sets":10,"vol":1000,"ex":[],"prs":[]}'), 'zwykły trening dalej przechodzi');

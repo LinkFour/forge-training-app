@@ -366,13 +366,28 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .frcode{display:flex;align-items:center;gap:8px}.frcode>div{flex:1}.frcode b{font:800 var(--t7) var(--fb);letter-spacing:.16em}
 .frinc{border-color:var(--ac)}
 /* 4.16 Ekipy */
+.tmtr{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--pc,var(--ac)) 40%,var(--line))}
+.tmtr::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 90% at 0 50%,color-mix(in srgb,var(--pc,var(--ac)) 18%,transparent),transparent 70%);pointer-events:none}
+.tmtr>*{position:relative}.tmtri{width:46px;height:62px;flex:none}.tmtrn{font:700 var(--t7)/1.05 var(--fd);color:var(--pc)}.tmtr .tmc small i{font-style:normal}
+.tmpos{display:flex;flex-direction:column;align-items:center;min-width:44px}.tmpos b{font:700 var(--t8)/1 var(--fd)}.tmpos small{color:var(--mu);font-size:var(--t1)}
+.tmtr0 b{font-size:var(--t4)}.tmgo{background:var(--ac);color:#1a0f08;font-weight:700;border-radius:12px;padding:9px 14px;font-size:var(--t3);animation:tmgo 2.4s ease-in-out infinite}
+@keyframes tmgo{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 60%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
+.tmxc{display:inline-block;margin-top:4px;font-size:var(--t1);font-weight:700;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);border-radius:99px;padding:2px 9px}
+.tmsum{display:flex;gap:10px;align-items:center;text-align:left;margin-top:12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--pc) 12%,var(--s2));border:1px solid color-mix(in srgb,var(--pc) 40%,transparent)}
+.tmsum b{display:block;color:var(--pc);font:700 var(--t5)/1.15 var(--fd)}.tmsum small{color:var(--mu);font-size:var(--t2)}
+.tmpop.big{padding:10px 16px 10px 12px;border-width:2px;box-shadow:0 8px 30px #000a,0 0 40px color-mix(in srgb,var(--pc) 55%,transparent);animation-duration:3.4s}.tmpop.big b{font-size:var(--t7)}
+.occ{position:relative;overflow:hidden}.occ::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 70% at 20% 60%,color-mix(in srgb,var(--pc) 20%,transparent),transparent 70%);pointer-events:none}
+.occb{display:flex;gap:14px;align-items:center;position:relative;margin-bottom:6px}.occi{width:70px;height:94px;flex:none}.occcr{position:absolute;left:21px;top:-14px;width:30px;height:30px;filter:drop-shadow(0 0 8px #f4c34faa)}
+.occt{display:block;font:700 var(--t8)/1.05 var(--fd);color:var(--pc);margin:2px 0 6px}.occe{display:flex;align-items:center;gap:6px;font-size:var(--t3);color:var(--mu)}
+.tmc>small+small{margin-top:-2px}
+
 .tmlch{font-size:var(--t2);color:var(--pc);font-weight:600}.tmlch i{font-style:normal}.tmlch0{color:var(--ac)}
 .tmch{position:relative;overflow:hidden}.tmch::before{content:'';position:absolute;inset:0;background:radial-gradient(120% 60% at 0 0,color-mix(in srgb,var(--pc,var(--ac)) 16%,transparent),transparent 60%);pointer-events:none}
 .tmchh{display:flex;gap:12px;align-items:center;position:relative}.tmchi{width:62px;height:83px;flex:none}.tmchn{display:block;font:700 var(--t8)/1.05 var(--fd);color:var(--pc);margin:2px 0 4px}
 .tmmod{display:inline-block;font-size:var(--t1);font-weight:700;color:var(--rc);border:1px solid color-mix(in srgb,var(--rc) 50%,transparent);background:color-mix(in srgb,var(--rc) 12%,transparent);border-radius:99px;padding:3px 9px}
 .tmchr .li{min-height:44px}.tmkr{width:16px;height:16px;vertical-align:-2px}.tmmy{margin-top:8px}
 .tmch0{text-align:center}.tmchs{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.tmchs img{width:44px;height:59px;opacity:.85}.tmchs img:nth-child(2){transform:translateY(-6px)}
-.tmpop{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;background:#171b23;border:1px solid color-mix(in srgb,var(--pc) 60%,transparent);box-shadow:0 8px 30px #000a,0 0 24px color-mix(in srgb,var(--pc) 30%,transparent);border-radius:16px;padding:8px 14px 8px 10px;animation:tmpop 2.6s cubic-bezier(.2,.9,.2,1) forwards;pointer-events:none;white-space:nowrap}
+.tmpop{position:fixed;left:50%;bottom:calc(178px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;gap:10px;align-items:center;background:#171b23;border:1px solid color-mix(in srgb,var(--pc) 60%,transparent);box-shadow:0 8px 30px #000a,0 0 24px color-mix(in srgb,var(--pc) 30%,transparent);border-radius:16px;padding:8px 14px 8px 10px;animation:tmpop 2.6s cubic-bezier(.2,.9,.2,1) forwards;pointer-events:none;white-space:nowrap}
 .tmpop b{display:block;font:700 var(--t6)/1 var(--fd);color:var(--pc)}.tmpop small{color:var(--mu);font-size:var(--t1)}
 @keyframes tmpop{0%{opacity:0;transform:translate(-50%,20px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-14px)}}
 .spn{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 0 calc(env(safe-area-inset-bottom) + 20px);opacity:0;transition:opacity .25s}.spn.on{opacity:1}
@@ -1769,7 +1784,7 @@ function renderTrening(){
     const sg=suggest(); const best=sg.pick; const bv=VAR[best][0];
     const why=`${GNAME[best]}: ${sg.out[best].since>=90?'jeszcze nie trenowano':fmt(sg.out[best].since,0)+' dni od ostatniej pracy'}, ${fmt(sg.out[best].w7,1)} serii w 7 dni, gotowość ${Math.round(sg.out[best].ready)}%.`;
     const hl=histList(3);
-    v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${coachOn()||dlActive()?dlBanner():''}
+    v.innerHTML=`<h1>Trening</h1>${bkBanner()}${streakChip()}${tmTrCard()}${coachOn()||dlActive()?dlBanner():''}
     <div class="row" style="gap:8px;margin:6px 0 12px"><button class="btn${S.prog&&progOf()?' ghost':''}" style="flex:1" data-a="empty">+ Nowy trening</button>${ALL.length?`<button class="btn ghost" style="flex:1" data-a="repeat">Powtórz ostatni</button>`:''}</div>
     ${(S.tpl&&S.tpl.length)?`${foldS('t_tpl','Moje treningi',S.tpl.length+'',1)}<div class="list">${S.tpl.map((t,i)=>`<div class="li tpr"><div style="flex:1;min-width:0"><b>${esc(t.n)}</b><small>${t.ids.length} ${plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></div><button class="btn ghost sm" data-a="tpl:${i}">Start</button><button class="exfb" data-a="tpldel:${i}" aria-label="Usuń z moich treningów" style="margin:0 -8px 0 0;color:var(--mu)">${ic('zamknij','ii')}</button></div>`).join('')}</div>${foldE}`:''}
     ${foldS('t_hist','Historia',ALL.length?ALL.length+'':'',1)}
@@ -1788,7 +1803,7 @@ function renderTrening(){
     const ssA=x.ss?`style="--ssc:${SSC[x.ss.charCodeAt(0)%SSC.length]}"`:'';
     if(x.fold){const wk=x.s.filter(q=>q.k!=='w'),dn=wk.filter(q=>q.done),bs=dn.slice().sort((p,q)=>(+q.kg||0)*(1+(+q.r||0)/30)-(+p.kg||0)*(1+(+p.r||0)/30)||(+q.r||0)-(+p.r||0))[0];
       return `<div class="card ex exfd${x.ss?' ssx':''}" ${ssA}><button class="exf" data-a="fold:${xi}" aria-expanded="false"><span><b>${esc(e.n)}</b><small>${dn.length}/${wk.length} ${plN(wk.length,'seria','serie','serii')}${bs?', najlepsza '+setTxt(e,[+bs.kg||0,+bs.r||0]):''}${x.s.some(q=>q.pr)?', rekord':''}</small></span>${wk.length&&dn.length===wk.length?`<em class="exok">${ic('check')}</em>`:''}<i class="lch dn"></i></button></div>`}
-    return `<div class="card ex${x.ss?' ssx':''}" ${ssA}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?', potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><button class="exn" data-a="exinfo:${x.id}">${esc(e.n)}${ANOF[x.id]?' <span class="anp">▶</span>':''}</button>${e.d?`<div class="exd">${esc(e.d)}</div>`:''}<div class="exm"><span>${e.pr.map(m=>MU[m]).join(', ')}</span><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">przerwa ${mmss(restBase(e))}</button></div></div>
+    return `<div class="card ex${x.ss?' ssx':''}" ${ssA}>${x.ss?`<div class="ssl">Superseria ${x.ss}${ssNext(a,xi)?', potem '+esc(LIB[a.ex[ssNext(a,xi)].id].n):''}</div>`:''}<div class="hd"><div style="flex:1;min-width:0"><button class="exn" data-a="exinfo:${x.id}">${esc(e.n)}${ANOF[x.id]?' <span class="anp">▶</span>':''}</button>${e.d?`<div class="exd">${esc(e.d)}</div>`:''}${tmExChip(e)}<div class="exm"><span>${e.pr.map(m=>MU[m]).join(', ')}</span><button class="rstb" data-a="rest:${xi}" aria-label="Długość przerwy">przerwa ${mmss(restBase(e))}</button></div></div>
     <button class="exfb" data-a="exm:${xi}" aria-label="Opcje ćwiczenia">${ic('more','mo')}</button><button class="exfb" data-a="fold:${xi}" aria-label="Zwiń ćwiczenie" aria-expanded="true"><i class="lch up"></i></button></div>
     ${S._ntx===x.id?`<input class="search" data-nt="${xi}" value="${esc(noteOf(x.id))}" placeholder="Notatka do ćwiczenia (np. siedzisko na 4)" maxlength="140" style="margin:0 0 8px;font-size:var(--t3)">`:noteOf(x.id)?`<button class="pinn" data-a="note:${xi}" aria-label="Edytuj notatkę" style="margin:0 0 8px">${PINI}<span>${esc(noteOf(x.id))}</span></button>`:''}${sugChip(e,xi)}${rankHint(e)}${x.note&&!/^(Ostatnio|Szacunek|Nowe ćwiczenie|Zacznij)/.test(x.note)?`<div class="sub" style="margin-bottom:6px">${esc(x.note)}</div>`:''}
     <div class="sets"><div class="th" style="text-align:center">Nr</div><div class="th">Poprz.</div><div class="th" style="text-align:center">${e.cv==='tm'?'':e.cv==='bw'?'+ '+UK():UK()}</div><div class="th" style="text-align:center">${e.cv==='tm'?(e.u==='min'?'min':'sek.'):'powt.'}</div><div></div>
@@ -2621,7 +2636,7 @@ function finish(){
    <div class="grid3 sumt"><div class="tile"><b>${durOk(mins,sets)||'-'}</b><span>min</span></div><div class="tile"><b>${sets}</b><span>${plN(sets,'seria','serie','serii')}</span></div><div class="tile"><b>${volS(vol,1)}</b><span>objętość</span></div></div>
    ${dv!=null?`<div class="cmpc ${dv>=0?'ok':'dn'}">${dv>=0?'▲':'▼'} Objętość ${dv>=0?'+':'−'}${Math.abs(dv)}% niż ostatnio przy „${esc(a.title)}”</div>`:''}
    <div class="xpbig"><b data-cnt="${xp}">+0</b><span>XP</span></div>
-   <div class="xpparts">${xpParts.map(([n,v])=>`<span>${n} <b>+${v}</b></span>`).join('')}</div>
+   <div class="xpparts">${xpParts.map(([n,v])=>`<span>${n} <b>+${v}</b></span>`).join('')}</div>${tmSumLine(a)}
    <div class="lvbox${lvUp?' up':''}" style="--cc:${lvCol(A.lvl)}"><div class="row"><span>Poziom ${lvB(lvUp?before.lvl:A.lvl)}</span><span class="sp"></span><span class="sub lvnx">${lvUp?'':'do następnego '+fmt(Math.max(0,A.xn-A.xp),0)+' XP'}</span></div>
     <div class="bar lvbar"><i data-from="${lvUp?Math.round((before.xpf||0)*100):Math.round((before.xpf||0)*100)}" data-to="${lvUp?100:Math.round(A.xpf*100)}" style="width:${Math.round((before.xpf||0)*100)}%"></i></div>
     ${lvUp?`<div class="lvnew">Nowy poziom ${lvB(A.lvl)}</div>`:''}</div></div>`);
@@ -3793,7 +3808,7 @@ async function frMe(){if(!sbS||window.claude)return;try{FR.me=await frGetMe();if
 const NT={L:null};
 async function ntLoad(){if(!sbS||!FR.me)return;try{NT.L=await sbRest('POST','rpc/feed_notifs',{p_limit:30})||[]}catch(e){NT.L=null}ntBadge()}
 const ntUnread=()=>(NT.L||[]).filter(n=>n.unread).length;
-function ntBadge(){const n=ntUnread(),a=document.querySelector('#nav a[data-v="znajomi"]');if(a){let b=a.querySelector('.nvb');if(!b){b=document.createElement('i');b.className='nvb';a.appendChild(b)}b.hidden=!n}
+function ntBadge(){const n=ntUnread(),a=document.querySelector('#nav a[data-v="znajomi"]');if(a){let b=a.querySelector('.nvb');if(!b){b=document.createElement('i');b.className='nvb';a.appendChild(b)}b.hidden=!n&&!tmNeed()}
   const bb=document.querySelector('#ntb em');if(bb){bb.textContent=n>29?'30+':n;bb.hidden=!n}}
 function ntSheet(){const L=NT.L||[],RE={heart:ic('r_heart'),fire:ic('r_fire'),muscle:ic('r_muscle')},IC={react:'',comment:ic('komentarz'),reply:ic('wstecz')},CC={react:'hsl(350 85% 66%)',comment:'var(--ac)',reply:'hsl(270 80% 72%)'};
   const act=n=>n.kind==='react'?'reaguje na Twój post':n.kind==='reply'?'odpowiada na Twój komentarz pod':'komentuje Twój post';
@@ -3995,7 +4010,7 @@ let tmCss=0;
 function tmStyle(){if(tmCss||!UI.tm_mk_shield)return;tmCss=1;const st=document.createElement('style');st.textContent=TMS.map(s=>`.crs.s-${s} .crf{-webkit-mask-image:url(${UI['tm_mk_'+s]});mask-image:url(${UI['tm_mk_'+s]})}`).join('');document.head.appendChild(st)}
 function tmMix(h,k,w){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.min(255,v*k+255*(w||0))));return `rgb(${c})`}
 /* herb: kształt z maską, kolor w gradiencie, znak albo zdjęcie, srebrna ramka na wierzchu */
-function crest(c,sz,id,src){tmStyle();c=c||{};const s=TMS.includes(c.s)?c.s:'shield',h=TMC[c.c]||TMC.copper,[w,oy]=TMSZ[s];
+function tmCrest(c,sz,id,src){tmStyle();c=c||{};const s=TMS.includes(c.s)?c.s:'shield',h=TMC[c.c]||TMC.copper,[w,oy]=TMSZ[s];
   const bg=`linear-gradient(90deg,#ffffff12 50%,#00000017 50%),linear-gradient(180deg,${tmMix(h,.72,.28)},${tmMix(h,.62)})`;
   const ph=src||(c.img&&id?tmImg(id,c.img):'');
   const inner=ph?`<img class="${c.fit==='fit'?'fit':''}" src="${esc(ph)}" alt="" onerror="this.remove()">`:'';
@@ -4003,7 +4018,7 @@ function crest(c,sz,id,src){tmStyle();c=c||{};const s=TMS.includes(c.s)?c.s:'shi
   return `<span class="crs s-${s}" style="--z:${sz}px" aria-hidden="true"><span class="crf${ph?' ph':''}" style="background:${bg}">${inner}</span>${sy}${UI['tm_fr_'+s]?`<img class="crfr" src="${UI['tm_fr_'+s]}" alt="">`:''}</span>`}
 async function tmRpc(f,b){return sbRest('POST','rpc/'+f,b||{})}
 async function tmLoad(force){if(TM.busy||(!force&&Date.now()-TM.t<60000&&TM.list))return;TM.busy=1;TM.err='';
-  try{const [l,i,d]=await Promise.all([tmRpc('team_mine'),tmRpc('team_invites'),tmRpc('team_discover')]);TM.list=l||[];TM.inv=i||[];TM.disc=d||[];TM.off=0;TM.t=Date.now();tmPrime();tmWk();tmCheer();tmPts()}
+  try{const [l,i,d]=await Promise.all([tmRpc('team_mine'),tmRpc('team_invites'),tmRpc('team_discover')]);TM.list=l||[];TM.inv=i||[];TM.disc=d||[];TM.off=0;TM.t=Date.now();tmPrime();tmWk();tmCheer();tmPts();tmWeekNote();try{ntBadge()}catch(e){};if(location.hash==='#trening'&&!S.active&&!$('#sheet').classList.contains('on'))renderTrening()}
   catch(e){const m=(e&&e.code)||'';if(/\(404\)/.test(m))TM.off=1;else TM.err=m}
   TM.busy=0;if(location.hash==='#znajomi'&&S._zt==='team'&&!$('#sheet').classList.contains('on'))renderZnajomi()}
 /* treningi w tym tygodniu idą do profilu tylko u osób w ekipie */
@@ -4018,27 +4033,28 @@ function teamsView(){if(TM.off)return `<div class="card frempty">${ill('friends'
   if(!TM.list){if(!TM.busy&&!TM.err)tmLoad(1);return TM.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać ekip (${esc(TM.err)}).</div><button class="btn" data-tm="reload">Spróbuj ponownie</button></div>`:skFr()}
   if(Date.now()-TM.t>60000)tmLoad();
   const L=TM.list,lv=A.lvl||1;
-  return (TM.inv.length?TM.inv.map(i=>`<div class="card tminv">${crest(i.crest,48,i.team_id)}<div class="tmc"><b>${esc(i.name)}</b><small>${i.by_nick?esc(i.by_nick)+' zaprasza Cię do ekipy':'Zaproszenie do ekipy'}, ${i.members} ${plN(i.members,'osoba','osoby','osób')}</small>
+  return (TM.inv.length?TM.inv.map(i=>`<div class="card tminv">${tmCrest(i.crest,48,i.team_id)}<div class="tmc"><b>${esc(i.name)}</b><small>${i.by_nick?esc(i.by_nick)+' zaprasza Cię do ekipy':'Zaproszenie do ekipy'}, ${i.members} ${plN(i.members,'osoba','osoby','osób')}</small>
       <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" style="flex:1" data-tm="invyes" data-k="${i.team_id}">Dołączam</button><button class="btn ghost sm" style="flex:1" data-tm="invno" data-k="${i.team_id}">Nie teraz</button></div></div></div>`).join(''):'')+
-    (L.length?L.map(t=>`<button class="card tmcard" data-tm="open" data-k="${t.id}">${crest(t.crest,64,t.id)}<span class="tmc"><span class="row"><b class="tmn">${esc(t.name)}</b><span class="tmg"><b>${t.total}</b> / ${t.goal}</span></span><small>${tmWho(t)}</small>${t.ch_part&&TMG[t.ch_part]?`<span class="tmlch" style="--pc:${TMG[t.ch_part].c}">Wyzwanie: ${esc(TMG[t.ch_part].n)}${t.ch_mod&&t.ch_mod!=='klasyk'?`, <i style="color:${TMM[t.ch_mod].c}">${esc(TMM[t.ch_mod].n)}</i>`:''}</span>`:`<span class="tmlch tmlch0">Nowa partia czeka na losowanie</span>`}${tmGoalBar(t.total,t.goal)}<span class="row tmst"><small style="flex:1">${t.total>=t.goal?'Cel tygodnia zrobiony':'treningi ekipy w tym tygodniu'}</small>${t.streak>=2?`<small class="tmsk">${flame(t.streak)}seria ${t.streak} tyg.</small>`:''}</span></span></button>`).join('')
-     :`<div class="card frempty tmempty">${crest({s:'shield',c:'copper',y:'wolf'},84)}<b>Trenujcie paczką</b><div class="sub">Ekipa to do 10 osób z herbem i wspólnym celem na tydzień. Każdy trening każdego z was się liczy, a seria ekipy rośnie, gdy razem dowieziecie cel.</div></div>`)+
-    (TM.disc.length?`<h3 class="tmh">Ekipy Twoich znajomych</h3><div class="list">${TM.disc.map(d=>`<div class="li tmdl">${crest(d.crest,40,d.id)}<span class="frn"><span>${esc(d.name)}</span><small>${(d.friends||[]).map(esc).join(', ')}, ${d.members} ${plN(d.members,'osoba','osoby','osób')}</small></span>${d.asked?'<span class="sub">czeka</span>':`<button class="btn ghost sm" data-tm="ask" data-k="${d.id}">Poproś</button>`}</div>`).join('')}</div>`:'')+
+    (L.length?L.map(t=>`<button class="card tmcard" data-tm="open" data-k="${t.id}">${tmCrest(t.crest,64,t.id)}<span class="tmc"><span class="row"><b class="tmn">${esc(t.name)}</b><span class="tmg"><b>${t.total}</b> / ${t.goal}</span></span><small>${tmWho(t)}</small>${t.ch_part&&TMG[t.ch_part]?`<span class="tmlch" style="--pc:${TMG[t.ch_part].c}">Wyzwanie: ${esc(TMG[t.ch_part].n)}${t.ch_mod&&t.ch_mod!=='klasyk'?`, <i style="color:${TMM[t.ch_mod].c}">${esc(TMM[t.ch_mod].n)}</i>`:''}</span><small>${tmStandTxt(tmStand(t))}</small>`:`<span class="tmlch tmlch0">Nowa partia czeka na losowanie</span>`}${tmGoalBar(t.total,t.goal)}<span class="row tmst"><small style="flex:1">${t.total>=t.goal?'Cel tygodnia zrobiony':'treningi ekipy w tym tygodniu'}</small>${t.streak>=2?`<small class="tmsk">${flame(t.streak)}seria ${t.streak} tyg.</small>`:''}</span></span></button>`).join('')
+     :`<div class="card frempty tmempty">${tmCrest({s:'shield',c:'copper',y:'wolf'},84)}<b>Trenujcie paczką</b><div class="sub">Ekipa to do 10 osób z herbem i wspólnym celem na tydzień. Każdy trening każdego z was się liczy, a seria ekipy rośnie, gdy razem dowieziecie cel.</div></div>`)+
+    (TM.disc.length?`<h3 class="tmh">Ekipy Twoich znajomych</h3><div class="list">${TM.disc.map(d=>`<div class="li tmdl">${tmCrest(d.crest,40,d.id)}<span class="frn"><span>${esc(d.name)}</span><small>${(d.friends||[]).map(esc).join(', ')}, ${d.members} ${plN(d.members,'osoba','osoby','osób')}</small></span>${d.asked?'<span class="sub">czeka</span>':`<button class="btn ghost sm" data-tm="ask" data-k="${d.id}">Poproś</button>`}</div>`).join('')}</div>`:'')+
     `<div class="row" style="gap:8px;margin-top:12px">${L.length<3?`<button class="btn${lv<10?' ghost tmlock':''}" style="flex:1" data-tm="new">${lv<10?ic('lock')+' ':''}Załóż ekipę</button>`:''}<button class="btn ghost" style="flex:1" data-tm="code">Dołącz kodem</button></div>${L.length<3&&lv<10?`<div class="sub" style="margin-top:8px;text-align:center">Ekipę założysz od 10 poziomu (masz ${lv}). Dołączyć możesz już teraz.</div>`:''}`}
 /* widok jednej ekipy */
 async function tmOpen(id){S._tm=id;TM.cur=TM.cur&&TM.cur.id===id?TM.cur:null;renderZnajomi();window.scrollTo(0,0);
   try{const t=await tmRpc('team_get',{p_team:id});if(!t){S._tm=null;TM.list=null;toast('Nie jesteś już w tej ekipie.');renderZnajomi();return}TM.cur=t;
     const wk=mondayKey(Date.now());if(t.prev&&t.prev.top&&t.prev.top.length&&S.set['tmcer_'+id]!==t.prev.wk){S.set['tmcer_'+id]=t.prev.wk;save();setTimeout(()=>tmCeremony(t),300)}
     else if(t.ch&&S.set['tmsp_'+id]!==wk){S.set['tmsp_'+id]=wk;save();setTimeout(()=>tmSpin(t,t.ch),300)}
+    tmKingPost(t);
     if(t.my_perms&1&&t.code_exp&&new Date(t.code_exp)<Date.now()){try{t.code=await tmRpc('team_new_code',{p_team:id});t.code_exp=new Date(Date.now()+7*864e5).toISOString()}catch(e){}}}
   catch(e){toast('<b>Nie udało się</b><br>'+esc(tmErr(e)))}
   if(location.hash==='#znajomi'&&S._tm===id&&!$('#sheet').classList.contains('on'))renderZnajomi()}
 function teamView(){const T=TM.cur,lt=(TM.list||[]).find(x=>x.id===S._tm);
   const head=`<button class="tmback" data-tm="back"><i class="lch"></i>Ekipy</button>`;
-  if(!T)return head+(lt?`<div class="tmhero">${crest(lt.crest,108,lt.id)}<h1 class="tmt">${esc(lt.name)}</h1></div>`:'')+skFr();
+  if(!T)return head+(lt?`<div class="tmhero">${tmCrest(lt.crest,108,lt.id)}<h1 class="tmt">${esc(lt.name)}</h1></div>`:'')+skFr();
   const me=sbS.id,M=T.members||[],tot=M.reduce((s,m)=>s+m.wk,0),left=Math.max(0,T.goal-tot),pm=T.my_perms,since=new Date(T.created_at);
   const Q=T.requests||[];
   return head+`<button class="frgear tmgear" data-tm="set" aria-label="Ustawienia ekipy">${ic('ustawienia')}</button>
-   <div class="tmhero">${crest(T.crest,108,T.id)}<h1 class="tmt">${esc(T.name)}</h1><div class="sub">${M.length} ${plN(M.length,'osoba','osoby','osób')}, razem od ${MSD[since.getMonth()]}${since.getFullYear()!==new Date().getFullYear()?' '+since.getFullYear():''}</div></div>`+
+   <div class="tmhero">${tmCrest(T.crest,108,T.id)}<h1 class="tmt">${esc(T.name)}</h1><div class="sub">${M.length} ${plN(M.length,'osoba','osoby','osób')}, razem od ${MSD[since.getMonth()]}${since.getFullYear()!==new Date().getFullYear()?' '+since.getFullYear():''}</div></div>`+
    (Q.length&&pm&1?`<div class="card"><h3>Chcą dołączyć</h3><div class="list">${Q.map(q=>`<div class="li">${avI(q.user_id,q.nick,32,q.lvl)}<span class="frn"><span>${esc(q.nick)}</span>${q.lvl?`<small>${whoM(q.lvl,0)}</small>`:''}</span><button class="btn sm" data-tm="qyes" data-k="${q.user_id}">Przyjmij</button><button class="btn ghost sm" data-tm="qno" data-k="${q.user_id}">Odrzuć</button></div>`).join('')}</div></div>`:'')+
    tmChCard(T)+`<div class="card tmgoal"><div class="row"><h3 style="flex:1">Cel ekipy</h3><span class="tmg"><b>${tot}</b> / ${T.goal} ${plN(T.goal,'trening','treningi','treningów')}</span></div>${tmGoalBar(tot,T.goal)}
     <div class="sub">${left?`Brakuje ${left} do niedzieli. Liczy się każdy trening każdego z was.`:'Cel tygodnia zrobiony. Seria ekipy rośnie!'}</div>${T.streak?`<div class="tmsk tmsk2">${T.streak>=2?flame(T.streak,1.1):''}Seria ekipy: <b>${T.streak} ${plN(T.streak,'tydzień','tygodnie','tygodni')} z rzędu</b></div>`:''}</div>
@@ -4051,8 +4067,8 @@ let TED=null;
 function tmEditor(T){const c=T?T.crest:{s:'shield',c:'copper',y:'wolf'};TED={id:T&&T.id,name:T?T.name:'',s:c.s,c:c.c,y:c.y||'wolf',img:c.img||null,fit:c.fit||'fill',file:null,src:null,syms:T&&T.syms||[]};tmEdDraw()}
 function tmEdDraw(){const E=TED,cols=Object.keys(TMC).filter(k=>k!=='pink'||E.syms.includes('c:pink')),sy=TMY.concat(E.syms.filter(s=>s.startsWith('y:')).map(s=>s.slice(2)));
   const cur={s:E.s,c:E.c,y:E.y};if(E.src||E.img){cur.img=E.img||'x';cur.fit=E.fit}
-  sheet(`<h2>${E.id?'Herb i nazwa':'Nowa ekipa'}</h2><div class="tmprev">${crest(cur,112,E.id,E.src)}</div>
-   <div class="sub tml">Kształt</div><div class="tmopts">${TMS.map(s=>`<button class="tmo${E.s===s?' on':''}" data-tm="eds" data-k="${s}" aria-label="${s}">${crest({s,c:E.c,y:null},40)}</button>`).join('')}</div>
+  sheet(`<h2>${E.id?'Herb i nazwa':'Nowa ekipa'}</h2><div class="tmprev">${tmCrest(cur,112,E.id,E.src)}</div>
+   <div class="sub tml">Kształt</div><div class="tmopts">${TMS.map(s=>`<button class="tmo${E.s===s?' on':''}" data-tm="eds" data-k="${s}" aria-label="${s}">${tmCrest({s,c:E.c,y:null},40)}</button>`).join('')}</div>
    <div class="sub tml">Kolor</div><div class="tmopts">${cols.map(k=>`<button class="tmcol${E.c===k?' on':''}" data-tm="edc" data-k="${k}" style="--cc:${TMC[k]}" aria-label="kolor"></button>`).join('')}</div>
    <div class="sub tml">Znak albo własne zdjęcie</div><div class="tmopts tmsy"><label class="tmo tmph${E.src||E.img?' on':''}" aria-label="Własne zdjęcie">${ic('zdjecie')}<input type="file" accept="image/*" id="tm_file" hidden></label>${sy.map(y=>UI['tm_sy_'+y]?`<button class="tmo${!E.src&&!E.img&&E.y===y?' on':''}" data-tm="edy" data-k="${y}"><img src="${UI['tm_sy_'+y]}" alt=""></button>`:'').join('')}</div>
    ${E.src||E.img?`<div class="seg" style="margin-top:10px">${[['fill','Wypełnij herb'],['fit','Zmieść całe']].map(([k,n])=>`<button class="${E.fit===k?'on':''}" data-tm="edf" data-k="${k}">${n}</button>`).join('')}</div><div class="sub">Zdjęcie widzą osoby, które zobaczą Twoją ekipę. Wybierz takie, które możesz pokazać.</div>`:''}
@@ -4087,7 +4103,7 @@ function tmInvite(){const T=TM.cur;if(!T||!T.code)return;const ids=new Set((T.me
 function tmSet(){const T=TM.cur;if(!T)return;const pm=T.my_perms,boss=T.my_rank===4,M=T.members||[];
   const nxt=boss?M.filter(m=>m.user_id!==sbS.id).sort((a,b)=>b.rank-a.rank||new Date(a.joined_at)-new Date(b.joined_at))[0]:null;
   sheet(`<h2>Ustawienia ekipy</h2><div class="sub" style="margin-bottom:10px">Twoja ranga: ${tmIns(T.my_rank,16)} <b>${esc(tmRank(T,T.my_rank))}</b></div>
-   ${pm&16?`<button class="li tmsl" data-tm="edit">${crest(T.crest,36,T.id)}<span class="frn"><span>Herb i nazwa</span></span><i class="lch"></i></button>`:''}
+   ${pm&16?`<button class="li tmsl" data-tm="edit">${tmCrest(T.crest,36,T.id)}<span class="frn"><span>Herb i nazwa</span></span><i class="lch"></i></button>`:''}
    ${pm&2?`<div class="tmrow"><div style="flex:1">Cel tygodnia<div class="sub">Na start dobrze działają 2 treningi na osobę, czyli ${2*M.length}.</div></div><div class="stp"><button class="btn ghost sm" data-tm="goal" data-k="-1" aria-label="Mniej">−</button><b id="tm_goal">${T.goal}</b><button class="btn ghost sm" data-tm="goal" data-k="1" aria-label="Więcej">+</button></div></div>`:''}
    ${boss?`<div class="sub tml">Kto może dołączyć</div><div class="seg">${[['invite','Tylko z zaproszenia'],['request','Też na prośbę']].map(([k,n])=>`<button class="${T.privacy===k?'on':''}" data-tm="priv" data-k="${k}">${n}</button>`).join('')}</div>
      <div class="sub">${T.privacy==='request'?'Znajomi członków widzą ekipę w swojej zakładce Ekipy i mogą poprosić o dołączenie.':'Ekipy nie widać na zewnątrz. Wejdzie tylko ktoś z kodem albo zaproszeniem.'}</div>
@@ -4117,7 +4133,7 @@ function tmCodeSheet(pre){sheet(`<h2>Dołącz do ekipy</h2><div class="sub" styl
 function tmPending(){if(!S._tjoin||!sbS||!FR.me||TM.off)return;const c=S._tjoin;S._tjoin=null;S._zt='team';tmCodeSheet(c)}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-tm]');if(!b)return;const a=b.dataset.tm,k=b.dataset.k,T=TM.cur;
   if(a==='reload'){TM.err='';TM.list=null;renderZnajomi();return}
-  if(a==='open'){tmOpen(k);return}
+  if(a==='open'){if(location.hash!=='#znajomi'){S._zt='team';location.hash='#znajomi'}tmOpen(k);return}
   if(a==='back'){S._tm=null;TM.cur=null;renderZnajomi();return}
   if(a==='new'){if((A.lvl||1)<10){toast(`<b>Ekipę założysz od 10 poziomu</b><br>Masz ${A.lvl||1}. Dołączyć do ekipy możesz już teraz, kodem albo z zaproszenia.`);return}tmEditor(null);return}
   if(a==='code'){tmCodeSheet();return}
@@ -4126,6 +4142,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-tm
   if(a==='invite'){tmInvite();return}
   if(a==='spin'){S.set['tmsp_'+T.id]=mondayKey(Date.now());save();tmSpin(T,null);return}
   if(a==='replay'){tmSpin(T,T.ch);return}
+  if(a==='gospin'){S._zt='team';location.hash='#znajomi';S.set['tmsp_'+k]=mondayKey(Date.now());save();await tmOpen(k);if(TM.cur&&TM.cur.id===k&&!TM.cur.ch)tmSpin(TM.cur,null);return}
   if(a==='rules'){tmRules();return}
   if(a==='set'){tmSet();return}
   if(a==='ranks'){tmRanks();return}
@@ -4197,12 +4214,16 @@ TM.sent={};
 async function tmPts(){if(!sbS||!TM.list)return;for(const t of TM.list){if(!t.ch_part)continue;const sc=tmScore(t.ch_part,t.ch_mod);if(!sc)continue;const k=t.id+':'+mondayKey(Date.now());if(TM.sent[k]===sc.pts)continue;
   try{await tmRpc('team_score',{p_team:t.id,p_pts:sc.pts,p_d:{s:sc.s,e:sc.e,r:sc.r,b:sc.b,a:sc.a}});TM.sent[k]=sc.pts}catch(e){}}}
 /* po każdej serii: wyskakujące punkty dla ekipy */
-function tmOnSet(e){if(!sbS||!FR.me)return;if(!TM.list){tmLoad();return}const L=TM.list.filter(t=>t.ch_part&&e&&e.pr&&e.pr.some(m=>TMG[t.ch_part].m.includes(m)));if(!L.length)return;
-  TM.last=TM.last||{};let shown=0;L.forEach(t=>{const sc=tmScore(t.ch_part,t.ch_mod),k=t.id,was=TM.last[k];TM.last[k]=sc.pts;const d=was==null?null:sc.pts-was;
-    if(d>0&&!shown){shown=1;tmPop(t,d,sc)}});clearTimeout(TM.pt);TM.pt=setTimeout(tmPts,15000)}
+function tmOnSet(e){if(!sbS||!FR.me)return;if(!TM.list){tmLoad();return}const L=tmTeamsCh(e);if(!L.length)return;
+  TM.last=TM.last||{};let shown=0;L.forEach(t=>{const st=tmStand(t),now=st.my.pts,was=TM.last[t.id];TM.last[t.id]=now;if(was==null||now<=was)return;const d=now-was;
+    if(S.active){const g=S.active.tmg||(S.active.tmg={});g[t.id]=(g[t.id]||0)+d}
+    const past=st.B.filter(x=>x.u!==sbS.id&&x.p>was&&x.p<=now);if(!shown){shown=1;tmPop(t,d,st.my,past.length?{who:past[0].n,pos:st.pos}:null)}});
+  save();clearTimeout(TM.pt);TM.pt=setTimeout(tmPts,15000)}
 function tmPrime(){if(!TM.list)return;TM.last=TM.last||{};TM.list.forEach(t=>{if(t.ch_part)TM.last[t.id]=tmScore(t.ch_part,t.ch_mod).pts})}
-function tmPop(t,d,sc){const G=TMG[t.ch_part],el=document.createElement('div');el.className='tmpop';el.style.setProperty('--pc',G.c);
-  el.innerHTML=`${crest(t.crest,30,t.id)}<span><b>+${d} pkt</b><small>${esc(G.n)}, ${esc(t.name)}: ${sc.pts} pkt</small></span>`;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+function tmPop(t,d,sc,ov){const G=TMG[t.ch_part],el=document.createElement('div');el.className='tmpop'+(ov?' big':'');el.style.setProperty('--pc',G.c);
+  document.querySelectorAll('.tmpop').forEach(x=>x.remove());el.innerHTML=ov?`${tmCrest(t.crest,34,t.id)}<span><b>${esc(ov.who)} zostaje w tyle!</b><small>${ov.pos===1?'Prowadzisz':'Jesteś '+ov.pos+'.'} w wyzwaniu ${esc(G.n)}, ${sc.pts} pkt (+${d})</small></span>`
+    :`${tmCrest(t.crest,30,t.id)}<span><b>+${d} pkt</b><small>${esc(G.n)}, ${esc(t.name)}: ${sc.pts} pkt</small></span>`;
+  document.body.appendChild(el);if(ov){spVib([30,40,30,40,90]);setTimeout(()=>spBurst(el,G.c,22),120)}setTimeout(()=>el.remove(),ov?3400:2600)}
 /* ---------- losowanie ---------- */
 let spTick=0;
 function spSnd(f,len,vol,type){if(S.set.snd===0)return;try{unlockAudio();if(!actx)return;const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime;o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+len);o.connect(g);g.connect(actx.destination);o.start(t0);o.stop(t0+len+.02)}catch(e){}}
@@ -4211,7 +4232,7 @@ function spBurst(host,c,n){const r=host.getBoundingClientRect();for(let i=0;i<(n
 function tmSpin(T,res){/* res: wynik z bazy albo null, gdy losujemy teraz */
   const ov=document.createElement('div');ov.id='spin';ov.className='spn';const keys=Object.keys(TMG),N=46,TI=40;
   const seq=Array.from({length:N},(_,i)=>keys[(i*5+Math.floor(Math.random()*keys.length))%keys.length]);
-  ov.innerHTML=`<div class="spbg"></div><div class="sphd">${crest(T.crest,40,T.id)}<span><small>Partia tygodnia</small><b>${esc(T.name)}</b></span><button class="spx" aria-label="Zamknij">×</button></div>
+  ov.innerHTML=`<div class="spbg"></div><div class="sphd">${tmCrest(T.crest,40,T.id)}<span><small>Partia tygodnia</small><b>${esc(T.name)}</b></span><button class="spx" aria-label="Zamknij">×</button></div>
     <div class="spwin"><div class="sptrack"></div><i class="spmk"></i></div>
     <div class="spbon"></div><div class="spfoot"><div class="sub sphint">${res?esc((res.by_nick||'Ktoś z ekipy')+' już zakręcił. Tak to wyglądało:'):'Kto pierwszy, ten kręci. Wylosowana partia jest wspólna dla całej ekipy na ten tydzień.'}</div><button class="btn spgo">${res?'Odtwórz losowanie':'Zakręć'}</button></div>`;
   document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('on'));
@@ -4243,7 +4264,7 @@ function tmSpin(T,res){/* res: wynik z bazy albo null, gdy losujemy teraz */
 function tmCeremony(T){const P=T.prev;if(!P||!P.top||!P.top.length)return;const G=TMG[P.part]||TMG.klata,top=P.top.slice(0,3),ord=[1,0,2].filter(i=>top[i]);
   const rek=P.top.filter(x=>x.d&&x.d.r>0).sort((a,b)=>b.d.r-a.d.r||b.d.b-a.d.b)[0],wsz=P.top.filter(x=>x.d&&x.d.a).sort((a,b)=>b.d.e-a.d.e)[0];
   const ov=document.createElement('div');ov.className='spn cer';
-  ov.innerHTML=`<div class="spbg"></div><div class="sphd">${crest(T.crest,40,T.id)}<span><small>Wyniki tygodnia</small><b>${esc(T.name)}</b></span><button class="spx" aria-label="Zamknij">×</button></div>
+  ov.innerHTML=`<div class="spbg"></div><div class="sphd">${tmCrest(T.crest,40,T.id)}<span><small>Wyniki tygodnia</small><b>${esc(T.name)}</b></span><button class="spx" aria-label="Zamknij">×</button></div>
    <div class="cerb"><div class="certl" style="color:${G.c}">Król ${esc(G.g)}</div><div class="cerpod">${ord.map(i=>{const x=top[i];return `<div class="cerp p${i}">${i===0&&UI.tr_5?`<img class="cercr" src="${UI.tr_5}" alt="">`:''}${avI(x.user_id,x.nick,i===0?72:54,x.lvl)}<b>${esc(x.nick)}</b><small>${x.pts} pkt</small><div class="cerst"><span>${i+1}</span></div></div>`}).join('')}</div>
    <div class="certi">${rek?`<div><b>Rekordzista</b>${esc(rek.nick)}, ${rek.d.r} ${plN(rek.d.r,'rekord','rekordy','rekordów')}</div>`:''}${wsz?`<div><b>Wszechstronny</b>${esc(wsz.nick)}, komplet części partii</div>`:''}</div></div>
    <div class="spfoot"><button class="btn spok">Lecimy z nowym tygodniem</button></div>`;
@@ -4267,6 +4288,40 @@ function tmRules(){sheet(`<h2>Wyzwanie tygodnia</h2><div class="lgl" style="marg
   <div><b style="width:64px">do 25</b><span>za rekord: 5 pkt za każdy 1% poprawy Twojego najlepszego wyniku w ćwiczeniu (razem do 60)</span></div>
   <div><b style="width:64px">20 pkt</b><span>za komplet: wszystkie części partii, np. przód, bok i tył barków. Przy klatce 3 różne ćwiczenia.</span></div></div>
   <div class="sub">Liczą się treningi od poniedziałku do niedzieli, rozgrzewki nie. Bonus tygodnia zmienia zasady na ten jeden tydzień. W niedzielę o północy wygrany zostaje Królem partii, a w poniedziałek ekipa losuje nową.</div>`)}
+/* ---------- wyzwanie wplecione w resztę aplikacji ---------- */
+/* moje miejsce: moje punkty liczone na żywo, innych z bazy */
+function tmStand(t){if(!t||!t.ch_part||!sbS)return null;const me=sbS.id,my=tmScore(t.ch_part,t.ch_mod),B=(t.board||[]).map(x=>({u:x.u,n:x.n,p:x.u===me?my.pts:x.p}));
+  if(!B.some(x=>x.u===me))B.push({u:me,n:FR.me&&FR.me.nick,p:my.pts});B.sort((a,b)=>b.p-a.p||(a.u===me?-1:b.u===me?1:0));
+  const i=B.findIndex(x=>x.u===me);return {my,pos:i+1,n:B.length,ah:i>0?B[i-1]:null,nx:B[i+1]||null,B}}
+function tmStandTxt(st){if(!st)return '';const p=st.my.pts;if(st.n<2)return p?`${p} pkt`:'Każda seria na tę partię to punkty';
+  if(!p)return 'Jeszcze bez punktów. Każda seria na tę partię to 2 pkt';
+  if(st.pos===1)return st.nx&&st.nx.p===p?`${p} pkt, tyle samo co ${esc(st.nx.n)}`:`Prowadzisz, ${p} pkt${st.nx?`. ${esc(st.nx.n)} ma ${p-st.nx.p} mniej`:''}`;
+  return `${st.pos}. miejsce, ${p} pkt. ${esc(st.ah.n)} ma ${st.ah.p-p} więcej`}
+const tmTeamsCh=e=>(TM.list||[]).filter(t=>t.ch_part&&TMG[t.ch_part]&&e&&e.pr&&e.pr.some(m=>TMG[t.ch_part].m.includes(m)));
+/* karta na ekranie Trening: co dziś daje punkty ekipie */
+function tmTrCard(){if(!sbS||!FR.me||!TM.list||!TM.list.length)return '';const w=TM.list.find(t=>!t.ch_part);
+  if(w)return `<button class="card tmtr tmtr0" data-tm="gospin" data-k="${w.id}">${tmCrest(w.crest,44,w.id)}<span class="tmc"><b>Nowy tydzień w ekipie ${esc(w.name)}</b><small>Partia tygodnia czeka na losowanie. Kto pierwszy, ten kręci.</small></span><span class="tmgo">Zakręć</span></button>`;
+  const t=TM.list[0],G=TMG[t.ch_part],st=tmStand(t),M=TMM[t.ch_mod];
+  return `<button class="card tmtr" data-tm="open" data-k="${t.id}" style="--pc:${G.c}"><img class="tmtri" src="${tmPartImg(t.ch_part)}" alt=""><span class="tmc"><small>Wyzwanie ekipy ${esc(t.name)}${M&&t.ch_mod!=='klasyk'?`, <i style="color:${M.c}">${esc(M.n)}</i>`:''}</small><b class="tmtrn">${esc(G.n)}</b><small>${tmStandTxt(st)}</small></span>${st&&st.n>1?`<span class="tmpos"><b>${st.pos}.</b><small>z ${st.n}</small></span>`:''}</button>`}
+/* znaczek przy ćwiczeniu w trakcie treningu */
+function tmExChip(e){const L=tmTeamsCh(e);if(!L.length)return '';const G=TMG[L[0].ch_part];return `<span class="tmxc" style="--pc:${G.c}">${esc(G.n)}: punkty dla ekipy</span>`}
+/* podsumowanie treningu: ile wpadło dla ekipy */
+function tmSumLine(a){const g=a&&a.tmg;if(!g||!TM.list)return '';return Object.keys(g).map(id=>{const t=TM.list.find(x=>x.id===id);if(!t||!(g[id]>0)||!TMG[t.ch_part])return '';const st=tmStand(t),G=TMG[t.ch_part];
+  return `<div class="tmsum" style="--pc:${G.c}">${tmCrest(t.crest,34,t.id)}<span><b>+${g[id]} pkt w wyzwaniu ${esc(G.n)}</b><small>${esc(t.name)}: ${tmStandTxt(st)}</small></span></div>`}).join('')}
+/* kropka na zakładce Znajomi: czeka losowanie albo zaproszenie do ekipy */
+const tmNeed=()=>!!(TM.list&&(TM.list.some(t=>!t.ch_part)||TM.inv.length));
+/* powiadomienie raz w tygodniu: losowanie czeka albo już jest partia */
+function tmWeekNote(){const wk=mondayKey(Date.now());(TM.list||[]).forEach(t=>{const k='tmnt_'+t.id;if(S.set[k]===wk)return;S.set[k]=wk;save();
+  if(!t.ch_part)notify({k:'friend',h:'Nowy tydzień w ekipie',t:esc(t.name),s:'Partia tygodnia czeka na losowanie. Kto pierwszy, ten kręci.',c:'#e08a5e',i:nIco('r_fire','#e08a5e','friend')});
+  else if(S.set['tmsp_'+t.id]!==wk){const G=TMG[t.ch_part],M=TMM[t.ch_mod]||TMM.klasyk;notify({k:'friend',h:'Partia tygodnia: '+G.n,t:esc(t.name),s:t.ch_mod!=='klasyk'?'Bonus: '+M.n+'. '+M.d:'Zbierajcie punkty do niedzieli.',c:G.c,i:nIco('r_fire',G.c,'friend')})}})}
+/* wpis okolicznościowy: Król partii w Aktywności (wysyła go sam zwycięzca) */
+async function tmKingPost(T){const P=T.prev,w=P&&P.top&&P.top[0];if(!w||!sbS||w.user_id!==sbS.id||!(w.pts>0)||window.claude)return;const wk='king:'+T.id.slice(0,8)+':'+P.wk,G=TMG[P.part];if(!G||S.set['tmkp_'+T.id]===P.wk)return;
+  S.set['tmkp_'+T.id]=P.wk;save();
+  try{await sbRest('POST','posts',{wkey:wk,at:new Date().toISOString(),vis:feedVis()==='me'?'me':'friends',title:('Król '+G.g).slice(0,60),note:null,data:{occ:{k:'king',p:P.part,t:T.name,pts:w.pts,c:T.crest}}},{Prefer:'return=minimal'})}catch(e){}}
+function occCard(p){const o=p.data.occ,G=TMG[o.p]||TMG.klata;
+  return `<div class="card post occ" style="--pc:${G.c}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}</small></span></button></div>
+   <div class="occb"><img class="occi" src="${tmPartImg(o.p)}" alt="">${UI.tr_5?`<img class="occcr" src="${UI.tr_5}" alt="">`:''}<div><small class="sub">Wyzwanie tygodnia w ekipie</small><b class="occt">Król ${esc(G.g)}</b><span class="occe">${tmCrest(o.c,26)}${esc(o.t)}, ${o.pts} pkt</span></div></div>
+   <div class="pact"><button class="preact${p.my_react?' on':''}" data-fd="react" data-k="${p.id}" aria-label="Reakcja (przytrzymaj, żeby wybrać)">${p.my_react?REACT[p.my_react]:ic('reakcja','rx')}</button><span class="sub">${reactSum(p.reacts)}</span><span class="sp"></span><button class="pcom" data-fd="com" data-k="${p.id}">${ic('komentarz','rx')} ${p.comments||''}</button></div></div>`}
 /* ================= Aktywność znajomych (4.3): treningi, reakcje, komentarze, zdjęcia ================= */
 const FD={list:null,busy:0,end:0,t:0};const REACT={heart:ic('r_heart','rx'),fire:ic('r_fire','rx'),muscle:ic('r_muscle','rx')};
 const fdFind=id=>(FD.list||[]).concat(FD.prof||[]).find(x=>x.id==id);
@@ -4314,7 +4369,7 @@ function strkFor(uid,v){if(sbS&&uid===sbS.id)return myStrk();const f=(FR.list||[
 function stB(w){w=+w||0;if(w<1)return '';return `<span class="stb" title="${w} ${plN(w,'tydzień','tygodnie','tygodni')} z rzędu po co najmniej 2 treningi">${w} tyg.</span>`}
 /* krótki, spokojny opis osoby: poziom i seria */
 function whoM(l,w){l=+l||0;w=+w||0;return [l?`<span class="lvt" style="--cc:${lvCol(l)}">poziom ${l}</span>`:'',w?(w>=2?flame(w,.9):'')+'seria '+w+' tyg.':''].filter(Boolean).join(', ')}
-function postCard(p){const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
+function postCard(p){if(p.data&&p.data.occ)return occCard(p);const d=p.data||{},ex=(d.ex||[]).filter(x=>frLib(x.i)),top=ex.slice(0,3),prs=(d.prs||[]).filter(frLib);
   const line=x=>{const e=LIB[x.i];return `<div class="pex"><span>${esc(e.n)}</span><b>${e.cv==='tm'?x.r+tmU(e):e.cv==='bw'?x.r+' × MC'+(x.kg?' +'+wk(x.kg):''):wf(x.kg)+' '+UK()+' × '+x.r}</b></div>`};
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
    <div class="ptl"><h3>${esc(p.title)}</h3><i class="lch"></i></div><div class="sub">${durOk(d.min,d.sets)?d.min+' min, ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')}, ${volS(d.vol||0)}</div>${(t=>t.length||prs.length?`<div class="pmeta">${t.length?`<div><span>Razem z</span> ${t.map(esc).join(', ')}</div>`:''}</div>`:'')(feedTog(p))}

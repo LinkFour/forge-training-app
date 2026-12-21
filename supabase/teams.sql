@@ -247,7 +247,7 @@ end $$;
 drop function if exists public.team_mine();
 -- Moje ekipy: herb, liczba osób, treningi w tym tygodniu, cel i seria ekipy.
 create or replace function public.team_mine()
-returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[], ch_part text, ch_mod text)
+returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[], ch_part text, ch_mod text, board jsonb)
 language sql stable security definer set search_path = '' as $$
   select t.id, t.name, t.crest,
          (select count(*)::int from public.team_members m where m.team_id = t.id),
@@ -257,7 +257,11 @@ language sql stable security definer set search_path = '' as $$
          array(select p.nick from public.team_members m join public.profiles p on p.user_id = m.user_id
                 where m.team_id = t.id and m.user_id <> auth.uid() order by m.rank desc, m.joined_at limit 3),
          (select c.part from public.team_ch c where c.team_id = t.id and c.wk = public.team_week()),
-         (select c.mod from public.team_ch c where c.team_id = t.id and c.wk = public.team_week())
+         (select c.mod from public.team_ch c where c.team_id = t.id and c.wk = public.team_week()),
+         (select coalesce(jsonb_agg(jsonb_build_object('u', m.user_id, 'n', p.nick, 'p', coalesce(x.pts, 0)) order by coalesce(x.pts, 0) desc), '[]'::jsonb)
+            from public.team_members m join public.profiles p on p.user_id = m.user_id
+            left join public.team_pts x on x.team_id = t.id and x.wk = public.team_week() and x.user_id = m.user_id
+           where m.team_id = t.id)
   from public.teams t
   where exists (select 1 from public.team_members m where m.team_id = t.id and m.user_id = auth.uid())
   order by t.created_at;
@@ -599,6 +603,38 @@ begin
 end $$;
 revoke all on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) from public, anon;
 grant execute on function public.team_spin(uuid), public.team_score(uuid, int, jsonb) to authenticated;
+
+-- Aktywność: wpisy okolicznościowe (Król partii). Ta sama funkcja co w feed.sql, tu z obsługą pola occ.
+create or replace function public.feed_valid(d jsonb) returns boolean language plpgsql immutable set search_path = '' as $$
+declare v jsonb; n int;
+begin
+  if jsonb_typeof(d) <> 'object' then return false; end if;
+  if d ? 'occ' then
+    -- 4.16: wpis okolicznościowy (Król partii w ekipie): tylko pole occ z krótkim opisem
+    v := d->'occ';
+    if exists (select 1 from jsonb_object_keys(d) x where x <> 'occ') or jsonb_typeof(v) <> 'object' or octet_length(v::text) > 400 then return false; end if;
+    if exists (select 1 from jsonb_object_keys(v) x where x not in ('k', 'p', 't', 'pts', 'c')) then return false; end if;
+    if (v->>'k') is distinct from 'king' or coalesce(v->>'p', '') !~ '^[a-z]{3,10}$' or jsonb_typeof(v->'pts') <> 'number'
+       or (v->>'pts')::numeric not between 0 and 1000 or char_length(coalesce(v->>'t', '')) not between 3 and 24 or jsonb_typeof(v->'c') <> 'object' then return false; end if;
+    return true;
+  end if;
+  if exists (select 1 from jsonb_object_keys(d) x where x not in ('min', 'sets', 'vol', 'ex', 'prs')) then return false; end if;
+  if jsonb_typeof(d->'min') <> 'number' or (d->>'min')::numeric not between 0 and 600 then return false; end if;
+  if jsonb_typeof(d->'sets') <> 'number' or (d->>'sets')::numeric not between 0 and 200 then return false; end if;
+  if jsonb_typeof(d->'vol') <> 'number' or (d->>'vol')::numeric not between 0 and 200000 then return false; end if;
+  if jsonb_typeof(d->'ex') <> 'array' or jsonb_typeof(d->'prs') <> 'array' then return false; end if;
+  select count(*) into n from jsonb_array_elements(d->'ex'); if n > 30 then return false; end if;
+  for v in select * from jsonb_array_elements(d->'ex') loop
+    if jsonb_typeof(v) <> 'object' or exists (select 1 from jsonb_object_keys(v) x where x not in ('i', 'kg', 'r', 'n')) then return false; end if;
+    if jsonb_typeof(v->'i') <> 'string' or (v->>'i') !~ '^[a-z][a-z0-9_]{0,39}$' then return false; end if;
+    if jsonb_typeof(v->'kg') <> 'number' or (v->>'kg')::numeric not between 0 and 600 then return false; end if;
+    if jsonb_typeof(v->'r') <> 'number' or (v->>'r')::numeric not between 0 and 3600 then return false; end if;
+    if jsonb_typeof(v->'n') <> 'number' or (v->>'n')::numeric not between 0 and 50 then return false; end if;
+  end loop;
+  select count(*) into n from jsonb_array_elements(d->'prs'); if n > 30 then return false; end if;
+  if exists (select 1 from jsonb_array_elements(d->'prs') p where jsonb_typeof(p) <> 'string' or (p #>> '{}') !~ '^[a-z][a-z0-9_]{0,39}$') then return false; end if;
+  return true;
+end $$;
 
 -- Storage: publiczny kubełek na zdjęcia herbów (JPEG do 100 KB), folder ekipy, najwyżej 3 pliki na ekipę.
 -- Wgrywa i usuwa osoba z uprawnieniem 16 (herb i nazwa). Na czystym PostgreSQL (testy) ten fragment się pomija.
