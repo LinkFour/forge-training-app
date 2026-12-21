@@ -1,0 +1,18 @@
+[
+ {
+  "id": "ff:bohaterow-getta",
+  "nazwa": "Funfit II Bohaterów Getta",
+  "miasto": "Nowa Sól",
+  "adres": "ul. Bohaterów Getta, Nowa Sól",
+  "lat": null,
+  "lon": null,
+  "karty": [
+   "multisport",
+   "medicover",
+   "fitprofit",
+   "pzu"
+  ],
+  "zrodlo": "https://www.funfit2.pl/bohaterow-getta/",
+  "uwaga": "brak w OSM, położenie do uzupełnienia"
+ }
+]
