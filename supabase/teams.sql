@@ -40,6 +40,8 @@ create table if not exists public.teams (
 alter table public.teams drop constraint if exists teams_name_ok;
 alter table public.teams add constraint teams_name_ok check (name = btrim(name) and name ~ '^[[:alnum:] _.!&-]{3,24}$' and name !~ '  ');
 create unique index if not exists teams_name_uq on public.teams (lower(name));
+-- Kod zaproszenia działa 7 dni od wygenerowania.
+alter table public.teams add column if not exists code_at timestamptz not null default now();
 
 -- Rangi: 0 Rekrut, 1 Członek, 2 Weteran, 3 Trener, 4 Herszt (właściciel, zawsze dokładnie jeden).
 create table if not exists public.team_members (
@@ -244,6 +246,7 @@ begin
   select jsonb_build_object(
     'id', t.id, 'name', t.name, 'crest', t.crest, 'privacy', t.privacy, 'goal', t.goal, 'created_at', t.created_at,
     'code', case when public.team_perms(t.id, me) & 1 > 0 then t.code end,
+    'code_exp', case when public.team_perms(t.id, me) & 1 > 0 then t.code_at + interval '7 days' end,
     'streak', public.team_streak(t.id), 'my_rank', public.team_rank_of(t.id, me), 'my_perms', public.team_perms(t.id, me),
     'ranks', (select coalesce(jsonb_agg(jsonb_build_object('rank', r.rank, 'name', r.name, 'perms', r.perms) order by r.rank), '[]'::jsonb)
                 from public.team_ranks r where r.team_id = t.id),
@@ -289,6 +292,7 @@ begin
   insert into public.team_log (user_id) values (me);
   select x.id into t from public.teams x where x.code = upper(btrim(p_code));
   if t is null then return jsonb_build_object('r', 'notfound'); end if;
+  if (select x.code_at from public.teams x where x.id = t) < now() - interval '7 days' then return jsonb_build_object('r', 'expired'); end if;
   r := public.team_add(t, me);
   return jsonb_build_object('r', r, 'id', t);
 end $$;
@@ -403,13 +407,32 @@ begin
   return 'ok';
 end $$;
 
+-- Zaproszenie do znajomych osoby z tej samej ekipy (bez wymiany kodów).
+create or replace function public.team_friend(p_team uuid, p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); r public.friendships;
+begin
+  if p_user = me or public.team_rank_of(p_team, me) is null or public.team_rank_of(p_team, p_user) is null then return 'notfound'; end if;
+  select * into r from public.friendships f where f.a = least(me, p_user) and f.b = greatest(me, p_user);
+  if found then
+    if r.status = 'accepted' then return 'already'; end if;
+    if r.requester = me then return 'pending'; end if;
+    update public.friendships set status = 'accepted' where a = r.a and b = r.b;
+    return 'accepted';
+  end if;
+  if (select count(*) from public.friendships f where f.requester = me and f.status = 'pending') >= 30 then return 'limit'; end if;
+  if (select count(*) from public.friendships f where me in (f.a, f.b)) >= 200 then return 'limit'; end if;
+  insert into public.friendships (a, b, requester) values (least(me, p_user), greatest(me, p_user), me);
+  return 'sent';
+end $$;
+
 -- Nowy kod (stary przestaje działać), uprawnienie 1.
 create or replace function public.team_new_code(p_team uuid) returns text
 language plpgsql security definer set search_path = '' as $$
 declare c text;
 begin
   if public.team_perms(p_team, auth.uid()) & 1 = 0 then return null; end if;
-  c := public.team_code(); update public.teams set code = c where id = p_team; return c;
+  c := public.team_code(); update public.teams set code = c, code_at = now() where id = p_team; return c;
 end $$;
 
 -- Nadanie rangi: uprawnienie 64, tylko osobie z niższą rangą i tylko rangę niższą od własnej.
@@ -499,12 +522,12 @@ revoke all on function public.team_create(text, jsonb), public.team_mine(), publ
   public.team_invite(uuid, uuid), public.team_ask(uuid), public.team_answer(uuid, uuid, boolean), public.team_invites(),
   public.team_invite_answer(uuid, boolean), public.team_discover(), public.team_update(uuid, text, jsonb, int, text),
   public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
-  public.team_kick(uuid, uuid), public.team_leave(uuid) from public, anon;
+  public.team_kick(uuid, uuid), public.team_leave(uuid), public.team_friend(uuid, uuid) from public, anon;
 grant execute on function public.team_create(text, jsonb), public.team_mine(), public.team_get(uuid), public.team_join(text),
   public.team_invite(uuid, uuid), public.team_ask(uuid), public.team_answer(uuid, uuid, boolean), public.team_invites(),
   public.team_invite_answer(uuid, boolean), public.team_discover(), public.team_update(uuid, text, jsonb, int, text),
   public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
-  public.team_kick(uuid, uuid), public.team_leave(uuid) to authenticated;
+  public.team_kick(uuid, uuid), public.team_leave(uuid), public.team_friend(uuid, uuid) to authenticated;
 
 -- Storage: publiczny kubełek na zdjęcia herbów (JPEG do 100 KB), folder ekipy, najwyżej 3 pliki na ekipę.
 -- Wgrywa i usuwa osoba z uprawnieniem 16 (herb i nazwa). Na czystym PostgreSQL (testy) ten fragment się pomija.

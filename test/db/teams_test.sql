@@ -40,13 +40,19 @@ select t.ok(team_update(:'tid', 'Przejęte', null, null, null) = 'perm', 'obcy n
 
 \warn '--- ekipy: dołączanie'
 select t.ok((team_join('ZLYKOD1')->>'r') = 'notfound', 'zły kod nie działa');
+reset role; update teams set code_at = now() - interval '8 days' where id = :'tid'; set role authenticated;
+select t.ok((team_join(:'code')->>'r') = 'expired', 'kod po 7 dniach nie działa');
+reset role; update teams set code_at = now() where id = :'tid'; set role authenticated;
 select t.ok((team_join(:'code')->>'r') = 'joined', 'dołączenie kodem działa');
 select t.ok((team_get(:'tid')->>'my_rank')::int = 0, 'nowa osoba jest Rekrutem');
 select t.ok((team_get(:'tid')->>'code') is null, 'Rekrut nie widzi kodu');
 select t.ok(team_invite(:'tid', :'h') = 'perm', 'Rekrut nie zaprasza');
+select t.ok(team_friend(:'tid', :'e') = 'sent', 'zaproszenie do znajomych osoby z ekipy');
+select t.ok(team_friend(:'tid', :'j') = 'notfound', 'obcej osoby spoza ekipy nie da się tak dodać');
 select t.ok(team_kick(:'tid', :'e') = 'perm', 'Rekrut nie usuwa Herszta');
 select t.ok(team_set_rank(:'tid', :'g', 3) = 'perm', 'nie da się nadać sobie rangi');
 select set_config('request.uid', :'e', false) \gset
+select t.ok(team_friend(:'tid', :'g') = 'accepted', 'odwzajemnione zaproszenie od razu przyjęte');
 select t.ok(team_invite(:'tid', :'j') = 'notfriend', 'zaprosić można tylko znajomego');
 select t.ok(team_invite(:'tid', :'h') = 'sent', 'Herszt zaprasza znajomego');
 select set_config('request.uid', :'h', false) \gset

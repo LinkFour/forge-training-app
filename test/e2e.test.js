@@ -1275,3 +1275,59 @@ test('długa nazwa treningu nie wypycha przycisku Zakończ', async () => {
   assert.ok(r.right <= r.w && r.width > 50, 'Zakończ w całości na ekranie');
   assert.deepEqual(errors, []);
 });
+
+test('ekipy: lista, widok ekipy, zaproszenie z QR i dołączanie kodem', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    const me = '00000000-0000-0000-0000-000000000001';
+    sbS = { id: me, email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14;
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }; FR.list = [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }]; FR.t = Date.now(); FR.inv = [];
+    const team = { id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' }, privacy: 'invite', goal: 10, created_at: '2026-11-03T10:00:00Z', code: 'WATAHA7', code_exp: new Date(Date.now() + 5 * 864e5).toISOString(), streak: 3, my_rank: 4, my_perms: 127, ranks: [], syms: [],
+      members: [{ user_id: me, nick: 'Kuba', lvl: 14, strk: 3, wk: 4, rank: 4, joined_at: '2026-11-03T10:00:00Z' }, { user_id: 'x2', nick: '<b>Ola</b>', lvl: 9, strk: 0, wk: 2, rank: 0, friend: false, joined_at: '2026-12-18T10:00:00Z' }], requests: [] };
+    window.__calls = [];
+    window.sbRest = async (m, p, b) => { window.__calls.push([p, b]);
+      if (p === 'rpc/team_mine') return [{ id: 't1', name: 'Wilki', crest: team.crest, members: 2, total: 6, goal: 10, streak: 3, my_rank: 4, nicks: ['Ola'] }];
+      if (p === 'rpc/team_invites' || p === 'rpc/team_discover') return [];
+      if (p === 'rpc/team_get') return JSON.parse(JSON.stringify(team));
+      if (p === 'rpc/team_join') return { r: 'expired' };
+      if (p === 'rpc/team_friend') return 'sent';
+      if (p.startsWith('profiles?select')) return [{ nick: 'Kuba', code: 'ABC123', share: true, lvl: 14, strk: 3 }];
+      if (p === 'rpc/fr_list') return [{ user_id: 'f1', nick: 'Iza', status: 'accepted', lvl: 5 }];
+      return null; };
+    S._zt = 'team'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tmcard');
+  assert.match(await page.textContent('.tmcard'), /Wilki/);
+  assert.match(await page.textContent('.tmcard'), /Ty i Ola/);
+  await page.click('.tmcard');
+  await page.waitForSelector('.tmrk');
+  const txt = await page.textContent('#v-znajomi');
+  assert.match(txt, /Brakuje 4 do niedzieli/, 'cel liczy treningi członków');
+  assert.ok(!(await page.$('#v-znajomi .tmrk b b')), 'nick z kodem HTML nie wstrzykuje znaczników');
+  await page.click('[data-tm="fr"]');
+  await page.waitForFunction(() => window.__calls.some((c) => c[0] === 'rpc/team_friend' && c[1].p_user === 'x2'));
+  await page.click('[data-tm="invite"]');
+  await page.waitForSelector('#sheet .qr');
+  assert.match(await page.textContent('#sheet'), /WATAHA7/);
+  assert.equal(await page.evaluate(() => qrMake('https://linkfour.github.io/forge-training-app/?ekipa=WATAHA7').length), 33, 'QR wersji 4');
+  await page.click('#sheet .tmpick'); assert.match(await page.textContent('#tm_inv'), /Zaproś 1 osobę/);
+  await page.evaluate(() => { closeSheet(); tmCodeSheet('ZLYKOD1'); });
+  await page.click('[data-tm="join"]');
+  await page.waitForFunction(() => /wygasł/.test(document.getElementById('fr_err').textContent));
+  await page.evaluate(() => { closeSheet(); A.lvl = 4; S._tm = null; renderZnajomi(); });
+  await page.waitForTimeout(400);
+  await page.click('[data-tm="new"]');
+  assert.ok(!(await page.$('#tm_name')), 'poniżej 10 poziomu kreator się nie otwiera');
+  assert.deepEqual(errors, []);
+});
+
+test('ekipy: herb z maską, ramką i znakiem albo zdjęciem', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => {
+    const a = document.createElement('div'); a.innerHTML = crest({ s: 'hex', c: 'blue', y: 'eagle' }, 64) + crest({ s: 'round', c: 'gold', y: 'wolf', img: '0123456789abcdef', fit: 'fit' }, 64, 't1') + crest({ s: 'x"><script>', c: 'zly', y: '../' }, 40);
+    document.body.appendChild(a);
+    return { n: a.querySelectorAll('.crs').length, sy: !!a.querySelector('.s-hex .crsy'), ph: (a.querySelector('.s-round .crf img') || {}).className, bad: a.querySelectorAll('script').length, fr: !!a.querySelector('.crfr') };
+  });
+  assert.equal(r.n, 3); assert.ok(r.sy); assert.equal(r.ph, 'fit'); assert.equal(r.bad, 0); assert.ok(r.fr, 'ramka z grafik');
+  assert.deepEqual(errors, []);
+});
