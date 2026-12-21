@@ -1,0 +1,541 @@
+-- Ekipy (4.16): małe grupy do 10 osób z herbem, rangami, wspólnym celem tygodnia, serią ekipy i rankingiem.
+-- Uruchom po friends.sql. Plik można uruchamiać wielokrotnie.
+-- Wszystkie zapisy idą przez funkcje (security definer), które sprawdzają członkostwo i uprawnienia rangi.
+
+-- Treningi w tym tygodniu przy profilu: widzą je osoby z tej samej ekipy (ranking ekipy, cel tygodnia).
+alter table public.profiles add column if not exists wk smallint;
+alter table public.profiles add column if not exists wkd date;
+alter table public.profiles drop constraint if exists profiles_wk_ok;
+alter table public.profiles add constraint profiles_wk_ok check (wk is null or wk between 0 and 21);
+grant insert (wk), update (wk) on public.profiles to authenticated;
+
+-- Początek bieżącego tygodnia (poniedziałek) w czasie polskim.
+create or replace function public.team_week() returns date language sql stable set search_path = '' as $$
+  select date_trunc('week', now() at time zone 'Europe/Warsaw')::date;
+$$;
+
+-- Liczba treningów rośnie najwyżej o 3 na jeden zapis i najwyżej do 21 w tygodniu. Nowy tydzień liczy od nowa.
+create or replace function public.profiles_wk() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare w date := public.team_week(); prev smallint;
+begin
+  if new.wk is null then return new; end if;
+  prev := case when tg_op = 'UPDATE' and old.wkd = w then coalesce(old.wk, 0) else 0 end;
+  if new.wk > prev + 3 then new.wk := prev + 3; end if;
+  new.wkd := w;
+  return new;
+end $$;
+drop trigger if exists profiles_wk on public.profiles;
+create trigger profiles_wk before insert or update of wk on public.profiles for each row execute function public.profiles_wk();
+
+create table if not exists public.teams (
+  id         uuid        primary key default gen_random_uuid(),
+  name       text        not null,
+  crest      jsonb       not null,
+  code       text        not null unique,
+  privacy    text        not null default 'invite' check (privacy in ('invite', 'request')),
+  goal       smallint    not null default 12 check (goal between 1 and 200),
+  created_at timestamptz not null default now()
+);
+alter table public.teams drop constraint if exists teams_name_ok;
+alter table public.teams add constraint teams_name_ok check (name = btrim(name) and name ~ '^[[:alnum:] _.!&-]{3,24}$' and name !~ '  ');
+create unique index if not exists teams_name_uq on public.teams (lower(name));
+
+-- Rangi: 0 Rekrut, 1 Członek, 2 Weteran, 3 Trener, 4 Herszt (właściciel, zawsze dokładnie jeden).
+create table if not exists public.team_members (
+  team_id   uuid        not null references public.teams (id) on delete cascade,
+  user_id   uuid        not null references auth.users (id) on delete cascade,
+  rank      smallint    not null default 0 check (rank between 0 and 4),
+  joined_at timestamptz not null default now(),
+  primary key (team_id, user_id)
+);
+create index if not exists team_members_user on public.team_members (user_id);
+create unique index if not exists team_members_owner on public.team_members (team_id) where rank = 4;
+
+-- Nazwy i uprawnienia rang ustawia Herszt. Bity uprawnień:
+-- 1 zaprasza i przyjmuje prośby, 2 ustawia cel i wyzwania, 4 pilnuje czatu, 8 przypina wiadomości,
+-- 16 zmienia herb i nazwę, 32 usuwa osoby z niższą rangą, 64 nadaje rangi niższe od swojej.
+create table if not exists public.team_ranks (
+  team_id uuid     not null references public.teams (id) on delete cascade,
+  rank    smallint not null check (rank between 0 and 3),
+  name    text     check (name is null or (name = btrim(name) and name ~ '^[[:alnum:] _.-]{2,16}$')),
+  perms   smallint not null check (perms between 0 and 127),
+  primary key (team_id, rank)
+);
+
+-- Zaproszenia od członków ekipy i prośby o dołączenie.
+create table if not exists public.team_requests (
+  team_id uuid        not null references public.teams (id) on delete cascade,
+  user_id uuid        not null references auth.users (id) on delete cascade,
+  kind    text        not null check (kind in ('invite', 'ask')),
+  by_user uuid        references auth.users (id) on delete set null,
+  at      timestamptz not null default now(),
+  primary key (team_id, user_id)
+);
+
+-- Tygodnie ekipy: suma treningów członków i cel w danym tygodniu (z tego liczy się seria ekipy).
+create table if not exists public.team_weeks (
+  team_id uuid     not null references public.teams (id) on delete cascade,
+  wk      date     not null,
+  total   smallint not null default 0,
+  goal    smallint not null,
+  primary key (team_id, wk)
+);
+
+-- Znaki i kolory tylko dla wybranych ekip (np. 'y:pig', 'c:pink'). Dodaje je tylko administrator bazy.
+create table if not exists public.team_syms (
+  sym     text not null,
+  team_id uuid not null references public.teams (id) on delete cascade,
+  primary key (sym, team_id)
+);
+
+-- Dziennik prób dołączania kodem (ochrona przed zgadywaniem kodów).
+create table if not exists public.team_log (
+  user_id uuid        not null references auth.users (id) on delete cascade,
+  at      timestamptz not null default now()
+);
+create index if not exists team_log_user on public.team_log (user_id, at);
+
+alter table public.teams enable row level security;
+alter table public.team_members enable row level security;
+alter table public.team_ranks enable row level security;
+alter table public.team_requests enable row level security;
+alter table public.team_weeks enable row level security;
+alter table public.team_syms enable row level security;
+alter table public.team_log enable row level security;
+revoke all on public.teams, public.team_members, public.team_ranks, public.team_requests, public.team_weeks, public.team_syms, public.team_log from anon, authenticated;
+
+-- Domyślne uprawnienia rang, gdy Herszt ich nie zmienił.
+create or replace function public.team_def_perms(r smallint) returns smallint language sql immutable set search_path = '' as $$
+  select (case r when 4 then 127 when 3 then 1 + 2 + 4 + 8 + 32 when 2 then 1 + 8 when 1 then 1 else 0 end)::smallint;
+$$;
+
+-- Ranga z automatycznym awansem: Rekrut po 7 dniach jest Członkiem.
+create or replace function public.team_rank_of(p_team uuid, p_user uuid) returns smallint
+language sql stable security definer set search_path = '' as $$
+  select case when m.rank = 0 and m.joined_at < now() - interval '7 days' then 1 else m.rank end::smallint
+  from public.team_members m where m.team_id = p_team and m.user_id = p_user;
+$$;
+
+create or replace function public.team_perms(p_team uuid, p_user uuid) returns smallint
+language sql stable security definer set search_path = '' as $$
+  with r as (select public.team_rank_of(p_team, p_user) as rk)
+  select case when (select rk from r) is null then 0::smallint
+              when (select rk from r) = 4 then 127::smallint
+              else coalesce((select t.perms from public.team_ranks t where t.team_id = p_team and t.rank = (select rk from r)),
+                            public.team_def_perms((select rk from r))) end;
+$$;
+
+create or replace function public.team_code() returns text language plpgsql volatile set search_path = '' as $$
+declare c text; abc constant text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+begin
+  loop
+    c := '';
+    for i in 1..7 loop c := c || substr(abc, 1 + floor(random() * 32)::int, 1); end loop;
+    exit when not exists (select 1 from public.teams where code = c);
+  end loop;
+  return c;
+end $$;
+
+-- Herb: kształt, kolor i znak z listy albo własne zdjęcie (img: nazwa pliku w kubełku crests, fit: zmieszczone albo wypełnione).
+-- Znaki i kolory dla wybranych ekip tylko z team_syms.
+create or replace function public.team_crest_ok(p_team uuid, c jsonb) returns boolean
+language plpgsql stable security definer set search_path = '' as $$
+declare s text; col text; y text; img text; fit text;
+begin
+  if c is null or jsonb_typeof(c) <> 'object' or octet_length(c::text) > 200 then return false; end if;
+  if exists (select 1 from jsonb_object_keys(c) k where k not in ('s', 'c', 'y', 'img', 'fit')) then return false; end if;
+  s := c->>'s'; col := c->>'c'; y := c->>'y'; img := c->>'img'; fit := c->>'fit';
+  if s is null or s not in ('shield', 'hex', 'dia', 'round') then return false; end if;
+  if col is null or (col not in ('copper', 'gold', 'green', 'blue', 'violet', 'silver', 'red')
+     and not exists (select 1 from public.team_syms t where t.team_id = p_team and t.sym = 'c:' || col)) then return false; end if;
+  if img is not null then
+    if p_team is null or img !~ '^[0-9a-f]{16}$' or coalesce(fit, 'fill') not in ('fit', 'fill') then return false; end if;
+  elsif fit is not null then return false;
+  end if;
+  if y is null and img is null then return false; end if;
+  if y is not null and y not in ('wolf', 'bear', 'bull', 'eagle', 'kettlebell', 'dumbbell', 'bolt', 'flame', 'mountain', 'fist', 'anvil', 'phoenix')
+     and not exists (select 1 from public.team_syms t where t.team_id = p_team and t.sym = 'y:' || y) then return false; end if;
+  return true;
+end $$;
+
+-- Aktualizacja tygodnia ekipy: suma treningów członków w bieżącym tygodniu.
+create or replace function public.team_touch(p_team uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare w date := public.team_week(); tot int;
+begin
+  select coalesce(sum(p.wk) filter (where p.wkd = w), 0) into tot
+    from public.team_members m join public.profiles p on p.user_id = m.user_id where m.team_id = p_team;
+  insert into public.team_weeks (team_id, wk, total, goal)
+    select p_team, w, least(tot, 32000), t.goal from public.teams t where t.id = p_team
+  on conflict (team_id, wk) do update set total = greatest(public.team_weeks.total, excluded.total), goal = excluded.goal;
+end $$;
+
+-- Po zapisie treningów w profilu: odśwież tygodnie wszystkich ekip tej osoby.
+create or replace function public.profiles_team_touch() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare t uuid;
+begin
+  if new.wk is distinct from old.wk or new.wkd is distinct from old.wkd then
+    for t in select m.team_id from public.team_members m where m.user_id = new.user_id loop perform public.team_touch(t); end loop;
+  end if;
+  return null;
+end $$;
+drop trigger if exists profiles_team_touch on public.profiles;
+create trigger profiles_team_touch after update of wk, wkd on public.profiles for each row execute function public.profiles_team_touch();
+
+-- Seria ekipy: ile tygodni z rzędu ekipa osiągnęła wspólny cel. Bieżący tydzień jej nie przerywa.
+create or replace function public.team_streak(p_team uuid) returns int
+language plpgsql stable security definer set search_path = '' as $$
+declare w date := public.team_week(); n int := 0; r record; exp date;
+begin
+  if exists (select 1 from public.team_weeks x where x.team_id = p_team and x.wk = w and x.total >= x.goal) then n := 1; end if;
+  exp := w - 7;
+  for r in select x.wk, x.total, x.goal from public.team_weeks x where x.team_id = p_team and x.wk < w order by x.wk desc loop
+    exit when r.wk <> exp or r.total < r.goal;
+    n := n + 1; exp := exp - 7;
+  end loop;
+  return n;
+end $$;
+
+-- Założenie ekipy: od 10 poziomu, najwyżej 3 ekipy na osobę.
+create or replace function public.team_create(p_name text, p_crest jsonb) returns uuid
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); lv int; t uuid;
+begin
+  if me is null then raise exception 'auth' using errcode = 'P0001'; end if;
+  select coalesce(p.lvl, 0) into lv from public.profiles p where p.user_id = me;
+  if lv is null then raise exception 'noprofile' using errcode = 'P0001'; end if;
+  if lv < 10 then raise exception 'level' using errcode = 'P0001'; end if;
+  if (select count(*) from public.team_members m where m.user_id = me) >= 3 then raise exception 'limit' using errcode = 'P0001'; end if;
+  p_name := btrim(regexp_replace(coalesce(p_name, ''), '\s+', ' ', 'g'));
+  if p_name !~ '^[[:alnum:] _.!&-]{3,24}$' then raise exception 'name' using errcode = 'P0001'; end if;
+  if exists (select 1 from public.teams x where lower(x.name) = lower(p_name)) then raise exception 'taken' using errcode = 'P0001'; end if;
+  if not public.team_crest_ok(null, p_crest) then raise exception 'crest' using errcode = 'P0001'; end if;
+  insert into public.teams (name, crest, code) values (p_name, p_crest, public.team_code()) returning id into t;
+  insert into public.team_members (team_id, user_id, rank) values (t, me, 4);
+  perform public.team_touch(t);
+  return t;
+end $$;
+
+-- Moje ekipy: herb, liczba osób, treningi w tym tygodniu, cel i seria ekipy.
+create or replace function public.team_mine()
+returns table (id uuid, name text, crest jsonb, members int, total int, goal smallint, streak int, my_rank smallint, nicks text[])
+language sql stable security definer set search_path = '' as $$
+  select t.id, t.name, t.crest,
+         (select count(*)::int from public.team_members m where m.team_id = t.id),
+         (select coalesce(sum(p.wk) filter (where p.wkd = public.team_week()), 0)::int
+            from public.team_members m join public.profiles p on p.user_id = m.user_id where m.team_id = t.id),
+         t.goal, public.team_streak(t.id), public.team_rank_of(t.id, auth.uid()),
+         array(select p.nick from public.team_members m join public.profiles p on p.user_id = m.user_id
+                where m.team_id = t.id and m.user_id <> auth.uid() order by m.rank desc, m.joined_at limit 3)
+  from public.teams t
+  where exists (select 1 from public.team_members m where m.team_id = t.id and m.user_id = auth.uid())
+  order by t.created_at;
+$$;
+
+-- Ekipa: dane i członkowie (tylko dla członków). Ranking według treningów w tym tygodniu.
+create or replace function public.team_get(p_team uuid) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare me uuid := auth.uid(); t public.teams; w date := public.team_week(); out jsonb;
+begin
+  if not exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = me) then return null; end if;
+  select * into t from public.teams x where x.id = p_team;
+  select jsonb_build_object(
+    'id', t.id, 'name', t.name, 'crest', t.crest, 'privacy', t.privacy, 'goal', t.goal, 'created_at', t.created_at,
+    'code', case when public.team_perms(t.id, me) & 1 > 0 then t.code end,
+    'streak', public.team_streak(t.id), 'my_rank', public.team_rank_of(t.id, me), 'my_perms', public.team_perms(t.id, me),
+    'ranks', (select coalesce(jsonb_agg(jsonb_build_object('rank', r.rank, 'name', r.name, 'perms', r.perms) order by r.rank), '[]'::jsonb)
+                from public.team_ranks r where r.team_id = t.id),
+    'syms', (select coalesce(jsonb_agg(s.sym), '[]'::jsonb) from public.team_syms s where s.team_id = t.id),
+    'members', (select coalesce(jsonb_agg(jsonb_build_object(
+        'user_id', p.user_id, 'nick', p.nick, 'lvl', p.lvl, 'strk', p.strk, 'av', p.av,
+        'wk', case when p.wkd = w then coalesce(p.wk, 0) else 0 end,
+        'rank', public.team_rank_of(t.id, p.user_id), 'joined_at', m.joined_at,
+        'friend', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'accepted'),
+        'pending', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'pending'))
+        order by (case when p.wkd = w then coalesce(p.wk, 0) else 0 end) desc, m.rank desc, m.joined_at), '[]'::jsonb)
+      from public.team_members m join public.profiles p on p.user_id = m.user_id where m.team_id = t.id),
+    'requests', case when public.team_perms(t.id, me) & 1 > 0 then
+      (select coalesce(jsonb_agg(jsonb_build_object('user_id', q.user_id, 'nick', p.nick, 'lvl', p.lvl, 'kind', q.kind, 'at', q.at) order by q.at), '[]'::jsonb)
+         from public.team_requests q join public.profiles p on p.user_id = q.user_id where q.team_id = t.id) end
+  ) into out;
+  return out;
+end $$;
+
+-- Wejście do ekipy (wspólne dla kodu, zaproszenia i przyjętej prośby).
+create or replace function public.team_add(p_team uuid, p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = p_user) then return 'already'; end if;
+  if (select count(*) from public.team_members m where m.team_id = p_team) >= 10 then return 'full'; end if;
+  if (select count(*) from public.team_members m where m.user_id = p_user) >= 3 then return 'limit'; end if;
+  insert into public.team_members (team_id, user_id, rank) values (p_team, p_user, 0);
+  delete from public.team_requests q where q.team_id = p_team and q.user_id = p_user;
+  perform public.team_touch(p_team);
+  return 'joined';
+end $$;
+
+-- Dołączenie kodem albo linkiem z kodem.
+create or replace function public.team_join(p_code text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); t uuid; r text;
+begin
+  if me is null then return jsonb_build_object('r', 'auth'); end if;
+  if not exists (select 1 from public.profiles p where p.user_id = me) then return jsonb_build_object('r', 'noprofile'); end if;
+  if p_code is null or char_length(p_code) > 12 then return jsonb_build_object('r', 'notfound'); end if;
+  delete from public.team_log l where l.user_id = me and l.at < now() - interval '1 day';
+  if (select count(*) from public.team_log l where l.user_id = me and l.at > now() - interval '1 hour') >= 20 then return jsonb_build_object('r', 'slow'); end if;
+  insert into public.team_log (user_id) values (me);
+  select x.id into t from public.teams x where x.code = upper(btrim(p_code));
+  if t is null then return jsonb_build_object('r', 'notfound'); end if;
+  r := public.team_add(t, me);
+  return jsonb_build_object('r', r, 'id', t);
+end $$;
+
+-- Zaproszenie znajomego do ekipy (uprawnienie 1).
+create or replace function public.team_invite(p_team uuid, p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if public.team_perms(p_team, me) & 1 = 0 then return 'perm'; end if;
+  if not exists (select 1 from public.friendships f where f.a = least(me, p_user) and f.b = greatest(me, p_user) and f.status = 'accepted') then return 'notfriend'; end if;
+  if exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = p_user) then return 'already'; end if;
+  if (select count(*) from public.team_requests q where q.team_id = p_team and q.kind = 'invite') >= 20 then return 'limit'; end if;
+  insert into public.team_requests (team_id, user_id, kind, by_user) values (p_team, p_user, 'invite', me)
+    on conflict (team_id, user_id) do update set kind = 'invite', by_user = me, at = now();
+  return 'sent';
+end $$;
+
+-- Prośba o dołączenie do ekipy „na prośbę” (widocznej dla znajomych jej członków).
+create or replace function public.team_ask(p_team uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if not exists (select 1 from public.teams t where t.id = p_team and t.privacy = 'request') then return 'notfound'; end if;
+  if not exists (select 1 from public.team_members m join public.friendships f on f.status = 'accepted'
+                  and f.a = least(me, m.user_id) and f.b = greatest(me, m.user_id) where m.team_id = p_team) then return 'notfound'; end if;
+  if exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = me) then return 'already'; end if;
+  if exists (select 1 from public.team_requests q where q.team_id = p_team and q.user_id = me and q.kind = 'invite') then
+    return public.team_add(p_team, me);
+  end if;
+  if (select count(*) from public.team_requests q where q.user_id = me and q.kind = 'ask') >= 5 then return 'limit'; end if;
+  insert into public.team_requests (team_id, user_id, kind) values (p_team, me, 'ask') on conflict do nothing;
+  return 'sent';
+end $$;
+
+-- Odpowiedź na prośbę (uprawnienie 1).
+create or replace function public.team_answer(p_team uuid, p_user uuid, p_ok boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if public.team_perms(p_team, auth.uid()) & 1 = 0 then return 'perm'; end if;
+  if not exists (select 1 from public.team_requests q where q.team_id = p_team and q.user_id = p_user and q.kind = 'ask') then return 'notfound'; end if;
+  if p_ok then return public.team_add(p_team, p_user); end if;
+  delete from public.team_requests q where q.team_id = p_team and q.user_id = p_user;
+  return 'declined';
+end $$;
+
+-- Moje zaproszenia do ekip.
+create or replace function public.team_invites()
+returns table (team_id uuid, name text, crest jsonb, members int, by_nick text, at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select t.id, t.name, t.crest, (select count(*)::int from public.team_members m where m.team_id = t.id), p.nick, q.at
+  from public.team_requests q join public.teams t on t.id = q.team_id left join public.profiles p on p.user_id = q.by_user
+  where q.user_id = auth.uid() and q.kind = 'invite' order by q.at desc;
+$$;
+
+create or replace function public.team_invite_answer(p_team uuid, p_ok boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.team_requests q where q.team_id = p_team and q.user_id = auth.uid() and q.kind = 'invite') then return 'notfound'; end if;
+  if p_ok then return public.team_add(p_team, auth.uid()); end if;
+  delete from public.team_requests q where q.team_id = p_team and q.user_id = auth.uid();
+  return 'declined';
+end $$;
+
+-- Ekipy „na prośbę”, w których są moi znajomi (do odkrycia na liście ekip).
+create or replace function public.team_discover()
+returns table (id uuid, name text, crest jsonb, members int, friends text[], asked boolean)
+language sql stable security definer set search_path = '' as $$
+  select t.id, t.name, t.crest, (select count(*)::int from public.team_members m where m.team_id = t.id),
+         array(select p.nick from public.team_members m join public.profiles p on p.user_id = m.user_id
+                join public.friendships f on f.status = 'accepted' and f.a = least(auth.uid(), m.user_id) and f.b = greatest(auth.uid(), m.user_id)
+                where m.team_id = t.id limit 3),
+         exists (select 1 from public.team_requests q where q.team_id = t.id and q.user_id = auth.uid())
+  from public.teams t
+  where t.privacy = 'request'
+    and not exists (select 1 from public.team_members m where m.team_id = t.id and m.user_id = auth.uid())
+    and exists (select 1 from public.team_members m join public.friendships f on f.status = 'accepted'
+                 and f.a = least(auth.uid(), m.user_id) and f.b = greatest(auth.uid(), m.user_id) where m.team_id = t.id)
+  limit 20;
+$$;
+
+-- Zmiany ekipy: nazwa i herb (uprawnienie 16), cel (2), prywatność (tylko Herszt).
+create or replace function public.team_update(p_team uuid, p_name text, p_crest jsonb, p_goal int, p_privacy text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); pm smallint := public.team_perms(p_team, me);
+begin
+  if public.team_rank_of(p_team, me) is null then return 'perm'; end if;
+  if p_name is not null or p_crest is not null then
+    if pm & 16 = 0 then return 'perm'; end if;
+    if p_name is not null then
+      p_name := btrim(regexp_replace(p_name, '\s+', ' ', 'g'));
+      if p_name !~ '^[[:alnum:] _.!&-]{3,24}$' then return 'name'; end if;
+      if exists (select 1 from public.teams x where lower(x.name) = lower(p_name) and x.id <> p_team) then return 'taken'; end if;
+      update public.teams set name = p_name where id = p_team;
+    end if;
+    if p_crest is not null then
+      if not public.team_crest_ok(p_team, p_crest) then return 'crest'; end if;
+      update public.teams set crest = p_crest where id = p_team;
+    end if;
+  end if;
+  if p_goal is not null then
+    if pm & 2 = 0 then return 'perm'; end if;
+    if p_goal < 1 or p_goal > 200 then return 'goal'; end if;
+    update public.teams set goal = p_goal where id = p_team;
+    perform public.team_touch(p_team);
+  end if;
+  if p_privacy is not null then
+    if public.team_rank_of(p_team, me) <> 4 then return 'perm'; end if;
+    if p_privacy not in ('invite', 'request') then return 'privacy'; end if;
+    update public.teams set privacy = p_privacy where id = p_team;
+  end if;
+  return 'ok';
+end $$;
+
+-- Nowy kod (stary przestaje działać), uprawnienie 1.
+create or replace function public.team_new_code(p_team uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare c text;
+begin
+  if public.team_perms(p_team, auth.uid()) & 1 = 0 then return null; end if;
+  c := public.team_code(); update public.teams set code = c where id = p_team; return c;
+end $$;
+
+-- Nadanie rangi: uprawnienie 64, tylko osobie z niższą rangą i tylko rangę niższą od własnej.
+-- Herszt może przekazać ekipę (ranga 4): sam zostaje Trenerem.
+create or replace function public.team_set_rank(p_team uuid, p_user uuid, p_rank int) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); mine smallint := public.team_rank_of(p_team, me); theirs smallint := public.team_rank_of(p_team, p_user);
+begin
+  if mine is null or theirs is null or p_user = me then return 'perm'; end if;
+  if p_rank = 4 then
+    if mine <> 4 then return 'perm'; end if;
+    update public.team_members set rank = 3 where team_id = p_team and user_id = me;
+    update public.team_members set rank = 4 where team_id = p_team and user_id = p_user;
+    return 'ok';
+  end if;
+  if p_rank < 0 or p_rank > 3 then return 'rank'; end if;
+  if public.team_perms(p_team, me) & 64 = 0 or theirs >= mine or p_rank >= mine then return 'perm'; end if;
+  update public.team_members set rank = p_rank, joined_at = case when p_rank = 0 then now() else joined_at end
+   where team_id = p_team and user_id = p_user;
+  return 'ok';
+end $$;
+
+-- Nazwa i uprawnienia rangi (tylko Herszt). Rangi nie mogą dawać więcej, niż ma ranga wyżej.
+create or replace function public.team_rank_cfg(p_team uuid, p_rank int, p_name text, p_perms int) returns text
+language plpgsql security definer set search_path = '' as $$
+begin
+  if public.team_rank_of(p_team, auth.uid()) is distinct from 4::smallint then return 'perm'; end if;
+  if p_rank < 0 or p_rank > 3 or p_perms < 0 or p_perms > 127 then return 'rank'; end if;
+  p_name := nullif(btrim(coalesce(p_name, '')), '');
+  if p_name is not null and p_name !~ '^[[:alnum:] _.-]{2,16}$' then return 'name'; end if;
+  insert into public.team_ranks (team_id, rank, name, perms) values (p_team, p_rank, p_name, p_perms)
+    on conflict (team_id, rank) do update set name = excluded.name, perms = excluded.perms;
+  return 'ok';
+end $$;
+
+-- Usunięcie osoby z niższą rangą (uprawnienie 32).
+create or replace function public.team_kick(p_team uuid, p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if p_user = me or public.team_perms(p_team, me) & 32 = 0
+     or coalesce(public.team_rank_of(p_team, p_user), 9) >= coalesce(public.team_rank_of(p_team, me), -1) then return 'perm'; end if;
+  delete from public.team_members where team_id = p_team and user_id = p_user;
+  perform public.team_touch(p_team);
+  return 'ok';
+end $$;
+
+-- Wyjście z ekipy. Herszt przekazuje ekipę osobie z najwyższą rangą (najdłużej w ekipie). Ostatnia osoba zamyka ekipę.
+create or replace function public.team_leave(p_team uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); mine smallint := public.team_rank_of(p_team, me); nxt uuid;
+begin
+  if mine is null then return 'notmember'; end if;
+  delete from public.team_members where team_id = p_team and user_id = me;
+  if not exists (select 1 from public.team_members m where m.team_id = p_team) then
+    delete from public.teams where id = p_team; return 'closed';
+  end if;
+  if mine = 4 then
+    select m.user_id into nxt from public.team_members m where m.team_id = p_team order by m.rank desc, m.joined_at limit 1;
+    update public.team_members set rank = 4 where team_id = p_team and user_id = nxt;
+  end if;
+  perform public.team_touch(p_team);
+  return 'left';
+end $$;
+
+-- Gdy Herszt usunie konto: ekipę przejmuje następna osoba.
+create or replace function public.team_members_owner() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare nxt uuid;
+begin
+  if old.rank = 4 and exists (select 1 from public.teams t where t.id = old.team_id) then
+    if not exists (select 1 from public.team_members m where m.team_id = old.team_id and m.rank = 4) then
+      select m.user_id into nxt from public.team_members m where m.team_id = old.team_id order by m.rank desc, m.joined_at limit 1;
+      if nxt is null then delete from public.teams where id = old.team_id;
+      else update public.team_members set rank = 4 where team_id = old.team_id and user_id = nxt; end if;
+    end if;
+  end if;
+  return null;
+end $$;
+drop trigger if exists team_members_owner on public.team_members;
+create trigger team_members_owner after delete on public.team_members for each row execute function public.team_members_owner();
+
+revoke all on function public.team_week(), public.profiles_wk(), public.team_def_perms(smallint), public.team_rank_of(uuid, uuid),
+  public.team_perms(uuid, uuid), public.team_code(), public.team_crest_ok(uuid, jsonb), public.team_touch(uuid), public.profiles_team_touch(),
+  public.team_streak(uuid), public.team_add(uuid, uuid), public.team_members_owner() from public, anon, authenticated;
+revoke all on function public.team_create(text, jsonb), public.team_mine(), public.team_get(uuid), public.team_join(text),
+  public.team_invite(uuid, uuid), public.team_ask(uuid), public.team_answer(uuid, uuid, boolean), public.team_invites(),
+  public.team_invite_answer(uuid, boolean), public.team_discover(), public.team_update(uuid, text, jsonb, int, text),
+  public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
+  public.team_kick(uuid, uuid), public.team_leave(uuid) from public, anon;
+grant execute on function public.team_create(text, jsonb), public.team_mine(), public.team_get(uuid), public.team_join(text),
+  public.team_invite(uuid, uuid), public.team_ask(uuid), public.team_answer(uuid, uuid, boolean), public.team_invites(),
+  public.team_invite_answer(uuid, boolean), public.team_discover(), public.team_update(uuid, text, jsonb, int, text),
+  public.team_new_code(uuid), public.team_set_rank(uuid, uuid, int), public.team_rank_cfg(uuid, int, text, int),
+  public.team_kick(uuid, uuid), public.team_leave(uuid) to authenticated;
+
+-- Storage: publiczny kubełek na zdjęcia herbów (JPEG do 100 KB), folder ekipy, najwyżej 3 pliki na ekipę.
+-- Wgrywa i usuwa osoba z uprawnieniem 16 (herb i nazwa). Na czystym PostgreSQL (testy) ten fragment się pomija.
+do $do$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'storage') then
+    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+      values ('crests', 'crests', true, 102400, array['image/jpeg'])
+      on conflict (id) do update set public = true, file_size_limit = 102400, allowed_mime_types = array['image/jpeg'];
+    create or replace function public.team_crest_can(p_name text, p_new boolean) returns boolean
+      language plpgsql stable security definer set search_path = '' as $f$
+      declare t uuid;
+      begin
+        if p_name !~ '^[0-9a-f-]{36}/[0-9a-f]{16}\.jpg$' then return false; end if;
+        t := split_part(p_name, '/', 1)::uuid;
+        if public.team_perms(t, auth.uid()) & 16 = 0 then return false; end if;
+        if p_new and (select count(*) from storage.objects o where o.bucket_id = 'crests' and o.name like t::text || '/%') >= 3 then return false; end if;
+        return true;
+      exception when invalid_text_representation then return false;
+      end $f$;
+    revoke all on function public.team_crest_can(text, boolean) from public, anon;
+    grant execute on function public.team_crest_can(text, boolean) to authenticated;
+    drop policy if exists "crests_ins" on storage.objects;
+    drop policy if exists "crests_sel" on storage.objects;
+    drop policy if exists "crests_del" on storage.objects;
+    create policy "crests_ins" on storage.objects for insert to authenticated
+      with check (bucket_id = 'crests' and public.team_crest_can(name, true));
+    create policy "crests_sel" on storage.objects for select to authenticated
+      using (bucket_id = 'crests' and public.team_crest_can(name, false));
+    create policy "crests_del" on storage.objects for delete to authenticated
+      using (bucket_id = 'crests' and public.team_crest_can(name, false));
+  end if;
+end
+$do$;
