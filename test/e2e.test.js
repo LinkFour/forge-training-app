@@ -1382,7 +1382,7 @@ test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana
     A.q.cur = q2;const again = questSwap(q2.L.find((x) => !x.done).k);
     const xps = Object.values(QT).map((t) => t.xp);
     return { same: JSON.stringify(q1.ks) === JSON.stringify(q1b.ks), sorted: tiers.every((t, i) => i === 0 || t >= tiers[i - 1]), famOk, nk, has: q2.ks.includes(nk) && !q2.ks.includes(old), used: q2.swUsed, again, xps,
-      v1: questsWeek('2026-12-21', [], [], {}, []).L.every((x) => x.xp === QXP) };
+      v1: questsWeek('2026-12-14', [], [], {}, []).L.every((x) => x.xp === QXP) };
   });
   assert.ok(r.same, 'te same zadania na każdym urządzeniu');
   assert.ok(r.sorted, 'posortowane od zwykłych do legendarnych');
