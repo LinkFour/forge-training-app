@@ -1703,3 +1703,11 @@ test('zakładka trening: kafelki, kolejny trening, podświetlenie i podmiana ćw
   await page.click('[data-a="undo"]'); await page.waitForFunction(() => document.querySelectorAll('.tpk').length === 3);
   assert.deepEqual(errors, []);
 });
+
+test('zakładka trening: postać pokazuje główne mięśnie, a pomocnicze tylko gdy pracują często', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(() => [tplMus(['pulldown', 'backext', 'latpull', 'bbrow'].filter((i) => LIB[i])), tplMus(['backext'])]);
+  assert.ok(r[0].lats === 100 && r[0].lback >= 72, JSON.stringify(r[0])); for (const m of ['glutes', 'hams', 'chest']) assert.ok(!(m in r[0]), m);
+  assert.equal(r[1].glutes, 32, 'przy jednym ćwiczeniu pomocnicze są widoczne, ale blado');
+  assert.deepEqual(errors, []);
+});

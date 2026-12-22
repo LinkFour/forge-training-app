@@ -1953,7 +1953,10 @@ function tplAll(){const out=(S.tpl||[]).map((t,i)=>({k:String(i),n:t.n,ids:t.ids
   const best=Object.keys(nx).sort((a,b)=>nx[b]-nx[a])[0],hit=best&&nx[best]>1?out.find(t=>t.n===best):null;if(hit)hit.next=1;
   return out.sort((a,b)=>(b.next||0)-(a.next||0)||(a.ts||0)-(b.ts||0))}
 const tplGet=k=>tplAll().find(t=>t.k===k);
-const tplFig=ids=>musFig(musOf(ids.map(id=>({e:LIB[id],n:3}))));
+/* postać na kafelku i w podglądzie: główne mięśnie mocno, pomocnicze blado i tylko, gdy pracują w co najmniej połowie ćwiczeń */
+function tplMus(ids){const pr={},se={},out={};ids.forEach(id=>{const e=LIB[id];e.pr.forEach(m=>pr[m]=(pr[m]||0)+1);(e.se||[]).forEach(m=>se[m]=(se[m]||0)+1)});
+  const mx=Math.max(1,...Object.values(pr));Object.keys(se).forEach(m=>{if(!pr[m]&&se[m]*2>=ids.length)out[m]=32});Object.keys(pr).forEach(m=>out[m]=Math.round(72+28*pr[m]/mx));return out}
+const tplFig=ids=>musFig(tplMus(ids),1);
 const PLAYI='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 function tplGrid(){const L=tplAll();if(!L.length)return '';const all=S._tpa||L.length<=6,V=all?L:L.slice(0,6);
   return `<h3 class="trs">Moje treningi</h3><div class="tpg">${V.map(t=>`<div class="tpk${t.next?' on':''}"><button class="tpo" data-a="tplo:${esc(t.k)}" aria-label="${esc(t.n)}: zobacz ćwiczenia">${tplFig(t.ids)}<b>${esc(t.n)}</b><small>${t.next?'teraz kolej':t.ts?agoD(t.ts):t.ids.length+' '+plN(t.ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}</small></button><button class="tpp" data-a="tpl:${esc(t.k)}" aria-label="Zacznij: ${esc(t.n)}">${PLAYI}</button></div>`).join('')}</div>${all?'':`<button class="lnk" style="margin:-4px 0 14px" data-a="tplmore">Pokaż wszystkie (${L.length})</button>`}`}
@@ -1961,7 +1964,7 @@ function tplGrid(){const L=tplAll();if(!L.length)return '';const all=S._tpa||L.l
 function tplStart(t,ids){ids=ids||t.ids;if(!t.cp){startWorkout(t.n,ids);return}
   startCopy(t.n,ids.map((id,i)=>{if(id===t.ids[i])return [id,...t.cp[i]];const p=planFor([id])[0].sets.find(q=>q.k==='n')||{};return [id,t.cp[i][0],p.kg,p.r]}))}
 let TPV=null;
-function tplOpen(k){const t=tplGet(k);if(!t)return;TPV={t,ids:t.ids.slice(),sel:-1};tplDraw()}
+function tplOpen(k){const t=tplGet(k);if(!t)return;TPV={t,ids:t.ids.slice(),sel:-1};tplDraw();$('#sheet').scrollTop=0}
 function tplDraw(){const {t,ids,sel}=TPV,ch=ids.some((id,i)=>id!==t.ids[i]);
   sheet(`<h2>${esc(t.n)}</h2><div class="sub">${ids.length} ${plN(ids.length,'ćwiczenie','ćwiczenia','ćwiczeń')}${t.ts?', ostatnio '+agoD(t.ts):''}</div>
    <div class="tpfig">${tplFig(sel>=0?[ids[sel]]:ids)}</div>
@@ -3692,7 +3695,7 @@ function regAdd(rg,id,m,n){const w=regW(id,m);if(!w)return;rg[m]=rg[m]||{};for(c
 function akLine(id){const L=(AKX[id]||[]).filter(q=>AKT[q[0]+'.'+q[1]]);return L.map(q=>{const t=AKT[q[0]+'.'+q[1]];return `<div class="akl"><b>Akcent: ${t[0]}</b><span>${t[1]}</span></div>`}).join('')}
 function regTxt(r,m){return 'z tego '+REG[m].map(([k,n])=>n+' '+Math.round(r[k]||0)).join(', ')}
 function musOf(exs){const ms={},rg={};exs.forEach(x=>{const e=x.e;if(!e)return;const n=x.n;e.pr.forEach(m=>{ms[m]=(ms[m]||0)+n;regAdd(rg,e.id,m,n)});(e.se||[]).forEach(m=>{ms[m]=(ms[m]||0)+n/2;regAdd(rg,e.id,m,n/2)})});Object.defineProperty(ms,'_rg',{value:rg});return ms}
-function musFig(ms){const mx=Math.max(1,...Object.values(ms));BODYC={};Object.entries(ms).forEach(([m,n])=>{const k=Math.max(.3,n/mx);BODYC[m]=`color-mix(in srgb,#f0965f ${Math.round(40+60*k)}%,var(--bmu))`});let h='';try{h=bodySVG('rank')}finally{BODYC=null}return `<div class="musfig">${h}</div>`}
+function musFig(ms,pct){const mx=Math.max(1,...Object.values(ms));BODYC={};Object.entries(ms).forEach(([m,n])=>{const k=Math.max(.3,n/mx);BODYC[m]=`color-mix(in srgb,#f0965f ${pct?n:Math.round(40+60*k)}%,var(--bmu))`});let h='';try{h=bodySVG('rank')}finally{BODYC=null}return `<div class="musfig">${h}</div>`}
 function musBars(ms,lim=8){const top=Object.entries(ms).sort((p,q)=>q[1]-p[1]).slice(0,lim),mx=top.length?top[0][1]:1;
   return `<div class="musbars">${top.map(([m,n])=>`<div class="mb"><div class="row"><b>${MU[m]}</b><span class="sub">${fmt(n,n%1?1:0)} ${plN(Math.ceil(n),'seria','serie','serii')}</span></div><div class="bar"><i style="width:${n/mx*100}%"></i></div>${ms._rg&&ms._rg[m]&&n>=1?`<div class="mbr">${regTxt(ms._rg[m],m)}</div>`:''}</div>`).join('')}</div>`}
 function musDistSheet(){const a=S.active;if(!a)return;const ms=musOf(a.ex.map(x=>({e:LIB[x.id],n:x.s.filter(q=>q.done&&q.k!=='w').length})).filter(x=>x.n));const n=Object.keys(ms).length;
