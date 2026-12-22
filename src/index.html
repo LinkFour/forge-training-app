@@ -384,6 +384,15 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .tminf::after{content:'';position:absolute;inset:-8px}
 .tmrb{border-radius:14px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--rc,var(--ac)) 12%,var(--s2));border:1px solid color-mix(in srgb,var(--rc,var(--ac)) 40%,transparent);display:flex;flex-direction:column;gap:2px}
 .tmrb small{font-size:var(--t1);font-weight:700;color:var(--rc,var(--mu))}.tmrb b{font:700 var(--t6)/1.15 var(--fd)}.tmrb span{font-size:var(--t2);color:var(--mu)}.tmrme{--rc:var(--ac)}.tmrl>div{display:flex;gap:12px;align-items:baseline}.tmrl b{flex:none;width:64px!important;white-space:nowrap}
+/* 5.1 zdjęcia do treningów */
+.pimg{display:block;position:relative;width:100%;aspect-ratio:4/5;max-height:460px;margin:10px 0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--s2);cursor:zoom-in}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}.pimg.in img{opacity:1}
+.pime{position:absolute;left:10px;bottom:10px;background:#0b0d12cc;color:#d6dce8;border-radius:99px;padding:4px 10px;font:600 var(--t1) var(--fb)}
+.piv{position:fixed;inset:0;z-index:120;background:#07090df2;display:grid;place-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}.piv img{max-width:100%;max-height:100dvh;object-fit:contain}
+.piv button{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;border:0;border-radius:50%;background:#0b0d12b3;color:#fff;font-size:26px;line-height:1}
+.piadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}.piadd .ico{width:20px;height:20px}
+.pibx{position:relative;border-radius:14px;overflow:hidden;background:var(--s2)}.pibx img{display:block;width:100%;height:170px;object-fit:cover}
+.pix{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;border-radius:50%;background:#0b0d12cc;color:#fff;font-size:22px;line-height:1;cursor:pointer}
 /* 4.16 Ekipy */
 .tmban{display:flex;gap:14px;align-items:center;position:relative;padding:14px 14px 14px 12px;margin-bottom:12px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--s1)),var(--s1) 70%);border:1px solid color-mix(in srgb,var(--ac) 30%,var(--line))}
 .tmbi{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.tmbname{font:700 var(--t7)/1.08 var(--fd);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;padding-right:34px}.tmbi>small{color:var(--mu);font-size:var(--t2)}
@@ -2757,9 +2766,9 @@ ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total
   const gen=/^(Trening|Trening własny|Pusty trening)$/i.test(a.title.trim()),sug=(()=>{const g=[...new Set(mtop.map(([m])=>/^(Barki|Plecy)/.test(MU[m])?MU[m].split(' ')[0]:MU[m]))].slice(0,2);return g.length?g[0]+(g[1]?' i '+g[1].toLowerCase():''):'Trening'})();
   pages.push(`<div class="kick">${canPost?'Nazwa i post':'Nazwa'}</div><div style="text-align:left;margin-top:12px">
    <label class="sub" style="display:block">Jak nazwiesz ten trening?<input class="inp" id="sp_t" maxlength="60" value="${gen?'':esc(a.title)}" placeholder="${esc(sug)}" style="width:100%;margin-top:4px"></label>
-   ${canPost?`<label class="sub" style="display:block;margin-top:12px">Opis do posta<textarea class="inp" id="sp_n" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px"></textarea></label>
-   <div class="sub" style="margin:10px 0 4px">Kto widzi post</div><div class="seg" id="sp_v"><button data-v="friends" class="${pVis==='friends'?'on':''}">Znajomi</button><button data-v="me" class="${pVis==='me'?'on':''}">Tylko ja</button><button data-v="no">Nie publikuj</button></div>
-   <div class="sub">Zmienisz to później w Znajomych.</div>`:'<div class="sub" style="margin-top:8px">Nazwa przyda się w historii i przy porównaniu z poprzednim takim treningiem.</div>'}</div>`);
+   ${canPost?`<label class="sub" style="display:block;margin-top:12px">Opis do posta<textarea class="inp" id="sp_n" rows="2" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px"></textarea></label>
+   <div id="sp_ph" style="margin-top:12px"></div>
+   <div class="sub" style="margin:10px 0 4px">Kto widzi post</div><div class="seg" id="sp_v"><button data-v="friends" class="${pVis==='friends'?'on':''}">Znajomi</button><button data-v="me" class="${pVis==='me'?'on':''}">Tylko ja</button><button data-v="no">Nie publikuj</button></div>`:'<div class="sub" style="margin-top:8px">Nazwa przyda się w historii i przy porównaniu z poprzednim takim treningiem.</div>'}</div>`);
   const pop=$('#pop'); pop.innerHTML=`<div class="box sumb"><div class="sumw" id="sumw">${pages.map(p=>`<div class="sump">${p}</div>`).join('')}</div>
    <div class="sumd">${pages.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn" style="width:100%" id="ok">${pages.length>1?'Dalej':'Gotowe'}</button></div>`;
   $('#toast')&&$('#toast').classList.remove('on'); pop.classList.add('on'); if(newPR.length||rankups.length||lvUp||exUps.length)confetti();
@@ -2769,11 +2778,12 @@ ${tierUp?`<div style="margin:10px auto 0;max-width:220px">${crest(A.tier,A.total
   const lastTxt=()=>canPost&&pVis!=='no'?'Opublikuj':'Gotowe';
   const seen=k=>{const p=w.children[k];if(!p||p.classList.contains('seen'))return;p.querySelectorAll('.li,.mb,.tile,.xpparts span,.lvbox,.wrec,.cmpc,.wkp,.musfig').forEach((el,i)=>el.style.setProperty('--i',i));p.classList.add('seen');setTimeout(()=>p.querySelectorAll('.bar i[data-to]').forEach(b=>b.style.width=b.dataset.to+'%'),450)};seen(0);
   w.onscroll=()=>{const k=cur();seen(k);dots.forEach((d,i)=>d.classList.toggle('on',i===k));ok.textContent=k<pages.length-1?'Dalej':lastTxt()};
-  if(canPost)$$('#sp_v button').forEach(b=>b.onclick=()=>{pVis=b.dataset.v;$$('#sp_v button').forEach(x=>x.classList.toggle('on',x===b));if(cur()===pages.length-1)ok.textContent=lastTxt()});
+  const pSt={},phD=()=>{const e=$('#sp_ph');if(e){e.hidden=pVis==='no';piBox(e,pSt,()=>pVis)}};if(canPost)phD();
+  if(canPost)$$('#sp_v button').forEach(b=>b.onclick=()=>{pVis=b.dataset.v;phD();$$('#sp_v button').forEach(x=>x.classList.toggle('on',x===b));if(cur()===pages.length-1)ok.textContent=lastTxt()});
   ok.onclick=async()=>{const k=cur();if(k<pages.length-1){w.scrollTo({left:(k+1)*w.clientWidth,behavior:'smooth'});return}
     {const t=($('#sp_t').value.trim()||(gen?sug:a.title)).slice(0,60);if(t&&t!==W.w){W.w=t;save();build()}}
     if(canPost&&pVis!=='no'){ok.disabled=true;ok.textContent='Publikuję…';
-      const id=await feedPublish(W,mins,prIds,{vis:pVis,note:$('#sp_n').value.trim().slice(0,280)||null});ok.disabled=false;
+      const id=await feedPublish(W,mins,prIds,{vis:pVis,note:$('#sp_n').value.trim().slice(0,280)||null,photo:pSt});ok.disabled=false;
       if(!id){toast('Nie udało się opublikować. Sprawdź internet.');ok.textContent=lastTxt();return}toast(pVis==='friends'?'<b>Opublikowano</b><br>Widzą znajomi.':'<b>Zapisano na Twojej tablicy</b>')}
     pop.classList.remove('on');route()};
   $('#sumtpl').onclick=ev=>{const ids=ex.map(x=>{const e=libOf(x.n);return e&&e.id}).filter(Boolean);S.tpl=S.tpl||[];if(!S.tpl.some(t=>t.n===a.title&&t.ids.join()===ids.join()))S.tpl.push({n:a.title,ids});save();ev.target.textContent='Zapisano';ev.target.disabled=true};
@@ -3828,7 +3838,7 @@ function accSheet(mode){const m=mode||'in';
    <div class="sub" id="acc_err" style="color:var(--bad);min-height:18px;margin:6px 0"></div>
    <div class="row" style="gap:8px"><button class="btn" style="flex:1" data-a="accin">Zaloguj się</button><button class="btn ghost" style="flex:1" data-a="accup">Załóż konto</button></div>
    <button class="lnk" style="margin-top:10px" data-a="accreset">Nie pamiętam hasła</button>
-   <div class="sub" style="margin-top:12px">Zapisujemy tylko e-mail i dane z aplikacji (treningi, pomiary, ustawienia). Zdjęcia zostają na telefonie. Konto możesz w każdej chwili usunąć razem z danymi.</div>`)}
+   <div class="sub" style="margin-top:12px">Zapisujemy tylko e-mail i dane z aplikacji (treningi, pomiary, ustawienia). Zdjęcia zostają na telefonie, chyba że sam pokażesz któreś znajomym. Konto możesz w każdej chwili usunąć razem z danymi.</div>`)}
 function accMsg(t,ok){const e=document.getElementById('acc_err');if(e){e.textContent=t;e.style.color=ok?'var(--ok)':'var(--bad)'}}
 function cloudCard(){
   if(window.claude)return `<div class="card"><h3>Zapis w chmurze</h3><div class="sub" style="margin:4px 0 10px">Dane trafiają też na Twoje konto, więc przetrwają wyczyszczenie przeglądarki, zmianę telefonu i nowe wersje aplikacji. Zdjęcia sylwetki zostają tylko lokalnie.</div><div class="row" style="gap:8px;margin-bottom:10px"><i class="cdot" data-t="${CL.tone}"></i><span id="cl-st" data-t="${CL.tone}" style="flex:1;font-weight:600">${esc(CL.status)}</span></div><div class="row"><button class="btn sm" data-a="cloudnow">Zapisz teraz</button><button class="btn ghost sm" data-a="cloudpull">Wczytaj z chmury</button></div></div>`;
@@ -3844,9 +3854,9 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]
     else if(a==='accup'){busy(1);accMsg('Zakładam konto…',1);const j=await sbAuth('signup',{email:em(),password:pw()});if(j.access_token){sbSave(sbSess(j));closeSheet();toast('<b>Konto założone</b><br>Wysyłam dane na konto…');await sbStart(true);route()}else accMsg('Sprawdź skrzynkę i kliknij link w wiadomości. Potem zaloguj się tutaj.',1)}
     else if(a==='accreset'){if(!em()){accMsg('Wpisz najpierw e-mail.');return}busy(1);await sbAuth('recover',{email:em()});accMsg('Wysłano link do zmiany hasła. Sprawdź skrzynkę.',1)}
     else if(a==='accnewpw'){busy(1);await sbAuth('user',{password:pw()},await sbToken(),'PUT');closeSheet();toast('<b>Hasło zmienione</b>');sbStart(false)}
-    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});if(window.forgePush)await window.forgePush.off();try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
+    else if(a==='acclogout'){if(CL.dirty)await cloudPush().catch(()=>{});if(window.forgePush)await window.forgePush.off();try{await sbAuth('logout',{},sbS&&sbS.at)}catch(e){}piForget();sbSave(null);frReset();CL.db=null;CL.ok=false;cloudSet('Wylogowano. Dane zostają na tym telefonie.','mu');route()}
     else if(a==='accdel'){delSheet()}
-    else if(a==='accdel2'){busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await sbRest('POST','rpc/delete_my_account',{});sbSave(null);frReset();CL.db=null;CL.ok=false;closeSheet();cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
+    else if(a==='accdel2'){busy(1);if(FR.me&&FR.me.av)await avDel(FR.me.av);await piWipe();await sbRest('POST','rpc/delete_my_account',{});piForget();sbSave(null);frReset();CL.db=null;CL.ok=false;closeSheet();cloudSet('Konto usunięte. Dane zostają na tym telefonie.','mu');toast('<b>Konto usunięte</b><br>Dane w chmurze zostały skasowane. Na telefonie nic się nie zmieniło.');route()}
   }catch(e){accMsg((e&&e.code)||String(e));if(a==='accdel2'||a==='acclogout')toast('<b>Nie udało się</b><br>'+esc((e&&e.code)||e))}finally{busy(0)}
 });
 window.addEventListener('online',()=>{if(CL.db&&CL.dirty)cloudPush()});
@@ -4523,14 +4533,54 @@ function feedData(W,mins){const ex=[];W.e.forEach(x=>{const e=libOf(x.n);if(!e||
     ex.push({i:e.id,kg:Math.min(600,Math.max(0,+bs[0]||0)),r:Math.min(3600,Math.max(0,+bs[1]||0)),n:Math.min(50,wk.length)})});
   const sets=ex.reduce((n,x)=>n+x.n,0),vol=Math.round(W.e.reduce((n,x)=>n+x.s.filter(q=>q[2]!=='w').reduce((m,q)=>m+(q[0]||0)*(q[1]||0),0),0));
   return {min:durOk(mins,sets),sets:Math.min(200,sets),vol:Math.min(200000,vol),ex:ex.slice(0,30),prs:[]}}
+/* ================= zdjęcia do treningów (5.1): „tylko ja” zostają na telefonie (IndexedDB), „znajomi” w zamkniętym folderze na serwerze ================= */
+let mdDb=null;const PIL=new Set(),PIU={};
+function mdOpen(){return mdDb||(mdDb=new Promise((ok,no)=>{try{const r=indexedDB.open('forge_media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}).catch(e=>{mdDb=null;throw e}))}
+async function md(mode,f){const db=await mdOpen();return new Promise((ok,no)=>{const t=db.transaction('m',mode),q=f(t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}
+const mdGet=k=>md('readonly',s=>s.get(k)),mdPut=(k,b)=>md('readwrite',s=>s.put(b,k)),mdDel=k=>md('readwrite',s=>s.delete(k)).catch(()=>{});
+/* lista zdjęć na tym telefonie; podręcznych kopii z serwera trzymamy najwyżej 80 */
+(async()=>{try{const K=await md('readonly',s=>s.getAllKeys())||[],c=K.filter(k=>String(k).startsWith('c:'));K.forEach(k=>{if(String(k).startsWith('p:'))PIL.add(String(k).slice(2))});if(c.length>80)for(const k of c)await mdDel(k);if(PIL.size&&location.hash==='#znajomi'&&S._zt==='feed')renderZnajomi()}catch(e){}})();
+async function piForget(){Object.keys(PIU).forEach(k=>{if(k.startsWith('c:')){URL.revokeObjectURL(PIU[k]);delete PIU[k]}});try{for(const k of await md('readonly',s=>s.getAllKeys())||[])if(String(k).startsWith('c:'))await mdDel(k)}catch(e){}}
+/* zmniejszenie do 1280 px i ok. 150-200 KB; nowy plik nie ma miejsca ani daty zrobienia zdjęcia */
+async function piPrep(file){let b;try{b=await createImageBitmap(file)}catch(e){throw {code:'Nie da się odczytać tego zdjęcia, wybierz JPG albo PNG.'}}
+  let side=1280,q=.8,bl=null;for(let i=0;i<9;i++){const k=Math.min(1,side/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);
+    bl=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(!bl)break;if(bl.size<=200000)return bl;if(q>.58)q-=.1;else{side=Math.round(side*.85);q=.7}}
+  if(!bl||bl.size>300000)throw {code:'Nie udało się zmniejszyć zdjęcia.'};return bl}
+const piH=async()=>({apikey:SB.key,Authorization:'Bearer '+await sbToken()});
+async function piUp(bl){const key=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const r=await fetch(SB.url+'/storage/v1/object/posts/'+sbS.id+'/'+key+'.jpg',{method:'POST',headers:Object.assign(await piH(),{'Content-Type':'image/jpeg'}),body:bl}).catch(()=>null);if(!r||!r.ok)throw {code:r?'serwer':'internet'};mdPut('c:'+key,bl).catch(()=>{});return key}
+async function piRm(key){if(!key)return;mdDel('c:'+key);delete PIU['c:'+key];try{await fetch(SB.url+'/storage/v1/object/posts/'+sbS.id+'/'+key+'.jpg',{method:'DELETE',headers:await piH()})}catch(e){}}
+async function piWipe(){try{const h=Object.assign(await piH(),{'Content-Type':'application/json'}),r=await fetch(SB.url+'/storage/v1/object/list/posts',{method:'POST',headers:h,body:JSON.stringify({prefix:sbS.id,limit:1000})});if(!r.ok)return;
+  const L=(await r.json()||[]).map(x=>sbS.id+'/'+x.name);if(L.length)await fetch(SB.url+'/storage/v1/object/posts',{method:'DELETE',headers:h,body:JSON.stringify({prefixes:L})})}catch(e){}}
+async function piBlob(uid,key){let b=null;try{b=await mdGet('c:'+key)}catch(e){}if(b)return b;
+  const r=await fetch(SB.url+'/storage/v1/object/authenticated/posts/'+encodeURIComponent(uid)+'/'+encodeURIComponent(key)+'.jpg',{headers:await piH()});if(!r.ok)throw {code:r.status};b=await r.blob();mdPut('c:'+key,b).catch(()=>{});return b}
+async function piLocal(id,bl){await mdPut('p:'+id,bl);PIL.add(String(id));const k='p:'+id;if(PIU[k]){URL.revokeObjectURL(PIU[k]);delete PIU[k]}}
+function piLocalRm(id){PIL.delete(String(id));const k='p:'+id;if(PIU[k]){URL.revokeObjectURL(PIU[k]);delete PIU[k]}return mdDel(k)}
+const piOf=p=>p&&p.img&&/^[0-9a-f]{16}$/.test(p.img)?'c:'+p.img:p&&p.mine&&PIL.has(String(p.id))?'p:'+p.id:null;
+async function piSrc(p){const k=piOf(p);if(!k)return null;if(!PIU[k]){const b=k[0]==='c'?await piBlob(p.user_id,p.img):await mdGet(k);if(!b)return null;PIU[k]=PIU[k]||URL.createObjectURL(b)}return PIU[k]}
+let piT=0,piIO=null;
+function piHtml(p){const k=piOf(p);if(!k)return '';clearTimeout(piT);piT=setTimeout(piScan,0);const u=PIU[k];return `<button class="pimg${u?' in':''}" data-pi="${p.id}" aria-label="Powiększ zdjęcie">${u?`<img src="${u}" alt="Zdjęcie do treningu">`:''}${k[0]==='p'&&p.vis!=='me'?'<span class="pime">tylko Ty widzisz</span>':''}</button>`}
+function piScan(){if(!piIO)piIO=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){piIO.unobserve(e.target);piLoad(e.target)}}),{rootMargin:'300px'});$$('.pimg:not(.in):not(.wt)').forEach(el=>{el.classList.add('wt');piIO.observe(el)})}
+async function piLoad(el){const p=fdFind(el.dataset.pi);let u=null;try{u=await piSrc(p)}catch(e){}if(!u){el.remove();return}const im=new Image();im.alt='Zdjęcie do treningu';im.onload=()=>el.classList.add('in');im.src=u;el.prepend(im)}
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-pi]');if(!b)return;const u=await piSrc(fdFind(b.dataset.pi)).catch(()=>null);if(!u)return;const d=document.createElement('div');d.className='piv';d.innerHTML=`<img src="${u}" alt="Zdjęcie do treningu"><button aria-label="Zamknij">×</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)});
+/* wybór zdjęcia w podsumowaniu i w edycji posta: st={blob,url,share,had}, vis() mówi, kto widzi post */
+function piBox(el,st,vis){const pub=vis()==='friends';
+  el.innerHTML=st.url?`<div class="pibx"><img src="${st.url}" alt="Podgląd zdjęcia"><button class="pix" aria-label="Usuń zdjęcie">×</button></div>${pub?`<div class="sub" style="margin:10px 0 4px">Kto widzi zdjęcie</div><div class="seg piseg"><button data-s="0" class="${st.share?'':'on'}">Tylko ja</button><button data-s="1" class="${st.share?'on':''}">Znajomi</button></div>`:''}${!pub||!st.share?'<div class="sub" style="margin-top:4px">Zostaje tylko na tym telefonie.</div>':''}`
+    :`<label class="btn ghost piadd">${ic('zdjecie')}<span>Dodaj zdjęcie</span><input type="file" accept="image/*" hidden></label><div class="sub pier" style="color:var(--bad)"></div>`;
+  const f=el.querySelector('input');if(f)f.onchange=async()=>{const x=f.files&&f.files[0];if(!x)return;const s=el.querySelector('.piadd span');s.textContent='Zmniejszam…';try{st.blob=await piPrep(x);st.url=URL.createObjectURL(st.blob);st.dirty=1;st.nw=1;st.share=false;piBox(el,st,vis)}catch(e){s.textContent='Dodaj zdjęcie';el.querySelector('.pier').textContent=e.code||'Nie da się odczytać tego zdjęcia.'}};
+  const x=el.querySelector('.pix');if(x)x.onclick=()=>{st.blob=null;st.url=null;st.share=false;st.dirty=1;piBox(el,st,vis)};
+  $$('.piseg button',el).forEach(b=>b.onclick=()=>{st.share=b.dataset.s==='1';st.dirty=1;piBox(el,st,vis)})}
 /* publikacja po zakończeniu treningu (tylko nowe treningi, od 4.3) */
 async function feedPublish(W,mins,prIds,o){o=o||{};if(!sbS||window.claude)return null;if(FR.me===undefined)await frMe();if(!FR.me)return null;
   const d=feedData(W,mins);d.prs=[...new Set(prIds)].filter(id=>/^[a-z][a-z0-9_]{0,39}$/.test(id)).slice(0,30);
-  try{const r=await sbRest('POST','posts',{wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis:o.vis||feedVis(),title:String(W.w||'Trening').slice(0,60),note:o.note||null,data:d},{Prefer:'return=representation'});
-    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){return null}}
+  const vis=o.vis||feedVis(),ph=o.photo;let key=null,phE='';if(ph&&ph.blob&&ph.share&&vis==='friends'){try{key=await piUp(ph.blob)}catch(e){phE='Zdjęcie się nie wysłało, zostało na telefonie.'}}
+  const body={wkey:wkey(W).slice(0,120),at:new Date().toISOString(),vis,title:String(W.w||'Trening').slice(0,60),note:o.note||null,data:d};if(key)body.img=key;
+  try{const r=await sbRest('POST','posts',body,{Prefer:'return=representation'});
+    if(ph&&ph.blob&&!key){try{await piLocal(r[0].id,ph.blob)}catch(e){phE='Nie udało się zapisać zdjęcia na telefonie.'}}if(phE)setTimeout(()=>toast(phE),2600);
+    W.post=r[0].id;W.pprs=d.prs;save();FD.t=0;FD.list=null;return r[0].id}catch(e){if(key)piRm(key);return null}}
 /* edycja albo usunięcie treningu w historii zmienia też post (po czasie na „Cofnij”) */
 function feedSyncLater(id){if(!id||!sbS)return;setTimeout(async()=>{const W=S.user.find(x=>x.post===id);
-  try{if(!W)await sbRest('DELETE','posts?id=eq.'+id,null,{Prefer:'return=minimal'});
+  try{if(!W){const o=await sbRest('GET','posts?select=img&id=eq.'+id).catch(()=>null);await sbRest('DELETE','posts?id=eq.'+id,null,{Prefer:'return=minimal'});piLocalRm(id);if(o&&o[0]&&o[0].img)piRm(o[0].img)}
     else{const d=feedData(W,W.min);const ids=new Set(d.ex.map(x=>x.i));d.prs=(W.pprs||[]).filter(i=>ids.has(i));
       await sbRest('PATCH','posts?id=eq.'+id,{title:String(W.w||'Trening').slice(0,60),data:d},{Prefer:'return=minimal'})}
     FD.list=null;FD.prof=null}catch(e){}},7600)}
@@ -4566,7 +4616,7 @@ function postCard(p){if(p.data&&p.data.occ)return occCard(p);const d=p.data||{},
   return `<div class="card post" data-pid="${p.id}"><div class="row" style="align-items:center;margin-bottom:10px"><button class="pnick" data-fd="prof" data-k="${p.user_id}">${avI(p.user_id,p.nick,34,lvlFor(p.user_id,p.lvl))}<span><span class="pnn">${esc(p.nick)}</span><small>${feedWhen(p.at)}${p.vis==='me'?', tylko ja':''}</small></span></button><span class="sp"></span>${p.mine?`<button class="pmore" data-fd="edit" data-k="${p.id}" aria-label="Edytuj post">${ic('more','mo')}</button>`:''}</div>
    <div class="ptl"><h3>${esc(p.title)}</h3><i class="lch"></i></div><div class="sub">${durOk(d.min,d.sets)?d.min+' min, ':''}${d.sets} ${plN(d.sets,'seria','serie','serii')}, ${volS(d.vol||0)}</div>${(t=>t.length||prs.length?`<div class="pmeta">${t.length?`<div><span>Razem z</span> ${t.map(esc).join(', ')}</div>`:''}</div>`:'')(feedTog(p))}
    ${prs.length?`<div class="prstrip">${UI.n_pr?`<img src="${UI.n_pr}" alt="">`:''}<span><b>${prs.length===1?'Nowy rekord':prs.length+' nowe rekordy'}</b>${prs.slice(0,3).map(i=>esc(LIB[i].n)).join(', ')}</span></div>`:''}
-   ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
+   ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}${piHtml(p)}
    <div class="pexs">${top.map(line).join('')}${ex.length>3?`<details class="cvd"><summary>i ${ex.length-3} więcej</summary>${ex.slice(3).map(line).join('')}</details>`:''}</div>
    <div class="pact"><button class="preact${p.my_react?' on':''}" data-fd="react" data-k="${p.id}" aria-label="Reakcja (przytrzymaj, żeby wybrać)">${p.my_react?REACT[p.my_react]:ic('reakcja','rx')}</button><span class="sub">${reactSum(p.reacts)}</span><span class="sp"></span><button class="pcom" data-fd="com" data-k="${p.id}">${ic('komentarz','rx')} ${p.comments||''}</button></div></div>`}
 /* zarys ekranu przy wczytywaniu (4.8): kształt jak docelowa lista, spokojne pulsowanie */
@@ -4583,7 +4633,7 @@ function postView(id,cp){const p=fdFind(id);if(!p)return;const d=p.data||{},ex=(
    <h2 style="margin:14px 0 2px">${esc(p.title)}</h2>
    <div class="grid3" style="margin:0 0 10px"><div class="tile"><b>${durOk(d.min,d.sets)||'-'}</b><span>min</span></div><div class="tile"><b>${d.sets||0}</b><span>${plN(d.sets||0,'seria','serie','serii')}</span></div><div class="tile"><b>${volS(vol,1)}</b><span>podniesione</span></div></div>
    ${prs.length||feedTog(p).length?`<div class="pmeta">${prs.length?`<div><span>${prs.length===1?'Rekord':'Rekordy'}</span> ${prs.map(i=>esc(LIB[i].n)).join(', ')}</div>`:''}${feedTog(p).length?`<div><span>Razem z</span> ${feedTog(p).map(esc).join(', ')}</div>`:''}</div>`:''}
-   ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}
+   ${p.note?`<div class="pnote">${esc(p.note)}</div>`:''}${piHtml(p)}
    <h3 style="margin:16px 0 8px">Ćwiczenia (${ex.length})</h3><div class="list">${ex.map(x=>{const e=LIB[x.i],mine=sbS&&p.user_id===sbS.id,st=mine&&A.ex[e.h];return `<div class="li" data-lib1="${e.id}" style="cursor:pointer"><div style="flex:1;min-width:0"><b>${esc(e.n)}</b><div class="sub">${x.n} ${plN(x.n,'seria','serie','serii')}, najlepsza ${setTxt(e,[x.kg,x.r])}${prs.includes(x.i)?', rekord':''}</div></div>${st&&st.rank?badge(st.rank,st.est):''}<i class="lch"></i></div>`}).join('')}</div>
    ${ex.length?(cp?`<div class="sub" style="margin:16px 0 8px">Ćwiczenia i liczba serii jak w tym treningu, ciężary z najlepszych serii. Zmienisz je w trakcie.</div><div class="row" style="gap:8px"><button class="btn" style="flex:1" id="pv_go">Zacznij teraz</button><button class="btn ghost" style="flex:1" id="pv_tpl">Zapisz na później</button></div>`
      :`<button class="btn ghost" style="width:100%;margin-top:16px" id="pv_cp">Skopiuj trening</button>`):''}${back?`<button class="lnk" data-fd="prof" data-k="${back}" style="display:block;margin:18px auto 0">Wróć do profilu</button>`:''}`);
@@ -4600,13 +4650,18 @@ function postSheet(id){const p=fdFind(id)||FD.edit;if(!p)return;FD.edit=p;
   sheet(`<h2>Twój post</h2><div class="sub" style="margin-bottom:4px">Kto widzi</div><div class="seg" id="ps_vis"><button class="${p.vis==='friends'?'on':''}" data-v="friends">Znajomi</button><button class="${p.vis==='me'?'on':''}" data-v="me">Tylko ja</button></div>
    <label class="sub" style="display:block;margin-top:12px">Tytuł<input class="inp" id="ps_title" maxlength="60" value="${esc(p._title??p.title??'')}" style="width:100%;margin-top:4px"></label>
    <label class="sub" style="display:block;margin-top:10px">Opis<textarea class="inp" id="ps_note" rows="3" maxlength="280" placeholder="Jak poszło?" style="width:100%;margin-top:4px">${esc(p._note??p.note??'')}</textarea></label>
-   <div class="sub" id="ps_err" style="min-height:18px;margin-top:6px"></div>
+   <div id="ps_ph" style="margin-top:12px"></div><div class="sub" id="ps_err" style="min-height:18px;margin-top:6px"></div>
    <button class="btn" style="width:100%" id="ps_save">Zapisz</button><button class="lnk" style="display:block;margin:14px auto 0;color:var(--bad)" id="ps_del">Usuń post</button>`);
-  let vis=p._vis||p.vis;$$('#ps_vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));const keep=()=>{p._note=$('#ps_note').value;p._title=$('#ps_title').value;p._vis=vis};$$('#ps_vis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;$$('#ps_vis button').forEach(x=>x.classList.toggle('on',x===b))});
+  let vis=p._vis||p.vis;$$('#ps_vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===vis));const keep=()=>{p._note=$('#ps_note').value;p._title=$('#ps_title').value;p._vis=vis};$$('#ps_vis button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;$$('#ps_vis button').forEach(x=>x.classList.toggle('on',x===b));piBox($('#ps_ph'),st,()=>vis)});
+  const occ=!!(p.data&&p.data.occ),st={share:!!p.img};if(occ)$('#ps_ph').hidden=true;else{piBox($('#ps_ph'),st,()=>vis);if(piOf(p))piSrc(p).then(async u=>{if(!u||st.dirty||!$('#ps_ph'))return;st.url=u;st.blob=await (piOf(p)[0]==='c'?piBlob(p.user_id,p.img):mdGet(piOf(p)));piBox($('#ps_ph'),st,()=>vis)}).catch(()=>{})}
   const err=t=>{$('#ps_err').textContent=t};
-  $('#ps_save').onclick=async()=>{const note=$('#ps_note').value.trim().slice(0,280)||null,title=$('#ps_title').value.trim().slice(0,60)||p.title;try{await sbRest('PATCH','posts?id=eq.'+p.id,{vis,note,title},{Prefer:'return=minimal'});p.vis=vis;p.note=note;p.title=title;delete p._note;delete p._vis;delete p._title;
-    const W=S.user.find(x=>x.post==p.id);if(W&&W.w!==title){W.w=title;save();build()}closeSheet();toast('<b>Zapisano</b>');renderZnajomi()}catch(e){err('Nie udało się zapisać.')}};
-  $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
+  $('#ps_save').onclick=async()=>{const note=$('#ps_note').value.trim().slice(0,280)||null,title=$('#ps_title').value.trim().slice(0,60)||p.title;const up={vis,note,title},old=p.img||null,share=!occ&&!!(st.blob&&st.share&&vis==='friends');$('#ps_save').disabled=true;
+    /* zdjęcie: nowe albo zmiana widoczności; „tylko ja” wraca z serwera na telefon */
+    const chg=!occ&&(st.dirty||(old&&!share));if(chg&&(st.blob||st.dirty)){try{if(share){if(!old||st.nw)up.img=await piUp(st.blob)}else{if(st.blob)await piLocal(p.id,st.blob);up.img=null}}catch(e){err('Nie udało się zapisać zdjęcia.');$('#ps_save').disabled=false;return}}
+    else if(old&&vis==='me'){err('Zdjęcie jeszcze się wczytuje. Spróbuj za chwilę.');$('#ps_save').disabled=false;return}
+    try{await sbRest('PATCH','posts?id=eq.'+p.id,up,{Prefer:'return=minimal'});p.vis=vis;if('img' in up){p.img=up.img;if(old&&old!==up.img)piRm(old)}if(chg&&(share||!st.blob))piLocalRm(p.id);p.note=note;p.title=title;delete p._note;delete p._vis;delete p._title;
+    const W=S.user.find(x=>x.post==p.id);if(W&&W.w!==title){W.w=title;save();build()}closeSheet();toast('<b>Zapisano</b>');renderZnajomi()}catch(e){if(up.img)piRm(up.img);err('Nie udało się zapisać.');$('#ps_save').disabled=false}};
+  $('#ps_del').onclick=async ev=>{if(!twoTap('psdel',ev.target,'Na pewno? Dotknij jeszcze raz'))return;try{await sbRest('DELETE','posts?id=eq.'+p.id,null,{Prefer:'return=minimal'});if(p.img)piRm(p.img);piLocalRm(p.id);FD.list=(FD.list||[]).filter(x=>x.id!==p.id);closeSheet();toast('<b>Post usunięty</b>');renderZnajomi()}catch(e){err('Nie udało się usunąć.')}};
 }
 /* komentarze */
 async function comSheet(id){const p=fdFind(id);let rp=null;
@@ -4667,7 +4722,7 @@ async function avUpload(file){
   const old=FR.me.av;await profPatch({av:key});AV[sbS.id]=key;if(old)avDel(old)}
 /* 4.13: usuwanie konta: ten sam ekran co na stronie usun-konto.html. Najpierw co znika i co zostaje, potem zgoda i wpisanie USUŃ. */
 function delSheet(){sheet(`<h2>Usuń konto</h2><div class="sub" style="margin-bottom:10px">${esc(sbS&&sbS.email||'')}</div>
-  <h3 style="margin:10px 0 6px">Co zostanie usunięte, na zawsze</h3><ul class="dlist"><li>konto i adres e-mail, którym się logujesz,</li><li>kopia treningów, pomiarów i ustawień w chmurze,</li><li>profil: nick, opis, zdjęcie, przypięta odznaka i statystyki,</li><li>znajomości i zaproszenia,</li><li>Twoje treningi w aktywności znajomych, komentarze, reakcje i dopingi.</li></ul>
+  <h3 style="margin:10px 0 6px">Co zostanie usunięte, na zawsze</h3><ul class="dlist"><li>konto i adres e-mail, którym się logujesz,</li><li>kopia treningów, pomiarów i ustawień w chmurze,</li><li>profil: nick, opis, zdjęcie, przypięta odznaka i statystyki,</li><li>znajomości i zaproszenia,</li><li>Twoje treningi i zdjęcia w aktywności znajomych, komentarze, reakcje i dopingi.</li></ul>
   <h3 style="margin:12px 0 6px">Co zostaje</h3><ul class="dlist"><li>treningi zapisane na tym telefonie. Aplikacja działa dalej bez konta.</li></ul>
   <div class="sub" style="margin:8px 0 12px">Tego nie da się cofnąć. Na ten sam e-mail możesz potem założyć nowe konto, ale zacznie się od zera.</div>
   <label class="chk"><input type="checkbox" id="dl_ok"> Rozumiem, że konto i dane z listy zostaną usunięte na zawsze.</label>

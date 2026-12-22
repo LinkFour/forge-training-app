@@ -1490,3 +1490,61 @@ test('kopia zapasowa od obcej osoby: kod się nie wykona, zwykłe dane wchodzą 
   assert.equal(r.pwn, undefined); assert.equal(r.n, 1); assert.deepEqual(r.s, [[0, 0], [80, 8]]); assert.equal(r.lt, false);
   assert.deepEqual(errors, []);
 });
+
+test('zdjęcie do treningu: na start prywatne na telefonie, znajomi widzą dopiero po udostępnieniu', async () => {
+  const mock = createMock();
+  const a = await openApp(browser, { mock: mock.handler });
+  const b = await openApp(browser, { mock: mock.handler });
+  await signup(a.page, 'a@test.pl', 'Kuba', true);
+  await signup(b.page, 'b@test.pl', 'Ania', true);
+  await b.page.click('[data-fr="addsheet"]');
+  await b.page.fill('#fr_code', mock.prof.u1.code);
+  await b.page.click('[data-fr="add"]');
+  await b.page.waitForSelector('#sheet .frinv0, #sheet .li');
+  await b.page.evaluate(() => closeSheet());
+  await a.page.evaluate(() => { FR.t = 0; frLoad(); });
+  await a.page.click('.frinvb');
+  await a.page.click('#sheet [data-fr="yes"]');
+  await a.page.waitForFunction(() => FR.list.some((f) => f.status === 'accepted'));
+  const png = Buffer.from(await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 3000; c.height = 4000; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 3000, 4000); l.addColorStop(0, '#e08a5e'); l.addColorStop(1, '#1b2a44'); g.fillStyle = l; g.fillRect(0, 0, 3000, 4000); for (let i = 0; i < 4000; i++) { g.fillStyle = `hsl(${i % 360} 60% 50%)`; g.fillRect(Math.random() * 3000, Math.random() * 4000, 40, 40); } return c.toDataURL('image/png').split(',')[1]; }), 'base64');
+  await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_ph input', { state: 'attached' });
+  // zły plik nie psuje ekranu
+  await a.page.setInputFiles('#sp_ph input', { name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('<script>alert(1)</script>') });
+  await a.page.waitForFunction(() => /Nie da się odczytać/.test(document.querySelector('.pier').textContent));
+  await a.page.setInputFiles('#sp_ph input', { name: 'x.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForSelector('#sp_ph .pibx img');
+  assert.equal(await a.page.textContent('#sp_ph .piseg .on'), 'Tylko ja', 'domyślnie prywatne');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.click('#pop #ok');
+  await a.page.waitForFunction(() => S.user.length && S.user[S.user.length - 1].post);
+  assert.equal(Object.keys(mock.photos).length, 0, 'prywatne zdjęcie nie wychodzi z telefonu');
+  assert.ok(!mock.posts[0].img);
+  const feed = async (p) => { await p.evaluate(() => { closeSheet(); S._zt = 'feed'; FD.list = null; location.hash = '#postac'; }); await p.waitForTimeout(150); await p.evaluate(() => { location.hash = '#znajomi'; }); await p.waitForSelector('.post'); await p.waitForTimeout(500); };
+  await feed(a.page); assert.ok(await a.page.$('.pimg.in img'), 'autor widzi swoje'); assert.match(await a.page.textContent('.pimg'), /tylko Ty/);
+  await feed(b.page); assert.ok(!(await b.page.$('.pimg')), 'znajomy nie widzi prywatnego');
+  // po ponownym uruchomieniu zdjęcie dalej jest
+  await a.page.reload(); await a.page.waitForFunction(() => typeof build === 'function' && !document.getElementById('boot'));
+  await feed(a.page); await a.page.waitForSelector('.pimg.in img');
+  // udostępnienie znajomym
+  await a.page.click('[data-fd="edit"]'); await a.page.waitForSelector('#ps_ph .piseg');
+  await a.page.click('#ps_ph .piseg [data-s="1"]'); await a.page.click('#ps_save');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
+  const names = Object.keys(mock.photos); assert.equal(names.length, 1); assert.match(names[0], /^u1\/[0-9a-f]{16}\.jpg$/);
+  const jpg = mock.photos[names[0]]; assert.equal(jpg.readUInt16BE(0), 0xffd8, 'plik JPEG'); assert.ok(jpg.length <= 200000, `zmniejszone (${jpg.length} B)`); assert.ok(!jpg.includes('Exif'), 'bez danych o miejscu');
+  await feed(b.page); await b.page.waitForSelector('.pimg.in img');
+  await b.page.click('.pimg'); await b.page.waitForSelector('.piv img'); await b.page.click('.piv button');
+  // powrót do „tylko ja”: znika z serwera, zostaje na telefonie
+  await a.page.click('[data-fd="edit"]'); await a.page.waitForSelector('#ps_ph .piseg');
+  await a.page.click('#ps_ph .piseg [data-s="0"]'); await a.page.click('#ps_save');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on')); await a.page.waitForTimeout(200);
+  assert.equal(Object.keys(mock.photos).length, 0, 'usunięte z serwera'); assert.equal(mock.posts[0].img, null);
+  await feed(a.page); await a.page.waitForSelector('.pimg.in img');
+  await feed(b.page); assert.ok(!(await b.page.$('.pimg')), 'znajomy już nie widzi');
+  // usunięcie posta usuwa też zdjęcie z telefonu
+  await a.page.click('[data-fd="edit"]'); await a.page.click('#ps_del'); await a.page.click('#ps_del');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on')); await a.page.waitForTimeout(200);
+  assert.equal(await a.page.evaluate(async () => (await md('readonly', (s) => s.getAllKeys())).filter((k) => k.startsWith('p:')).length), 0);
+  assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});

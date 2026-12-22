@@ -13,3 +13,4 @@ for f in supabase/schema.sql supabase/friends.sql supabase/feed.sql supabase/liv
 cat test/db/test.sql test/db/live_test.sql test/db/feed_test.sql test/db/push_test.sql test/db/teams_test.sql | PGOPTIONS="-c client_min_messages=notice" $P -f - 2>&1 >/dev/null | sed -e 's/^psql:[^ ]* NOTICE:  //' -e 's/^NOTICE:  //' -e '/^CONTEXT:/d'
 rc="${PIPESTATUS[0]}"; [ "$rc" = 0 ] || exit "$rc"
 bash test/db/race.sh "$DB"
+bash test/db/storage.sh "$DB"

@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Dodane
+- Zdjęcie do treningu: dodajesz je przy publikowaniu albo później w edycji posta. Na start widzisz je tylko Ty i zostaje na telefonie. Znajomi zobaczą je dopiero, gdy sam to włączysz. Zdjęć publicznych nie ma, a dane o miejscu są usuwane.
 ### Poprawione
 - Ekipy: limit 10 osób i jedna ekipa na osobę trzymają się także wtedy, gdy wiele osób dołącza w tej samej chwili.
 - Ekipy: degradacja do Rekruta nie zmienia daty dołączenia, więc nie psuje punktów i celu tygodnia.
