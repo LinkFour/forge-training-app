@@ -58,6 +58,8 @@ create table if not exists public.team_members (
 create index if not exists team_members_user on public.team_members (user_id);
 -- Treningi osoby w tygodniu dołączenia, zanim dołączyła (nie liczą się do ekipy).
 alter table public.team_members add column if not exists wk0 smallint not null default 0;
+-- Od kiedy liczy się tydzień Rekruta (degradacja nie zmienia daty dołączenia).
+alter table public.team_members add column if not exists rank_at timestamptz;
 create unique index if not exists team_members_owner on public.team_members (team_id) where rank = 4;
 
 -- Nazwy i uprawnienia rang ustawia Herszt. Bity uprawnień:
@@ -168,7 +170,7 @@ end $$;
 -- Ranga z automatycznym awansem: Rekrut po 7 dniach jest Członkiem.
 create or replace function public.team_rank_of(p_team uuid, p_user uuid) returns smallint
 language sql stable security definer set search_path = '' as $$
-  select case when m.rank = 0 and m.joined_at < now() - interval '7 days' then 1 else m.rank end::smallint
+  select case when m.rank = 0 and coalesce(m.rank_at, m.joined_at) < now() - interval '7 days' then 1 else m.rank end::smallint
   from public.team_members m where m.team_id = p_team and m.user_id = p_user;
 $$;
 
@@ -276,6 +278,7 @@ language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); lv int; t uuid;
 begin
   if me is null then raise exception 'auth' using errcode = 'P0001'; end if;
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('team_user:' || me::text, 0));
   select coalesce(p.lvl, 0) into lv from public.profiles p where p.user_id = me;
   if lv is null then raise exception 'noprofile' using errcode = 'P0001'; end if;
   if lv < 10 then raise exception 'level' using errcode = 'P0001'; end if;
@@ -357,6 +360,8 @@ begin
         'user_id', p.user_id, 'nick', p.nick, 'lvl', p.lvl, 'strk', p.strk, 'av', p.av,
         'wk', public.team_contrib(m.joined_at, m.wk0, p.wk, p.wkd), 'late', not public.team_in(m.joined_at),
         'rank', public.team_rank_of(t.id, p.user_id), 'joined_at', m.joined_at,
+        'pts_sum', (select coalesce(sum(x.pts), 0) from public.team_pts x where x.team_id = t.id and x.user_id = p.user_id
+                      and x.wk >= date_trunc('week', m.joined_at at time zone 'Europe/Warsaw')::date),
         'friend', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'accepted'),
         'pending', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'pending'))
         order by public.team_contrib(m.joined_at, m.wk0, p.wk, p.wkd) desc, m.rank desc, m.joined_at), '[]'::jsonb)
@@ -375,6 +380,9 @@ end $$;
 create or replace function public.team_add(p_team uuid, p_user uuid) returns text
 language plpgsql security definer set search_path = '' as $$
 begin
+  -- blokady do końca transakcji: jednoczesne dołączanie nie przekroczy 10 osób ani jednej ekipy na osobę
+  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('team_user:' || p_user::text, 0));
+  perform 1 from public.teams t where t.id = p_team for update;
   if exists (select 1 from public.team_members m where m.team_id = p_team and m.user_id = p_user) then return 'already'; end if;
   if (select count(*) from public.team_members m where m.team_id = p_team) >= 10 then return 'full'; end if;
   if exists (select 1 from public.team_members m where m.user_id = p_user) then return 'limit'; end if;
@@ -585,7 +593,7 @@ begin
   end if;
   if p_rank < 0 or p_rank > 3 then return 'rank'; end if;
   if public.team_perms(p_team, me) & 64 = 0 or theirs >= mine or p_rank >= mine then return 'perm'; end if;
-  update public.team_members set rank = p_rank, joined_at = case when p_rank = 0 then now() else joined_at end
+  update public.team_members set rank = p_rank, rank_at = case when p_rank = 0 then now() else rank_at end
    where team_id = p_team and user_id = p_user;
   if p_rank > theirs then perform public.team_sys(p_team, p_user, 'rank:' || p_rank); end if;
   return 'ok';
@@ -780,6 +788,72 @@ begin
   if exists (select 1 from jsonb_array_elements(d->'prs') p where jsonb_typeof(p) <> 'string' or (p #>> '{}') !~ '^[a-z][a-z0-9_]{0,39}$') then return false; end if;
   return true;
 end $$;
+
+-- Wpis Króla w Aktywności: tylko prawdziwy zwycięzca wyzwania z poprzedniego tygodnia; nazwę, punkty i herb wpisuje baza.
+create or replace function public.posts_king() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare o jsonb := new.data->'occ'; n text; c jsonb; v int;
+begin
+  if o is null then return new; end if;
+  if tg_op = 'UPDATE' then
+    if old.data->'occ' is null then raise exception 'king' using errcode = 'P0001'; end if;
+    new.data := old.data; return new;
+  end if;
+  select t.name, t.crest, x.pts into n, c, v
+    from public.team_pts x join public.teams t on t.id = x.team_id
+    join public.team_ch h on h.team_id = x.team_id and h.wk = x.wk
+   where x.user_id = new.user_id and x.wk = public.team_week() - 7 and x.pts > 0 and h.part = o->>'p' and t.name = o->>'t'
+     and x.pts = (select max(y.pts) from public.team_pts y where y.team_id = x.team_id and y.wk = x.wk) limit 1;
+  if n is null then raise exception 'king' using errcode = 'P0001'; end if;
+  new.data := jsonb_build_object('occ', jsonb_build_object('k', 'king', 'p', o->>'p', 't', n, 'pts', v, 'c', c));
+  return new;
+end $$;
+drop trigger if exists posts_king on public.posts;
+create trigger posts_king before insert or update on public.posts for each row execute function public.posts_king();
+revoke all on function public.posts_king() from public, anon, authenticated;
+
+-- Powiadomienia push ekipy (rodzaj 'team'): nowa osoba i zrobiony cel tygodnia. Bez push.sql nic nie wysyłają.
+create or replace function public.team_push(p_team uuid, p_skip uuid, p_title text, p_body text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare u uuid;
+begin
+  if to_regprocedure('public.push_send(uuid,text,text,text,text)') is null then return; end if;
+  for u in select m.user_id from public.team_members m where m.team_id = p_team and m.user_id is distinct from p_skip loop
+    perform public.push_send(u, 'team', p_title, p_body, '#znajomi');
+  end loop;
+exception when others then return;
+end $$;
+create or replace function public.team_on_join() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.kind = 'sys' and new.body = 'join' then
+    perform public.team_push(new.team_id, new.user_id, 'Nowa osoba w ekipie',
+      coalesce((select p.nick from public.profiles p where p.user_id = new.user_id), 'Ktoś') || ' dołącza do ' || (select t.name from public.teams t where t.id = new.team_id) || '.');
+  end if;
+  return null;
+end $$;
+drop trigger if exists team_on_join on public.team_msgs;
+create trigger team_on_join after insert on public.team_msgs for each row execute function public.team_on_join();
+create or replace function public.team_on_goal() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.wk = public.team_week() and new.total >= new.goal and (tg_op = 'INSERT' or old.total < old.goal) then
+    perform public.team_push(new.team_id, auth.uid(), 'Cel ekipy zrobiony!',
+      (select t.name from public.teams t where t.id = new.team_id) || ': ' || new.total || ' z ' || new.goal || ' treningów w tym tygodniu.');
+  end if;
+  return null;
+end $$;
+drop trigger if exists team_on_goal on public.team_weeks;
+create trigger team_on_goal after insert or update on public.team_weeks for each row execute function public.team_on_goal();
+revoke all on function public.team_push(uuid, uuid, text, text), public.team_on_join(), public.team_on_goal() from public, anon, authenticated;
+
+-- Indeksy pod klucze obce: szybsze listy i usuwanie konta.
+create index if not exists team_requests_user on public.team_requests (user_id);
+create index if not exists team_pts_user on public.team_pts (user_id);
+create index if not exists friendships_b on public.friendships (b);
+create index if not exists likes_user on public.likes (user_id);
+create index if not exists comments_user on public.comments (user_id);
+create index if not exists comments_reply on public.comments (reply_to);
 
 -- Storage: publiczny kubełek na zdjęcia herbów (JPEG do 100 KB), folder ekipy, najwyżej 3 pliki na ekipę.
 -- Wgrywa i usuwa osoba z uprawnieniem 16 (herb i nazwa). Na czystym PostgreSQL (testy) ten fragment się pomija.

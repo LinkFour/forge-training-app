@@ -1,8 +1,8 @@
--- Forge 4.3: aktywność znajomych (treningi na profilu, reakcje, komentarze). Bez zdjęć.
+-- Forge 4.3: aktywność znajomych (treningi na profilu, reakcje, komentarze, od 5.1 zdjęcia dla znajomych).
 -- Wklej całość w Supabase → SQL Editor → New query → Run (po schema.sql i friends.sql). Można uruchamiać wielokrotnie.
 --
 -- Zasady:
---  * post to podsumowanie treningu (bez masy ciała, pomiarów, zdjęć i notatek do ćwiczeń),
+--  * post to podsumowanie treningu (bez masy ciała, pomiarów i notatek do ćwiczeń); zdjęcie tylko, gdy ktoś sam je udostępni,
 --  * widoczność: 'me' (tylko ja) albo 'friends' (zaakceptowani znajomi). Nie ma postów publicznych,
 --  * posty i serduszka czyta się wyłącznie przez funkcje poniżej, które sprawdzają znajomość,
 --  * usunięcie konta usuwa posty, serduszka i komentarze (on delete cascade).
@@ -52,6 +52,11 @@ create table if not exists public.posts (
   unique (user_id, wkey)
 );
 alter table public.posts drop column if exists photo;
+-- zdjęcie posta (5.1): nazwa pliku w zamkniętym kubełku posts. Zdjęcia „tylko ja” zostają na telefonie i tu ich nie ma.
+alter table public.posts add column if not exists img text;
+alter table public.posts drop constraint if exists posts_img_ok;
+alter table public.posts add constraint posts_img_ok check (img is null or img ~ '^[0-9a-f]{16}$');
+create index if not exists posts_img_idx on public.posts (user_id, img) where img is not null;
 create index if not exists posts_feed_idx on public.posts (at desc);
 
 alter table public.posts enable row level security;
@@ -59,7 +64,7 @@ drop policy if exists "posts_own" on public.posts;
 create policy "posts_own" on public.posts for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 revoke all on public.posts from anon, authenticated;
 grant select, delete on public.posts to authenticated;
-grant insert (wkey, at, vis, title, note, data), update (vis, title, note, data) on public.posts to authenticated;
+grant insert (wkey, at, vis, title, note, data, img), update (vis, title, note, data, img) on public.posts to authenticated;
 
 -- limity: post nie z przyszłości, najwyżej 15 postów na dobę.
 -- Edycja (4.4): tytuł, opis, widoczność i dane treningu (edycja w historii); data i klucz zostają, dane przechodzą tę samą walidację.
@@ -109,7 +114,7 @@ $$;
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
-returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint, strk smallint)
+returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint, strk smallint, img text)
 language sql stable security definer set search_path = '' as $$
   select p.id, p.user_id, pr.nick, p.at, p.vis, p.title, p.note, p.data,
          (select count(*)::int from public.likes l where l.post_id = p.id),
@@ -117,7 +122,7 @@ language sql stable security definer set search_path = '' as $$
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
          p.user_id = auth.uid(),
          (select count(*)::int from public.comments c where c.post_id = p.id),
-         pr.lvl, pr.strk
+         pr.lvl, pr.strk, p.img
   from public.posts p join public.profiles pr on pr.user_id = p.user_id
   where public.feed_can_see(p)
     and (p_before is null or p.at < p_before)
@@ -227,3 +232,45 @@ revoke all on function public.feed_valid(jsonb), public.posts_guard(), public.fe
 revoke all on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) from public, anon;
 grant execute on function public.feed_valid(jsonb), public.feed_can_see(public.posts) to authenticated;
 grant execute on function public.feed_list(timestamptz, uuid, int), public.feed_like(bigint, text) to authenticated;
+
+-- Zdjęcia postów: czy zalogowana osoba może otworzyć plik '<autor>/<nazwa>.jpg'.
+-- Swoje zawsze, cudze tylko, gdy należy do posta, który widzi (znajomy i widoczność 'friends').
+create or replace function public.post_img_can(p_name text) returns boolean
+language plpgsql stable security definer set search_path = '' as $$
+declare u uuid; k text;
+begin
+  if auth.uid() is null or p_name is null or p_name !~ '^[0-9a-f-]{36}/[0-9a-f]{16}\.jpg$' then return false; end if;
+  u := split_part(p_name, '/', 1)::uuid; k := substr(p_name, 38, 16);
+  if u = auth.uid() then return true; end if;
+  return exists (select 1 from public.posts p where p.user_id = u and p.img = k and public.feed_can_see(p));
+exception when invalid_text_representation then return false;
+end $$;
+revoke all on function public.post_img_can(text) from public, anon;
+grant execute on function public.post_img_can(text) to authenticated;
+
+-- Storage: zamknięty kubełek (public = false), JPEG do 300 KB, najwyżej 150 zdjęć na osobę i 20 na dobę.
+do $do$
+begin
+  if exists (select 1 from pg_namespace where nspname = 'storage') then
+    insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+      values ('posts', 'posts', false, 307200, array['image/jpeg'])
+      on conflict (id) do update set public = false, file_size_limit = 307200, allowed_mime_types = array['image/jpeg'];
+    create or replace function public.post_img_room() returns boolean
+      language sql stable security definer set search_path = '' as $f$
+        select count(*) < 150 and count(*) filter (where o.created_at > now() - interval '1 day') < 20
+          from storage.objects o where o.bucket_id = 'posts' and o.name like auth.uid()::text || '/%';
+      $f$;
+    revoke all on function public.post_img_room() from public, anon;
+    grant execute on function public.post_img_room() to authenticated;
+    drop policy if exists "posts_ins" on storage.objects;
+    drop policy if exists "posts_sel" on storage.objects;
+    drop policy if exists "posts_del" on storage.objects;
+    create policy "posts_ins" on storage.objects for insert to authenticated
+      with check (bucket_id = 'posts' and name ~ ('^' || auth.uid()::text || '/[0-9a-f]{16}\.jpg$') and public.post_img_room());
+    create policy "posts_sel" on storage.objects for select to authenticated
+      using (bucket_id = 'posts' and public.post_img_can(name));
+    create policy "posts_del" on storage.objects for delete to authenticated
+      using (bucket_id = 'posts' and name like auth.uid()::text || '/%');
+  end if;
+end
+$do$;

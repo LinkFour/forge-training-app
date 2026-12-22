@@ -25,20 +25,6 @@ Pełna księga znaku jest osobną stroną (z przykładami, kolorami i plikami zn
 - Zamiast emotek własne grafiki, tylko tam, gdzie coś znaczą.
 
 ## Grafiki
-- Rysuje je ChatGPT według stałego wstępu (niżej), potem są przycinane do WebP i trafiają do `assets/ui/`. `scripts/build.js` wbudowuje je do aplikacji jako obiekt `UI`.
+- Pliki WebP w `assets/ui/`. `scripts/build.js` wbudowuje je do aplikacji jako obiekt `UI`.
 - Ikony 96-112 px, banery 900 × 300. Bez napisów w obrazkach, tekst dokłada aplikacja.
 
-Wstęp do ChatGPT:
-
-```
-You are the illustrator for "Forge", a dark-mode gym tracker app for people who already lift. The attached images show the current style: faceted gem-like rank emblems, a dark slate UI and warm copper accents. Everything you make must look like part of one family with these images.
-
-Style rules for every image:
-- Dark UI background: #10131a to #161a22. Copper accent #e08a5e, warm gold #e3b384 / #f2c14e.
-- Look: faceted, slightly 3D, clean edges, soft inner glow, subtle rim light from the top left. Same lighting angle for every asset.
-- Calm and premium, not cartoonish, no neon, no lens flares, no busy textures.
-- Absolutely no text, letters or numbers inside the images.
-- Each object is centred with about 12% empty padding on every side, so all icons look the same size in a set.
-- When I ask for a set, make one image with all items in a grid, equal cells, each object the same visual size and weight.
-- Transparent background unless I say otherwise.
-```

@@ -62,7 +62,6 @@ Forge nie ma reklam ani analityki. Bez konta nic nie opuszcza telefonu. Z kontem
 
 - [docs/BRAND.md](docs/BRAND.md): kolory, pismo, nagrody, język i grafiki w skrócie.
 - [docs/push.md](docs/push.md): powiadomienia push (Firebase).
-- [docs/ROADMAP.md](docs/ROADMAP.md): plan rozwoju.
 
 ## Współpraca
 
