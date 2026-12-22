@@ -112,6 +112,32 @@ create or replace function public.feed_can_see(p public.posts) returns boolean l
 $$;
 
 drop function if exists public.feed_list(timestamptz, uuid, int);
+-- Zgłoszenia treści (5.2): post, zdjęcie, komentarz, wiadomość w ekipie. Przeglądasz je w Table Editor (tabela content_reports),
+-- razem z treścią z chwili zgłoszenia. Zgłoszona treść od razu znika u zgłaszającego, a po 3 zgłoszeniach różnych osób u wszystkich
+-- poza autorem. Usunięcie zgłoszeń przywraca treść.
+create table if not exists public.content_reports (
+  kind     text        not null check (kind in ('post', 'comment', 'msg')),
+  ref      bigint      not null,
+  reporter uuid        not null references auth.users (id) on delete cascade,
+  target   uuid        not null references auth.users (id) on delete cascade,
+  reason   text        not null check (reason in ('abuse', 'sex', 'spam', 'other')),
+  body     text,
+  at       timestamptz not null default now(),
+  primary key (kind, ref, reporter)
+);
+create index if not exists content_reports_who on public.content_reports (reporter, at);
+create index if not exists content_reports_target on public.content_reports (target);
+alter table public.content_reports enable row level security;
+revoke all on public.content_reports from anon, authenticated;
+
+create or replace function public.content_hidden(p_kind text, p_ref bigint, p_author uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select p_author is distinct from auth.uid() and (
+    exists (select 1 from public.content_reports r where r.kind = p_kind and r.ref = p_ref and r.reporter = auth.uid())
+    or (select count(*) from public.content_reports r where r.kind = p_kind and r.ref = p_ref) >= 3);
+$$;
+revoke all on function public.content_hidden(text, bigint, uuid) from public, anon, authenticated;
+
 -- aktywność: moje posty i posty znajomych, najnowsze najpierw. p_user zawęża do jednej osoby (profil).
 create or replace function public.feed_list(p_before timestamptz default null, p_user uuid default null, p_limit int default 20)
 returns table (id bigint, user_id uuid, nick text, at timestamptz, vis text, title text, note text, data jsonb, likes int, reacts jsonb, my_react text, mine boolean, comments int, lvl smallint, strk smallint, img text)
@@ -121,10 +147,10 @@ language sql stable security definer set search_path = '' as $$
          coalesce((select jsonb_object_agg(k.kind, k.n) from (select l.kind, count(*) n from public.likes l where l.post_id = p.id group by l.kind) k), '{}'::jsonb),
          (select l.kind from public.likes l where l.post_id = p.id and l.user_id = auth.uid()),
          p.user_id = auth.uid(),
-         (select count(*)::int from public.comments c where c.post_id = p.id),
+         (select count(*)::int from public.comments c where c.post_id = p.id and not public.blocked(c.user_id, auth.uid()) and not public.content_hidden('comment', c.id, c.user_id)),
          pr.lvl, pr.strk, p.img
   from public.posts p join public.profiles pr on pr.user_id = p.user_id
-  where public.feed_can_see(p)
+  where public.feed_can_see(p) and not public.content_hidden('post', p.id, p.user_id)
     and (p_before is null or p.at < p_before)
     and (p_user is null or p.user_id = p_user)
   order by p.at desc
@@ -158,7 +184,8 @@ begin
   select * into p from public.posts where posts.id = p_post;
   if not found or not public.feed_can_see(p) then return; end if;
   return query select c.id, c.user_id, pr.nick, c.body, c.at, (c.user_id = auth.uid() or p.user_id = auth.uid()), pr.lvl, c.user_id = p.user_id, c.reply_to
-    from public.comments c join public.profiles pr on pr.user_id = c.user_id where c.post_id = p_post order by c.at limit 200;
+    from public.comments c join public.profiles pr on pr.user_id = c.user_id where c.post_id = p_post
+      and not public.blocked(c.user_id, auth.uid()) and not public.content_hidden('comment', c.id, c.user_id) order by c.at limit 200;
 end $$;
 
 drop function if exists public.feed_comment(bigint, text);
@@ -213,6 +240,7 @@ language sql stable security definer set search_path = '' as $$
   )
   select n.k, n.pid, n.title, n.uid, pr.nick, pr.lvl, n.rk, n.b, n.at, n.at > (select t from seen)
   from n join public.profiles pr on pr.user_id = n.uid
+  where not public.blocked(n.uid, auth.uid())
   order by n.at desc
   limit least(greatest(coalesce(p_limit, 30), 1), 50);
 $$;
@@ -242,11 +270,40 @@ begin
   if auth.uid() is null or p_name is null or p_name !~ '^[0-9a-f-]{36}/[0-9a-f]{16}\.jpg$' then return false; end if;
   u := split_part(p_name, '/', 1)::uuid; k := substr(p_name, 38, 16);
   if u = auth.uid() then return true; end if;
-  return exists (select 1 from public.posts p where p.user_id = u and p.img = k and public.feed_can_see(p));
+  return exists (select 1 from public.posts p where p.user_id = u and p.img = k and public.feed_can_see(p) and not public.content_hidden('post', p.id, p.user_id));
 exception when invalid_text_representation then return false;
 end $$;
 revoke all on function public.post_img_can(text) from public, anon;
 grant execute on function public.post_img_can(text) to authenticated;
+
+-- Zgłoszenie treści, którą widzę. Zapisuje kopię tekstu, żeby usunięcie wpisu nie zacierało śladu.
+create or replace function public.content_report(p_kind text, p_ref bigint, p_reason text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); u uuid; b text; t uuid; p public.posts;
+begin
+  if me is null then return 'auth'; end if;
+  if p_reason is null or p_reason not in ('abuse', 'sex', 'spam', 'other') then return 'reason'; end if;
+  if p_kind = 'post' then
+    select * into p from public.posts where id = p_ref;
+    if not found or not public.feed_can_see(p) then return 'notfound'; end if;
+    u := p.user_id; b := p.title || coalesce(E'\n' || p.note, '') || coalesce(E'\nzdjęcie: ' || p.user_id || '/' || p.img || '.jpg', '');
+  elsif p_kind = 'comment' then
+    select c.user_id, c.body into u, b from public.comments c where c.id = p_ref;
+    if not found then return 'notfound'; end if;
+    select x.* into p from public.posts x join public.comments c on c.post_id = x.id where c.id = p_ref;
+    if not public.feed_can_see(p) then return 'notfound'; end if;
+  elsif p_kind = 'msg' and to_regclass('public.team_msgs') is not null then
+    select m.user_id, m.body, m.team_id into u, b, t from public.team_msgs m where m.id = p_ref and m.kind = 'msg';
+    if not found or not exists (select 1 from public.team_members m where m.team_id = t and m.user_id = me) then return 'notfound'; end if;
+  else return 'notfound'; end if;
+  if u is null or u = me then return 'self'; end if;
+  if (select count(*) from public.content_reports where reporter = me and at > now() - interval '1 day') >= 20 then return 'limit'; end if;
+  insert into public.content_reports (kind, ref, reporter, target, reason, body) values (p_kind, p_ref, me, u, p_reason, left(b, 1000))
+    on conflict (kind, ref, reporter) do update set reason = excluded.reason;
+  return 'ok';
+end $$;
+revoke all on function public.content_report(text, bigint, text) from public, anon;
+grant execute on function public.content_report(text, bigint, text) to authenticated;
 
 -- Storage: zamknięty kubełek (public = false), JPEG do 300 KB, najwyżej 150 zdjęć na osobę i 20 na dobę.
 do $do$

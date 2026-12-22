@@ -106,11 +106,11 @@ begin
   select user_id, title into au, ttl from public.posts where id = new.post_id;
   if new.reply_to is not null then
     select user_id into ru from public.comments where id = new.reply_to;
-    if ru is not null and ru <> new.user_id then
+    if ru is not null and ru <> new.user_id and not public.blocked(ru, new.user_id) then
       perform public.push_send(ru, 'comment', public.push_nick(new.user_id) || ' odpowiedział Ci', new.body);
     end if;
   end if;
-  if au is not null and au <> new.user_id and au is distinct from ru then
+  if au is not null and au <> new.user_id and au is distinct from ru and not public.blocked(au, new.user_id) then
     perform public.push_send(au, 'comment', public.push_nick(new.user_id) || ' skomentował „' || coalesce(ttl, 'trening') || '”', new.body);
   end if;
   return new;

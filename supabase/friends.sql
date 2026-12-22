@@ -58,6 +58,8 @@ alter table public.profiles add column if not exists lvl smallint;
 alter table public.profiles drop constraint if exists profiles_lvl_ok;
 alter table public.profiles add constraint profiles_lvl_ok check (lvl is null or lvl between 1 and 500);
 -- Seria (4.4): ile tygodni z rzędu co najmniej 3 treningi. Też widoczna przy nicku.
+-- 5.2: zgoda na podpowiedzi „Możesz znać” u znajomych moich znajomych (null = jeszcze nie pytaliśmy)
+alter table public.profiles add column if not exists sug boolean;
 alter table public.profiles add column if not exists strk smallint;
 alter table public.profiles drop constraint if exists profiles_strk_ok;
 alter table public.profiles add constraint profiles_strk_ok check (strk is null or strk between 0 and 520);
@@ -110,7 +112,7 @@ alter table public.profiles add constraint profiles_bio_ok check (bio is null or
 alter table public.profiles drop constraint if exists profiles_av_ok;
 alter table public.profiles add constraint profiles_av_ok check (av is null or av ~ '^[0-9a-f]{16}$');
 revoke insert, update on public.profiles from authenticated;
-grant insert (nick, share, stats, lvl, strk, bio, av, pin), update (nick, share, stats, lvl, strk, bio, av, pin) on public.profiles to authenticated;
+grant insert (nick, share, stats, lvl, strk, bio, av, pin, sug), update (nick, share, stats, lvl, strk, bio, av, pin, sug) on public.profiles to authenticated;
 
 -- Anti-cheat: punkt odniesienia dla każdego wyniku, niedostępny dla użytkownika.
 -- Wynik może urosnąć o 1 rangę od razu i o kolejne 0,3 rangi na każdy dzień od ostatniego wzrostu.
@@ -210,6 +212,63 @@ create table if not exists public.friendships (
 alter table public.friendships enable row level security;
 revoke all on public.friendships from anon, authenticated;
 
+-- Blokowanie (5.2): działa w obie strony i po cichu. Zablokowana osoba nie dostaje żadnej informacji.
+create table if not exists public.blocks (
+  src uuid not null references auth.users (id) on delete cascade,
+  dst uuid not null references auth.users (id) on delete cascade,
+  at  timestamptz not null default now(),
+  primary key (src, dst),
+  check (src <> dst)
+);
+create index if not exists blocks_dst on public.blocks (dst);
+alter table public.blocks enable row level security;
+revoke all on public.blocks from anon, authenticated;
+
+-- czy między dwiema osobami jest blokada (w którąkolwiek stronę)
+create or replace function public.blocked(p_a uuid, p_b uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.blocks where (src = p_a and dst = p_b) or (src = p_b and dst = p_a));
+$$;
+revoke all on function public.blocked(uuid, uuid) from public, anon, authenticated;
+
+-- Ostatnia linia obrony: znajomość z blokadą nigdy nie powstanie, niezależnie od drogi (kod, ekipa, podpowiedź).
+create or replace function public.friendships_block() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if public.blocked(new.a, new.b) then return null; end if;
+  return new;
+end $$;
+drop trigger if exists friendships_block on public.friendships;
+create trigger friendships_block before insert on public.friendships for each row execute function public.friendships_block();
+revoke all on function public.friendships_block() from public, anon, authenticated;
+
+-- Blokuje (p_on = true) albo odblokowuje. Blokada usuwa znajomość i czekające zaproszenia.
+create or replace function public.block_set(p_user uuid, p_on boolean) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid();
+begin
+  if me is null then return 'auth'; end if;
+  if p_user is null or p_user = me then return 'self'; end if;
+  if not coalesce(p_on, false) then
+    delete from public.blocks where src = me and dst = p_user; return 'ok';
+  end if;
+  if not exists (select 1 from public.profiles where user_id = p_user) then return 'notfound'; end if;
+  if (select count(*) from public.blocks where src = me) >= 500 then return 'limit'; end if;
+  insert into public.blocks (src, dst) values (me, p_user) on conflict do nothing;
+  delete from public.friendships where a = least(me, p_user) and b = greatest(me, p_user);
+  if to_regclass('public.team_requests') is not null then
+    execute 'delete from public.team_requests where kind = ''invite'' and ((user_id = $1 and by_user = $2) or (user_id = $2 and by_user = $1))' using me, p_user;
+  end if;
+  return 'ok';
+end $$;
+
+create or replace function public.block_list() returns table (user_id uuid, nick text, at timestamptz)
+language sql stable security definer set search_path = '' as $$
+  select b.dst, p.nick, b.at from public.blocks b join public.profiles p on p.user_id = b.dst where b.src = auth.uid() order by b.at desc;
+$$;
+revoke all on function public.block_set(uuid, boolean), public.block_list() from public, anon;
+grant execute on function public.block_set(uuid, boolean), public.block_list() to authenticated;
+
 -- Zaproszenie kodem. Jeśli druga osoba już zaprosiła nas, znajomość od razu jest zaakceptowana.
 create or replace function public.fr_request(p_code text) returns text
 language plpgsql security definer set search_path = '' as $$
@@ -224,6 +283,7 @@ begin
   select user_id into other from public.profiles where code = upper(btrim(p_code));
   if other is null then return 'notfound'; end if;
   if other = me then return 'self'; end if;
+  if public.blocked(me, other) then return 'notfound'; end if;
   select * into r from public.friendships where a = least(me, other) and b = greatest(me, other);
   if found then
     if r.status = 'accepted' then return 'already'; end if;
@@ -374,7 +434,8 @@ language sql stable security definer set search_path = '' as $$
               when (select status from f) = 'accepted' and o.share and coalesce((select share from me), false) then o.stats end,
          o.pin
   from public.profiles o
-  where o.user_id = p_user and auth.uid() is not null;
+  where o.user_id = p_user and auth.uid() is not null
+    and not exists (select 1 from public.blocks b where b.src = p_user and b.dst = auth.uid());
 $$;
 revoke all on function public.prof_view(uuid) from public, anon;
 grant execute on function public.prof_view(uuid) to authenticated;
