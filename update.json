@@ -1,12 +1,11 @@
 {
-  "v": "5.0.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.0.0/forge-v5.0.0.apk",
+  "v": "5.1.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.1.0/forge-v5.1.0.apk",
   "notes": [
-    "Ekipy: herb, wspólny cel, rangi, czat i ranking ekip",
-    "Wyzwanie tygodnia: losowanie partii, punkty po każdej serii i korona dla zwycięzcy",
-    "Widżety na ekran główny",
-    "Zadania tygodnia z rzadkością i jedną zamianą",
-    "Seria liczy się już za 2 treningi w tygodniu",
-    "Duży przycisk Nowy trening i głośniejszy dźwięk końca przerwy"
+    "Zdjęcia do treningów: prywatne albo dla znajomych",
+    "Czat ekipy: pole zawsze na dole, sam podąża za nowymi wiadomościami, awatar otwiera profil",
+    "Powiadomienia, gdy ktoś dołączy do ekipy i gdy zrobicie cel tygodnia",
+    "Członkowie ekipy według wszystkich zdobytych punktów",
+    "Znajomi widzą trening na żywo dopiero po pierwszej serii"
   ]
 }
