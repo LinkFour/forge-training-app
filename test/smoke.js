@@ -44,15 +44,15 @@ check('pwa: update.json poprawny', !!upd && /^\d+\.\d+\.\d+$/.test(upd.v) && Arr
 check('update.json nie wskazuje wersji nowszej niż package.json', !!upd && upd.v.split('.').map(Number).reduce((a, x, i) => a || (x !== +pkg.version.split('.')[i] ? (x > +pkg.version.split('.')[i] ? 1 : -1) : 0), 0) <= 0);
 
 // dane osobiste i sekrety nie mogą trafić do repozytorium
-const banned = [/dawny PR/i, /(store|key)Password\s+"/];
+const banned = [/dawny PR/i, /(store|key)Password\s+"/, /sb_secret_[A-Za-z0-9]{8}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /"private_key"\s*:/, /gh[pousr]_[A-Za-z0-9]{30}/, /github_pat_[A-Za-z0-9_]{30}/, /AIza[A-Za-z0-9_-]{35}/, /AKIA[A-Z0-9]{16}/, /eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}/];
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
   if (['node_modules', '.git', 'android', 'www', 'dist', 'site'].includes(e.name)) return [];
   const p = path.join(d, e.name);
   return e.isDirectory() ? walk(p) : [p];
 });
 const files = walk(root);
-check('brak plików keystore', !files.some((f) => /\.(keystore|jks|p12)$/i.test(f)));
-const text = files.filter((f) => /\.(html|js|json|md|yml)$/.test(f) && !f.endsWith('smoke.js') && !f.endsWith('package-lock.json'));
+check('brak plików keystore', !files.some((f) => /\.(keystore|jks|p12|pem)$|google-services\.json$|service-?account.*\.json$/i.test(f)));
+const text = files.filter((f) => /\.(html|js|ts|json|md|yml|sql|sh|java|xml|py|toml|env)$/.test(f) && !f.endsWith('smoke.js') && !f.endsWith('package-lock.json'));
 const hit = text.filter((f) => banned.some((re) => re.test(fs.readFileSync(f, 'utf8'))));
 check('brak śladów danych osobistych', hit.length === 0, hit.join(', '));
 

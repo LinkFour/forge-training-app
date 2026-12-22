@@ -3,6 +3,13 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+### Poprawione
+- Ekipy: limit 10 osób i jedna ekipa na osobę trzymają się także wtedy, gdy wiele osób dołącza w tej samej chwili.
+- Ekipy: degradacja do Rekruta nie zmienia daty dołączenia, więc nie psuje punktów i celu tygodnia.
+- Wpis Króla w Aktywności może opublikować tylko prawdziwy zwycięzca.
+- Wczytywanie kopii zapasowej sprawdza zawartość pliku.
+### Zmienione
+- Aplikacja lżejsza o około 110 KB.
 
 ## [5.0.0] - 2026-12-21
 ### Dodane

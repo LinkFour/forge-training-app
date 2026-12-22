@@ -143,3 +143,6 @@ begin
 end $$;
 drop trigger if exists push_on_cheer on public.live_cheer_ev;
 create trigger push_on_cheer after insert on public.live_cheer_ev for each row execute function public.push_on_cheer();
+
+-- Funkcje wyzwalaczy nie są do wołania z zewnątrz.
+revoke all on function public.push_on_friend(), public.push_on_comment(), public.push_on_like(), public.push_on_cheer() from public, anon, authenticated;

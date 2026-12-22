@@ -1473,3 +1473,20 @@ test('czat ekipy: żadna wiadomość ani nick nie wstrzyknie kodu', async () => 
   await page.evaluate(() => tmChatStop());
   assert.deepEqual(errors, []);
 });
+
+test('kopia zapasowa od obcej osoby: kod się nie wykona, zwykłe dane wchodzą bez zmian', async () => {
+  const { page, errors } = await openApp(browser);
+  const ok = await page.evaluate(() => {
+    const n = LIB.bench.h, o = { v: 3, user: [{ d: '2026-12-01', t: '18:00', w: 'Push "A" & klata', note: 'Siedzisko: 4', e: [{ n, s: [[82.5, 8, 'n'], [60, 10, 'w']] }] }], body: [{ d: '2026-12-01', kg: 80.5 }], set: { bw: 80, goal: 4, notes: { bench: "chwyt 'wąski'" } }, custom: [], tpl: [], del: [], ren: {} };
+    const before = JSON.stringify(o); return before === JSON.stringify(bkClean(JSON.parse(before)));
+  });
+  assert.ok(ok, 'poprawna kopia bez żadnych zmian');
+  const r = await page.evaluate(async () => {
+    const x = '"><img src=x onerror="window.__pwn=1">', n = LIB.bench.h;
+    applyBk({ user: [{ d: '2026-12-20', t: x, w: x, note: x, e: [{ n, note: x, s: [[x, x, x], ['80', '8', 'n']] }] }, { d: x, e: [] }, null], body: [{ d: '2026-12-01', kg: x }], set: { goal: x, bw: x, ob: 1, name: x, notes: { bench: x }, [x]: x }, custom: x, tpl: [{ n: x, ids: [x] }], del: x, ren: { bench: x } });
+    for (const h of ['postac', 'trening', 'cwiczenia', 'profil', 'znajomi']) { location.hash = '#' + h; route(); await new Promise((q) => setTimeout(q, 60)); }
+    return { pwn: window.__pwn, n: S.user.length, s: S.user[0].e[0].s.map((q) => [q[0], q[1]]), lt: JSON.stringify(S).includes('<') };
+  });
+  assert.equal(r.pwn, undefined); assert.equal(r.n, 1); assert.deepEqual(r.s, [[0, 0], [80, 8]]); assert.equal(r.lt, false);
+  assert.deepEqual(errors, []);
+});
