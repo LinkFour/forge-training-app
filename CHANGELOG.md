@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.2.1] - 2026-12-22
+
 ### Poprawione
 - Postać na kafelkach i w podglądzie treningu pokazuje główne mięśnie. Pomocnicze świecą blado i tylko, gdy pracują w co najmniej połowie ćwiczeń.
 
