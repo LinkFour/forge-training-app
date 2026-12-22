@@ -113,8 +113,8 @@ $$;
 
 drop function if exists public.feed_list(timestamptz, uuid, int);
 -- Zgłoszenia treści (5.2): post, zdjęcie, komentarz, wiadomość w ekipie. Przeglądasz je w Table Editor (tabela content_reports),
--- razem z treścią z chwili zgłoszenia. Zgłoszona treść od razu znika u zgłaszającego, a po 3 zgłoszeniach różnych osób u wszystkich
--- poza autorem. Usunięcie zgłoszeń przywraca treść.
+-- razem z treścią z chwili zgłoszenia. Zgłoszona treść znika tylko u zgłaszającego. O reszcie decyduje człowiek: wpisz w kolumnie
+-- verdict 'hide', żeby ukryć treść wszystkim poza autorem, albo 'ok', gdy jest w porządku. Nic nie ukrywa się samo.
 create table if not exists public.content_reports (
   kind     text        not null check (kind in ('post', 'comment', 'msg')),
   ref      bigint      not null,
@@ -125,6 +125,7 @@ create table if not exists public.content_reports (
   at       timestamptz not null default now(),
   primary key (kind, ref, reporter)
 );
+alter table public.content_reports add column if not exists verdict text check (verdict in ('hide', 'ok'));
 create index if not exists content_reports_who on public.content_reports (reporter, at);
 create index if not exists content_reports_target on public.content_reports (target);
 alter table public.content_reports enable row level security;
@@ -134,7 +135,7 @@ create or replace function public.content_hidden(p_kind text, p_ref bigint, p_au
 language sql stable security definer set search_path = '' as $$
   select p_author is distinct from auth.uid() and (
     exists (select 1 from public.content_reports r where r.kind = p_kind and r.ref = p_ref and r.reporter = auth.uid())
-    or (select count(*) from public.content_reports r where r.kind = p_kind and r.ref = p_ref) >= 3);
+    or exists (select 1 from public.content_reports r where r.kind = p_kind and r.ref = p_ref and r.verdict = 'hide'));
 $$;
 revoke all on function public.content_hidden(text, bigint, uuid) from public, anon, authenticated;
 

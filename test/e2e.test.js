@@ -1642,7 +1642,8 @@ test('możesz znać: zgoda, zaproszenie, ukrycie i kod QR z linkiem', async () =
   await openPeople(page, null);
   assert.match(await page.textContent('.pplc'), /2 wspólnych znajomych/); assert.match(await page.textContent('.pplc'), /Ekipa Wilki/);
   assert.equal(await page.$$eval('.pplc img[src="x"]', (L) => L.length), 0, 'nick nie jest kodem HTML');
-  await page.click('.ppla [data-ppl="sug"][data-k="1"]'); await page.waitForFunction(() => !document.querySelector('.ppla')); assert.equal(await page.evaluate(() => FR.me.sug), true);
+  await page.waitForSelector('.ppla'); assert.equal(await page.evaluate(() => window.__x.sug), true, 'domyślnie włączone, razem z informacją');
+  await page.click('[data-ppl="sugok"]'); await page.waitForFunction(() => !document.querySelector('.ppla'));
   await page.click('[data-ppl="ask"][data-k="u3"]'); await page.waitForFunction(() => document.querySelectorAll('.pplr').length === 1);
   assert.deepEqual(await rpc(page, 'people_ask'), [{ p_user: 'u3' }]);
   await page.evaluate(() => { window.__x.maybe = window.__x.maybe.slice(1); });
@@ -1710,4 +1711,14 @@ test('zakładka trening: postać pokazuje główne mięśnie, a pomocnicze tylko
   assert.ok(r[0].lats === 100 && r[0].lback >= 72, JSON.stringify(r[0])); for (const m of ['glutes', 'hams', 'chest']) assert.ok(!(m in r[0]), m);
   assert.equal(r[1].glutes, 32, 'przy jednym ćwiczeniu pomocnicze są widoczne, ale blado');
   assert.deepEqual(errors, []);
+});
+
+test('możesz znać: wyłączenie z informacji zostaje, a wcześniejszego „nie” nie zmieniamy', async () => {
+  const { page, errors } = await openApp(browser);
+  await openPeople(page, null); await page.waitForSelector('.ppla');
+  await page.click('.ppla [data-ppl="sug"][data-k="0"]'); await page.waitForFunction(() => !document.querySelector('.ppla') && !PPL.busy);
+  await page.evaluate(() => pplLoad(1)); assert.equal(await page.evaluate(() => window.__x.sug), false);
+  const b = await openApp(browser); await openPeople(b.page, false); await b.page.evaluate(() => pplLoad(1));
+  assert.deepEqual(await b.page.evaluate(() => [window.__x.sug, !!document.querySelector('.ppla')]), [undefined, false]);
+  assert.deepEqual(errors.concat(b.errors), []);
 });
