@@ -1,11 +1,9 @@
 {
-  "v": "5.2.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.2.0/forge-v5.2.0.apk",
+  "v": "5.2.1",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.2.1/forge-v5.2.1.apk",
   "notes": [
-    "Nowa zakładka Trening: tydzień i kafelki Twoich treningów",
-    "Podgląd treningu przed startem i szybka zamiana ćwiczeń",
-    "Możesz znać: osoby z ekipy i znajomi znajomych",
-    "Dodawanie znajomych kodem QR albo linkiem",
-    "Zgłaszanie treści i blokowanie osób"
+    "Postać przy treningu pokazuje główne mięśnie, a pomocnicze tylko blado",
+    "Nowa zakładka Trening: tydzień, kafelki i szybka zamiana ćwiczeń",
+    "Możesz znać, dodawanie znajomych kodem QR, zgłaszanie i blokowanie"
   ]
 }
