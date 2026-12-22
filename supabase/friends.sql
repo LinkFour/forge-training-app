@@ -58,7 +58,7 @@ alter table public.profiles add column if not exists lvl smallint;
 alter table public.profiles drop constraint if exists profiles_lvl_ok;
 alter table public.profiles add constraint profiles_lvl_ok check (lvl is null or lvl between 1 and 500);
 -- Seria (4.4): ile tygodni z rzędu co najmniej 3 treningi. Też widoczna przy nicku.
--- 5.2: zgoda na podpowiedzi „Możesz znać” u znajomych moich znajomych (null = jeszcze nie pytaliśmy)
+-- 5.2: zgoda na podpowiedzi „Możesz znać” u znajomych moich znajomych (null = nie widział jeszcze informacji; aplikacja włącza je razem z nią)
 alter table public.profiles add column if not exists sug boolean;
 alter table public.profiles add column if not exists strk smallint;
 alter table public.profiles drop constraint if exists profiles_strk_ok;

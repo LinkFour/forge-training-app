@@ -47,7 +47,9 @@ reset role; select t.ok((select body from content_reports where ref = :co and ki
 insert into content_reports (kind, ref, reporter, target, reason) values ('post', :po, :'p3', :'p2', 'spam'), ('post', :po, :'p5', :'p2', 'spam'), ('post', :po, :'p4', :'p2', 'spam');
 set role authenticated;
 select set_config('request.uid', :'p1', false) \gset
-select t.ok((select count(*) = 0 from feed_list() where id = :po), 'post po 3 zgłoszeniach znika u wszystkich');
+select t.ok((select count(*) = 1 from feed_list() where id = :po), 'nawet 3 zgłoszenia niczego same nie ukrywają');
+reset role; update content_reports set verdict = 'hide' where kind = 'post' and ref = :po and reporter = :'p3'; set role authenticated;
+select t.ok((select count(*) = 0 from feed_list() where id = :po), 'po decyzji człowieka post znika u innych');
 select set_config('request.uid', :'p2', false) \gset
 select t.ok((select count(*) = 1 from feed_list() where id = :po), 'autor dalej widzi swój post');
 reset role; delete from content_reports; set role authenticated;

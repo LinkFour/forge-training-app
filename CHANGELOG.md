@@ -4,6 +4,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Zmienione
+- „Możesz znać” jest domyślnie włączone. Aplikacja mówi o tym raz i pozwala od razu wyłączyć.
+- Zgłoszona treść znika tylko u osoby, która ją zgłosiła. O ukryciu dla wszystkich decyduje człowiek.
+
 ## [5.2.1] - 2026-12-22
 
 ### Poprawione

@@ -4870,13 +4870,15 @@ const pplBtn='class="li" style="width:100%;background:none;border:0;color:var(--
 const isBl=u=>!!(PPL.bl&&PPL.bl.some(x=>x.user_id===u));
 async function pplLoad(force){if(!sbS||!FR.me||PPL.busy||(!force&&Date.now()-PPL.t<120000))return;PPL.busy=1;
   try{const [b,l]=await Promise.all([sbRest('POST','rpc/block_list',{}),sbRest('POST','rpc/people_maybe',{})]);PPL.bl=Array.isArray(b)?b:[];PPL.L=Array.isArray(l)?l:[]}catch(e){PPL.L=null}
+  /* podpowiedzi są domyślnie włączone, ale dopiero razem z informacją na ekranie (null = jeszcze jej nie widział) */
+  if(FR.me&&FR.me.sug===null&&PPL.L&&$('#pplc')&&(FR.list||[]).some(f=>f.status==='accepted')){try{await profPatch({sug:true});S.set.sugn=1;save();try{const l=await sbRest('POST','rpc/people_maybe',{});if(Array.isArray(l))PPL.L=l}catch(e){}}catch(e){}}
   PPL.busy=0;PPL.t=Date.now();const c=$('#pplc');if(c)c.innerHTML=pplCard()}
 const pplList=()=>{const hid=S.set.pplx||[],fr=new Set((FR.list||[]).map(f=>f.user_id));return (PPL.L||[]).filter(x=>!hid.includes(x.user_id)&&!fr.has(x.user_id)&&!isBl(x.user_id))};
 const pplWhy=x=>x.mutual?x.mutual+' '+plN(x.mutual,'wspólny znajomy','wspólnych znajomych','wspólnych znajomych'):x.team?'Ekipa '+esc(x.team):'';
 const pplRow=x=>`<div class="li pplr"><button class="pplw" data-ppl="prof" data-k="${x.user_id}">${avI(x.user_id,x.nick,36,x.lvl)}<span><b>${esc(x.nick)}</b><small>${pplWhy(x)}</small></span></button><button class="btn sm" data-ppl="ask" data-k="${x.user_id}">Zaproś</button><button class="pplx" data-ppl="hide" data-k="${x.user_id}" aria-label="Nie pokazuj: ${esc(x.nick)}">${ic('zamknij','ii')}</button></div>`;
-function pplCard(){if(!PPL.L||!FR.me)return '';const L=pplList(),ask=FR.me.sug==null&&(FR.list||[]).some(f=>f.status==='accepted');if(!L.length&&!ask)return '';
+function pplCard(){if(!PPL.L||!FR.me)return '';const L=pplList(),info=S.set.sugn&&FR.me.sug;if(!L.length&&!info)return '';
   return `<div class="card pplc"><h3>Możesz znać</h3>${L.length?`<div class="list">${L.slice(0,3).map(pplRow).join('')}</div>${L.length>3?`<button class="lnk" data-ppl="all">Zobacz wszystkich (${L.length})</button>`:''}`:''}
-   ${ask?`<div class="ppla"><span>Podpowiadać Ci znajomych znajomych? Oni zobaczą też Ciebie: nick, zdjęcie i poziom.</span><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-ppl="sug" data-k="1">Włącz</button><button class="btn ghost sm" data-ppl="sug" data-k="0">Nie, dzięki</button></div></div>`:''}</div>`}
+   ${info?`<div class="ppla"><span>Tu podpowiemy Ci znajomych Twoich znajomych. Oni też zobaczą Ciebie: nick, zdjęcie, poziom i serię.</span><div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" data-ppl="sugok">OK</button><button class="btn ghost sm" data-ppl="sug" data-k="0">Wyłącz</button></div></div>`:''}</div>`}
 function pplAll(){const L=pplList();if(!L.length){closeSheet();return}sheet(`<h2>Możesz znać</h2><div class="list">${L.map(pplRow).join('')}</div>`)}
 /* zgłoszenie treści: post, komentarz albo wiadomość; po wysłaniu znika u mnie od razu */
 function repSheet(kind,id,uid,nick,after){sheet(`<h2>Zgłoś ${kind==='post'?'post':kind==='comment'?'komentarz':'wiadomość'}</h2><div class="sub" style="margin-bottom:10px">Zgłoszenie jest anonimowe, a treść od razu u Ciebie zniknie.</div>
@@ -4895,13 +4897,14 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-pp
   if(a==='close'){closeSheet();return}if(a==='prof'){profSheet(k);return}if(a==='all'){pplAll();return}
   if(a==='block'){blockSheet(k,b.dataset.n);return}if(a==='blist'){blListSheet();return}
   const re=()=>{const c=$('#pplc');if(c)c.innerHTML=pplCard();if(b.closest('#sheet'))pplAll()};
+  if(a==='sugok'){delete S.set.sugn;save();re();return}
   if(a==='hide'){S.set.pplx=(S.set.pplx||[]).concat(k).slice(-200);save();re();return}
   b.disabled=true;
   try{
     if(a==='ask'){const r=await sbRest('POST','rpc/people_ask',{p_user:k});
       if(r==='sent'||r==='accepted'||r==='pending'||r==='already'){toast(r==='accepted'?'<b>Jesteście znajomymi</b>':'<b>Zaproszenie wysłane</b>');PPL.L=(PPL.L||[]).filter(x=>x.user_id!==k);re();FR.t=0;frLoad()}
       else toast(r==='notfound'?'Tej osoby nie da się już zaprosić.':FRMSG[r]||'Nie udało się wysłać zaproszenia.')}
-    else if(a==='sug'){await profPatch({sug:k==='1'});toast(k==='1'?'<b>Podpowiedzi włączone</b>':'Podpowiedzi zostają wyłączone.');if($('#sheet').classList.contains('on')&&b.closest('#sheet'))frSetSheet();await pplLoad(1)}
+    else if(a==='sug'){await profPatch({sug:k==='1'});delete S.set.sugn;save();toast(k==='1'?'<b>Podpowiedzi włączone</b>':'Podpowiedzi zostają wyłączone.');if($('#sheet').classList.contains('on')&&b.closest('#sheet'))frSetSheet();await pplLoad(1)}
     else if(a==='blockok'){const r=await sbRest('POST','rpc/block_set',{p_user:k,p_on:true});if(r!=='ok')throw {code:r};closeSheet();toast('<b>Zablokowano</b>');await pplAfter()}
     else if(a==='unblock'){const r=await sbRest('POST','rpc/block_set',{p_user:k,p_on:false});if(r!=='ok')throw {code:r};toast('<b>Odblokowano</b>');await pplAfter();if(b.closest('#sheet')&&$('#sheet').classList.contains('on'))blListSheet()}
   }catch(e){toast('<b>Nie udało się</b><br>Sprawdź internet i spróbuj ponownie.')}

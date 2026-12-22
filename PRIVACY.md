@@ -22,7 +22,7 @@ Zakładka Znajomi wymaga konta i jest dobrowolna. Po dołączeniu zapisujemy nic
 - rangi i szacowany 1RM w ćwiczeniach z rangą,
 - średnia liczba treningów w tygodniu.
 
-Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego dodasz jego kodem albo z listy „Możesz znać”, a druga osoba musi przyjąć zaproszenie. Lista „Możesz znać” pokazuje osoby z Twoich ekip oraz znajomych znajomych, tych drugich tylko wtedy, gdy obie strony włączyły podpowiedzi. Widać w niej nick, zdjęcie profilowe, poziom i liczbę wspólnych znajomych. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
+Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego dodasz jego kodem albo z listy „Możesz znać”, a druga osoba musi przyjąć zaproszenie. Lista „Możesz znać” pokazuje osoby z Twoich ekip oraz znajomych znajomych, tych drugich tylko wtedy, gdy obie strony mają włączone podpowiedzi. Włączają się przy pierwszym wejściu do Znajomych, o czym mówi informacja na ekranie, a wyłączysz je od razu tam albo później w Ustawieniach Znajomych. Widać nick, zdjęcie profilowe, poziom, serię tygodni i liczbę wspólnych znajomych. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
 
 Nick jest unikalny. Żeby rankingi były uczciwe, baza sama sprawdza statystyki: odrzuca dane w złym formacie lub poza realnym zakresem, a nagłe, nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach.
 
