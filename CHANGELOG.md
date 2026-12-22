@@ -3,6 +3,8 @@
 Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowanie [SemVer](https://semver.org/lang/pl/).
 
 ## [Unreleased]
+
+## [5.1.0] - 2026-12-22
 ### Dodane
 - Zdjęcie do treningu: dodajesz je przy publikowaniu albo później w edycji posta. Na start widzisz je tylko Ty i zostaje na telefonie. Znajomi zobaczą je dopiero, gdy sam to włączysz. Zdjęć publicznych nie ma, a dane o miejscu są usuwane.
 ### Poprawione
