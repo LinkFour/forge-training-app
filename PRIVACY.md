@@ -22,14 +22,17 @@ Zakładka Znajomi wymaga konta i jest dobrowolna. Po dołączeniu zapisujemy nic
 - rangi i szacowany 1RM w ćwiczeniach z rangą,
 - średnia liczba treningów w tygodniu.
 
-Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego można dodać tylko jego kodem i musi on przyjąć zaproszenie. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
+Nigdy nie pokazujemy znajomym e-maila, masy ciała, pomiarów, zdjęć, notatek ani historii treningów. Znajomego dodasz jego kodem albo z listy „Możesz znać”, a druga osoba musi przyjąć zaproszenie. Lista „Możesz znać” pokazuje osoby z Twoich ekip oraz znajomych znajomych, tych drugich tylko wtedy, gdy obie strony włączyły podpowiedzi. Widać w niej nick, zdjęcie profilowe, poziom i liczbę wspólnych znajomych. Statystyki znajomego widać wyłącznie wtedy, gdy obie osoby mają włączone udostępnianie. Po wyłączeniu zgody statystyki są od razu usuwane z serwera.
 
 Nick jest unikalny. Żeby rankingi były uczciwe, baza sama sprawdza statystyki: odrzuca dane w złym formacie lub poza realnym zakresem, a nagłe, nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach.
 
 ## Aktywność (treningi u znajomych)
 Jeśli dołączysz do Znajomych, po zakończeniu treningu publikujemy jego podsumowanie: nazwę, czas trwania, liczbę serii, objętość, najlepszą serię w każdym ćwiczeniu i nowe rekordy. Domyślnie widzą je tylko zaakceptowani znajomi. W ustawieniach Znajomych możesz zmienić to na „Tylko ja”, a przy każdym poście zmienić widoczność albo go usunąć. Nie ma postów publicznych.
 
-Opis do treningu dodajesz sam. Do postów nie da się dodawać zdjęć. Reakcje i komentarze widzi autor posta i jego znajomi, którzy widzą post. Po usunięciu ze znajomych przestajecie widzieć swoje posty. Usunięcie posta lub konta usuwa też reakcje i komentarze.
+Opis do treningu dodajesz sam. Zdjęcie do treningu jest prywatne i zostaje na telefonie, dopóki nie wybierzesz, że mają je widzieć znajomi. Wtedy trafia do zamkniętego folderu na serwerze i otworzą je tylko znajomi, którzy widzą post. Reakcje i komentarze widzi autor posta i jego znajomi, którzy widzą post. Po usunięciu ze znajomych przestajecie widzieć swoje posty. Usunięcie posta lub konta usuwa też reakcje i komentarze.
+
+## Zgłaszanie i blokowanie osób
+Zgłoszony post, komentarz albo wiadomość od razu znika u Ciebie. Zapisujemy, kto zgłosił, powód i kopię tekstu z chwili zgłoszenia, żeby dało się je sprawdzić. Autor nie widzi, kto zgłosił. Zablokowana osoba znika z Twoich znajomych, postów, komentarzy i wiadomości i nie dostaje o tym informacji. Blokadę cofniesz w Ustawieniach Znajomych.
 
 ## Teraz na siłowni i doping
 Jeśli masz włączone udostępnianie w Znajomych, w trakcie treningu znajomi widzą, że ćwiczysz: nazwę treningu, bieżące ćwiczenie i numer serii. Mogą Cię wtedy dopingować. Status znika po zapisaniu treningu, po jego przerwaniu albo po godzinie bez nowej serii. Nie zapisujemy z niego historii.

@@ -554,7 +554,7 @@ create or replace function public.team_friend(p_team uuid, p_user uuid) returns 
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid(); r public.friendships;
 begin
-  if p_user = me or public.team_rank_of(p_team, me) is null or public.team_rank_of(p_team, p_user) is null then return 'notfound'; end if;
+  if p_user = me or public.team_rank_of(p_team, me) is null or public.team_rank_of(p_team, p_user) is null or public.blocked(me, p_user) then return 'notfound'; end if;
   select * into r from public.friendships f where f.a = least(me, p_user) and f.b = greatest(me, p_user);
   if found then
     if r.status = 'accepted' then return 'already'; end if;
@@ -719,7 +719,9 @@ language plpgsql stable security definer set search_path = '' as $$
 begin
   if public.team_rank_of(p_team, auth.uid()) is null then return null; end if;
   return (select coalesce(jsonb_agg(jsonb_build_object('id', z.id, 'u', z.user_id, 'n', p.nick, 'av', p.av, 'k', z.kind, 'b', z.body, 'at', z.at) order by z.id), '[]'::jsonb)
-    from (select * from public.team_msgs x where x.team_id = p_team and x.id > coalesce(p_after, 0) order by x.id desc limit 80) z
+    from (select * from public.team_msgs x where x.team_id = p_team and x.id > coalesce(p_after, 0)
+        and (x.kind <> 'msg' or (not exists (select 1 from public.blocks k where k.src = auth.uid() and k.dst = x.user_id) and not public.content_hidden('msg', x.id, x.user_id)))
+      order by x.id desc limit 80) z
     left join public.profiles p on p.user_id = z.user_id);
 end $$;
 
@@ -811,6 +813,54 @@ end $$;
 drop trigger if exists posts_king on public.posts;
 create trigger posts_king before insert or update on public.posts for each row execute function public.posts_king();
 revoke all on function public.posts_king() from public, anon, authenticated;
+
+-- „Możesz znać” (5.2). Osoby z moich ekip (i tak się widzimy) oraz znajomi znajomych, ale tylko gdy obie strony
+-- włączyły podpowiedzi. Bez zablokowanych, obecnych znajomych i czekających zaproszeń.
+create or replace function public.people_pool(p_me uuid) returns table (user_id uuid, mutual int, team text)
+language sql stable security definer set search_path = '' as $$
+  with fr as (select case when f.a = p_me then f.b else f.a end u from public.friendships f where p_me in (f.a, f.b) and f.status = 'accepted'),
+  any_f as (select case when f.a = p_me then f.b else f.a end u from public.friendships f where p_me in (f.a, f.b)),
+  fof as (
+    select z.u, count(*)::int n from (
+      select case when f.a = fr.u then f.b else f.a end u from fr join public.friendships f on fr.u in (f.a, f.b) and f.status = 'accepted') z
+    group by z.u),
+  tm as (select m.user_id u, min(t.name) team from public.team_members me join public.team_members m on m.team_id = me.team_id
+           join public.teams t on t.id = m.team_id where me.user_id = p_me group by m.user_id),
+  c as (select coalesce(fof.u, tm.u) u, fof.n, tm.team from fof full join tm on tm.u = fof.u)
+  select c.u,
+         case when o.sug and (select x.sug from public.profiles x where x.user_id = p_me) then coalesce(c.n, 0) else 0 end, c.team
+  from c join public.profiles o on o.user_id = c.u
+  where c.u <> p_me and c.u not in (select u from any_f) and not public.blocked(p_me, c.u)
+    and (c.team is not null or (o.sug and (select x.sug from public.profiles x where x.user_id = p_me)));
+$$;
+create or replace function public.people_maybe() returns table (user_id uuid, nick text, lvl smallint, strk smallint, mutual int, team text)
+language sql stable security definer set search_path = '' as $$
+  select o.user_id, o.nick, o.lvl, o.strk, q.mutual, q.team
+  from public.people_pool(auth.uid()) q join public.profiles o on o.user_id = q.user_id
+  order by q.mutual desc, (q.team is not null) desc, o.nick limit 30;
+$$;
+-- Zaproszenie z podpowiedzi: działa tylko dla osoby, którą naprawdę mam w podpowiedziach.
+create or replace function public.people_ask(p_user uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare me uuid := auth.uid(); r public.friendships;
+begin
+  if me is null then return 'auth'; end if;
+  select * into r from public.friendships f where f.a = least(me, p_user) and f.b = greatest(me, p_user);
+  if found then
+    if r.status = 'accepted' then return 'already'; end if;
+    if r.requester = me then return 'pending'; end if;
+    update public.friendships set status = 'accepted' where a = r.a and b = r.b;
+    return 'accepted';
+  end if;
+  if not exists (select 1 from public.people_pool(me) q where q.user_id = p_user) then return 'notfound'; end if;
+  if (select count(*) from public.friendships f where f.requester = me and f.status = 'pending') >= 30 then return 'limit'; end if;
+  if (select count(*) from public.friendships f where me in (f.a, f.b)) >= 200 then return 'limit'; end if;
+  insert into public.friendships (a, b, requester) values (least(me, p_user), greatest(me, p_user), me) on conflict do nothing;
+  return 'sent';
+end $$;
+revoke all on function public.people_pool(uuid) from public, anon, authenticated;
+revoke all on function public.people_maybe(), public.people_ask(uuid) from public, anon;
+grant execute on function public.people_maybe(), public.people_ask(uuid) to authenticated;
 
 -- Powiadomienia push ekipy (rodzaj 'team'): nowa osoba i zrobiony cel tygodnia. Bez push.sql nic nie wysyłają.
 create or replace function public.team_push(p_team uuid, p_skip uuid, p_title text, p_body text) returns void

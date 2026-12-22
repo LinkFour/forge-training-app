@@ -21,9 +21,10 @@ test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zak
   await page.click('[data-a="finish"]');
   for (let i = 0; i < 8 && await page.isVisible('#pop #ok'); i++) { await page.click('#pop #ok'); await page.waitForTimeout(250); }
   await page.evaluate(() => { try { closeSheet(); } catch (e) {} location.hash = '#trening'; });
-  await page.waitForSelector('#hist [data-wk]');
+  await page.click('[data-a="allhist"]');
+  await page.waitForSelector('#hist2 [data-wk]');
   assert.equal(await page.evaluate(() => ALL.length), 1);
-  await page.click('#hist [data-wk]');
+  await page.click('#hist2 [data-wk]');
   await page.click('[data-ew="open"]');
   await page.fill('[data-ewv="0.0.1"]', '12');
   await page.click('[data-ew="save"]');
@@ -545,7 +546,7 @@ test('trening: program i moje treningi w skrócie, kopia tylko bez konta', async
     save(); build(); location.hash = '#trening'; renderTrening();
   });
   assert.ok(await page.isVisible('.bkl'), 'bez konta przypomnienie o kopii');
-  assert.match(await page.textContent('.tpr'), /2 ćwiczenia/);
+  assert.match(await page.textContent('.tpk'), /2 ćwiczenia/);
   assert.ok(!(await page.isVisible('[data-a="progend"]')), 'opcje programu schowane');
   await page.evaluate(() => { sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; renderTrening(); });
   assert.equal(await page.$('.bkl'), null, 'z kontem dane są w chmurze, bez przypomnienia');
@@ -1609,5 +1610,96 @@ test('na żywo: trening bez żadnej serii nie pokazuje się znajomym, a zamknię
     return { before, end, gone, real, stale };
   });
   assert.deepEqual(r, { before: 0, end: 1, gone: true, real: 1, stale: 1 });
+  assert.deepEqual(errors, []);
+});
+
+/* Znajomi z podstawioną bazą: podpowiedzi, zgłoszenia i blokady */
+async function openPeople(page, sug) {
+  await page.evaluate((sug) => {
+    const X = window.__x = { calls: [], bl: [], maybe: [{ user_id: 'u3', nick: 'Ola', lvl: 9, strk: 3, mutual: 2, team: null }, { user_id: 'u4', nick: '<img src=x onerror=alert(1)>', lvl: 4, strk: 0, mutual: 0, team: 'Wilki' }],
+      posts: [{ id: 7, user_id: 'u2', nick: 'Marek', at: new Date().toISOString(), vis: 'friends', title: 'Push', note: null, data: { min: 50, sets: 9, vol: 4000, ex: [{ i: 'bench', kg: 80, r: 8, n: 3 }], prs: [] }, reacts: {}, my_react: null, mine: false, comments: 1, img: null }],
+      com: [{ id: 5, user_id: 'u5', nick: 'Troll', body: 'brzydki', at: new Date().toISOString(), mine: false, lvl: 2, author: false, reply_to: null }] };
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; TM.list = []; TM.t = Date.now();
+    window.sbRest = async (m, p, b) => {
+      X.calls.push([m, p, b]);
+      if (m === 'GET' && p.startsWith('profiles')) return [{ nick: 'Kuba', code: 'ABC234', share: true, lvl: 9, strk: 2, bio: null, av: null, pin: null, sug: X.sug === undefined ? sug : X.sug }];
+      if (m === 'PATCH') { if (b && 'sug' in b) X.sug = b.sug; return null; }
+      if (p === 'rpc/fr_list') return X.bl.length ? [] : [{ user_id: 'u2', nick: 'Marek', status: 'accepted', incoming: false, share: true, stats: null, lvl: 7, strk: 1 }];
+      if (p === 'rpc/people_maybe') return X.maybe.filter((x) => !X.bl.some((q) => q.user_id === x.user_id));
+      if (p === 'rpc/block_list') return X.bl; if (p === 'rpc/people_ask') return 'sent'; if (p === 'rpc/content_report') return 'ok';
+      if (p === 'rpc/block_set') { X.bl = b.p_on ? X.bl.concat({ user_id: b.p_user, nick: 'Marek' }) : X.bl.filter((q) => q.user_id !== b.p_user); return 'ok'; }
+      if (p === 'rpc/feed_list') return X.bl.length ? [] : X.posts; if (p === 'rpc/feed_comments') return X.com; if (p === 'rpc/prof_view') return [{ user_id: b.p_user, nick: 'Marek', lvl: 7, strk: 1, bio: null, av: null, rel: X.bl.length ? null : 'accepted', share: true, stats: null, pin: null }];
+      return [];
+    };
+    S._zt = 'rank'; location.hash = '#znajomi'; renderZnajomi();
+  }, sug);
+  await page.waitForSelector('.pplc');
+}
+const rpc = (page, n) => page.evaluate((n) => window.__x.calls.filter((c) => c[1] === 'rpc/' + n).map((c) => c[2]), n);
+
+test('możesz znać: zgoda, zaproszenie, ukrycie i kod QR z linkiem', async () => {
+  const { page, errors } = await openApp(browser);
+  await openPeople(page, null);
+  assert.match(await page.textContent('.pplc'), /2 wspólnych znajomych/); assert.match(await page.textContent('.pplc'), /Ekipa Wilki/);
+  assert.equal(await page.$$eval('.pplc img[src="x"]', (L) => L.length), 0, 'nick nie jest kodem HTML');
+  await page.click('.ppla [data-ppl="sug"][data-k="1"]'); await page.waitForFunction(() => !document.querySelector('.ppla')); assert.equal(await page.evaluate(() => FR.me.sug), true);
+  await page.click('[data-ppl="ask"][data-k="u3"]'); await page.waitForFunction(() => document.querySelectorAll('.pplr').length === 1);
+  assert.deepEqual(await rpc(page, 'people_ask'), [{ p_user: 'u3' }]);
+  await page.evaluate(() => { window.__x.maybe = window.__x.maybe.slice(1); });
+  await page.click('[data-ppl="hide"][data-k="u4"]'); await page.waitForFunction(() => !document.querySelector('.pplc'));
+  await page.click('[data-fr="addsheet"]'); assert.ok(await page.isVisible('#sheet .tmqr svg')); assert.equal(await page.evaluate(() => frLink(FR.me.code)), 'https://linkfour.github.io/forge-training-app/?znajomy=ABC234');
+  await page.evaluate(() => { closeSheet(); S._fjoin = 'XYZ789'; renderZnajomi(); }); assert.equal(await page.inputValue('#fr_code'), 'XYZ789');
+  assert.deepEqual(errors, []);
+});
+
+test('zgłaszanie i blokowanie: post, komentarz, wiadomość, profil i lista zablokowanych', async () => {
+  const { page, errors } = await openApp(browser);
+  await openPeople(page, true);
+  await page.click('[data-fr="zt"][data-k="feed"]'); await page.waitForSelector('.post');
+  await page.click('[data-fd="com"]'); await page.click('[data-crep="5"]'); await page.click('[data-cr="abuse"]');
+  await page.waitForSelector('[data-ppl="block"][data-k="u5"]'); await page.click('#sheet [data-ppl="close"]');
+  await page.waitForTimeout(400);
+  await page.click('[data-fd="rep"]'); await page.click('[data-cr="spam"]'); await page.waitForSelector('[data-ppl="block"][data-k="u2"]');
+  assert.equal(await page.$$eval('.post', (L) => L.length), 0, 'zgłoszony post od razu znika');
+  assert.deepEqual(await rpc(page, 'content_report'), [{ p_kind: 'comment', p_ref: 5, p_reason: 'abuse' }, { p_kind: 'post', p_ref: 7, p_reason: 'spam' }]);
+  await page.click('[data-ppl="block"][data-k="u2"]'); await page.click('[data-ppl="blockok"]'); await page.waitForFunction(() => isBl('u2') && !document.querySelector('#sheet.on') && !FR.busy && !PPL.busy);
+  await page.waitForTimeout(400);
+  await page.click('[data-fr="set"]'); await page.click('[data-ppl="blist"]'); assert.match(await page.textContent('#sheet'), /Marek/);
+  await page.click('[data-ppl="unblock"]'); await page.waitForFunction(() => /Nikogo nie blokujesz/.test(document.getElementById('sheet').textContent));
+  await page.evaluate(() => { TCH.id = 't1'; TCH.msgs = [{ id: 3, u: 'u2', n: 'Marek', k: 'msg', b: 'spam', at: new Date().toISOString() }]; tmMsgSheet(3); });
+  await page.click('#tm_rep'); await page.click('[data-cr="other"]'); await page.waitForFunction(() => !TCH.msgs.length);
+  assert.deepEqual((await rpc(page, 'content_report'))[2], { p_kind: 'msg', p_ref: 3, p_reason: 'other' });
+  await page.evaluate(() => { TCH.id = null; profSheet('u2'); }); await page.waitForSelector('.pfrow [data-ppl="block"]');
+  assert.deepEqual(errors, []);
+});
+
+test('zakładka trening: kafelki, kolejny trening, podświetlenie i podmiana ćwiczenia', async () => {
+  const { page, errors } = await openApp(browser);
+  const day = (n) => page.evaluate((n) => dstr(Date.now() - n * 864e5), n);
+  const W = []; const L = [['Push', 'bench'], ['Pull', 'bbrow'], ['Nogi: ciężkie', 'squat']];
+  for (let i = 0; i < 10; i++) W.push({ ...(await workout(page, await day(28 - i * 3), [[L[i % 3][1], [[60, 8]]], ['latdb', [[10, 12]]]])), w: L[i % 3][0] });
+  await seed(page, W); // ostatni: Push, po nim zawsze Pull
+  await page.evaluate(() => { S.tpl = [{ n: 'Pull', ids: ['bbrow', 'curldb'], cp: [[4, 70, 6], [3, 24, 10]] }]; save(); location.hash = '#trening'; route(); });
+  await page.waitForSelector('.tpk');
+  assert.deepEqual(await page.$$eval('.tpk b', (x) => x.map((q) => q.textContent)), ['Pull', 'Nogi: ciężkie', 'Push'], 'pierwszy kolejny, reszta od najdawniejszego');
+  assert.match(await page.textContent('.tpk.on'), /teraz kolej/);
+  assert.equal(await page.$$eval('.wks div', (x) => x.length), 7);
+  const mid = await page.evaluate(() => { const b = document.querySelector('.ntbar').getBoundingClientRect(), p = document.querySelector('.ntp').getBoundingClientRect(); return Math.abs((b.top + b.bottom) / 2 - (p.top + p.bottom) / 2); });
+  assert.ok(mid <= 1, 'plus w jednej linii z napisem');
+  // podgląd: podświetlenie, zamiana, start z zachowaniem zapisanych ciężarów reszty
+  await page.click('[data-a="tplo:0"]'); await page.click('[data-tpv="sel"][data-i="1"]'); assert.equal(await page.$$eval('.tpe.on', (x) => x.length), 1);
+  await page.click('[data-tpv="swap"][data-i="1"]'); await page.click('#alb'); await page.click('[data-tpv="swap"][data-i="1"]');
+  const nid = await page.getAttribute('#al .li', 'data-id'); await page.click('#al .li');
+  assert.deepEqual(await page.evaluate(() => S.tpl[0].ids), ['bbrow', 'curldb'], 'sama podmiana nie zmienia zapisanego treningu');
+  await page.click('[data-tpv="keep"]'); assert.deepEqual(await page.evaluate(() => [S.tpl[0].ids, S.tpl[0].cp[0]]), [['bbrow', nid], [4, 70, 6]]);
+  await page.waitForTimeout(400);
+  await page.click('[data-a="tplo:0"]'); await page.click('[data-tpv="go"]');
+  assert.deepEqual(await page.evaluate(() => [S.active.title, S.active.ex.map((x) => x.id), S.active.ex[0].s.length, S.active.ex[0].s[0].kg]), ['Pull', ['bbrow', nid], 4, 70]);
+  await page.evaluate(() => { S.active = null; save(); renderTrening(); }); await page.waitForTimeout(400);
+  // kafelek z historii (nazwa z dwukropkiem): szybki start, ukrycie i cofnięcie
+  await page.click('.tpk:nth-child(2) .tpp'); assert.equal(await page.evaluate(() => S.active.title), 'Nogi: ciężkie');
+  await page.evaluate(() => { S.active = null; save(); renderTrening(); }); await page.waitForTimeout(400);
+  await page.click('.tpk:nth-child(2) .tpo'); await page.click('[data-tpv="hide"]'); assert.equal(await page.$$eval('.tpk', (x) => x.length), 2);
+  await page.click('[data-a="undo"]'); await page.waitForFunction(() => document.querySelectorAll('.tpk').length === 3);
   assert.deepEqual(errors, []);
 });
