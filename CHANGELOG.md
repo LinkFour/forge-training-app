@@ -4,6 +4,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Dodane
+- Zakładka Trening od nowa: tydzień na górze, mniejszy przycisk Nowy trening i kafelki Twoich treningów z podświetlonymi mięśniami. Pierwszy jest ten, który zwykle robisz po ostatnim.
+- Podgląd treningu przed startem: dotknięcie ćwiczenia pokazuje jego mięśnie, a zamianę zrobisz tylko na dziś albo na stałe.
+- „Możesz znać”: osoby z ekipy i znajomi znajomych (tylko gdy obie strony się zgodzą).
+- Kod QR i link do dodawania znajomych.
+- Zgłaszanie postów, komentarzy i wiadomości oraz blokowanie osób.
+
 ## [5.1.0] - 2026-12-22
 ### Dodane
 - Zdjęcie do treningu: dodajesz je przy publikowaniu albo później w edycji posta. Na start widzisz je tylko Ty i zostaje na telefonie. Znajomi zobaczą je dopiero, gdy sam to włączysz. Zdjęć publicznych nie ma, a dane o miejscu są usuwane.
