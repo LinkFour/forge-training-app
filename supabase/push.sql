@@ -13,9 +13,10 @@ do $$ begin create extension if not exists pg_net; exception when others then ra
 create table if not exists public.push_devices (
   token      text        primary key check (char_length(token) between 20 and 4096),
   user_id    uuid        not null references auth.users (id) on delete cascade,
-  kinds      text[]      not null default array['invite','accept','comment','react','cheer'],
+  kinds      text[]      not null default array['invite','accept','comment','react','cheer','team'],
   updated_at timestamptz not null default now()
 );
+alter table public.push_devices alter column kinds set default array['invite','accept','comment','react','cheer','team'];
 create index if not exists push_devices_user on public.push_devices (user_id);
 alter table public.push_devices enable row level security;
 revoke all on public.push_devices from anon, authenticated;
@@ -32,8 +33,8 @@ revoke all on public.push_react_log from anon, authenticated;
 create or replace function public.push_reg(p_token text, p_kinds text[] default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare me uuid := auth.uid();
-  k text[] := coalesce((select array_agg(x) from unnest(p_kinds) x where x in ('invite','accept','comment','react','cheer')),
-                       array['invite','accept','comment','react','cheer']);
+  k text[] := coalesce((select array_agg(x) from unnest(p_kinds) x where x in ('invite','accept','comment','react','cheer','team')),
+                       array['invite','accept','comment','react','cheer','team']);
 begin
   if me is null or p_token is null or char_length(p_token) not between 20 and 4096 then return; end if;
   insert into public.push_devices (token, user_id, kinds, updated_at) values (p_token, me, k, now())

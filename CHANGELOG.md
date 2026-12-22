@@ -7,12 +7,15 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [5.1.0] - 2026-12-22
 ### Dodane
 - Zdjęcie do treningu: dodajesz je przy publikowaniu albo później w edycji posta. Na start widzisz je tylko Ty i zostaje na telefonie. Znajomi zobaczą je dopiero, gdy sam to włączysz. Zdjęć publicznych nie ma, a dane o miejscu są usuwane.
+- Powiadomienia ekipy: ktoś dołączył i cel tygodnia zrobiony, w aplikacji i jako push na Androidzie. Wyłączysz je w Ustawieniach.
 ### Poprawione
 - Ekipy: limit 10 osób i jedna ekipa na osobę trzymają się także wtedy, gdy wiele osób dołącza w tej samej chwili.
 - Ekipy: degradacja do Rekruta nie zmienia daty dołączenia, więc nie psuje punktów i celu tygodnia.
 - Wpis Króla w Aktywności może opublikować tylko prawdziwy zwycięzca.
 - Wczytywanie kopii zapasowej sprawdza zawartość pliku.
+- Pole wiadomości w czacie nie chowa się pod dolnym paskiem.
 ### Zmienione
+- Ekipa: zamiast rankingu tygodnia lista członków według wszystkich punktów z wyzwań zdobytych w tej ekipie. Ranking wyzwania jest zwinięty.
 - Aplikacja lżejsza o około 110 KB.
 
 ## [5.0.0] - 2026-12-21

@@ -1161,11 +1161,11 @@ test('powiadomienia push: sekcja w Ustawieniach, rodzaje i wyrejestrowanie przy 
   await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
   await page.click('[data-a="push"]');
   await page.waitForFunction(() => window.__p.length === 1);
-  assert.equal(await page.evaluate(() => window.__p[0][1]), 'invite,accept,comment,react,cheer');
+  assert.equal(await page.evaluate(() => window.__p[0][1]), 'invite,accept,comment,react,cheer,team');
   await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
   await page.click('[data-a="pk:react"]');
   await page.waitForFunction(() => window.__p.length === 2);
-  assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer', 'wyłączone reakcje nie idą na serwer');
+  assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer,team', 'wyłączone reakcje nie idą na serwer');
   await page.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'acclogout'; document.body.appendChild(b); b.click(); });
   await page.waitForFunction(() => window.__p.some((x) => x[0] === 'off') && !sbS);
   assert.deepEqual(errors, []);
@@ -1433,7 +1433,7 @@ test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana
 
 test('przełączanie zakładek w odznakach nie przewija na górę', async () => {
   const { page, errors } = await openApp(browser);
-  await page.evaluate(() => { S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
+  await page.evaluate(() => { $('main').style.scrollBehavior = 'auto'; S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
   await page.waitForSelector('[data-bt="s"]');
   await page.waitForTimeout(300);
   await page.evaluate(() => { document.querySelector('[data-bt="s"]').scrollIntoView({ block: 'center' }); });
@@ -1547,4 +1547,34 @@ test('zdjęcie do treningu: na start prywatne na telefonie, znajomi widzą dopie
   await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on')); await a.page.waitForTimeout(200);
   assert.equal(await a.page.evaluate(async () => (await md('readonly', (s) => s.getAllKeys())).filter((k) => k.startsWith('p:')).length), 0);
   assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});
+
+test('ekipa: czat nie chowa się pod dolnym paskiem, ranking wyzwania zwinięty, członkowie według sumy punktów', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14; S.set.tmsp_t1 = mondayKey(Date.now()); S.set.tmm_t1 = ['me', 'x2'];
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    const J = '2026-11-03T10:00:00Z', mk = (u, n, s, r, wk) => ({ user_id: u, nick: n, lvl: 9, strk: 0, wk, rank: r, pts_sum: s, friend: true, joined_at: J });
+    const team = { id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' }, privacy: 'invite', goal: 6, total: 2, created_at: J, streak: 0, my_rank: 4, my_perms: 127, ranks: [], syms: [], ch: { part: 'plecy', mod: 'klasyk' }, pts: [], members: [mk('me', 'Kuba', 40, 4, 5), mk('x2', 'Ola', 310, 0, 1), mk('x3', 'Nowy', 0, 0, 0)], requests: [], invited: [] };
+    window.sbRest = async (m, p, b) => p === 'rpc/team_mine' ? [{ id: 't1', name: 'Wilki', crest: team.crest, members: 3, total: 2, goal: 6, streak: 0, my_rank: 4, ch_part: 'plecy', ch_mod: 'klasyk', board: team.members.map((x) => ({ u: x.user_id, n: x.nick, p: 0 })), last_msg: 1 }]
+      : p === 'rpc/team_get' ? JSON.parse(JSON.stringify(team)) : p === 'rpc/team_chat' ? ((b.p_after || 0) ? [] : Array.from({ length: 30 }, (_, i) => ({ id: i + 1, u: 'x2', n: 'Ola', k: 'msg', b: 'Wiadomość ' + i, at: new Date().toISOString() }))) : [];
+    window.__n = []; const n0 = notify; window.notify = (o) => { window.__n.push(o.h + ' ' + o.t); };
+    S._zt = 'team'; S._tv = 'mine'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tmrk');
+  assert.ok(!(await page.isVisible('.tmchr')), 'ranking wyzwania domyślnie zwinięty');
+  await page.click('.tmcht'); assert.ok(await page.isVisible('.tmchr'));
+  assert.deepEqual(await page.$$eval('.tmrk .tmw', (L) => L.map((x) => x.textContent)), ['310 pkt', '40 pkt', '0 pkt']);
+  assert.match(await page.textContent('.tmrk .tmm'), /Ola/);
+  assert.deepEqual((await page.evaluate(() => window.__n)).filter((x) => /Nowa osoba/.test(x)), ['Nowa osoba w ekipie Nowy']);
+  await page.click('[data-tm="tv"][data-k="chat"]'); await page.waitForSelector('.tmb'); await page.waitForTimeout(300);
+  const gap = () => page.evaluate(() => Math.round(document.getElementById('nav').getBoundingClientRect().top - document.querySelector('.tmcomp').getBoundingClientRect().bottom));
+  assert.ok((await gap()) >= 0, 'pole wiadomości nad dolnym paskiem');
+  // klawiatura: ekran się zmniejsza, pasek znika, potem wszystko wraca
+  await page.focus('#tm_msg'); await page.setViewportSize({ width: 390, height: 480 }); await page.waitForTimeout(450);
+  assert.ok(await page.evaluate(() => { const r = document.querySelector('.tmcomp').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top > 0; }), 'pole widać przy otwartej klawiaturze');
+  await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(500);
+  assert.ok((await gap()) >= 0, 'po schowaniu klawiatury pole dalej nad paskiem');
+  await page.evaluate(() => tmChatStop());
+  assert.deepEqual(errors, []);
 });

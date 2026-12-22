@@ -360,6 +360,8 @@ begin
         'user_id', p.user_id, 'nick', p.nick, 'lvl', p.lvl, 'strk', p.strk, 'av', p.av,
         'wk', public.team_contrib(m.joined_at, m.wk0, p.wk, p.wkd), 'late', not public.team_in(m.joined_at),
         'rank', public.team_rank_of(t.id, p.user_id), 'joined_at', m.joined_at,
+        'pts_sum', (select coalesce(sum(x.pts), 0) from public.team_pts x where x.team_id = t.id and x.user_id = p.user_id
+                      and x.wk >= date_trunc('week', m.joined_at at time zone 'Europe/Warsaw')::date),
         'friend', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'accepted'),
         'pending', exists (select 1 from public.friendships f where f.a = least(me, p.user_id) and f.b = greatest(me, p.user_id) and f.status = 'pending'))
         order by public.team_contrib(m.joined_at, m.wk0, p.wk, p.wkd) desc, m.rank desc, m.joined_at), '[]'::jsonb)
@@ -809,6 +811,41 @@ end $$;
 drop trigger if exists posts_king on public.posts;
 create trigger posts_king before insert or update on public.posts for each row execute function public.posts_king();
 revoke all on function public.posts_king() from public, anon, authenticated;
+
+-- Powiadomienia push ekipy (rodzaj 'team'): nowa osoba i zrobiony cel tygodnia. Bez push.sql nic nie wysyłają.
+create or replace function public.team_push(p_team uuid, p_skip uuid, p_title text, p_body text) returns void
+language plpgsql security definer set search_path = '' as $$
+declare u uuid;
+begin
+  if to_regprocedure('public.push_send(uuid,text,text,text,text)') is null then return; end if;
+  for u in select m.user_id from public.team_members m where m.team_id = p_team and m.user_id is distinct from p_skip loop
+    perform public.push_send(u, 'team', p_title, p_body, '#znajomi');
+  end loop;
+exception when others then return;
+end $$;
+create or replace function public.team_on_join() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.kind = 'sys' and new.body = 'join' then
+    perform public.team_push(new.team_id, new.user_id, 'Nowa osoba w ekipie',
+      coalesce((select p.nick from public.profiles p where p.user_id = new.user_id), 'Ktoś') || ' dołącza do ' || (select t.name from public.teams t where t.id = new.team_id) || '.');
+  end if;
+  return null;
+end $$;
+drop trigger if exists team_on_join on public.team_msgs;
+create trigger team_on_join after insert on public.team_msgs for each row execute function public.team_on_join();
+create or replace function public.team_on_goal() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.wk = public.team_week() and new.total >= new.goal and (tg_op = 'INSERT' or old.total < old.goal) then
+    perform public.team_push(new.team_id, auth.uid(), 'Cel ekipy zrobiony!',
+      (select t.name from public.teams t where t.id = new.team_id) || ': ' || new.total || ' z ' || new.goal || ' treningów w tym tygodniu.');
+  end if;
+  return null;
+end $$;
+drop trigger if exists team_on_goal on public.team_weeks;
+create trigger team_on_goal after insert or update on public.team_weeks for each row execute function public.team_on_goal();
+revoke all on function public.team_push(uuid, uuid, text, text), public.team_on_join(), public.team_on_goal() from public, anon, authenticated;
 
 -- Indeksy pod klucze obce: szybsze listy i usuwanie konta.
 create index if not exists team_requests_user on public.team_requests (user_id);

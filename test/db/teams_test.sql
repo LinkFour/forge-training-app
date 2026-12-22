@@ -263,3 +263,21 @@ insert into posts (wkey, at, title, data) values ('king:b', now(), 'Król', '{"o
 select t.ok((select data->'occ'->>'pts' = '80' and data->'occ'->'c'->>'s' = 'hex' from posts where wkey = 'king:b'), 'punkty i herb we wpisie Króla pochodzą z bazy');
 reset role;
 select t.ok(not has_function_privilege('anon', 'public.push_on_like()', 'execute'), 'funkcje wyzwalaczy zamknięte');
+
+\warn '--- ekipy: suma punktów i powiadomienia'
+create table t.pushed (u uuid, k text, title text, body text);
+create or replace function push_send(p_user uuid, p_kind text, p_title text, p_body text, p_url text default '#znajomi') returns void language sql security definer set search_path = '' as $$ insert into t.pushed values (p_user, p_kind, p_title, p_body) $$;
+insert into team_ch (team_id, wk, part, mod) values (:'cid', team_week() - 35, 'nogi', 'klasyk') on conflict do nothing;
+insert into team_pts (team_id, wk, user_id, pts) values (:'cid', team_week() - 35, :'f', 99);
+set role authenticated;
+select set_config('request.uid', :'e', false) \gset
+select t.ok((select (m->>'pts_sum')::int = 30 from jsonb_array_elements(team_get(:'cid')->'members') m where m->>'nick' = 'Ekipa_F'), 'suma punktów tylko od dołączenia do ekipy');
+reset role;
+select team_add(:'cid', :'g');
+select t.ok((select count(*) = 2 and bool_and(k = 'team' and body like 'Ekipa_G dołącza%') and bool_and(u <> :'g') from t.pushed where title like 'Nowa osoba%'), 'o nowej osobie dowiaduje się reszta ekipy, nie ona sama');
+delete from team_weeks where team_id = :'cid' and wk = team_week();
+insert into team_weeks (team_id, wk, total, goal) values (:'cid', team_week(), 1, 3);
+select t.ok((select count(*) = 0 from t.pushed where title like 'Cel%'), 'przed celem cisza');
+update team_weeks set total = 3 where team_id = :'cid' and wk = team_week();
+update team_weeks set total = 4 where team_id = :'cid' and wk = team_week();
+select t.ok((select count(*) = 2 from t.pushed where title like 'Cel ekipy zrobiony%'), 'zrobiony cel: jedno powiadomienie na osobę, bez tego, kto go domknął');
