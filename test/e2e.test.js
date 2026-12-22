@@ -546,7 +546,7 @@ test('trening: program i moje treningi w skrócie, kopia tylko bez konta', async
     save(); build(); location.hash = '#trening'; renderTrening();
   });
   assert.ok(await page.isVisible('.bkl'), 'bez konta przypomnienie o kopii');
-  assert.match(await page.textContent('.tpr'), /2 ćwiczenia/);
+  assert.match(await page.textContent('.tpk'), /2 ćwiczenia/);
   assert.ok(!(await page.isVisible('[data-a="progend"]')), 'opcje programu schowane');
   await page.evaluate(() => { sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; renderTrening(); });
   assert.equal(await page.$('.bkl'), null, 'z kontem dane są w chmurze, bez przypomnienia');
