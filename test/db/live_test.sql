@@ -22,9 +22,11 @@ select t.ok(live_set(repeat('x', 200), repeat('y', 200), 500) = 0, 'za długie t
 select t.fails('select * from live', 'permission denied', 'tabela statusów niedostępna wprost');
 
 select set_config('request.uid', :'i', false) \gset
+select t.ok((select count(*) = 0 from live_list()) and live_cheer(:'h') = 'no', 'trening włączony przed chwilą jeszcze się nie pokazuje i nie zbiera dopingu');
+reset role; update live set started = now() - interval '5 minutes' where user_id = :'h'; set role authenticated;
 select t.ok((select count(*) = 1 from live_list()), 'znajomy widzi, że ćwiczę');
-reset role; update live set at = now() - interval '70 minutes' where user_id = :'h'; set role authenticated;
-select t.ok((select count(*) = 0 from live_list()), 'po godzinie bez nowej serii status znika (porzucony trening)');
+reset role; update live set started = now() - interval '2 hours', at = now() - interval '35 minutes' where user_id = :'h'; set role authenticated;
+select t.ok((select count(*) = 0 from live_list()), 'po 30 minutach bez odświeżenia status znika (porzucony trening)');
 reset role; update live set at = now() where user_id = :'h'; set role authenticated;
 select t.ok(live_cheer(:'h') = 'ok', 'Dawaj! wysłane');
 select t.ok(live_cheer(:'h') = 'slow', 'drugi doping od razu zablokowany');

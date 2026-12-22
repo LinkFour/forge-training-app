@@ -222,6 +222,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('#pv_tpl');
   const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
   assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
+  await b.page.waitForTimeout(300); // zamknięcie okienka cofa wpis w historii
   await b.page.evaluate(() => { location.hash = '#trening'; });
   await b.page.waitForSelector('[data-a^="tpl:"]');
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
@@ -880,7 +881,7 @@ test('trening na żywo: lista ćwiczących znajomych, Dopinguj i doping w trakci
     const txt = document.querySelector('#v-znajomi').textContent;
     document.querySelector('[data-fr="cheer"]').click(); await new Promise((r) => setTimeout(r, 50));
     const chN = S.set.chN;
-    startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
+    startCopy('Push A', [['bench', 2, 60, 8]]); S.active.ex[0].s[0].done = true; await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
     cheers = 2; await liveCheersPoll(); renderTrening();
     await new Promise((res) => setTimeout(res, 50)); const toastTxt = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.t)).join(' ');
     const from = $('#livefrom') && !$('#livefrom').hidden ? $('#livefrom').textContent : '';
@@ -1073,7 +1074,7 @@ test('trening na żywo: „koniec” wysyła się ponownie, gdy za pierwszym raz
     sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; S.set.live = 1;
     const calls = []; let off = true;
     window.sbRest = async (m, p, b) => { calls.push([p, b]); if (p === 'rpc/live_end' && off) throw { code: 'brak internetu' }; return 0; };
-    startWorkout('Push', ['bench']); await livePush(true);
+    startWorkout('Push', ['bench']); S.active.ex[0].s[0].done = true; await livePush(true);
     const t0sent = (calls.find((c) => c[0] === 'rpc/live_set') || [])[1];
     S.active = null; await liveEnd(); const pending = S.set.liveEnd;
     off = false; window.dispatchEvent(new Event('online')); await new Promise((res) => setTimeout(res, 50));
@@ -1161,11 +1162,11 @@ test('powiadomienia push: sekcja w Ustawieniach, rodzaje i wyrejestrowanie przy 
   await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
   await page.click('[data-a="push"]');
   await page.waitForFunction(() => window.__p.length === 1);
-  assert.equal(await page.evaluate(() => window.__p[0][1]), 'invite,accept,comment,react,cheer');
+  assert.equal(await page.evaluate(() => window.__p[0][1]), 'invite,accept,comment,react,cheer,team');
   await page.evaluate(() => { const d = document.querySelector('[data-a="push"]').closest('details'); if (d) d.open = true; });
   await page.click('[data-a="pk:react"]');
   await page.waitForFunction(() => window.__p.length === 2);
-  assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer', 'wyłączone reakcje nie idą na serwer');
+  assert.equal(await page.evaluate(() => window.__p[1][1]), 'invite,accept,comment,cheer,team', 'wyłączone reakcje nie idą na serwer');
   await page.evaluate(() => { const b = document.createElement('button'); b.dataset.a = 'acclogout'; document.body.appendChild(b); b.click(); });
   await page.waitForFunction(() => window.__p.some((x) => x[0] === 'off') && !sbS);
   assert.deepEqual(errors, []);
@@ -1433,7 +1434,7 @@ test('zadania tygodnia z rzadkością: XP zależne od trudności i jedna zamiana
 
 test('przełączanie zakładek w odznakach nie przewija na górę', async () => {
   const { page, errors } = await openApp(browser);
-  await page.evaluate(() => { S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
+  await page.evaluate(() => { $('main').style.scrollBehavior = 'auto'; S.set.fo = Object.assign({}, S.set.fo, { p_badge: 1 }); location.hash = '#postac'; route(); });
   await page.waitForSelector('[data-bt="s"]');
   await page.waitForTimeout(300);
   await page.evaluate(() => { document.querySelector('[data-bt="s"]').scrollIntoView({ block: 'center' }); });
@@ -1471,5 +1472,142 @@ test('czat ekipy: żadna wiadomość ani nick nie wstrzyknie kodu', async () => 
   assert.equal(r.bidi, false, 'znak odwracania tekstu usunięty');
   assert.deepEqual(dialogs, []);
   await page.evaluate(() => tmChatStop());
+  assert.deepEqual(errors, []);
+});
+
+test('kopia zapasowa od obcej osoby: kod się nie wykona, zwykłe dane wchodzą bez zmian', async () => {
+  const { page, errors } = await openApp(browser);
+  const ok = await page.evaluate(() => {
+    const n = LIB.bench.h, o = { v: 3, user: [{ d: '2026-12-01', t: '18:00', w: 'Push "A" & klata', note: 'Siedzisko: 4', e: [{ n, s: [[82.5, 8, 'n'], [60, 10, 'w']] }] }], body: [{ d: '2026-12-01', kg: 80.5 }], set: { bw: 80, goal: 4, notes: { bench: "chwyt 'wąski'" } }, custom: [], tpl: [], del: [], ren: {} };
+    const before = JSON.stringify(o); return before === JSON.stringify(bkClean(JSON.parse(before)));
+  });
+  assert.ok(ok, 'poprawna kopia bez żadnych zmian');
+  const r = await page.evaluate(async () => {
+    const x = '"><img src=x onerror="window.__pwn=1">', n = LIB.bench.h;
+    applyBk({ user: [{ d: '2026-12-20', t: x, w: x, note: x, e: [{ n, note: x, s: [[x, x, x], ['80', '8', 'n']] }] }, { d: x, e: [] }, null], body: [{ d: '2026-12-01', kg: x }], set: { goal: x, bw: x, ob: 1, name: x, notes: { bench: x }, [x]: x }, custom: x, tpl: [{ n: x, ids: [x] }], del: x, ren: { bench: x } });
+    for (const h of ['postac', 'trening', 'cwiczenia', 'profil', 'znajomi']) { location.hash = '#' + h; route(); await new Promise((q) => setTimeout(q, 60)); }
+    return { pwn: window.__pwn, n: S.user.length, s: S.user[0].e[0].s.map((q) => [q[0], q[1]]), lt: JSON.stringify(S).includes('<') };
+  });
+  assert.equal(r.pwn, undefined); assert.equal(r.n, 1); assert.deepEqual(r.s, [[0, 0], [80, 8]]); assert.equal(r.lt, false);
+  assert.deepEqual(errors, []);
+});
+
+test('zdjęcie do treningu: na start prywatne na telefonie, znajomi widzą dopiero po udostępnieniu', async () => {
+  const mock = createMock();
+  const a = await openApp(browser, { mock: mock.handler });
+  const b = await openApp(browser, { mock: mock.handler });
+  await signup(a.page, 'a@test.pl', 'Kuba', true);
+  await signup(b.page, 'b@test.pl', 'Ania', true);
+  await b.page.click('[data-fr="addsheet"]');
+  await b.page.fill('#fr_code', mock.prof.u1.code);
+  await b.page.click('[data-fr="add"]');
+  await b.page.waitForSelector('#sheet .frinv0, #sheet .li');
+  await b.page.evaluate(() => closeSheet());
+  await a.page.evaluate(() => { FR.t = 0; frLoad(); });
+  await a.page.click('.frinvb');
+  await a.page.click('#sheet [data-fr="yes"]');
+  await a.page.waitForFunction(() => FR.list.some((f) => f.status === 'accepted'));
+  const png = Buffer.from(await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 3000; c.height = 4000; const g = c.getContext('2d'), l = g.createLinearGradient(0, 0, 3000, 4000); l.addColorStop(0, '#e08a5e'); l.addColorStop(1, '#1b2a44'); g.fillStyle = l; g.fillRect(0, 0, 3000, 4000); for (let i = 0; i < 4000; i++) { g.fillStyle = `hsl(${i % 360} 60% 50%)`; g.fillRect(Math.random() * 3000, Math.random() * 4000, 40, 40); } return c.toDataURL('image/png').split(',')[1]; }), 'base64');
+  await a.page.evaluate(() => { location.hash = '#trening'; startWorkout('Push A', ['bench']); const x = S.active.ex[0]; x.s.forEach((q) => { q.kg = 100; q.r = 5; q.done = true; }); save(); finish(); });
+  await a.page.waitForSelector('#sp_ph input', { state: 'attached' });
+  // zły plik nie psuje ekranu
+  await a.page.setInputFiles('#sp_ph input', { name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('<script>alert(1)</script>') });
+  await a.page.waitForFunction(() => /Nie da się odczytać/.test(document.querySelector('.pier').textContent));
+  await a.page.setInputFiles('#sp_ph input', { name: 'x.png', mimeType: 'image/png', buffer: png });
+  await a.page.waitForSelector('#sp_ph .pibx img');
+  assert.equal(await a.page.textContent('#sp_ph .piseg .on'), 'Tylko ja', 'domyślnie prywatne');
+  await a.page.evaluate(() => document.getElementById('sumw').scrollTo({ left: 1e5 }));
+  await a.page.waitForFunction(() => document.querySelector('#pop #ok').textContent === 'Opublikuj');
+  await a.page.click('#pop #ok');
+  await a.page.waitForFunction(() => S.user.length && S.user[S.user.length - 1].post);
+  assert.equal(Object.keys(mock.photos).length, 0, 'prywatne zdjęcie nie wychodzi z telefonu');
+  assert.ok(!mock.posts[0].img);
+  const feed = async (p) => { await p.evaluate(() => { closeSheet(); S._zt = 'feed'; FD.list = null; location.hash = '#postac'; }); await p.waitForTimeout(150); await p.evaluate(() => { location.hash = '#znajomi'; }); await p.waitForSelector('.post'); await p.waitForTimeout(500); };
+  await feed(a.page); assert.ok(await a.page.$('.pimg.in img'), 'autor widzi swoje'); assert.match(await a.page.textContent('.pimg'), /tylko Ty/);
+  await feed(b.page); assert.ok(!(await b.page.$('.pimg')), 'znajomy nie widzi prywatnego');
+  // po ponownym uruchomieniu zdjęcie dalej jest
+  await a.page.reload(); await a.page.waitForFunction(() => typeof build === 'function' && !document.getElementById('boot'));
+  await feed(a.page); await a.page.waitForSelector('.pimg.in img');
+  // udostępnienie znajomym
+  await a.page.click('[data-fd="edit"]'); await a.page.waitForSelector('#ps_ph .piseg');
+  await a.page.click('#ps_ph .piseg [data-s="1"]'); await a.page.click('#ps_save');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on'));
+  const names = Object.keys(mock.photos); assert.equal(names.length, 1); assert.match(names[0], /^u1\/[0-9a-f]{16}\.jpg$/);
+  const jpg = mock.photos[names[0]]; assert.equal(jpg.readUInt16BE(0), 0xffd8, 'plik JPEG'); assert.ok(jpg.length <= 200000, `zmniejszone (${jpg.length} B)`); assert.ok(!jpg.includes('Exif'), 'bez danych o miejscu');
+  await feed(b.page); await b.page.waitForSelector('.pimg.in img');
+  await b.page.click('.pimg'); await b.page.waitForSelector('.piv img'); await b.page.click('.piv button');
+  // powrót do „tylko ja”: znika z serwera, zostaje na telefonie
+  await a.page.click('[data-fd="edit"]'); await a.page.waitForSelector('#ps_ph .piseg');
+  await a.page.click('#ps_ph .piseg [data-s="0"]'); await a.page.click('#ps_save');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on')); await a.page.waitForTimeout(200);
+  assert.equal(Object.keys(mock.photos).length, 0, 'usunięte z serwera'); assert.equal(mock.posts[0].img, null);
+  await feed(a.page); await a.page.waitForSelector('.pimg.in img');
+  await feed(b.page); assert.ok(!(await b.page.$('.pimg')), 'znajomy już nie widzi');
+  // usunięcie posta usuwa też zdjęcie z telefonu
+  await a.page.click('[data-fd="edit"]'); await a.page.click('#ps_del'); await a.page.click('#ps_del');
+  await a.page.waitForFunction(() => !document.getElementById('sheet').classList.contains('on')); await a.page.waitForTimeout(200);
+  assert.equal(await a.page.evaluate(async () => (await md('readonly', (s) => s.getAllKeys())).filter((k) => k.startsWith('p:')).length), 0);
+  assert.deepEqual(a.errors, []); assert.deepEqual(b.errors, []);
+});
+
+test('ekipa: czat nie chowa się pod dolnym paskiem, ranking wyzwania zwinięty, członkowie według sumy punktów', async () => {
+  const { page, errors } = await openApp(browser);
+  await page.evaluate(() => {
+    sbS = { id: 'me', email: 'a@b.pl', exp: Date.now() + 1e7, at: 'x' }; A.lvl = 14; S.set.tmsp_t1 = mondayKey(Date.now()); S.set.tmm_t1 = ['me', 'x2'];
+    FR.me = { nick: 'Kuba', code: 'ABC123', share: true, lvl: 14 }; FR.list = []; FR.t = Date.now(); FR.inv = [];
+    const J = '2026-11-03T10:00:00Z', mk = (u, n, s, r, wk) => ({ user_id: u, nick: n, lvl: 9, strk: 0, wk, rank: r, pts_sum: s, friend: true, joined_at: J });
+    const team = { id: 't1', name: 'Wilki', crest: { s: 'shield', c: 'copper', y: 'wolf' }, privacy: 'invite', goal: 6, total: 2, created_at: J, streak: 0, my_rank: 4, my_perms: 127, ranks: [], syms: [], ch: { part: 'plecy', mod: 'klasyk' }, pts: [], members: [mk('me', 'Kuba', 40, 4, 5), mk('x2', 'Ola', 310, 0, 1), mk('x3', 'Nowy', 0, 0, 0)], requests: [], invited: [] };
+    window.sbRest = async (m, p, b) => p === 'rpc/team_mine' ? [{ id: 't1', name: 'Wilki', crest: team.crest, members: 3, total: 2, goal: 6, streak: 0, my_rank: 4, ch_part: 'plecy', ch_mod: 'klasyk', board: team.members.map((x) => ({ u: x.user_id, n: x.nick, p: 0 })), last_msg: 1 }]
+      : p === 'rpc/team_get' ? JSON.parse(JSON.stringify(team)) : p === 'rpc/team_chat' ? ((b.p_after || 0) ? [] : Array.from({ length: 30 }, (_, i) => ({ id: i + 1, u: 'x2', n: 'Ola', k: 'msg', b: 'Wiadomość ' + i, at: new Date().toISOString() }))) : [];
+    window.__n = []; const n0 = notify; window.notify = (o) => { window.__n.push(o.h + ' ' + o.t); };
+    S._zt = 'team'; S._tv = 'mine'; location.hash = '#znajomi'; renderZnajomi();
+  });
+  await page.waitForSelector('.tmrk');
+  assert.ok(!(await page.isVisible('.tmchr')), 'ranking wyzwania domyślnie zwinięty');
+  await page.click('.tmcht'); assert.ok(await page.isVisible('.tmchr'));
+  assert.deepEqual(await page.$$eval('.tmrk .tmw', (L) => L.map((x) => x.textContent)), ['310 pkt', '40 pkt', '0 pkt']);
+  assert.match(await page.textContent('.tmrk .tmm'), /Ola/);
+  assert.deepEqual((await page.evaluate(() => window.__n)).filter((x) => /Nowa osoba/.test(x)), ['Nowa osoba w ekipie Nowy']);
+  await page.click('[data-tm="tv"][data-k="chat"]'); await page.waitForSelector('.tmb'); await page.waitForTimeout(300);
+  const gap = () => page.evaluate(() => Math.round(document.getElementById('nav').getBoundingClientRect().top - document.querySelector('.tmcomp').getBoundingClientRect().bottom));
+  assert.ok((await gap()) >= 0, 'pole wiadomości nad dolnym paskiem');
+  // klawiatura: ekran się zmniejsza, pasek znika, potem wszystko wraca
+  await page.focus('#tm_msg'); await page.setViewportSize({ width: 390, height: 480 }); await page.waitForTimeout(450);
+  assert.ok(await page.evaluate(() => { const r = document.querySelector('.tmcomp').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top > 0; }), 'pole widać przy otwartej klawiaturze');
+  assert.ok(await page.evaluate(() => { const b = document.getElementById('tmmsgs'); return b.scrollHeight - b.scrollTop - b.clientHeight < 5 && !document.getElementById('tmdown').classList.contains('on'); }), 'klawiatura nie odrywa od najnowszych');
+  await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(500);
+  assert.ok((await gap()) >= 0, 'po schowaniu klawiatury pole dalej nad paskiem');
+  // otwiera się na dole; wyżej pojawia się strzałka, nowa wiadomość nie szarpie ekranem
+  const st = () => page.evaluate(() => { const b = document.getElementById('tmmsgs'); return { end: b.scrollHeight - b.scrollTop - b.clientHeight < 5, y: b.scrollTop, on: document.getElementById('tmdown').classList.contains('on'), nw: document.getElementById('tmdown').classList.contains('nw') }; });
+  assert.deepEqual((({ end, on }) => ({ end, on }))(await st()), { end: true, on: false });
+  await page.evaluate(() => { document.getElementById('tmmsgs').scrollTop = 100; }); await page.waitForTimeout(150);
+  assert.ok((await st()).on);
+  const push = (id) => page.evaluate((id) => { const old = window.sbRest; window.sbRest = async (m, p, b) => p === 'rpc/team_chat' ? ((b.p_after || 0) < id ? [{ id, u: 'x2', n: 'Ola', k: 'msg', b: 'Nowa ' + id, at: new Date().toISOString() }] : []) : old(m, p, b); return tmChatPoll(); }, id);
+  await push(31); let q = await st(); assert.ok(Math.abs(q.y - 100) < 3 && q.nw, 'czytam starsze: miejsce zostaje, kropka na strzałce');
+  await page.click('#tmdown'); await page.waitForFunction(() => { const b = document.getElementById('tmmsgs'); return b.scrollHeight - b.scrollTop - b.clientHeight < 5; }); await page.waitForTimeout(150); assert.ok(!(await st()).on);
+  await push(32); assert.ok((await st()).end, 'na dole: nowa wiadomość przewija sama');
+  // odświeżenie w tle nie rusza czatu ani wpisywanego tekstu, a zmiana zakładek zawsze wraca na dół
+  await page.fill('#tm_msg', 'piszę'); await page.evaluate(() => { document.getElementById('tm_msg').dataset.x = '1'; renderZnajomi(); });
+  assert.equal(await page.evaluate(() => document.getElementById('tm_msg').dataset.x + document.getElementById('tm_msg').value), '1piszę');
+  for (const from of ['mine', 'all', 'mine']) { await page.click(`[data-tm="tv"][data-k="${from}"]`); await page.waitForTimeout(150); await page.evaluate(() => { $('main').style.scrollBehavior = 'auto'; $('main').scrollTop = 9999; }); await page.evaluate(() => document.querySelector('[data-tm="tv"][data-k="chat"]').click()); await page.waitForTimeout(200); const g = await gap(); assert.ok(g >= 0 && g <= 16, `pole przyklejone do dołu (${g}px) po ${from}`); assert.ok((await st()).end); }
+  await page.evaluate(() => { location.hash = '#trening'; }); await page.waitForTimeout(150); assert.ok(!(await page.evaluate(() => document.body.classList.contains('tchat')))); await page.evaluate(() => { location.hash = '#znajomi'; }); await page.waitForTimeout(300); { const g = await gap(); assert.ok(g >= 0 && g <= 16); }
+  await page.evaluate(() => { window.__pf = null; window.profSheet = (u) => { window.__pf = u; }; }); await page.evaluate(() => document.querySelector('.tmav').click()); assert.equal(await page.evaluate(() => window.__pf), 'x2');
+  await page.evaluate(() => tmChatStop());
+  assert.deepEqual(errors, []);
+});
+
+test('na żywo: trening bez żadnej serii nie pokazuje się znajomym, a zamknięty odwołuje status', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    const calls = []; sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; S.set.live = 1;
+    window.sbRest = async (m, p) => { calls.push(p); return p.startsWith('rpc/live_set') ? 0 : []; };
+    const n = (x) => calls.filter((c) => c === x).length;
+    startWorkout('Na chwilę', ['bench']); await new Promise((q) => setTimeout(q, 1800)); await livePush(true); const before = n('rpc/live_set');
+    finish(); await new Promise((q) => setTimeout(q, 50)); const end = n('rpc/live_end'), gone = !S.active;
+    startWorkout('Prawdziwy', ['bench']); S.active.ex[0].s[0].done = true; S.active.tl = Date.now(); await livePush(true); const real = n('rpc/live_set');
+    S.active.tl = Date.now() - 40 * 60000; await livePush(true); const stale = n('rpc/live_set'); S.active = null;
+    return { before, end, gone, real, stale };
+  });
+  assert.deepEqual(r, { before: 0, end: 1, gone: true, real: 1, stale: 1 });
   assert.deepEqual(errors, []);
 });

@@ -64,7 +64,6 @@ Forge has no ads and no analytics. Without an account nothing leaves your phone.
 
 - [docs/BRAND.md](docs/BRAND.md): colours, type, rewards, voice and graphics in short (in Polish).
 - [docs/push.md](docs/push.md): push notifications via Firebase (in Polish).
-- [docs/ROADMAP.md](docs/ROADMAP.md): roadmap (in Polish).
 
 ## Contributing
 

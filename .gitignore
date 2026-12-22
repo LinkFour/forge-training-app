@@ -29,3 +29,13 @@ Thumbs.db
 .vscode/
 site/
 android/app/google-services.json
+
+# notatki wewnętrzne i robocze
+docs/private/
+docs/ROADMAP.md
+docs/future/
+*NOTES*.md
+scripts/crest-preview.py
+service-account*.json
+google-services.json
+keystore.b64
