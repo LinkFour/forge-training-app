@@ -385,7 +385,12 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .tmrb{border-radius:14px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--rc,var(--ac)) 12%,var(--s2));border:1px solid color-mix(in srgb,var(--rc,var(--ac)) 40%,transparent);display:flex;flex-direction:column;gap:2px}
 .tmrb small{font-size:var(--t1);font-weight:700;color:var(--rc,var(--mu))}.tmrb b{font:700 var(--t6)/1.15 var(--fd)}.tmrb span{font-size:var(--t2);color:var(--mu)}.tmrme{--rc:var(--ac)}.tmrl>div{display:flex;gap:12px;align-items:baseline}.tmrl b{flex:none;width:64px!important;white-space:nowrap}
 .tmcht{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:8px;padding:0 2px;background:none;border:0;color:var(--tx);font:600 var(--t3) var(--fb);cursor:pointer;position:relative}.tmcht .lch{transform:rotate(45deg);margin-right:6px}.tmcht .lch.up{transform:rotate(-135deg)}.tmchr[hidden]{display:none}
-body.kbmsg .tmban.sm,body.kbmsg .tmseg{display:none}
+body.tchat main{display:flex;flex-direction:column;overflow:hidden;padding-bottom:10px}body.tchat.hasact main{padding-bottom:84px}body.tchat.kbmsg main{padding-bottom:calc(var(--kb,0px) + 8px)}
+body.tchat #v-znajomi.on{flex:1;min-height:0;display:flex;flex-direction:column}body.tchat #v-znajomi>*{flex:none}body.tchat #v-znajomi>.tmchat{flex:1;min-height:0;margin-bottom:0!important}
+.tmbox{position:relative;flex:1;min-height:0;display:flex}.tmcomp{flex:none}
+.tmdown{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--s2) 92%,transparent);color:var(--tx);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .18s;cursor:pointer}.tmdown.on{opacity:.95;pointer-events:auto}
+.tmdown.nw::after{content:'';position:absolute;right:1px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--ac)}.tmav{background:none;border:0;padding:0;margin:0;flex:none;cursor:pointer;line-height:0}
+@media (max-height:600px){body.kbmsg .tmban.sm,body.kbmsg .tmseg{display:none}}
 /* 5.1 zdjęcia do treningów */
 .pimg{display:block;position:relative;width:100%;aspect-ratio:4/5;max-height:460px;margin:10px 0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--s2);cursor:zoom-in}
 .pimg img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .25s}.pimg.in img{opacity:1}
@@ -403,7 +408,7 @@ body.kbmsg .tmban.sm,body.kbmsg .tmseg{display:none}
 .tmbg{position:absolute;top:8px;right:8px}.tmban.sm{padding:8px 12px;gap:10px}.tmban.sm .tmbname{flex:1;font-size:var(--t5);padding:0;-webkit-line-clamp:1}
 .tmseg{margin-bottom:12px}.tmpick{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.tmpick button{display:flex;align-items:center;gap:6px;background:var(--s2);border:0;border-radius:99px;padding:4px 12px 4px 6px;color:var(--tx);font:inherit;cursor:pointer;white-space:nowrap}.tmpick button.on{box-shadow:inset 0 0 0 2px var(--ac)}
 .tmall .li.me{background:color-mix(in srgb,var(--ac) 10%,transparent)}.tmmine{font-size:var(--t1);font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:3px 9px}
-.tmchat{display:flex;flex-direction:column;padding:0;overflow:hidden}.tmmsgs{height:50vh;min-height:220px;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
+.tmchat{display:flex;flex-direction:column;padding:0;overflow:hidden}.tmmsgs{flex:1;min-width:0;min-height:0;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}
 .tmce{margin:auto;color:var(--mu);text-align:center;font-size:var(--t3);padding:20px}
 .tmday{align-self:center;font-size:var(--t1);color:var(--mu);background:var(--s2);border-radius:99px;padding:3px 10px;margin:6px 0}
 .tmsys{align-self:center;font-size:var(--t2);color:var(--mu);text-align:center;max-width:90%}.tmpromo{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--ac) 10%,var(--s2));border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);border-radius:14px;padding:8px 12px;color:var(--tx)}
@@ -2709,7 +2714,7 @@ function actEnd(a){return actStale(a)?Math.max(a.t0+60000,actLast(a)):Date.now()
 function hm(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function finish(){
   const a=S.active; const prH=[...new Set(a.ex.filter(x=>x.s.some(q=>q.done&&q.pr)).map(x=>LIB[x.id].h))]; const ex=a.ex.map(x=>({n:LIB[x.id].h,...(x.ss?{ss:x.ss}:{}),s:x.s.filter(s=>s.done).map(s=>s.rir!=null&&s.k!=='w'?[+s.kg||0,+s.r||0,s.k,s.rir]:[+s.kg||0,+s.r||0,s.k])})).filter(x=>x.s.length);
-  if(!ex.length){S.active=null;save();renderTrening();return}
+  if(!ex.length){S.active=null;save();renderTrening();liveEnd();return}
   const before={tier:A.tier,lvl:A.lvl,xpf:A.xpf,best:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.best.e1])),bs:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.bs?v.bs.slice():null])),mkg:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mkg||0])),mvol:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.mvol||0])),mus:Object.fromEntries(Object.entries(A.mus).map(([k,v])=>[k,v.tier?v.tier.i:-1])),er:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.rank?v.rank.i:-1])),es:Object.fromEntries(Object.entries(A.ex).map(([k,v])=>[k,v.score||0])),tot:A.total};
   const qb=A.q&&A.q.cur?A.q.cur.L.filter(x=>x.done).map(x=>x.k):[],qAll=!!(A.q&&A.q.cur&&A.q.cur.all);
   if(a.dl)S.set.dlLast=Date.now(); const te=a.t0?actEnd(a):Date.now(); S.user.push({d:dstr(te),t:hm(te),w:a.title,e:ex,...(a.t0?{m:Math.max(1,Math.round((te-a.t0)/60000))}:{})}); if(a.prog&&S.prog&&S.prog.id===a.prog.id){progMark(a.prog.k!=null?a.prog.k:progState().k);S.set.progTot=(S.set.progTot||0)+1} const g0=new Set(goalsOf().filter(g=>g.done).map(g=>g.id)); S.active=null; timer=null; save(); build(); liveEnd();
@@ -3037,7 +3042,9 @@ function seasSheet(){const now=new Date(),d=SEAS[now.getMonth()];sheet(`<h2>Wyzw
 /* ================= 4.11: trening na żywo dla znajomych ================= */
 const LIVE={map:{},t:0,cheers:null,last:0,busy:0,cs:null,cid:0,from:[]};
 const liveOn=()=>S.set.live!==0&&!!sbS&&!!(FR.me&&FR.me.share);
-async function livePush(force){const a=S.active;if(!a||!liveOn())return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
+/* znajomi widzą trening dopiero po pierwszej zrobionej serii i tylko, gdy ostatnia była niedawno */
+const liveReal=a=>!!a&&a.ex.some(x=>x.s.some(s=>s.done))&&Date.now()-(a.tl||a.t0||Date.now())<30*60000;
+async function livePush(force){const a=S.active;if(!a||!liveOn()||!liveReal(a))return;if(!force&&Date.now()-LIVE.last<55000)return;LIVE.last=Date.now();
   const x=nextSet&&nextSet();let ex='',no=0;try{if(x){ex=LIB[a.ex[x.xi].id].n;no=x.si+1}else{const i=a.ex.findIndex(q=>q.s.some(s=>!s.done));const q=a.ex[i>=0?i:a.ex.length-1];ex=q?LIB[q.id].n:'';no=q?q.s.filter(s=>s.done).length:0}}catch(e){}
   try{const c=await sbRest('POST','rpc/live_set',{p_title:String(a.title||'Trening').slice(0,60),p_ex:String(ex).slice(0,60),p_set:Math.min(99,no),...(a.t0?{p_t0:Math.round(a.t0)}:{})});
     if(S.set.liveEnd){delete S.set.liveEnd;save()}
@@ -3992,7 +3999,7 @@ function frConsent(){return `<div class="card"><h3>Co widzą znajomi</h3>
   <div class="frok"><b>Aktywność:</b> nowe treningi (nazwa, czas, serie, najlepsze serie, rekordy) trafiają do znajomych po zakończeniu. Możesz to zmienić na „Tylko ja” w ustawieniach albo przy każdym poście. Opis dodajesz sam.</div>
   <div class="frno"><b>Nigdy:</b> e-mail, masa ciała, pomiary, zdjęcia sylwetki ani notatki do ćwiczeń.</div>
   <div class="sub frrules">Znajomego dodajesz tylko jego kodem i on musi przyjąć zaproszenie. Obcy Cię nie znajdą. Osoba, którą zapraszasz, widzi Twój nick, a gdy oboje udostępniacie statystyki, także rangę, poziom i liczbę treningów.<br><br>Porównania działają w obie strony. Widzisz statystyki osób, które też udostępniają, i tylko wtedy, gdy sam udostępniasz.<br><br>Zgodę wyłączysz jednym przyciskiem. Twoje statystyki od razu znikają z serwera.<br><br>Nick jest unikalny. Nierealne skoki wyników trafiają do rankingu dopiero po kilku dniach, więc oszukiwanie się nie opłaca.</div></div>`}
-function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
+function renderZnajomi(){if(tmChatKeep())return;const v=$('#v-znajomi');document.body.classList.remove('tchat');const H='<h1>Znajomi</h1>';
   if(!sbOn()||window.claude){v.innerHTML=H+'<div class="card"><div class="sub">Znajomi i rankingi działają w aplikacji Forge z kontem.</div></div>';return}
   if(!sbS){v.innerHTML=H+frIntro()+`<div class="card"><h3>Potrzebne konto</h3><div class="sub" style="margin:4px 0 10px">Znajomi działają na koncie Forge. Konto przy okazji zabezpiecza Twoje treningi w chmurze.</div><button class="btn" style="width:100%" data-a="acclogin">Zaloguj się lub załóż konto</button></div>`;return}
   if(FR.me===undefined){v.innerHTML=H+(FR.err?`<div class="card"><div class="sub" style="margin-bottom:10px">Nie udało się wczytać znajomych (${esc(FR.err)}).</div><button class="btn" data-fr="reload">Spróbuj ponownie</button></div>`:skFr());if(!FR.err)frLoad();return}
@@ -4012,7 +4019,7 @@ function renderZnajomi(){const v=$('#v-znajomi');const H='<h1>Znajomi</h1>';
    (inc.length||out.length?`<button class="card frinvb${inc.length?' on':''}" data-fr="inv" data-k="${inc.length?'in':'out'}"><span><b>Zaproszenia</b><small>${inc.length?(inc.length===1?esc(inc[0].nick)+' zaprasza Cię do znajomych':inc.length+' '+plN(inc.length,'osoba czeka','osoby czekają','osób czeka')+' na Twoją odpowiedź'):'Wysłane: '+out.length+', czekają na odpowiedź'}</small></span>${inc.length?`<em>${inc.length}</em>`:''}<i class="lch"></i></button>`:'')+
 (S._zt==='feed'?feedView():   (!me.share?`<div class="card"><h3>Porównania są wyłączone</h3><div class="sub" style="margin:4px 0 10px">Włącz je, żeby zobaczyć ranking. Znajomi zobaczą wtedy Twoje rangi.</div><button class="btn" style="width:100%" data-fr="share" data-k="1">Włącz porównania</button></div>`:
      rk||`<div class="card frempty">${acc.length?'':ill('friends')}<b>${acc.length?'Czekamy na znajomych':'Zacznij od zaproszenia'}</b><div class="sub">${acc.length?'Ranking pojawi się, gdy któryś znajomy włączy porównania.':'Wyślij swój kod komuś, z kim trenujesz. Ranking pojawi się, gdy przyjmie zaproszenie.'}</div></div>`))+(S._zt==='feed'?'':`<div class="row" style="gap:8px"><button class="btn" style="flex:1" data-fr="addsheet">Dodaj znajomego</button><button class="btn ghost" style="flex:1" data-fr="list">Lista (${acc.length})</button></div>`));
-  tmPending()}
+  tmChatMount();tmPending()}
 function frAddSheet(){sheet(`<h2>Dodaj znajomego</h2><div class="sub" style="margin-bottom:12px">Wymieńcie się kodami. Wystarczy, że jedna osoba wpisze kod drugiej, a ta przyjmie zaproszenie.</div>
   <div class="frcode"><div><div class="sub">Twój kod</div><b>${esc(FR.me.code)}</b></div><button class="btn ghost sm" data-fr="copy">Kopiuj</button><button class="btn sm" data-fr="sharecode">Wyślij</button></div><button class="lnk" style="margin:6px 0 0" data-fr="codecard">Grafika z kodem do relacji</button>
   <div class="row" style="gap:8px;margin-top:16px"><input class="inp" id="fr_code" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="Kod znajomego" style="flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em"><button class="btn" data-fr="add">Dodaj</button></div>
@@ -4200,27 +4207,37 @@ function tmMsgHtml(m,prev){const T=TM.cur&&TM.cur.id===TCH.id?TM.cur:null,me=sbS
   if(m.k==='sys'){const[k,r]=m.b.split(':');if(k==='rank')return `<div class="tmsys tmpromo">${tmIns(+r,28)}<span><b>${nick}</b> awansuje: ${esc(tmRank(T,+r))}</span></div>`;
     return `<div class="tmsys">${k==='join'?nick+' dołącza do ekipy':k==='leave'?nick+' opuszcza ekipę':k==='kick'?nick+' nie jest już w ekipie':''}</div>`}
   const mine=m.u===me,grp=prev&&prev.k==='msg'&&prev.u===m.u&&new Date(m.at)-new Date(prev.at)<5*60000,t=new Date(m.at);
-  return `<div class="tmm2${mine?' me':''}${grp?' grp':''}">${mine||grp?'':avI(m.u,m.n||'?',28)}<div class="tmbb">${mine||grp?'':`<small class="tmbn">${nick}</small>`}<button class="tmb" data-tm="msg" data-k="${m.id}">${esc(tmClean(m.b))}</button><small class="tmbt">${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</small></div></div>`}
+  return `<div class="tmm2${mine?' me':''}${grp?' grp':''}">${mine||grp?'':`<button class="tmav" data-tm="prof" data-k="${esc(m.u||'')}" aria-label="Profil: ${nick}">${avI(m.u,m.n||'?',28)}</button>`}<div class="tmbb">${mine||grp?'':`<small class="tmbn">${nick}</small>`}<button class="tmb" data-tm="msg" data-k="${m.id}">${esc(tmClean(m.b))}</button><small class="tmbt">${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}</small></div></div>`}
 function tmMsgsHtml(){if(!TCH.msgs.length)return `<div class="tmce">${TCH.busy?'Wczytuję...':TCH.err?'Nie udało się wczytać czatu.':'Napiszcie coś! Np. kto jutro idzie na siłkę.'}</div>`;
   let h='',d='';TCH.msgs.forEach((m,i)=>{const dd=new Date(m.at).toDateString();if(dd!==d){d=dd;h+=`<div class="tmday">${feedWhen(m.at).replace(/,? ?\d{1,2}:\d{2}$/,'')||new Date(m.at).toLocaleDateString('pl-PL')}</div>`}h+=tmMsgHtml(m,TCH.msgs[i-1])});return h}
 function tmChatView(t){if(TCH.id!==t.id){TCH.id=t.id;TCH.msgs=[];TCH.last=0;TCH.err=''}setTimeout(tmChatStart,0);
-  return `<div class="card tmchat"><div class="tmmsgs" id="tmmsgs">${tmMsgsHtml()}</div><div class="tmcomp"><textarea id="tm_msg" rows="1" maxlength="500" placeholder="Napisz do ekipy" aria-label="Wiadomość do ekipy">${esc(TCH.draft||'')}</textarea><button class="btn tmsend" data-tm="say" aria-label="Wyślij"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button></div></div>`}
-/* czat wypełnia ekran między zakładkami a dolnym paskiem; liczy się od nowa przy każdej zmianie wysokości (klawiatura, pasek treningu) */
+  return `<div class="card tmchat"><div class="tmbox"><div class="tmmsgs" id="tmmsgs">${tmMsgsHtml()}</div><button class="tmdown" id="tmdown" data-tm="down" aria-label="Przewiń do najnowszych"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="tmcomp"><textarea id="tm_msg" rows="1" maxlength="500" placeholder="Napisz do ekipy" aria-label="Wiadomość do ekipy">${esc(TCH.draft||'')}</textarea><button class="btn tmsend" data-tm="say" aria-label="Wyślij"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-7-7-1z"/></svg></button></div></div>`}
+/* czat trzyma się dołu samym układem strony (flex), bez liczenia wysokości; TCH.end = czytam najnowsze */
 let tmRO=null;
-function tmChatFit(){const box=$('#tmmsgs'),m=$('main'),c=document.querySelector('.tmcomp');if(!box||!m)return;if(!tmRO&&window.ResizeObserver){tmRO=new ResizeObserver(()=>{const b=$('#tmmsgs');if(!b)return;const end=b.scrollHeight-b.scrollTop-b.clientHeight<80;tmChatFit();if(end)b.scrollTop=b.scrollHeight});tmRO.observe(m)}
-  const top=box.getBoundingClientRect().top-m.getBoundingClientRect().top+m.scrollTop,pad=parseFloat(getComputedStyle(m).paddingBottom)||0;box.style.height=Math.max(140,Math.floor(m.clientHeight-top-(c?c.offsetHeight:66)-pad-2))+'px'}
-addEventListener('resize',()=>tmChatFit());['focusin','focusout'].forEach(t=>document.addEventListener(t,e=>{document.body.classList.toggle('kbmsg',t==='focusin'&&!!e.target&&e.target.id==='tm_msg');if(e.target&&e.target.id==='tm_msg')[50,350].forEach(d=>setTimeout(tmChatFit,d))}));
-function tmChatPaint(force){const box=$('#tmmsgs');if(!box)return;tmChatFit();const near=box.scrollHeight-box.scrollTop-box.clientHeight<80;box.innerHTML=tmMsgsHtml();if(near||force)box.scrollTop=box.scrollHeight;
+function tmEnd(sm){const b=$('#tmmsgs');if(!b)return;TCH.end=1;TCH.nw=0;b.scrollTo({top:b.scrollHeight,behavior:sm?'smooth':'instant'});TCH.y=b.scrollTop;tmDown()}
+function tmDown(){const d=$('#tmdown');if(d){d.classList.toggle('on',!TCH.end);d.classList.toggle('nw',!!TCH.nw&&!TCH.end)}}
+function tmChatMount(){const b=$('#tmmsgs');document.body.classList.toggle('tchat',!!b&&location.hash==='#znajomi');if(!b||b.dataset.m)return;b.dataset.m=1;$('main').scrollTop=0;tmEnd();
+  let h=b.clientHeight;
+  b.addEventListener('scroll',()=>{const e=b.scrollHeight-b.scrollTop-b.clientHeight<90,up=b.scrollTop<TCH.y-1,rs=b.clientHeight!==h;TCH.y=b.scrollTop;h=b.clientHeight;
+    if(rs&&TCH.end){b.scrollTop=b.scrollHeight;return} /* klawiatura zmieniła wysokość: to nie palec */
+    if(e&&!TCH.end){TCH.end=1;TCH.nw=0;tmDown()}else if(!e&&up&&TCH.end){TCH.end=0;tmDown()}},{passive:true});
+  if(tmRO)tmRO.disconnect();if(window.ResizeObserver){tmRO=new ResizeObserver(()=>{h=b.clientHeight;if(TCH.end){b.scrollTop=b.scrollHeight;TCH.y=b.scrollTop}});tmRO.observe(b)}
+  const ta=$('#tm_msg');ta.oninput=()=>{TCH.draft=ta.value;ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'}}
+/* otwarty czat zostaje na ekranie, gdy w tle odświeża się reszta Znajomych */
+const tmChatKeep=()=>location.hash==='#znajomi'&&S._zt==='team'&&S._tv==='chat'&&!!$('#tmmsgs')&&!!FR.me&&!!sbS&&S._tm===TCH.id&&!!TM.list&&TM.list.some(t=>t.id===TCH.id);
+document.addEventListener('focusin',e=>document.body.classList.toggle('kbmsg',!!e.target&&e.target.id==='tm_msg'));document.addEventListener('focusout',()=>document.body.classList.remove('kbmsg'));
+function tmChatPaint(force){const box=$('#tmmsgs');if(!box)return;const y=box.scrollTop,n=TCH.shown||0;box.innerHTML=tmMsgsHtml();if(force||TCH.end)tmEnd();else{box.scrollTop=y;TCH.y=box.scrollTop;if(TCH.last>n)TCH.nw=1;tmDown()}TCH.shown=TCH.last;
   const t=(TM.list||[]).find(x=>x.id===TCH.id);if(TCH.last){S.set['tmlr_'+TCH.id]=TCH.last;if(t)t.last_msg=Math.max(t.last_msg||0,TCH.last);clearTimeout(TCH.sv);TCH.sv=setTimeout(save,1500);try{ntBadge()}catch(e){}
-    $$('[data-tm="tv"][data-k="chat"] .segdot').forEach(e=>e.remove());if(!TM.inv.length&&!tmUnreadAny())$$('[data-fr="zt"][data-k="team"] .segdot').forEach(e=>e.remove())}
-  const ta=$('#tm_msg');if(ta&&!ta.oninput){ta.oninput=()=>{TCH.draft=ta.value;ta.style.height='auto';ta.style.height=Math.min(120,ta.scrollHeight)+'px'}}}
+    $$('[data-tm="tv"][data-k="chat"] .segdot').forEach(e=>e.remove());if(!TM.inv.length&&!tmUnreadAny())$$('[data-fr="zt"][data-k="team"] .segdot').forEach(e=>e.remove())}}
 async function tmChatPoll(){if(TCH.busy||!TCH.id)return;if(location.hash!=='#znajomi'||S._zt!=='team'||S._tv!=='chat'||document.hidden){tmChatStop();return}
   TCH.busy=1;const first=!TCH.last;try{const r=await tmRpc('team_chat',{p_team:TCH.id,p_after:TCH.last||0});TCH.err='';if(r&&r.length){const ids=new Set(TCH.msgs.map(m=>m.id));r.forEach(m=>{if(!ids.has(m.id))TCH.msgs.push(m)});TCH.msgs.sort((a,b)=>a.id-b.id);if(TCH.msgs.length>300)TCH.msgs=TCH.msgs.slice(-300);TCH.last=TCH.msgs[TCH.msgs.length-1].id;TCH.busy=0;tmChatPaint(first)}}
   catch(e){TCH.err=(e&&e.code)||'błąd'}TCH.busy=0;if(first)tmChatPaint(1)}
 function tmChatStart(){if(!TCH.timer){TCH.timer=setInterval(tmChatPoll,4000)}tmChatPoll()}
 function tmChatStop(){document.body.classList.remove('kbmsg');clearInterval(TCH.timer);TCH.timer=null}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&location.hash==='#znajomi'&&S._zt==='team'&&S._tv==='chat')tmChatStart()});
-window.addEventListener('hashchange',()=>{if(location.hash!=='#znajomi')tmChatStop()});
+window.addEventListener('hashchange',()=>{document.body.classList.toggle('tchat',location.hash==='#znajomi'&&!!$('#tmmsgs'));if(location.hash!=='#znajomi')tmChatStop()});
+/* dotknięcie „Wyślij” nie zabiera kursora z pola: klawiatura zostaje, a przycisk nie ucieka spod palca */
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.tmsend'))e.preventDefault()});
 async function tmSay(){const ta=$('#tm_msg');if(!ta)return;const b=ta.value.trim();if(!b)return;if(b.length>500){toast('Wiadomość może mieć do 500 znaków.');return}
   ta.value='';TCH.draft='';ta.style.height='auto';
   try{await tmRpc('team_say',{p_team:TCH.id,p_body:b});spSnd(988,.08,.06,'triangle');await tmChatPoll();tmChatPaint(1)}
@@ -4342,7 +4359,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-tm
   if(a==='ranks'){tmRanks();return}
   if(a==='rk'){tmRanks(+k);return}
   if(a==='mem'){tmMember(k);return}
-  if(a==='prof'){profSheet(k);return}
+  if(a==='prof'){if(k)profSheet(k);return}
+  if(a==='down'){tmEnd(1);return}
   if(a==='copy'||a==='share'){const c=T.code,txt=`Wbijaj do mojej ekipy „${T.name}” w Forge. Kod: ${c}\n${tmLink(c)}`;
     if(a==='share'&&navigator.share){try{await navigator.share({text:txt})}catch(e){}return}
     try{await navigator.clipboard.writeText(a==='copy'?c:txt);toast('<b>Skopiowano</b>')}catch(e){toast('Kod ekipy: <b>'+esc(c)+'</b>')}return}

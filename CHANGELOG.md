@@ -13,8 +13,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Ekipy: degradacja do Rekruta nie zmienia daty dołączenia, więc nie psuje punktów i celu tygodnia.
 - Wpis Króla w Aktywności może opublikować tylko prawdziwy zwycięzca.
 - Wczytywanie kopii zapasowej sprawdza zawartość pliku.
-- Pole wiadomości w czacie nie chowa się pod dolnym paskiem.
+- Pole wiadomości w czacie jest zawsze przyklejone do dołu.
+- Trening włączony na chwilę i zamknięty nie pokazuje się znajomym i nie zbiera dopingu. Status pojawia się po pierwszej serii i znika po 30 minutach przerwy.
 ### Zmienione
+- Czat otwiera się na najnowszych wiadomościach i sam za nimi podąża. Gdy czytasz starsze, mała strzałka wraca na dół. Dotknięcie awatara otwiera profil.
 - Ekipa: zamiast rankingu tygodnia lista członków według wszystkich punktów z wyzwań zdobytych w tej ekipie. Ranking wyzwania jest zwinięty.
 - Aplikacja lżejsza o około 110 KB.
 

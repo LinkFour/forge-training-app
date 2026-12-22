@@ -222,6 +222,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.click('#pv_tpl');
   const tpl = await b.page.evaluate(() => S.tpl[S.tpl.length - 1]);
   assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
+  await b.page.waitForTimeout(300); // zamknięcie okienka cofa wpis w historii
   await b.page.evaluate(() => { location.hash = '#trening'; });
   await b.page.waitForSelector('[data-a^="tpl:"]');
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
@@ -880,7 +881,7 @@ test('trening na żywo: lista ćwiczących znajomych, Dopinguj i doping w trakci
     const txt = document.querySelector('#v-znajomi').textContent;
     document.querySelector('[data-fr="cheer"]').click(); await new Promise((r) => setTimeout(r, 50));
     const chN = S.set.chN;
-    startCopy('Push A', [['bench', 2, 60, 8]]); await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
+    startCopy('Push A', [['bench', 2, 60, 8]]); S.active.ex[0].s[0].done = true; await livePush(true); await liveCheersPoll(); const quiet = !$('#livefrom') || $('#livefrom').hidden;
     cheers = 2; await liveCheersPoll(); renderTrening();
     await new Promise((res) => setTimeout(res, 50)); const toastTxt = [(document.getElementById('nt') || {}).textContent || ''].concat(NQ.map((o) => o.t)).join(' ');
     const from = $('#livefrom') && !$('#livefrom').hidden ? $('#livefrom').textContent : '';
@@ -1073,7 +1074,7 @@ test('trening na żywo: „koniec” wysyła się ponownie, gdy za pierwszym raz
     sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; S.set.live = 1;
     const calls = []; let off = true;
     window.sbRest = async (m, p, b) => { calls.push([p, b]); if (p === 'rpc/live_end' && off) throw { code: 'brak internetu' }; return 0; };
-    startWorkout('Push', ['bench']); await livePush(true);
+    startWorkout('Push', ['bench']); S.active.ex[0].s[0].done = true; await livePush(true);
     const t0sent = (calls.find((c) => c[0] === 'rpc/live_set') || [])[1];
     S.active = null; await liveEnd(); const pending = S.set.liveEnd;
     off = false; window.dispatchEvent(new Event('online')); await new Promise((res) => setTimeout(res, 50));
@@ -1573,8 +1574,40 @@ test('ekipa: czat nie chowa się pod dolnym paskiem, ranking wyzwania zwinięty,
   // klawiatura: ekran się zmniejsza, pasek znika, potem wszystko wraca
   await page.focus('#tm_msg'); await page.setViewportSize({ width: 390, height: 480 }); await page.waitForTimeout(450);
   assert.ok(await page.evaluate(() => { const r = document.querySelector('.tmcomp').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top > 0; }), 'pole widać przy otwartej klawiaturze');
+  assert.ok(await page.evaluate(() => { const b = document.getElementById('tmmsgs'); return b.scrollHeight - b.scrollTop - b.clientHeight < 5 && !document.getElementById('tmdown').classList.contains('on'); }), 'klawiatura nie odrywa od najnowszych');
   await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => document.activeElement.blur()); await page.waitForTimeout(500);
   assert.ok((await gap()) >= 0, 'po schowaniu klawiatury pole dalej nad paskiem');
+  // otwiera się na dole; wyżej pojawia się strzałka, nowa wiadomość nie szarpie ekranem
+  const st = () => page.evaluate(() => { const b = document.getElementById('tmmsgs'); return { end: b.scrollHeight - b.scrollTop - b.clientHeight < 5, y: b.scrollTop, on: document.getElementById('tmdown').classList.contains('on'), nw: document.getElementById('tmdown').classList.contains('nw') }; });
+  assert.deepEqual((({ end, on }) => ({ end, on }))(await st()), { end: true, on: false });
+  await page.evaluate(() => { document.getElementById('tmmsgs').scrollTop = 100; }); await page.waitForTimeout(150);
+  assert.ok((await st()).on);
+  const push = (id) => page.evaluate((id) => { const old = window.sbRest; window.sbRest = async (m, p, b) => p === 'rpc/team_chat' ? ((b.p_after || 0) < id ? [{ id, u: 'x2', n: 'Ola', k: 'msg', b: 'Nowa ' + id, at: new Date().toISOString() }] : []) : old(m, p, b); return tmChatPoll(); }, id);
+  await push(31); let q = await st(); assert.ok(Math.abs(q.y - 100) < 3 && q.nw, 'czytam starsze: miejsce zostaje, kropka na strzałce');
+  await page.click('#tmdown'); await page.waitForFunction(() => { const b = document.getElementById('tmmsgs'); return b.scrollHeight - b.scrollTop - b.clientHeight < 5; }); await page.waitForTimeout(150); assert.ok(!(await st()).on);
+  await push(32); assert.ok((await st()).end, 'na dole: nowa wiadomość przewija sama');
+  // odświeżenie w tle nie rusza czatu ani wpisywanego tekstu, a zmiana zakładek zawsze wraca na dół
+  await page.fill('#tm_msg', 'piszę'); await page.evaluate(() => { document.getElementById('tm_msg').dataset.x = '1'; renderZnajomi(); });
+  assert.equal(await page.evaluate(() => document.getElementById('tm_msg').dataset.x + document.getElementById('tm_msg').value), '1piszę');
+  for (const from of ['mine', 'all', 'mine']) { await page.click(`[data-tm="tv"][data-k="${from}"]`); await page.waitForTimeout(150); await page.evaluate(() => { $('main').style.scrollBehavior = 'auto'; $('main').scrollTop = 9999; }); await page.evaluate(() => document.querySelector('[data-tm="tv"][data-k="chat"]').click()); await page.waitForTimeout(200); const g = await gap(); assert.ok(g >= 0 && g <= 16, `pole przyklejone do dołu (${g}px) po ${from}`); assert.ok((await st()).end); }
+  await page.evaluate(() => { location.hash = '#trening'; }); await page.waitForTimeout(150); assert.ok(!(await page.evaluate(() => document.body.classList.contains('tchat')))); await page.evaluate(() => { location.hash = '#znajomi'; }); await page.waitForTimeout(300); { const g = await gap(); assert.ok(g >= 0 && g <= 16); }
+  await page.evaluate(() => { window.__pf = null; window.profSheet = (u) => { window.__pf = u; }; }); await page.evaluate(() => document.querySelector('.tmav').click()); assert.equal(await page.evaluate(() => window.__pf), 'x2');
   await page.evaluate(() => tmChatStop());
+  assert.deepEqual(errors, []);
+});
+
+test('na żywo: trening bez żadnej serii nie pokazuje się znajomym, a zamknięty odwołuje status', async () => {
+  const { page, errors } = await openApp(browser);
+  const r = await page.evaluate(async () => {
+    const calls = []; sbS = { id: 'u1', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Ja', share: true, code: 'ABCDEF' }; S.set.live = 1;
+    window.sbRest = async (m, p) => { calls.push(p); return p.startsWith('rpc/live_set') ? 0 : []; };
+    const n = (x) => calls.filter((c) => c === x).length;
+    startWorkout('Na chwilę', ['bench']); await new Promise((q) => setTimeout(q, 1800)); await livePush(true); const before = n('rpc/live_set');
+    finish(); await new Promise((q) => setTimeout(q, 50)); const end = n('rpc/live_end'), gone = !S.active;
+    startWorkout('Prawdziwy', ['bench']); S.active.ex[0].s[0].done = true; S.active.tl = Date.now(); await livePush(true); const real = n('rpc/live_set');
+    S.active.tl = Date.now() - 40 * 60000; await livePush(true); const stale = n('rpc/live_set'); S.active = null;
+    return { before, end, gone, real, stale };
+  });
+  assert.deepEqual(r, { before: 0, end: 1, gone: true, real: 1, stale: 1 });
   assert.deepEqual(errors, []);
 });
