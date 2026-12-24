@@ -4,6 +4,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Dodane
+- Podsumowanie roku: animowany przegląd Twojego roku i 5 grafik do udostępnienia. Wszystko liczy się na telefonie. Kartę widać od 20 grudnia do końca stycznia, a później w Ustawieniach.
+- Publikowanie treningu z historii. Przy starszych aplikacja dopisuje datę treningu.
+
+### Poprawione
+- Na grafikach do udostępnienia obie postacie mają czapkę, a długie nazwy partii nie wchodzą na tło.
+
 ## [5.2.2] - 2026-12-22
 
 ### Zmienione
