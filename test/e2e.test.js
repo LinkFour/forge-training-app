@@ -1730,8 +1730,8 @@ test('podsumowanie roku: liczby, odtwarzacz, cofanie, ukrycie i wpis w Aktywnoś
   const W = []; for (let i = 0; i < D.length; i++) W.push({ ...(await workout(page, `${y}-${D[i]}`, [['bench', [[60 + i * 5, 10], [60 + i * 5, 10]]], ['pullup', [[0, 8]]]])), min: 60 });
   W.push({ ...(await workout(page, `${y - 1}-06-01`, [['bench', [[200, 10]]]])), min: 60 });
   await seed(page, W);
-  const d = await page.evaluate(() => { const D = yearData(yearOf()); return { n: D.n, h: D.h, kg: D.kg, sets: D.sets, best: D.best, a: D.jump.a, b: D.jump.b, fav: D.fav.ses, mon: D.mon.slice(0, 3), who: D.who }; });
-  assert.deepEqual(d, { n: 6, h: 6, kg: 8700, sets: 18, best: 2, a: 60, b: 85, fav: 6, mon: [4, 1, 1], who: 'Popołudniowa zmiana' });
+  const d = await page.evaluate(() => { const D = yearData(yearOf()); return { n: D.n, kg: D.kg, reps: D.reps, h: /godzin/.test(JSON.stringify(yTot(D)) + yearSlides(D).join('')), sets: D.sets, best: D.best, a: D.jump.a, b: D.jump.b, fav: D.fav.ses, mon: D.mon.slice(0, 3), who: D.who }; });
+  assert.deepEqual(d, { n: 6, kg: 8700, reps: 168, h: false, sets: 18, best: 2, a: 60, b: 85, fav: 6, mon: [4, 1, 1], who: 'Popołudniowa zmiana' });
   await page.evaluate((y) => { window.yearNow = () => true; const R = Date; sbS = { id: 'me', exp: R.now() + 1e7, at: 'x' }; FR.me = { nick: 'Kuba', code: 'ABC234' }; window.__p = [];
     window.piUp = async () => '0123456789abcdef'; window.sbRest = async (m, p, b) => { window.__p.push([m, p, b]); return p === 'posts' && m === 'POST' ? [{ id: 77 }] : []; }; location.hash = '#postac'; route(); }, y);
   await page.evaluate(() => { document.querySelector('.yrc') || document.getElementById('v-postac').insertAdjacentHTML('afterbegin', '<button data-yr="open" class="yrb">x</button>'); });
