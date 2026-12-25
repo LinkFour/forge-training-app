@@ -1869,9 +1869,9 @@ const yearOf=()=>{const n=new Date();return n.getMonth()===11?n.getFullYear():n.
 const yearNow=()=>{const n=new Date();return (n.getMonth()===11&&n.getDate()>=20)||n.getMonth()===0};
 const DNIW=['niedziele','poniedziałki','wtorki','środy','czwartki','piątki','soboty'],MKR=['S','L','M','K','M','C','L','S','W','P','L','G'];
 let YRC=null;
-function yearData(y){if(YRC&&YRC.y===y&&YRC.all===ALL)return YRC;const L=ALL.filter(w=>+w.d.slice(0,4)===y),D={y,all:ALL,n:L.length,min:0,kg:0,sets:0,reps:0,mon:Array(12).fill(0),wd:Array(7).fill(0),musN:{},prs:0,best:0,fav:null,jump:null,top:null,long:0,who:null};
+function yearData(y){if(YRC&&YRC.y===y&&YRC.all===ALL)return YRC;const L=ALL.filter(w=>+w.d.slice(0,4)===y),D={y,all:ALL,n:L.length,kg:0,sets:0,reps:0,mon:Array(12).fill(0),wd:Array(7).fill(0),musN:{},prs:0,best:0,fav:null,jump:null,top:null,who:null};
   const ex={},wk={},hr=[0,0,0,0];
-  L.forEach(w=>{const m=dur(w),h=w.t?(((+w.t.split(':')[0])*60+(+w.t.split(':')[1])-m+1440)%1440)/60:null;D.min+=m;D.long=Math.max(D.long,m);D.mon[+w.d.slice(5,7)-1]++;D.wd[new Date(w.ts).getDay()]++;if(h!=null)hr[h>=4&&h<10?0:h>=10&&h<15?1:h>=15&&h<20?2:3]++;const k=mondayKey(w.ts);wk[k]=(wk[k]||0)+1;
+  L.forEach(w=>{const m=dur(w),h=w.t?(((+w.t.split(':')[0])*60+(+w.t.split(':')[1])-m+1440)%1440)/60:null;D.mon[+w.d.slice(5,7)-1]++;D.wd[new Date(w.ts).getDay()]++;if(h!=null)hr[h>=4&&h<10?0:h>=10&&h<15?1:h>=15&&h<20?2:3]++;const k=mondayKey(w.ts);wk[k]=(wk[k]||0)+1;
     w.e.forEach(x=>{const e=libOf(x.n),W=x.s.filter(q=>q[2]!=='w'&&q[1]>0);if(!W.length)return;const o=ex[x.n]||(ex[x.n]={h:x.n,n:e?e.n:x.n,e,ses:0,sets:0,kg:[]});o.ses++;o.sets+=W.length;D.sets+=W.length;
       if(!(e&&e.cv==='tm')){W.forEach(q=>{D.reps+=+q[1]||0;if(!(e&&e.asst))D.kg+=(+q[0]||0)*(+q[1]||0)})}
       if(e){const k=Math.max(...W.map(q=>recKg(e,+q[0]||0)));if(k>0&&e.cv!=='bw')o.kg.push(k);e.pr.forEach(m=>D.musN[m]=(D.musN[m]||0)+W.length);(e.se||[]).forEach(m=>D.musN[m]=(D.musN[m]||0)+W.length/2)}})});
@@ -1882,18 +1882,18 @@ function yearData(y){if(YRC&&YRC.y===y&&YRC.all===ALL)return YRC;const L=ALL.fil
   X.forEach(o=>{if(o.kg.length<4)return;const a=o.kg[0],b=Math.max(...o.kg),g=b-a;if(g>0&&(!D.jump||g*g/a>D.jump.v))D.jump={v:g*g/a,n:o.n,a,b}});
   X.forEach(o=>{const b=o.kg.length?Math.max(...o.kg):0;if(b>0&&(!D.top||b>D.top.kg))D.top={n:o.n,kg:b}});
   const hs=hr.reduce((a,b)=>a+b,0),hi=hr.indexOf(Math.max(...hr));if(hs)D.who=['Ranny ptaszek','Trening w środku dnia','Popołudniowa zmiana','Nocny marek'][hi];
-  D.day=DNIW[D.wd.indexOf(Math.max(...D.wd))];D.h=Math.round(D.min/60);D.cars=Math.round(D.kg/1500);return YRC=D}
+  D.day=DNIW[D.wd.indexOf(Math.max(...D.wd))];D.cars=Math.round(D.kg/1500);return YRC=D}
 const yN=n=>Math.round(n).toLocaleString('pl-PL');
 const yMus=M=>{const mx=Math.max(1,...Object.values(M)),o={};Object.entries(M).forEach(([m,n])=>{const k=n/mx;if(k>.12)o[m]=Math.round(12+88*k*k)});return o};
 const yearOk=y=>yearData(y).n>=5;
 const yearPart=y=>{const n=new Date();return n.getFullYear()===y?'Stan na '+n.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}):'Cały '+y+' rok'};
 const yCar=D=>D.cars>=2?'Tyle waży około '+yN(D.cars)+' aut osobowych':'Każda powtórzona seria dokłada się do tej liczby';
-const yTot=D=>[[String(D.n),plN(D.n,'trening','treningi','treningów')],D.h?[String(D.h),plN(D.h,'godzina','godziny','godzin')]:[String(D.reps),plN(D.reps,'powtórzenie','powtórzenia','powtórzeń')],[volS(D.kg).replace(/ t$/,''),LB()?'podniesione':'ton'],[yN(D.sets),plN(D.sets,'seria','serie','serii')],[String(D.prs),plN(D.prs,'rekord','rekordy','rekordów')],[String(D.best),plN(D.best,'tydzień z rzędu','tygodnie z rzędu','tygodni z rzędu')]];
+const yTot=D=>[[String(D.n),plN(D.n,'trening','treningi','treningów')],[yN(D.reps),plN(D.reps,'powtórzenie','powtórzenia','powtórzeń')],[volS(D.kg).replace(/ t$/,''),LB()?'podniesione':'ton'],[yN(D.sets),plN(D.sets,'seria','serie','serii')],[String(D.prs),plN(D.prs,'rekord','rekordy','rekordów')],[String(D.best),plN(D.best,'tydzień z rzędu','tygodnie z rzędu','tygodni z rzędu')]];
 function yearCard(){if(!yearNow())return '';const y=yearOf();if(S.set.yrx===y||!yearOk(y))return '';const D=yearData(y);
   return `<div class="yrc"><button class="yrb" data-yr="open"><b>${y}</b><span><strong>Twój rok na siłowni</strong><small>${D.n} ${plN(D.n,'trening','treningi','treningów')}. Zobacz podsumowanie</small></span><i class="lch"></i></button><button class="yrx" data-yr="hide" aria-label="Ukryj podsumowanie">${ic('zamknij','ii')}</button></div>`}
 /* odtwarzacz na cały ekran: dotknięcie po prawej dalej, po lewej wstecz */
 function yearSlides(D){const big=(v,dec,u,c)=>`<div class="yrn${c||''}"><span data-n="${v}" data-d="${dec||0}">${fmt(v,dec||0)}</span>${u?`<small>${u}</small>`:''}</div>`,mx=Math.max(1,...D.mon),L=[];
-  L.push(`<div class="yr0"><div class="yry">${D.y}</div><h2>Twój rok na siłowni</h2>${big(D.n,0,plN(D.n,'trening','treningi','treningów'))}${D.h?`<p>Razem ${D.h} ${plN(D.h,'godzina','godziny','godzin')}</p>`:''}</div>`);
+  L.push(`<div class="yr0"><div class="yry">${D.y}</div><h2>Twój rok na siłowni</h2>${big(D.n,0,plN(D.n,'trening','treningi','treningów'))}</div>`);
   if(D.kg>0){const v=wv(D.kg)/1000;L.push(`<div><h2>Podniesione w tym roku</h2>${big(v,v<100?1:0,LB()?'tys. lb':plN(Math.round(v),'tona','tony','ton'))}<p>${yCar(D)}</p><div class="yrp"><span><b>${yN(D.sets)}</b>${plN(D.sets,'seria','serie','serii')}</span><span><b>${yN(D.reps)}</b>${plN(D.reps,'powtórzenie','powtórzenia','powtórzeń')}</span></div></div>`)}
   L.push(`<div><h2>Twój rytm</h2><div class="yrm">${D.mon.map((v,i)=>`<div class="${v===mx?'on':''}"><em>${v||''}</em><i style="--h:${Math.round(v/mx*80)}%;--i:${i}"></i><small>${MKR[i]}</small></div>`).join('')}</div>${D.best>1?`<p class="yrl"><b>${D.best} ${plN(D.best,'tydzień','tygodnie','tygodni')} z rzędu</b>Najdłuższa seria</p>`:''}<p class="yrl"><b>${esc(D.who||'Bez stałej pory')}</b>Najczęściej w ${D.day}</p></div>`);
   if(D.jump)L.push(`<div><h2>Największy postęp</h2><div class="yre">${esc(D.jump.n)}</div>${big(wv(D.jump.b-D.jump.a),(wv(D.jump.b-D.jump.a)%1)?1:0,UK(),' gd pl')}<p>Z ${wk(D.jump.a)} na ${wk(D.jump.b)}</p>${D.prs?`<div class="yrp"><span><b>${D.prs}</b>${plN(D.prs,'rekord','rekordy','rekordów')} w tym roku</span></div>`:''}</div>`);

@@ -4,6 +4,11 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.3.1] - 2026-12-25
+
+### Zmienione
+- Podsumowanie roku bez liczby godzin, bo część treningów nie ma zapisanego czasu. Zamiast niej są powtórzenia.
+
 ## [5.3.0] - 2026-12-25
 
 ### Dodane
