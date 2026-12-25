@@ -1722,3 +1722,46 @@ test('możesz znać: wyłączenie z informacji zostaje, a wcześniejszego „nie
   assert.deepEqual(await b.page.evaluate(() => [window.__x.sug, !!document.querySelector('.ppla')]), [undefined, false]);
   assert.deepEqual(errors.concat(b.errors), []);
 });
+
+test('podsumowanie roku: liczby, odtwarzacz, cofanie, ukrycie i wpis w Aktywności', async () => {
+  const { page, errors } = await openApp(browser);
+  const y = await page.evaluate(() => yearOf());
+  const D = ['01-05', '01-07', '01-12', '01-14', '02-02', '03-01'];
+  const W = []; for (let i = 0; i < D.length; i++) W.push({ ...(await workout(page, `${y}-${D[i]}`, [['bench', [[60 + i * 5, 10], [60 + i * 5, 10]]], ['pullup', [[0, 8]]]])), min: 60 });
+  W.push({ ...(await workout(page, `${y - 1}-06-01`, [['bench', [[200, 10]]]])), min: 60 });
+  await seed(page, W);
+  const d = await page.evaluate(() => { const D = yearData(yearOf()); return { n: D.n, h: D.h, kg: D.kg, sets: D.sets, best: D.best, a: D.jump.a, b: D.jump.b, fav: D.fav.ses, mon: D.mon.slice(0, 3), who: D.who }; });
+  assert.deepEqual(d, { n: 6, h: 6, kg: 8700, sets: 18, best: 2, a: 60, b: 85, fav: 6, mon: [4, 1, 1], who: 'Popołudniowa zmiana' });
+  await page.evaluate((y) => { window.yearNow = () => true; const R = Date; sbS = { id: 'me', exp: R.now() + 1e7, at: 'x' }; FR.me = { nick: 'Kuba', code: 'ABC234' }; window.__p = [];
+    window.piUp = async () => '0123456789abcdef'; window.sbRest = async (m, p, b) => { window.__p.push([m, p, b]); return p === 'posts' && m === 'POST' ? [{ id: 77 }] : []; }; location.hash = '#postac'; route(); }, y);
+  await page.evaluate(() => { document.querySelector('.yrc') || document.getElementById('v-postac').insertAdjacentHTML('afterbegin', '<button data-yr="open" class="yrb">x</button>'); });
+  await page.click('.yrb'); const n = await page.evaluate(() => YR.L.length);
+  await page.click('.yrnav.r'); await page.click('.yrnav.l'); assert.equal(await page.evaluate(() => YR.i), 0);
+  await page.goBack(); await page.waitForFunction(() => !document.querySelector('.yr')); assert.equal(await page.evaluate(() => location.hash), '#postac', 'cofnięcie zamyka tylko odtwarzacz');
+  await page.evaluate(() => yearOpen()); for (let i = 1; i < n; i++) await page.click('.yrnav.r');
+  assert.ok(await page.evaluate(() => { const r = document.querySelector('.yrs').lastElementChild.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight; }), 'ostatni ekran mieści się');
+  await page.click('[data-yr="post"]'); await page.click('#yp_ok'); await page.waitForFunction(() => S.set.yrp);
+  const post = await page.evaluate(() => window.__p.find((x) => x[1] === 'posts')[2]);
+  assert.deepEqual([post.wkey, post.vis, post.img, post.data], ['rok-' + y, 'friends', '0123456789abcdef', { min: 0, sets: 0, vol: 0, ex: [], prs: [] }]);
+  await page.waitForTimeout(400); await page.evaluate(() => yearShare(yearData(yearOf()))); await page.waitForSelector('#wc_c'); assert.equal(await page.$$eval('#wc_t .wcti', (x) => x.length), 5);
+  const html = await page.evaluate(() => postCard({ id: 1, user_id: 'a', nick: 'A', at: new Date().toISOString(), title: 'Mój rok', data: { min: 0, sets: 0, vol: 0, ex: [], prs: [] } })); assert.ok(!/0 serii/.test(html));
+  assert.deepEqual(errors, []);
+});
+
+test('publikowanie z historii: świeży trening z prawdziwą godziną, starszy z datą w opisie', async () => {
+  const { page, errors } = await openApp(browser);
+  const day = (n) => page.evaluate((n) => dstr(Date.now() - n * 864e5), n);
+  await seed(page, [{ ...(await workout(page, await day(12), [['bench', [[60, 8]]]])), w: 'Stary' }, { ...(await workout(page, await day(1), [['bench', [[70, 8]]]])), w: 'Nowy' }]);
+  await page.evaluate(() => { sbS = { id: 'me', exp: Date.now() + 1e7, at: 'x' }; FR.me = { nick: 'Kuba', code: 'ABC234' }; window.__p = []; window.__n = 90;
+    window.sbRest = async (m, p, b) => { if (m === 'POST' && p === 'posts') { window.__p.push(b); if (window.__bad) throw { code: 'duplicate (409)' }; return [{ id: ++window.__n }]; } return []; }; });
+  const go = async (w, note) => { await page.evaluate((w) => workoutSheet(wkey(ALL.find((x) => x.w === w))), w); await page.click('[data-pub]'); await page.fill('#pb_n', note); await page.click('#pb_ok'); };
+  await go('Nowy', 'super'); await page.waitForFunction(() => S.user.find((x) => x.w === 'Nowy').post === 91);
+  await page.waitForTimeout(400); await go('Stary', 'dawno'); await page.waitForFunction(() => S.user.find((x) => x.w === 'Stary').post === 92);
+  const [a, b, ts] = await page.evaluate(() => [...window.__p, ALL.find((x) => x.w === 'Nowy').ts]);
+  assert.equal(Date.parse(a.at), ts); assert.equal(a.note, 'super'); assert.match(b.note, /^Trening z \d+ [^ ]+( \d{4})?\. dawno$/); assert.ok(Date.now() - Date.parse(b.at) < 60000);
+  assert.equal(await page.evaluate((n) => PUBOLD.test(n), b.note), true);
+  await page.waitForTimeout(400); await page.evaluate(() => workoutSheet(wkey(ALL[0]))); assert.equal(await page.$$eval('[data-pub]', (x) => x.length), 0, 'opublikowanego nie da się wrzucić drugi raz');
+  await page.evaluate(() => { delete S.user[0].post; window.__bad = 1; build(); }); await go(await page.evaluate(() => S.user[0].w), ''); await page.waitForFunction(() => document.getElementById('pb_ok').disabled === false);
+  assert.ok(await page.isVisible('#pb_ok'), 'przy błędzie okienko i opis zostają');
+  assert.deepEqual(errors, []);
+});

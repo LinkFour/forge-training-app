@@ -89,3 +89,5 @@ select t.ok(team_friend(:'tid', :'p2') = 'notfound', 'zablokowanego nie zaprosis
 select set_config('request.uid', :'p1', false) \gset
 select t.ok(content_report('msg', :ms, 'spam') = 'notfound', 'spoza ekipy nie zgłosisz wiadomości');
 reset role;
+\warn '--- podsumowanie roku'
+select t.ok(feed_valid('{"min":0,"sets":0,"vol":0,"ex":[],"prs":[]}'), 'wpis z samą grafiką (podsumowanie roku) przechodzi kontrolę');
