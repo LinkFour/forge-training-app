@@ -376,6 +376,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .qr.qout{animation:qout .3s ease-in forwards}@keyframes qout{to{transform:rotateX(90deg);opacity:0}}
 .qr.qnew.qt-r,.qr.qnew.qt-e,.qr.qnew.qt-l{box-shadow:0 0 0 1px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 45%,transparent);border-radius:10px;transition:box-shadow 1.6s}
 /* 5.3: podsumowanie roku */
+.yrm1{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin:0 0 12px;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--s1);color:inherit;font:inherit;font-size:var(--t2);text-align:left;cursor:pointer}.yrm1 b{font:800 20px/1 var(--fd);color:var(--ac)}.yrm1 span{flex:1}
 .yrc{position:relative;margin:0 0 14px}.yrb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--line));border-radius:16px;padding:12px 44px 12px 14px;color:inherit;font:inherit;cursor:pointer;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 26%,var(--s1)),var(--s1) 70%)}.yrb>b{font:800 38px/1 var(--fd);color:var(--ac)}.yrb>span{flex:1;min-width:0}.yrb strong{display:block;font-size:var(--t3)}.yrb small{display:block;color:var(--mu);font-size:var(--t2);margin-top:2px}.yrb .lch{display:none}.yrx{position:absolute;right:0;top:0;width:44px;height:100%;border:0;background:none;color:var(--mu);cursor:pointer}
 .yr{position:fixed;inset:0;z-index:85;color:#eef1f6;background:radial-gradient(120% 60% at 100% 0,rgba(224,138,94,.30),transparent 60%),radial-gradient(90% 50% at 0 100%,rgba(224,138,94,.14),transparent 60%),#0e1118;padding:calc(env(safe-area-inset-top,0px) + 14px) 24px calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
 .yrbar{display:flex;gap:5px}.yrbar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.18);transition:background .25s}.yrbar i.on{background:var(--ac)}
@@ -1889,8 +1890,11 @@ const yearOk=y=>yearData(y).n>=5;
 const yearPart=y=>{const n=new Date();return n.getFullYear()===y?'Stan na '+n.toLocaleDateString('pl-PL',{day:'numeric',month:'long'}):'Cały '+y+' rok'};
 const yCar=D=>D.cars>=2?'Tyle waży około '+yN(D.cars)+' aut osobowych':'Każda powtórzona seria dokłada się do tej liczby';
 const yTot=D=>[[String(D.n),plN(D.n,'trening','treningi','treningów')],[yN(D.reps),plN(D.reps,'powtórzenie','powtórzenia','powtórzeń')],[volS(D.kg).replace(/ t$/,''),LB()?'podniesione':'ton'],[yN(D.sets),plN(D.sets,'seria','serie','serii')],[String(D.prs),plN(D.prs,'rekord','rekordy','rekordów')],[String(D.best),plN(D.best,'tydzień z rzędu','tygodnie z rzędu','tygodni z rzędu')]];
-function yearCard(){if(!yearNow())return '';const y=yearOf();if(S.set.yrx===y||!yearOk(y))return '';const D=yearData(y);
-  return `<div class="yrc"><button class="yrb" data-yr="open"><b>${y}</b><span><strong>Twój rok na siłowni</strong><small>${D.n} ${plN(D.n,'trening','treningi','treningów')}. Zobacz podsumowanie</small></span><i class="lch"></i></button><button class="yrx" data-yr="hide" aria-label="Ukryj podsumowanie">${ic('zamknij','ii')}</button></div>`}
+const yearRow=y=>`<button class="yrm1" data-yr="open"><b>${y}</b><span>Twój rok na siłowni</span><i class="lch"></i></button>`;
+function yearCard(){if(!yearNow())return '';const y=yearOf();if(!yearOk(y))return '';const D=yearData(y);
+  /* krzyżyk zwija kartę do cienkiego paska, nie zabiera podsumowania */
+  if(S.set.yrx===y)return yearRow(y);
+  return `<div class="yrc"><button class="yrb" data-yr="open"><b>${y}</b><span><strong>Twój rok na siłowni</strong><small>${D.n} ${plN(D.n,'trening','treningi','treningów')}. Zobacz podsumowanie</small></span><i class="lch"></i></button><button class="yrx" data-yr="hide" aria-label="Zwiń kartę">${ic('zamknij','ii')}</button></div>`}
 /* odtwarzacz na cały ekran: dotknięcie po prawej dalej, po lewej wstecz */
 function yearSlides(D){const big=(v,dec,u,c)=>`<div class="yrn${c||''}"><span data-n="${v}" data-d="${dec||0}">${fmt(v,dec||0)}</span>${u?`<small>${u}</small>`:''}</div>`,mx=Math.max(1,...D.mon),L=[];
   L.push(`<div class="yr0"><div class="yry">${D.y}</div><h2>Twój rok na siłowni</h2>${big(D.n,0,plN(D.n,'trening','treningi','treningów'))}</div>`);
@@ -1930,7 +1934,7 @@ async function yearPost(D){if(FR.me===undefined)await frMe();if(!FR.me){toast('<
       S.set.yrp={y:D.y,id:r[0].id};save();FD.t=0;FD.list=null;closeSheet();toast('<b>Opublikowano</b><br>Widzą znajomi.')}
     catch(e){if(key)piRm(key);b.disabled=false;b.textContent='Opublikuj';toast(/\(409\)/.test(String(e&&e.code))?'Podsumowanie jest już w Aktywności.':'Nie udało się opublikować. Sprawdź internet.')}}}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-yr]');if(!b)return;const a=b.dataset.yr;
-  if(a==='open')yearOpen();else if(a==='hide'){withUndo('Ukryto. Znajdziesz je w Ustawieniach',()=>{S.set.yrx=yearOf();save();route()})}
+  if(a==='open')yearOpen();else if(a==='hide'){S.set.yrx=yearOf();save();route()}
   else if(!YR)return;else if(a==='next')yearGo(YR.i+1);else if(a==='prev')yearGo(YR.i-1);else if(a==='again')yearGo(0);else if(a==='close')yearClose();
   else if(a==='share'){const D=YR.D;yearClose(()=>yearShare(D))}else if(a==='post'){const D=YR.D;if(S.set.yrp&&S.set.yrp.y===D.y){toast('Podsumowanie jest już w Aktywności.');return}yearClose(()=>yearPost(D))}});
 document.addEventListener('keydown',ev=>{if(!YR)return;if(ev.key==='ArrowRight')yearGo(YR.i+1);else if(ev.key==='ArrowLeft')yearGo(YR.i-1);else if(ev.key==='Escape')yearClose()});
@@ -3319,7 +3323,7 @@ function renderWiecej(){
   const nav=(a,n,id)=>`<div class="li" ${id?`id="${id}"`:`data-a="${a}"`} style="cursor:pointer"><span style="flex:1">${n}</span><i class="lch"></i></div>`;
   const seg=(n,sub,opts,cur,act)=>`<div class="sgs"><div>${n}</div><div class="seg" style="margin:8px 0 0">${opts.map(([v,t])=>`<button class="${cur===v?'on':''}" data-a="${act}:${v}">${t}</button>`).join('')}</div>${sub?`<div class="sub" style="margin-top:6px">${sub}</div>`:''}</div>`;
   const WUD={off:'Bez serii rozgrzewkowych. Dodasz je sam przy ćwiczeniu.',auto:'Dwie serie przed sztangą w głównym ćwiczeniu i jedna przy ćwiczeniu robionym pierwszy raz.',all:'Jedna seria na pół ciężaru przed każdym ćwiczeniem z obciążeniem, dwie przed sztangą w głównym.'};
-  v.innerHTML=`<h1>Ustawienia</h1>${cloudCard()}
+  v.innerHTML=`<h1>Ustawienia</h1>${yearOk(yearOf())?yearRow(yearOf()):''}${cloudCard()}
   <h2 class="sgt">Ty</h2><div class="sgg">
    ${seg('Cel tygodniowy','Ile treningów w tygodniu chcesz robić. Od tego liczy się seria tygodni.',[[2,'2'],[3,'3'],[4,'4'],[5,'5']],(+S.set.goal||3),'goal')}
    <div class="row sgr"><label for="nm" style="flex:1">Imię</label><input id="nm" class="search" maxlength="16" autocomplete="given-name" value="${esc(S.set.name||'')}" placeholder="opcjonalnie" style="width:150px;margin:0"></div>
@@ -3346,7 +3350,7 @@ function renderWiecej(){
   </div>
   ${sbS?`<h2 class="sgt">Znajomi</h2><div class="sgg">${sw('tg:live','Pokazuj znajomym, że ćwiczę',S.set.live!==0,'Nazwa treningu i bieżące ćwiczenie, tylko dla znajomych')}</div>`:''}
   <h2 class="sgt">Wygląd</h2><div class="sgg">${sw('theme','Jasny motyw',!!S.set.lt)}</div>
-  <h2 class="sgt">Dane</h2><div class="sgg"><div class="list">${nav('allhist','Historia treningów')}${yearOk(yearOf())?nav('year','Podsumowanie roku '+yearOf()):''}${nav('','Biblioteka ćwiczeń','tolib')}${nav('newex','Dodaj własne ćwiczenie')}</div></div>
+  <h2 class="sgt">Dane</h2><div class="sgg"><div class="list">${nav('allhist','Historia treningów')}${nav('','Biblioteka ćwiczeń','tolib')}${nav('newex','Dodaj własne ćwiczenie')}</div></div>
   ${foldS('conv','Jak zapisywać ciężar','',0)}${Object.entries(CV).map(([k,[a,b]])=>`<div style="margin:8px 0"><b>${a}</b><div class="sub">${b}</div></div>`).join('')}<div class="sub" style="margin-top:10px">Przykład: wznosy bokiem z hantlami 2 × 10 kg zapisujesz jako 20 kg. Tak samo liczy Hevy, więc historia się zgadza.</div>${foldE}
   ${foldS('bk','Kopia zapasowa i import',S.set.lastBk?'kopia '+dpl(S.set.lastBk):'brak kopii',0)}
    <div class="sub">Dane są zapisane tylko na tym urządzeniu. Warto co jakiś czas pobrać kopię i zachować ją w chmurze albo wysłać sobie.</div>
@@ -5092,7 +5096,6 @@ document.addEventListener('click',ev=>{
   else if(a==='finish'){finish()}
   else if(a==='drop'){if(twoTap('drop',b,'Na pewno? Dotknij jeszcze raz')){withUndo('Trening odrzucony',()=>{S.active=null;timer=null;save();renderTrening()});liveEnd()}}
   else if(a==='delw'){if(twoTap('delw'+b.dataset.k,b,'Na pewno? Dotknij jeszcze raz')){const k=b.dataset.k;closeSheet();withUndo('Usunięto trening',()=>{const i=S.user.findIndex(w=>wkey(w)===k);if(i>=0){feedSyncLater(S.user[i].post);S.user.splice(i,1)}S.del=(S.del||[]).concat(k);save();build();route()})}}
-  else if(a==='year')yearOpen()
   else if(a==='allhist'){sheet(`<h2>Wszystkie treningi</h2><div class="list" id="hist2">${histList(200)}</div>`);$('#hist2').onclick=e2=>{const l=e2.target.closest('[data-wk]');if(l)workoutSheet(l.dataset.wk)}}
   else if(a==='goal'){S.set.goal=+arg;save();renderWiecej()}
   else if(a==='bdel'){const i=+arg;withUndo('Usunięto pomiar',()=>{S.body.splice(i,1);save();build();route()})}

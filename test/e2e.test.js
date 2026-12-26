@@ -1734,8 +1734,11 @@ test('podsumowanie roku: liczby, odtwarzacz, cofanie, ukrycie i wpis w Aktywnoś
   assert.deepEqual(d, { n: 6, kg: 8700, reps: 168, h: false, sets: 18, best: 2, a: 60, b: 85, fav: 6, mon: [4, 1, 1], who: 'Popołudniowa zmiana' });
   await page.evaluate((y) => { window.yearNow = () => true; const R = Date; sbS = { id: 'me', exp: R.now() + 1e7, at: 'x' }; FR.me = { nick: 'Kuba', code: 'ABC234' }; window.__p = [];
     window.piUp = async () => '0123456789abcdef'; window.sbRest = async (m, p, b) => { window.__p.push([m, p, b]); return p === 'posts' && m === 'POST' ? [{ id: 77 }] : []; }; location.hash = '#postac'; route(); }, y);
-  await page.evaluate(() => { document.querySelector('.yrc') || document.getElementById('v-postac').insertAdjacentHTML('afterbegin', '<button data-yr="open" class="yrb">x</button>'); });
-  await page.click('.yrb'); const n = await page.evaluate(() => YR.L.length);
+  // krzyżyk zwija kartę do paska, a podsumowanie zostaje na Postaci (także po restarcie) i na górze Ustawień
+  await page.evaluate(() => { window.yearNow = () => true; route(); });
+  await page.waitForSelector('.yrc'); await page.click('.yrx'); await page.waitForSelector('#v-postac .yrm1'); assert.equal(await page.$$eval('.yrc', (x) => x.length), 0);
+  await page.evaluate(() => { location.hash = '#wiecej'; }); await page.waitForSelector('#v-wiecej .yrm1'); await page.click('#v-wiecej .yrm1'); await page.waitForSelector('.yr'); await page.click('.yrq'); await page.waitForFunction(() => !document.querySelector('.yr'));
+  await page.evaluate(() => { location.hash = '#postac'; }); await page.waitForSelector('#v-postac.on .yrm1'); await page.click('#v-postac .yrm1'); const n = await page.evaluate(() => YR.L.length);
   await page.click('.yrnav.r'); await page.click('.yrnav.l'); assert.equal(await page.evaluate(() => YR.i), 0);
   await page.goBack(); await page.waitForFunction(() => !document.querySelector('.yr')); assert.equal(await page.evaluate(() => location.hash), '#postac', 'cofnięcie zamyka tylko odtwarzacz');
   await page.evaluate(() => yearOpen()); for (let i = 1; i < n; i++) await page.click('.yrnav.r');
