@@ -4,6 +4,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Poprawione
+- Krzyżyk na karcie podsumowania roku zwija ją do paska, a nie usuwa. Podsumowanie jest też na górze Ustawień.
+
 ## [5.3.1] - 2026-12-25
 
 ### Zmienione
