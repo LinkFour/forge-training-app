@@ -4,6 +4,13 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Dodane
+- Klawiatura Forge przy seriach: duże cyfry, plus i minus, „Jak ostatnio” i „Seria zrobiona” w jednym miejscu. Można ją wyłączyć w Ustawieniach.
+
+### Poprawione
+- Napis z długością przerwy zgadza się z odliczaniem także przy ciężkiej sztandze.
+- Ciężar w polu serii pokazuje się dokładnie, np. 91,25 zamiast 91.3.
+
 ## [5.3.2] - 2026-12-26
 
 ### Poprawione

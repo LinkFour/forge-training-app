@@ -822,7 +822,7 @@ test('ranga nie spada po przytyciu, ale znika po usunięciu treningu', async () 
 test('tryb w funtach: wpisywanie, zapis w kg, wyświetlanie; usuwanie serii', async () => {
   const { page, errors } = await openApp(browser);
   await page.evaluate(() => { S.set.unit = 'lb'; save(); location.hash = '#trening'; startCopy('A', [['bench', 3, 60, 8]]); renderTrening(); });
-  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '132.3');
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '132,3');
   await page.fill('[data-i="0.0.kg"]', '135');
   const kg = await page.evaluate(() => S.active.ex[0].s[0].kg);
   assert.ok(Math.abs(kg - 61.235) < 0.01, 'zapis w kg: ' + kg);
@@ -832,7 +832,7 @@ test('tryb w funtach: wpisywanie, zapis w kg, wyświetlanie; usuwanie serii', as
   await page.click('#sheet [data-sdel]');
   assert.equal(await page.evaluate(() => S.active.ex[0].s.length), 2);
   await page.evaluate(() => { S.set.unit = 'kg'; save(); renderTrening(); });
-  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '61.2');
+  assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '61,23');
   assert.deepEqual(errors, []);
 });
 
@@ -1766,5 +1766,60 @@ test('publikowanie z historii: świeży trening z prawdziwą godziną, starszy z
   await page.waitForTimeout(400); await page.evaluate(() => workoutSheet(wkey(ALL[0]))); assert.equal(await page.$$eval('[data-pub]', (x) => x.length), 0, 'opublikowanego nie da się wrzucić drugi raz');
   await page.evaluate(() => { delete S.user[0].post; window.__bad = 1; build(); }); await go(await page.evaluate(() => S.user[0].w), ''); await page.waitForFunction(() => document.getElementById('pb_ok').disabled === false);
   assert.ok(await page.isVisible('#pb_ok'), 'przy błędzie okienko i opis zostają');
+  assert.deepEqual(errors, []);
+});
+
+/* klawiatura Forge pokazuje się tylko na ekranie dotykowym */
+const touch = { newContext: (o) => browser.newContext({ ...o, hasTouch: true, isMobile: true }) };
+async function openNp(tpl) {
+  const o = await openApp(touch), { page } = o;
+  await seed(page, [await workout(page, await page.evaluate(() => dstr(Date.now() - 3 * 864e5)), [['bench', [[82.5, 8], [82.5, 7]]], ['pullup', [[0, 9]]]])]);
+  await page.evaluate((ids) => { S.set.wu = 'off'; location.hash = '#trening'; route(); startWorkout('Push', ids); }, tpl || ['bench', 'pullup']);
+  await page.waitForSelector('[data-i="0.0.kg"]'); return o;
+}
+const npSets = (page, x, i) => page.evaluate(([x, i]) => { const s = S.active.ex[x].s[i]; return [s.kg, s.r, !!s.done]; }, [x, i]);
+
+test('klawiatura Forge: cyfry, przecinek, plus/minus, jak ostatnio i zaliczenie serii', async () => {
+  const { page, errors } = await openNp();
+  assert.equal(await page.getAttribute('[data-i="0.0.kg"]', 'inputmode'), 'none', 'klawiatura telefonu się nie wysuwa');
+  await page.tap('[data-i="0.0.kg"]'); await page.waitForSelector('#npad.on');
+  const k = async (...a) => { for (const x of a) await page.tap(`#npad [data-np="${x}"]`); };
+  await k('9', '1', ',', '2', '5'); assert.equal((await npSets(page, 0, 0))[0], 91.25); assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '91,25');
+  await k('5', ','); assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '91,25', 'najwyżej dwa miejsca po przecinku');
+  await k('b', 'b'); assert.equal((await npSets(page, 0, 0))[0], 91);
+  await k('+'); assert.equal((await npSets(page, 0, 0))[0], 93.5); await k('-', '-'); assert.equal((await npSets(page, 0, 0))[0], 88.5);
+  await k('7', '0'); assert.equal((await npSets(page, 0, 0))[0], 70, 'po plus/minus pierwsza cyfra zaczyna od nowa');
+  await k('p'); assert.deepEqual(await npSets(page, 0, 0), [82.5, 8, false]);
+  await k('f:r', '+'); assert.deepEqual(await npSets(page, 0, 0), [82.5, 9, false]);
+  await k('ok'); assert.deepEqual(await npSets(page, 0, 0), [82.5, 9, true]); assert.equal(await page.isVisible('#npad'), false);
+  await page.waitForSelector('#rest.on'); assert.ok(await page.isVisible('#rest'));
+  // przerwa widoczna także przy otwartej klawiaturze; pole nie chowa się pod nią
+  await page.tap('[data-i="0.2.r"]'); assert.match(await page.textContent('#npr'), /^Przerwa \d:\d\d$/); await page.waitForTimeout(500);
+  assert.ok(await page.evaluate(() => document.activeElement.getBoundingClientRect().bottom < document.getElementById('npad').getBoundingClientRect().top));
+  // przerysowanie treningu w tle nie zamyka klawiatury i nie gubi wartości
+  await k('6'); await page.evaluate(() => renderTrening()); assert.ok(await page.isVisible('#npad')); await k('5'); assert.equal((await npSets(page, 0, 2))[1], 65);
+  // cofnięcie chowa klawiaturę, nie wychodzi z treningu
+  await page.goBack(); await page.waitForFunction(() => !NP.id); assert.equal(await page.evaluate(() => location.hash), '#trening');
+  // masa ciała: puste pole znaczy bez dodatku
+  await page.tap('[data-i="1.0.kg"]'); await k('5'); assert.equal((await npSets(page, 1, 0))[0], 5); await k('-', '-', '-', '-'); assert.ok(!(await npSets(page, 1, 0))[0]);
+  await k('x'); assert.equal(await page.isVisible('#npad'), false);
+  assert.deepEqual(errors, []);
+});
+
+test('klawiatura Forge: pusty ciężar nie zalicza serii, zmiana zakładki chowa, ustawienie ją wyłącza', async () => {
+  const { page, errors } = await openNp();
+  await page.evaluate(() => { S.active.ex[0].s[0].kg = null; renderTrening(); });
+  await page.tap('[data-i="0.0.r"]'); await page.tap('#npad [data-np="ok"]'); await page.waitForTimeout(150);
+  assert.equal((await npSets(page, 0, 0))[2], false); assert.equal(await page.evaluate(() => NP.id), '0.0.kg', 'prowadzi do brakującego ciężaru');
+  await page.evaluate(() => { location.hash = '#postac'; }); await page.waitForFunction(() => !NP.id && !document.body.classList.contains('np')); assert.equal(await page.evaluate(() => location.hash), '#postac');
+  await page.evaluate(() => { S.set.npad = 0; location.hash = '#trening'; route(); }); await page.waitForTimeout(150);
+  assert.equal(await page.getAttribute('[data-i="0.0.kg"]', 'inputmode'), 'decimal'); await page.tap('[data-i="0.0.kg"]'); await page.waitForTimeout(100); assert.equal(await page.isVisible('#npad'), false);
+  // funty: przycisk pokazuje krok w funtach, a zapis zostaje w kg
+  await page.evaluate(() => { S.set.npad = 1; S.set.unit = 'lb'; S.active.ex[0].s[0].kg = 135 / LBF; renderTrening(); }); await page.tap('[data-i="0.0.kg"]');
+  assert.match(await page.textContent('#npad [data-np="+"]'), /^\+5$/); await page.tap('#npad [data-np="+"]'); assert.equal(await page.inputValue('[data-i="0.0.kg"]'), '140');
+  await page.tap('#npad [data-np="x"]'); await page.evaluate(() => { S.set.unit = 'kg'; });
+  // napis przerwy zgadza się z odliczaniem
+  await page.evaluate(() => { document.activeElement.blur(); S.active.ex[0].s[0].kg = 80; renderTrening(); });
+  const lab = await page.textContent('[data-a="rest:0"]'); await page.evaluate(() => document.querySelector('[data-a="ck:0.0"]').click()); assert.equal(await page.evaluate(() => 'przerwa ' + mmss(timer.total)), lab);
   assert.deepEqual(errors, []);
 });
