@@ -1823,3 +1823,18 @@ test('klawiatura Forge: pusty ciężar nie zalicza serii, zmiana zakładki chowa
   const lab = await page.textContent('[data-a="rest:0"]'); await page.evaluate(() => document.querySelector('[data-a="ck:0.0"]').click()); assert.equal(await page.evaluate(() => 'przerwa ' + mmss(timer.total)), lab);
   assert.deepEqual(errors, []);
 });
+
+test('dźwięk: głośno, cicho i bez dźwięku na górze treningu, na kółku przerwy i w Ustawieniach', async () => {
+  const { page, errors } = await openNp();
+  const lv = () => page.evaluate(() => [sndLv(), sndGain()]);
+  assert.deepEqual(await lv(), [2, 1]);
+  await page.tap('.sndb'); assert.deepEqual(await lv(), [1, 0.14]); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Cicho');
+  await page.evaluate(() => { startRest(90, 'x'); tick(); }); await page.waitForSelector('.rrs');
+  await page.tap('.rrs'); assert.equal((await lv())[0], 0); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Bez dźwięku', 'oba przyciski pokazują to samo');
+  assert.equal(await page.evaluate(() => sfxGain.gain.value), 0, 'wyciszenie działa od razu, także na grający dźwięk');
+  // odliczanie nie podmienia przycisków pod palcem
+  assert.equal(await page.evaluate(async () => { const b = document.querySelector('#rest [data-a="r0"]'), t = document.querySelector('#rest .big').textContent; timer.end -= 5000; tick(); return b === document.querySelector('#rest [data-a="r0"]') && t !== document.querySelector('#rest .big').textContent; }), true);
+  await page.evaluate(() => { location.hash = '#wiecej'; }); await page.waitForSelector('[data-sndv="0"].on'); await page.evaluate(() => document.querySelector('[data-sndv="2"]').click()); assert.deepEqual(await lv(), [2, 1]);
+  await page.evaluate(() => { S.set.snd = 0; S.set.sndq = 0; renderWiecej(); }); assert.equal((await lv())[0], 0, 'dawne wyłączenie dźwięku zostaje');
+  assert.deepEqual(errors, []);
+});

@@ -641,7 +641,7 @@ nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24
 @keyframes skp{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .sets input{height:52px!important;font-size:var(--t6)!important}.sets .ck{height:52px;width:100%;padding:0}
 .nxi{flex:1;min-width:0;display:flex;flex-direction:column}.nxi b,.nxi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nxi>.sub:first-child{font-size:var(--t1)}
-.nxb{flex:none}#rest>svg{flex:none;width:44px;height:44px}.sets .th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nxb{flex:none}.rrw{position:relative;flex:none;width:44px;height:44px}.rrw>svg{display:block;width:100%;height:100%}.rrs{position:absolute;inset:-4px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--tx);cursor:pointer}.rrs.off,.sndb.off{color:var(--mu)}.wtc{display:flex;align-items:center;gap:2px}.sndb{flex:none;width:46px;height:44px;margin:-10px 0;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--tx);cursor:pointer}.sets .th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chips+.card:not(.ex):not(.post){margin-top:10px!important}
 .pgp{display:flex;align-items:center;gap:4px;background:none;border:0;color:var(--mu);font:500 var(--t3) var(--fb);cursor:pointer;padding:6px 0}.pgp .chv{width:16px;height:16px}
 .pgd{display:flex;gap:6px}.pgd button{flex:1;min-width:0;min-height:48px;background:var(--s2);border:0;color:var(--mu);font:600 var(--t3) var(--fb);padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
@@ -653,7 +653,7 @@ nav a svg.ico,.frgear svg.ico{fill:currentColor;stroke:none;width:24px;height:24
 #exp{border:0;background:var(--s2);border-radius:0;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}#exps{border-radius:0;border:0;background:var(--s1)}
 .sheet{border-radius:0;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
 :root{--ilf:#202736;--ild:#181d28;--ilh:#2f384a;--ilo:#465068}html.lt{--ilf:#c5ccd9;--ild:#9aa3b5;--ilh:#e6eaf2;--ilo:#3a4256}.illw{display:flex;justify-content:center;margin:14px 0 10px}.ill{max-width:55%;height:auto;display:block;opacity:.9}.frempty .illw{margin-top:4px}
-#rest .rtx{flex:none}#rest .rtx .sub{white-space:nowrap}#rest .btn.sm{flex:none;padding-left:12px;padding-right:12px;min-width:0}@media(max-width:360px){#rest{gap:8px;padding:10px}#rest [data-a="r-30"]{display:none}#rest>svg{width:38px;height:38px}}
+#rest .rtx{flex:none}#rest .rtx .sub{white-space:nowrap}#rest .btn.sm{flex:none;padding-left:12px;padding-right:12px;min-width:0}@media(max-width:360px){#rest{gap:8px;padding:10px}#rest [data-a="r-30"]{display:none}.rrw{width:38px;height:38px}}
 .medal span{display:flex;align-items:center;justify-content:center;width:100%;height:100%}.medal span .ico{width:var(--is,52%);height:var(--is,52%);flex:none}
 html.lt #rest{background:#fffffff2;border-color:var(--line);box-shadow:0 4px 18px #1d243322}
 .seas{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 14px;cursor:pointer}.seasl{flex:1;font-weight:700}.gl{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.gl:last-of-type{border-bottom:0}.livec{padding:10px 14px}.livd{width:10px;height:10px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 3px #3fbf7f33;flex:none}
@@ -1746,7 +1746,9 @@ function tick(){
   el.dataset.h='';
   const left=Math.max(0,Math.ceil((timer.end-Date.now())/1000)); el.classList.add('on'); if(timer.shown===left&&el.innerHTML)return; timer.shown=left;
   const R=19,C=2*Math.PI*R,k=left/timer.total;
-  el.innerHTML=`<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--s3)" stroke-width="5"/><circle cx="24" cy="24" r="${R}" fill="none" stroke="${left?'var(--ac)':'var(--ok)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k)}" transform="rotate(-90 24 24)"/></svg>
+  /* co sekundę zmieniamy tylko cyfry i kółko; przyciski zostają te same, żeby dotknięcie nie przepadło */
+  const rr=el.querySelector('.rrg');if(rr){rr.style.stroke=left?'var(--ac)':'var(--ok)';rr.setAttribute('stroke-dashoffset',C*(1-k));el.querySelector('.rtx .big').textContent=mmss(left);el.querySelector('.rtx .sub').textContent=left?'Przerwa':'Czas na serię'}else
+  el.innerHTML=`<div class="rrw"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="${R}" fill="none" stroke="var(--s3)" stroke-width="5"/><circle class="rrg" cx="24" cy="24" r="${R}" fill="none" style="stroke:${left?'var(--ac)':'var(--ok)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k)}" transform="rotate(-90 24 24)"/></svg><button class="rrs${sndLv()?'':' off'}" data-snd="18" aria-label="Dźwięk: ${SNDN[sndLv()]}">${sndIco(18)}</button></div>
   <div class="rtx"><div class="big" style="font-size:var(--t8)">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</div><div class="sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${left?'Przerwa':'Czas na serię'}</div></div><span class="sp"></span>
   <button class="btn ghost sm" data-a="r-30">−15</button><button class="btn ghost sm" data-a="r+30">+15</button><button class="btn sm" data-a="r0">Pomiń</button>`;
   if(!left&&Date.now()-timer.end>6000){timer=null;el.classList.remove('on');return}
@@ -2025,7 +2027,7 @@ function renderTrening(){
     return;
   }
   const done=a.ex.reduce((n,x)=>n+x.s.filter(s=>s.done).length,0), total=a.ex.reduce((n,x)=>n+x.s.length,0);
-  v.innerHTML=`<div class="row wthd"><div class="wtt"><h1 data-a="ren"${/\S{13,}/.test(a.title)?' class="brk"':''} style="cursor:pointer">${esc(a.title)} <span style="color:var(--mu)">${ic('edytuj','ii')}</span></h1><div class="sub" id="clock"></div></div><span class="sp"></span><button class="btn ghost sm musb" data-a="musd" aria-label="Mięśnie w tym treningu"><i class="nvi" style="--m:url(${UI.nav_postac||''})"></i>Mięśnie</button><button class="btn sm" data-a="finish">Zakończ</button></div>
+  v.innerHTML=`<div class="row wthd"><div class="wtt"><h1 data-a="ren"${/\S{13,}/.test(a.title)?' class="brk"':''} style="cursor:pointer">${esc(a.title)} <span style="color:var(--mu)">${ic('edytuj','ii')}</span></h1><div class="wtc"><div class="sub" id="clock"></div><button class="sndb${sndLv()?'':' off'}" data-snd="19" aria-label="Dźwięk: ${SNDN[sndLv()]}">${sndIco(19)}</button></div></div><span class="sp"></span><button class="btn ghost sm musb" data-a="musd" aria-label="Mięśnie w tym treningu"><i class="nvi" style="--m:url(${UI.nav_postac||''})"></i>Mięśnie</button><button class="btn sm" data-a="finish">Zakończ</button></div>
   <div class="livefrom" id="livefrom"${LIVE.from&&LIVE.from.length?'':' hidden'}><b>Doping</b> Dopingują Cię: <span>${esc((LIVE.from||[]).join(', '))}</span></div>
   ${actStale(a)?`<div class="tip" style="margin-top:10px">Ten trening chyba się skończył, tylko nikt nie kliknął Zakończ. Po zakończeniu zapiszemy go z dniem i godziną ostatniej serii, a nie z dzisiejszą.</div>`:''}
   <div class="bar" style="margin:12px 0"><i style="width:${total?done/total*100:0}%;background:var(--ac)"></i></div>
@@ -3390,7 +3392,7 @@ function renderWiecej(){
    ${sw('tg:unitlb','Ciężary w funtach (lb)',LB(),'Zamiast kilogramów: serie, rekordy, progi i masa ciała')}
    ${sw('tg:wake','Ekran nie gaśnie podczas treningu',S.set.wake!==0)}
    ${sw('tg:npad','Klawiatura Forge przy seriach',S.set.npad!==0,'Duże cyfry, plus i minus. Po wyłączeniu wraca klawiatura telefonu')}
-   ${sw('tg:snd','Dźwięki (koniec przerwy, losowanie)',S.set.snd!==0)}
+   <div class="sub" style="margin:10px 0 4px">Dźwięki</div><div class="seg">${[2,1,0].map(v=>`<button class="${sndLv()===v?'on':''}" data-sndv="${v}">${SNDN[v]}</button>`).join('')}</div>
    ${sw('tg:coach','Plan i podpowiedzi trenera',coachOn(),'Plan na tydzień, gotowe programy, gotowość partii i lżejsze tygodnie')}
   </div>
   <h2 class="sgt">Powiadomienia</h2><div class="sgg">
@@ -3495,17 +3497,28 @@ function exportCSV(){
 let undoFn=null;
 function withUndo(msg,op){const snap=JSON.stringify(S);op();undoFn=()=>{S=JSON.parse(snap);registerCustom();save();build();timer=null;route()};toast(`<b>${msg}</b> <button class="btn sm" data-a="undo" style="margin-left:8px;padding:6px 12px">Cofnij</button>`,7000)}
 /* dźwięk, wibracja, powiadomienie */
-let actx=null,rt=null;
+let actx=null,rt=null,sfxGain=null;
 function unlockAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
 document.addEventListener('click',unlockAudio,true);document.addEventListener('touchstart',unlockAudio,true);
 /* 4.16: wspólny tor dźwięku z kompresorem, żeby było głośno, ale bez trzasków */
 let sfxOut=null;
-function sfx(){if(!actx)return null;if(!sfxOut){const c=actx.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=8;c.ratio.value=5;c.attack.value=.002;c.release.value=.15;const g=actx.createGain();g.gain.value=1.6;const ws=actx.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.4)/Math.tanh(1.4)*.97}ws.curve=cv;c.connect(g);g.connect(ws);ws.connect(actx.destination);sfxOut=c}return sfxOut}
+function sfx(){if(!actx)return null;if(!sfxOut){const c=actx.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=8;c.ratio.value=5;c.attack.value=.002;c.release.value=.15;const g=actx.createGain();g.gain.value=1.6;const ws=actx.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.4)/Math.tanh(1.4)*.97}ws.curve=cv;c.connect(g);g.connect(ws);sfxGain=actx.createGain();sfxGain.gain.value=sndGain();ws.connect(sfxGain);sfxGain.connect(actx.destination);sfxOut=c}return sfxOut}
 /* dzwonek: kilka alikwotów jak w prawdziwym dzwonku, szybki atak i długie wybrzmienie */
 function bell(f,t0,vol,len){const o=sfx();if(!o)return;[[1,1],[2.01,.42],[3.02,.2],[4.1,.09]].forEach(([m,a])=>{const os=actx.createOscillator(),g=actx.createGain();os.type='sine';os.frequency.value=f*m;
   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol*a,t0+.006);g.gain.exponentialRampToValueAtTime(.0001,t0+len/(m*.7));os.connect(g);g.connect(o);os.start(t0);os.stop(t0+len+.05)})}
 /* koniec przerwy: dwa krótkie i jeden wysoki, dwa razy, głośno */
 function beep(){if(S.set.snd===0)return;try{unlockAudio();if(!actx)return;const t=actx.currentTime+.02;[[0,988],[.2,988],[.4,1319],[1.05,988],[1.25,988],[1.45,1319]].forEach(([d,f],i)=>bell(f,t+d,i%3===2?.95:.75,i%3===2?1.1:.45))}catch(e){}}
+/* głośność (5.4): 2 głośno, 1 cicho, 0 bez dźwięku; jeden przełącznik dla całej aplikacji, działa też w środku dźwięku */
+const sndLv=()=>S.set.snd===0?0:S.set.sndq?1:2;
+const SNDI=['<path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>','<path d="M16 9.5a3.6 3.6 0 0 1 0 5"/>','<path d="M16 9.5a3.6 3.6 0 0 1 0 5M18.6 7a7.2 7.2 0 0 1 0 10"/>'];
+const sndIco=(n=20)=>`<svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>${SNDI[sndLv()]}</svg>`;
+const SNDN=['Bez dźwięku','Cicho','Głośno'];
+const sndGain=()=>[0,.14,1][sndLv()];
+function sndSet(v){S.set.snd=v?1:0;S.set.sndq=v===1?1:0;save();unlockAudio();if(sfxGain)try{sfxGain.gain.setValueAtTime(sndGain(),actx.currentTime)}catch(e){}
+  if(v)try{sfx();const t=actx.currentTime+.02;bell(988,t,.75,.4);bell(1319,t+.18,.8,.7)}catch(e){}
+  $$('[data-snd]').forEach(b=>{b.innerHTML=sndIco(+b.dataset.snd);b.setAttribute('aria-label','Dźwięk: '+SNDN[v]);b.classList.toggle('off',!v)})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-snd],[data-sndv]');if(!b)return;if(b.dataset.sndv){sndSet(+b.dataset.sndv);$$('[data-sndv]').forEach(x=>x.classList.toggle('on',x===b));return}
+  const v=(sndLv()+2)%3;sndSet(v);toast(`<b>${SNDN[v]}</b>${v||!navigator.vibrate?'':'<br>Zostaje wibracja.'}`)});
 function restAlert(){beep();try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}
   if(document.hidden&&S.set.notif&&window.Notification&&Notification.permission==='granted'){try{const t='Przerwa skończona',o={body:timer&&timer.label?'Czas na następną serię: '+timer.label:'Czas na następną serię',tag:'forge-rest'};if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{});else new Notification(t,o)}catch(e){}}}
 /* Wake Lock: ekran nie gaśnie podczas treningu */

@@ -6,20 +6,20 @@
   async function ensure(){
     try{
       if(!asked){asked=true;const p=await LN.checkPermissions();if(p.display!=='granted')await LN.requestPermissions();
-        try{await LN.createChannel({id:'rest',name:'Koniec przerwy',description:'Powiadomienie, gdy przerwa między seriami się kończy',importance:5,visibility:1,vibration:true,sound:'default'})}catch(e){}
+        try{await LN.createChannel({id:'rest',name:'Koniec przerwy',description:'Powiadomienie, gdy przerwa między seriami się kończy',importance:5,visibility:1,vibration:true,sound:'default'});await LN.createChannel({id:'rest_low',name:'Koniec przerwy bez dźwięku',importance:2,visibility:1})}catch(e){}
         try{const x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=='granted'){toast('<b>Włącz dokładne alarmy</b><br>Bez tego powiadomienie o końcu przerwy może się spóźnić.');await LN.changeExactNotificationSetting()}}catch(e){}}
       return true}catch(e){return false}
   }
   const RT=C.Plugins&&C.Plugins.RestTimer;
   if(RT){
     // minutnik na ekranie blokady: odliczanie, +15 s i Pomiń działają bez otwierania aplikacji
-    let sent=0,skipSeen=0;
+    let sent=0,sentQ=false,skipSeen=0;
     setInterval(async()=>{
       if(!timer){if(sent){sent=0;try{await RT.stop()}catch(e){}}return}
       // koniec przerwy: przy otwartej aplikacji alarm gra w aplikacji, przy schowanej zostaje powiadomienie systemowe
       if(timer.done||timer.end<=Date.now()+500){if(sent&&!document.hidden&&timer.end<=Date.now()){sent=0;setTimeout(()=>{RT.stop().catch(()=>{})},1500)}return}
-      if(sent===timer.end)return;sent=timer.end;if(!(await ensure()))return;
-      try{await RT.start({end:timer.end,label:timer.label||''})}catch(e){}
+      const quiet=S.set.snd===0;if(sent===timer.end&&sentQ===quiet)return;sent=timer.end;sentQ=quiet;if(!(await ensure()))return;
+      try{await RT.start({end:timer.end,label:timer.label||'',quiet})}catch(e){}
     },800);
     // po powrocie do aplikacji przejmij zmiany z ekranu blokady
     document.addEventListener('visibilitychange',async()=>{if(document.hidden||!timer)return;try{const r=await RT.get();
@@ -32,7 +32,7 @@
     if(sched===timer.end)return; sched=timer.end;
     if(!(await ensure()))return;
     try{await LN.cancel({notifications:[{id:ID}]});
-      await LN.schedule({notifications:[{id:ID,title:'Przerwa skończona',body:timer.label?'Następna seria: '+timer.label:'Czas na następną serię',schedule:{at:new Date(timer.end),allowWhileIdle:true},channelId:'rest'}]})}catch(e){}
+      await LN.schedule({notifications:[{id:ID,title:'Przerwa skończona',body:timer.label?'Następna seria: '+timer.label:'Czas na następną serię',schedule:{at:new Date(timer.end),allowWhileIdle:true},channelId:S.set.snd===0?'rest_low':'rest'}]})}catch(e){}
   }
   setInterval(schedule,800);
 })();

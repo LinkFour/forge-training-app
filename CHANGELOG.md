@@ -6,8 +6,10 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ### Dodane
 - Klawiatura Forge przy seriach: duże cyfry, plus i minus, „Jak ostatnio” i „Seria zrobiona” w jednym miejscu. Można ją wyłączyć w Ustawieniach.
+- Głośnik na górze treningu i na kółku przerwy: głośno, cicho albo bez dźwięku.
 
 ### Poprawione
+- Wyłączone dźwięki są wyłączone także przy zablokowanym telefonie. Zostaje wibracja.
 - Napis z długością przerwy zgadza się z odliczaniem także przy ciężkiej sztandze.
 - Ciężar w polu serii pokazuje się dokładnie, np. 91,25 zamiast 91.3.
 
