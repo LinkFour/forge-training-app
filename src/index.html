@@ -377,7 +377,7 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .qr.qnew.qt-r,.qr.qnew.qt-e,.qr.qnew.qt-l{box-shadow:0 0 0 1px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 45%,transparent);border-radius:10px;transition:box-shadow 1.6s}
 /* 5.4: zamrożenie serii */
 .frzp{position:fixed;inset:0;z-index:88;display:grid;place-items:center;padding:20px;background:rgba(6,8,13,.72);opacity:0;transition:opacity .2s}.frzp:focus{outline:0}.frzp.on{opacity:1}.frzc{width:min(100%,350px);box-sizing:border-box;padding:26px 22px 18px;text-align:center;border-radius:24px;background:radial-gradient(110% 60% at 50% 0,rgba(106,168,255,.26),transparent 70%),var(--s1);border:1px solid color-mix(in srgb,#6aa8ff 45%,var(--line));transform:scale(.92);transition:transform .28s cubic-bezier(.2,1.4,.4,1)}.frzp.on .frzc{transform:none}
-.frzf{position:relative;width:132px;height:132px;margin:0 auto 10px;filter:drop-shadow(0 0 26px rgba(106,168,255,.45))}.frzf img{width:100%;height:100%;object-fit:contain;display:block}.frzf b{position:absolute;left:0;right:0;bottom:16px;font:800 46px/1 var(--fd);color:#fff;text-shadow:0 2px 10px rgba(8,20,50,.85)}.frzf.ok{animation:frzok .6s cubic-bezier(.2,1.6,.4,1)}@keyframes frzok{0%{transform:scale(.8)}55%{transform:scale(1.12)}}
+.frzf{position:relative;width:132px;height:132px;margin:0 auto 10px;filter:drop-shadow(0 0 26px rgba(106,168,255,.45))}.frzf img{width:100%;height:100%;object-fit:contain;display:block}.frzf b{position:absolute;left:0;right:0;bottom:15px;font:800 46px/1 var(--fd);color:#0c2a78;text-shadow:0 0 10px rgba(255,255,255,.75)}.frzf.ok{animation:frzok .6s cubic-bezier(.2,1.6,.4,1)}@keyframes frzok{0%{transform:scale(.8)}55%{transform:scale(1.12)}}
 .frzc h2{font:700 28px/1.15 var(--fd);margin:0 0 8px}.frzc p{margin:0 0 18px;color:var(--mu);line-height:1.45}.frzc p b{color:var(--tx)}.frzc .btn{width:100%}.frzc .lnk{display:block;margin:12px auto 0;min-height:40px;color:var(--mu)}
 .frzb{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#6aa8ff 45%,var(--line));background:color-mix(in srgb,#6aa8ff 12%,var(--s1));color:inherit;font:inherit;text-align:left;cursor:pointer}.frzb>span:nth-child(2){flex:1}.frzb b{display:block;font-size:var(--t3)}.frzb small{color:var(--mu);font-size:var(--t2)}
 /* 5.4: klawiatura serii */
@@ -3708,7 +3708,7 @@ const wkW=n=>n+' '+plN(n,'tydzień','tygodnie','tygodni');
 const frzBtn=()=>{const o=frzOffer();return o?`<button class="frzb" data-frz="open">${flame(16,1.1)}<span><b>Możesz zachować serię ${wkW(o.n)}</b><small>Do niedzieli</small></span><i class="lch"></i></button>`:''};
 let frzSeen=0;
 function frzShow(){const o=frzOffer();if(!o||$('.frzp'))return;const d=document.createElement('div');d.className='frzp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Zachowanie serii');
-  const im=UI.fl4;d.innerHTML=`<div class="frzc"><div class="frzf">${im?`<img src="${im}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Zachować serię?</h2><p>W zeszłym tygodniu zabrakło treningów, ale masz <b>zamrożenie</b> i Twoje ${wkW(o.n)} może zostać. Dostajesz je po każdych ${FRZN} tygodniach z rzędu.</p><button class="btn" data-frz="yes">Zachowaj serię</button><button class="lnk" data-frz="no">Nie, zacznę od nowa</button></div>`;
+  const im=UI.frz||UI.fl4;d.innerHTML=`<div class="frzc"><div class="frzf">${im?`<img src="${im}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Zachować serię?</h2><p>W zeszłym tygodniu zabrakło treningów, ale masz <b>zamrożenie</b> i Twoje ${wkW(o.n)} może zostać. Dostajesz je po każdych ${FRZN} tygodniach z rzędu.</p><button class="btn" data-frz="yes">Zachowaj serię</button><button class="lnk" data-frz="no">Nie, zacznę od nowa</button></div>`;
   document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));d.tabIndex=-1;d.focus({preventScroll:true})}
 function frzHide(){const d=$('.frzp');if(!d)return;d.classList.remove('on');setTimeout(()=>d.remove(),220)}
 /* samo wyskakuje raz na dany tydzień, nigdy w trakcie treningu ani na innym okienku */
@@ -3717,7 +3717,7 @@ document.addEventListener('click',ev=>{const d=$('.frzp');if(d&&ev.target===d){f
   if(a==='open'){frzShow();return}const o=frzOffer();
   if(a==='no'){if(o){S.set.frx=o.wk;save()}frzHide();return}
   if(a==='yes'&&o){S.set.frz=(S.set.frz||[]).concat(o.wk).slice(-60);save();const c=$('.frzc');
-    c.innerHTML=`<div class="frzf ok">${UI.fl4?`<img src="${UI.fl4}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Seria uratowana</h2><p>${wkW(streaks().cur)} z rzędu. Kolejne zamrożenie dostaniesz po następnych ${FRZN} tygodniach.</p><button class="btn" data-frz="ok">Super</button>`;
+    c.innerHTML=`<div class="frzf ok">${UI.frz?`<img src="${UI.frz}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Seria uratowana</h2><p>${wkW(streaks().cur)} z rzędu. Kolejne zamrożenie dostaniesz po następnych ${FRZN} tygodniach.</p><button class="btn" data-frz="ok">Super</button>`;
     try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}if(sndLv())try{unlockAudio();const t=actx.currentTime+.02;[[0,784],[.12,988],[.24,1319]].forEach(([x,f])=>bell(f,t+x,.4,.8))}catch(e){}
     frPush();route();return}
   if(a==='ok')frzHide()});

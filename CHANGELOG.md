@@ -4,6 +4,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+### Poprawione
+- Ostry płomień i czytelna liczba w okienku zamrożenia serii.
+
 ## [5.4.0] - 2026-12-28
 
 ### Dodane
