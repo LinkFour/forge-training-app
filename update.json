@@ -1,8 +1,10 @@
 {
-  "v": "5.3.2",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.3.2/forge-v5.3.2.apk",
+  "v": "5.4.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.4.0/forge-v5.4.0.apk",
   "notes": [
-    "Podsumowanie roku nie znika po krzyżyku, zostaje jako mały pasek",
-    "Znajdziesz je też na samej górze Ustawień"
+    "Klawiatura Forge przy seriach: duże cyfry, plus i minus, Jak ostatnio",
+    "Zamrożenie serii: po 4 tygodniach z rzędu uratujesz opuszczony tydzień",
+    "Głośnik w treningu: głośno, cicho albo bez dźwięku",
+    "Wyłączony dźwięk milczy też przy zablokowanym telefonie"
   ]
 }
