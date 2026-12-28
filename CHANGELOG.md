@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-28
+
 ### Dodane
 - Klawiatura Forge przy seriach: duże cyfry, plus i minus, „Jak ostatnio” i „Seria zrobiona” w jednym miejscu. Można ją wyłączyć w Ustawieniach.
 - Zamrożenie serii: 4 tygodnie z rzędu dają jedno. Gdy opuścisz tydzień, aplikacja sama zapyta, czy zachować serię. Kolejne po następnych 4 tygodniach.
