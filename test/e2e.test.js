@@ -1838,3 +1838,27 @@ test('dźwięk: głośno, cicho i bez dźwięku na górze treningu, na kółku p
   await page.evaluate(() => { S.set.snd = 0; S.set.sndq = 0; renderWiecej(); }); assert.equal((await lv())[0], 0, 'dawne wyłączenie dźwięku zostaje');
   assert.deepEqual(errors, []);
 });
+
+test('zamrożenie serii: okienko po opuszczonym tygodniu, zachowanie, odmowa i zasada 4 tygodni', async () => {
+  const { page, errors } = await openApp(browser);
+  // tygodnie wstecz (0 = bieżący): po 2 treningi w każdym
+  const weeks = async (L) => { const ds = await page.evaluate((L) => L.flatMap((n) => { const t = new Date(mondayKey(Date.now()) + 'T12:00').getTime() - n * 7 * DAY; return [dstr(t), dstr(t + DAY)]; }), L); const W = []; for (const d of ds) W.push(await workout(page, d, [['bench', [[60, 8]]]])); await seed(page, W.reverse()); };
+  const cur = () => page.evaluate(() => [streaks().cur, streaks().best, !!frzOffer()]);
+  await weeks([2, 3, 4]); assert.deepEqual(await cur(), [0, 3, false], '3 tygodnie to za mało');
+  await page.evaluate(() => { frzSeen = 1; }); await weeks([2, 3, 4, 5, 6, 7, 8]); assert.deepEqual(await cur(), [0, 7, true]);
+  await page.evaluate(() => { frzSeen = 0; location.hash = '#trening'; }); await page.waitForSelector('.frzp.on', { timeout: 4000 }); assert.match(await page.textContent('.frzp'), /Twoje 7 tygodni może zostać/);
+  // dotknięcie tła niczego nie rozstrzyga; w „Ten tydzień” dalej można wrócić
+  await page.mouse.click(8, 8); await page.waitForSelector('.frzp', { state: 'detached' }); assert.deepEqual(await cur(), [0, 7, true]);
+  await page.evaluate(() => { location.hash = '#postac'; }); await page.click('.frzb'); await page.click('.frzp [data-frz="no"]'); await page.waitForSelector('.frzp', { state: 'detached' });
+  await page.evaluate(() => { frzSeen = 0; route(); }); await page.waitForTimeout(1200); assert.equal(await page.$$eval('.frzp', (x) => x.length), 0, 'po odmowie samo nie wraca');
+  await page.click('.frzb'); await page.click('.frzp [data-frz="yes"]'); assert.match(await page.textContent('.frzp'), /7 tygodni z rzędu/); await page.click('.frzp [data-frz="ok"]');
+  assert.deepEqual(await cur(), [7, 7, false]); await page.waitForSelector('.frzb', { state: 'detached' });
+  await page.evaluate(() => { frzSeen = 1; }); await weeks([0, 2, 3, 4, 5, 6, 7, 8]); assert.deepEqual(await cur(), [8, 8, false], 'po zamrożeniu seria rośnie dalej');
+  // drugie zamrożenie dopiero po 4 kolejnych tygodniach; odznaka z celem nie korzysta z zamrożeń
+  await weeks([2, 3, 4, 6, 7, 8, 9]); await page.evaluate(() => { S.set.frz = [prevWk(prevWk(prevWk(prevWk(prevWk(mondayKey(Date.now()))))))]; }); assert.deepEqual(await cur(), [0, 7, false]);
+  await weeks([2, 3, 4, 5, 7, 8, 9, 10]); await page.evaluate(() => { const k = (n) => { let x = mondayKey(Date.now()); while (n--) x = prevWk(x); return x; }; S.set.frz = [k(6)]; }); assert.deepEqual(await cur(), [0, 8, true]);
+  assert.equal(await page.evaluate(() => streaks(2).best), 4);
+  // w trakcie treningu nie przeszkadza
+  await page.evaluate(() => { delete S.set.frx; startWorkout('A', ['bench']); frzSeen = 0; frzMaybe(); }); await page.waitForTimeout(1100); assert.equal(await page.$$eval('.frzp', (x) => x.length), 0);
+  assert.deepEqual(errors, []);
+});

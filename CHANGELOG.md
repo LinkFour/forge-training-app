@@ -6,6 +6,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ### Dodane
 - Klawiatura Forge przy seriach: duże cyfry, plus i minus, „Jak ostatnio” i „Seria zrobiona” w jednym miejscu. Można ją wyłączyć w Ustawieniach.
+- Zamrożenie serii: 4 tygodnie z rzędu dają jedno. Gdy opuścisz tydzień, aplikacja sama zapyta, czy zachować serię. Kolejne po następnych 4 tygodniach.
 - Głośnik na górze treningu i na kółku przerwy: głośno, cicho albo bez dźwięku.
 
 ### Poprawione

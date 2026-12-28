@@ -375,6 +375,11 @@ html.lt .knurl{background-image:repeating-linear-gradient(45deg,#0000000d 0 1px,
 .qr.qnew{animation:qnew .7s cubic-bezier(.2,1.5,.4,1)}@keyframes qnew{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
 .qr.qout{animation:qout .3s ease-in forwards}@keyframes qout{to{transform:rotateX(90deg);opacity:0}}
 .qr.qnew.qt-r,.qr.qnew.qt-e,.qr.qnew.qt-l{box-shadow:0 0 0 1px var(--qc),0 0 26px color-mix(in srgb,var(--qc) 45%,transparent);border-radius:10px;transition:box-shadow 1.6s}
+/* 5.4: zamrożenie serii */
+.frzp{position:fixed;inset:0;z-index:88;display:grid;place-items:center;padding:20px;background:rgba(6,8,13,.72);opacity:0;transition:opacity .2s}.frzp:focus{outline:0}.frzp.on{opacity:1}.frzc{width:min(100%,350px);box-sizing:border-box;padding:26px 22px 18px;text-align:center;border-radius:24px;background:radial-gradient(110% 60% at 50% 0,rgba(106,168,255,.26),transparent 70%),var(--s1);border:1px solid color-mix(in srgb,#6aa8ff 45%,var(--line));transform:scale(.92);transition:transform .28s cubic-bezier(.2,1.4,.4,1)}.frzp.on .frzc{transform:none}
+.frzf{position:relative;width:132px;height:132px;margin:0 auto 10px;filter:drop-shadow(0 0 26px rgba(106,168,255,.45))}.frzf img{width:100%;height:100%;object-fit:contain;display:block}.frzf b{position:absolute;left:0;right:0;bottom:16px;font:800 46px/1 var(--fd);color:#fff;text-shadow:0 2px 10px rgba(8,20,50,.85)}.frzf.ok{animation:frzok .6s cubic-bezier(.2,1.6,.4,1)}@keyframes frzok{0%{transform:scale(.8)}55%{transform:scale(1.12)}}
+.frzc h2{font:700 28px/1.15 var(--fd);margin:0 0 8px}.frzc p{margin:0 0 18px;color:var(--mu);line-height:1.45}.frzc p b{color:var(--tx)}.frzc .btn{width:100%}.frzc .lnk{display:block;margin:12px auto 0;min-height:40px;color:var(--mu)}
+.frzb{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:9px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#6aa8ff 45%,var(--line));background:color-mix(in srgb,#6aa8ff 12%,var(--s1));color:inherit;font:inherit;text-align:left;cursor:pointer}.frzb>span:nth-child(2){flex:1}.frzb b{display:block;font-size:var(--t3)}.frzb small{color:var(--mu);font-size:var(--t2)}
 /* 5.4: klawiatura serii */
 #npad{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;padding:6px 14px calc(env(safe-area-inset-bottom,0px) + 12px);background:var(--s1);border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);user-select:none;-webkit-user-select:none;touch-action:manipulation}#npad.on{display:block;animation:npin .18s ease-out}@keyframes npin{from{transform:translateY(30%);opacity:.4}}
 body.np main{padding-bottom:460px}body.np .sets input:focus{background:color-mix(in srgb,var(--ac) 24%,var(--s2))}body.np .sets input::selection{background:color-mix(in srgb,var(--ac) 55%,transparent);color:inherit}body.np #rest,body.np #actbar{display:none!important}
@@ -1888,7 +1893,7 @@ function yearData(y){if(YRC&&YRC.y===y&&YRC.all===ALL)return YRC;const L=ALL.fil
       if(!(e&&e.cv==='tm')){W.forEach(q=>{D.reps+=+q[1]||0;if(!(e&&e.asst))D.kg+=(+q[0]||0)*(+q[1]||0)})}
       if(e){const k=Math.max(...W.map(q=>recKg(e,+q[0]||0)));if(k>0&&e.cv!=='bw')o.kg.push(k);e.pr.forEach(m=>D.musN[m]=(D.musN[m]||0)+W.length);(e.se||[]).forEach(m=>D.musN[m]=(D.musN[m]||0)+W.length/2)}})});
   D.prs=new Set(A.prs.filter(q=>new Date(q.ts).getFullYear()===y).map(q=>q.ts+q.n)).size;
-  const K=Object.keys(wk).filter(k=>wk[k]>=SERMIN).sort();let run=0,pv=0;K.forEach(k=>{const t=Date.parse(k+'T12:00');run=pv&&Math.round((t-pv)/DAY)===7?run+1:1;pv=t;D.best=Math.max(D.best,run)});
+  const fz=(S.set.frz||[]).filter(k=>!(wk[k]>=SERMIN)),K=Object.keys(wk).filter(k=>wk[k]>=SERMIN).concat(fz).sort();let run=0,pv=0;K.forEach(k=>{const t=Date.parse(k+'T12:00'),c=wk[k]>=SERMIN?1:0;run=pv&&Math.round((t-pv)/DAY)===7?run+c:c;pv=t;D.best=Math.max(D.best,run)});
   const X=Object.values(ex);D.fav=X.slice().sort((a,b)=>b.ses-a.ses||b.sets-a.sets)[0]||null;D.exn=X.length;
   /* największy postęp: od pierwszego treningu w roku do najlepszego; liczą się i kilogramy, i procenty */
   X.forEach(o=>{if(o.kg.length<4)return;const a=o.kg[0],b=Math.max(...o.kg),g=b-a;if(g>0&&(!D.jump||g*g/a>D.jump.v))D.jump={v:g*g/a,n:o.n,a,b}});
@@ -3075,7 +3080,7 @@ function renderPostac(mode=S._mode||'ready'){
    </div>
   <div class="card wkcard"><div class="row" style="align-items:baseline"><h3 style="flex:1">Ten tydzień${wk.cur>=2?` <span class="flc">${flame(wk.cur,1.15)}${wk.cur} tyg.</span>`:''}</h3><span class="wkn"><b>${wk.thisWk}</b> / ${wk.goal}</span></div>
    <div class="bar" style="margin:8px 0 6px"><i style="width:${Math.min(100,wk.thisWk/wk.goal*100)}%;background:${left?'var(--ac)':'var(--ok)'}"></i></div>
-   <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' Seria: '+wk.cur+' '+plN(wk.cur,'tydzień','tygodnie','tygodni')+' z rzędu. Liczy się każdy tydzień z co najmniej 2 treningami.':''}</div>
+   <div class="sub" style="margin-bottom:12px">${left?(wk.thisWk?'Jeszcze '+nT(left)+' do celu.':'Cel na ten tydzień: '+nT(wk.goal)+'.'):'Cel tygodnia zrobiony. Dobra robota!'}${wk.cur?' Seria: '+wk.cur+' '+plN(wk.cur,'tydzień','tygodnie','tygodni')+' z rzędu. Liczy się każdy tydzień z co najmniej 2 treningami'+((S.set.frz||[]).includes(prevWk(mondayKey(Date.now())))?', a zeszły jest zamrożony':'')+'.':''}</div>${frzBtn()}
    <div id="mcal">${monthCal()}</div></div>${questCard()}`;
   $('#mctg').onclick=()=>{S._mcOpen=!S._mcOpen;renderPostac(mode)};
   $$('#modes .chip').forEach(c=>c.onclick=()=>renderPostac(c.dataset.mode));
@@ -3694,14 +3699,38 @@ async function wgDraw(kind,w,h,k,d){
     else{font(FB,500,lsz);txt('Pojawi się, gdy pobijesz ciężar.',p,ry+lsz*1.7,MU)}}
   return cv}
 
+/* ---- zamrożenie serii (5.4): 4 tygodnie z rzędu dają jedno; ratuje ostatni opuszczony tydzień, potem zbiera się od nowa ---- */
+const FRZN=4,prevWk=k=>mondayKey(new Date(k+'T12:00:00').getTime()-7*DAY);
+function frzOffer(){if(!ALL.length)return null;const m=weekCounts(),fz=new Set(S.set.frz||[]),wk=prevWk(mondayKey(Date.now()));if((m[wk]||0)>=SERMIN||fz.has(wk))return null;
+  let k=prevWk(wk),n=0,free=0,used=false;for(;;){if((m[k]||0)>=SERMIN){n++;if(!used)free++}else if(fz.has(k))used=true;else break;k=prevWk(k)}
+  return free>=FRZN?{wk,n}:null}
+const wkW=n=>n+' '+plN(n,'tydzień','tygodnie','tygodni');
+const frzBtn=()=>{const o=frzOffer();return o?`<button class="frzb" data-frz="open">${flame(16,1.1)}<span><b>Możesz zachować serię ${wkW(o.n)}</b><small>Do niedzieli</small></span><i class="lch"></i></button>`:''};
+let frzSeen=0;
+function frzShow(){const o=frzOffer();if(!o||$('.frzp'))return;const d=document.createElement('div');d.className='frzp';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Zachowanie serii');
+  const im=UI.fl4;d.innerHTML=`<div class="frzc"><div class="frzf">${im?`<img src="${im}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Zachować serię?</h2><p>W zeszłym tygodniu zabrakło treningów, ale masz <b>zamrożenie</b> i Twoje ${wkW(o.n)} może zostać. Dostajesz je po każdych ${FRZN} tygodniach z rzędu.</p><button class="btn" data-frz="yes">Zachowaj serię</button><button class="lnk" data-frz="no">Nie, zacznę od nowa</button></div>`;
+  document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));d.tabIndex=-1;d.focus({preventScroll:true})}
+function frzHide(){const d=$('.frzp');if(!d)return;d.classList.remove('on');setTimeout(()=>d.remove(),220)}
+/* samo wyskakuje raz na dany tydzień, nigdy w trakcie treningu ani na innym okienku */
+function frzMaybe(){if(frzSeen||S.active||document.hidden)return;const o=frzOffer();if(!o||S.set.frx===o.wk)return;if($('#sheet').classList.contains('on')||$('#boot')||$('.yr')||$('.frzp'))return;frzSeen=1;frzShow()}
+document.addEventListener('click',ev=>{const d=$('.frzp');if(d&&ev.target===d){frzHide();return}const b=ev.target.closest('[data-frz]');if(!b)return;const a=b.dataset.frz;
+  if(a==='open'){frzShow();return}const o=frzOffer();
+  if(a==='no'){if(o){S.set.frx=o.wk;save()}frzHide();return}
+  if(a==='yes'&&o){S.set.frz=(S.set.frz||[]).concat(o.wk).slice(-60);save();const c=$('.frzc');
+    c.innerHTML=`<div class="frzf ok">${UI.fl4?`<img src="${UI.fl4}" alt="">`:flame(16,5)}<b>${o.n}</b></div><h2>Seria uratowana</h2><p>${wkW(streaks().cur)} z rzędu. Kolejne zamrożenie dostaniesz po następnych ${FRZN} tygodniach.</p><button class="btn" data-frz="ok">Super</button>`;
+    try{navigator.vibrate&&navigator.vibrate([30,50,80])}catch(e){}if(sndLv())try{unlockAudio();const t=actx.currentTime+.02;[[0,784],[.12,988],[.24,1319]].forEach(([x,f])=>bell(f,t+x,.4,.8))}catch(e){}
+    frPush();route();return}
+  if(a==='ok')frzHide()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('.frzp'))frzHide()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(frzMaybe,1200)});
 function streaks(g){
   const th=g||SERMIN,goal=(+S.set.goal||3),m=weekCounts(),cur0=mondayKey(Date.now());let cur=0,best=0,run=0;
   const keys=Object.keys(m).sort();if(!keys.length)return {cur:0,best:0,goal,thisWk:0,th};
-  const t0=new Date(keys[0]+'T12:00:00').getTime();
-  for(let t=t0;t<=Date.now()+7*DAY;t+=7*DAY){const k=mondayKey(t);if(k>cur0)break;const ok=(m[k]||0)>=th;if(ok){run++;best=Math.max(best,run)}else if(k!==cur0)run=0}
+  const t0=new Date(keys[0]+'T12:00:00').getTime(),fz=new Set(g?[]:S.set.frz||[]); // zamrożony tydzień nie dodaje się do serii, ale jej nie przerywa
+  for(let t=t0;t<=Date.now()+7*DAY;t+=7*DAY){const k=mondayKey(t);if(k>cur0)break;const ok=(m[k]||0)>=th;if(ok){run++;best=Math.max(best,run)}else if(k!==cur0&&!fz.has(k))run=0}
   // bieżąca seria: wstecz od tego tygodnia (tydzień w toku jeszcze jej nie przerywa)
   let t=Date.now();if((m[cur0]||0)<th)t-=7*DAY;
-  for(;;){const k=mondayKey(t);if((m[k]||0)>=th){cur++;t-=7*DAY}else break}
+  for(;;){const k=mondayKey(t);if((m[k]||0)>=th){cur++;t-=7*DAY}else if(fz.has(k))t-=7*DAY;else break}
   return {cur,best,goal,thisWk:m[cur0]||0,th}
 }
 const cum=()=>{let v=0,s=0;const V=[],S2=[];ALL.forEach(w=>{w.e.forEach(x=>x.s.forEach(q=>{if(q[2]==='w')return;s++;v+=(q[0]||0)*(q[1]||0)}));V.push(v/1000);S2.push(s)});return {V,S:S2}};
@@ -5178,7 +5207,7 @@ function route(){
   const ids=['postac','profil','trening','coach','postep','rekordy','znajomi','wiecej'];
   let v=(location.hash||'#postac').slice(1); if(v==='coach'&&!coachOn())v='postep'; const id=ids.includes(v)?v:'postac';
   $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+id)); const tab={coach:'postep',rekordy:'postep',profil:'postac',wiecej:'postac'}[id]||id; $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
-  ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); if(id!==route.last)$('main').scrollTo(0,0); route.last=id; // na górę tylko przy zmianie zakładki, nie przy odświeżeniu tej samej
+  ({postac:()=>renderPostac(),profil:renderProfil,trening:renderTrening,coach:renderCoach,postep:renderPostep,rekordy:renderRekordy,znajomi:renderZnajomi,wiecej:renderWiecej})[id](); if(id!==route.last)$('main').scrollTo(0,0); route.last=id; setTimeout(frzMaybe,900); // na górę tylko przy zmianie zakładki, nie przy odświeżeniu tej samej
 }
 window.addEventListener('hashchange',route);
 /* 4.12.1: trwający trening widać na każdej zakładce: pasek nad dolnym menu, dotknięcie wraca do treningu */
