@@ -1831,7 +1831,7 @@ test('dźwięk: głośno, cicho i bez dźwięku na górze treningu, na kółku p
   await page.tap('.sndb'); assert.deepEqual(await lv(), [1, 0.14]); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Cicho');
   await page.evaluate(() => { startRest(90, 'x'); tick(); }); await page.waitForSelector('.rrs');
   await page.tap('.rrs'); assert.equal((await lv())[0], 0); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Bez dźwięku', 'oba przyciski pokazują to samo');
-  assert.equal(await page.evaluate(() => sfxGain.gain.value), 0, 'wyciszenie działa od razu, także na grający dźwięk');
+  await page.waitForFunction(() => sfxGain.gain.value === 0, null, { timeout: 2000 }); // wycisza też grający dźwięk; wartość odświeża wątek audio
   // odliczanie nie podmienia przycisków pod palcem
   assert.equal(await page.evaluate(async () => { const b = document.querySelector('#rest [data-a="r0"]'), t = document.querySelector('#rest .big').textContent; timer.end -= 5000; tick(); return b === document.querySelector('#rest [data-a="r0"]') && t !== document.querySelector('#rest .big').textContent; }), true);
   await page.evaluate(() => { location.hash = '#wiecej'; }); await page.waitForSelector('[data-sndv="0"].on'); await page.evaluate(() => document.querySelector('[data-sndv="2"]').click()); assert.deepEqual(await lv(), [2, 1]);
