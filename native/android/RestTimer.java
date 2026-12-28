@@ -13,7 +13,7 @@ import androidx.core.app.NotificationManagerCompat;
 
 /** Minutnik przerwy na ekranie blokady: odliczanie w powiadomieniu, przyciski +15 s i Pomiń, alarm na koniec. */
 public final class RestTimer {
-    static final String PREFS = "forge_rest", RUN = "rest_run", END_CH = "rest";
+    static final String PREFS = "forge_rest", RUN = "rest_run", END_CH = "rest", END_Q = "rest_quiet";
     static final int RUN_ID = 4243, END_ID = 4242;
     static final String A_ADD = "pl.forge.trening.REST_ADD", A_SKIP = "pl.forge.trening.REST_SKIP", A_END = "pl.forge.trening.REST_END";
 
@@ -35,6 +35,14 @@ public final class RestTimer {
         if (nm.getNotificationChannel(END_CH) == null) {
             NotificationChannel ch = new NotificationChannel(END_CH, "Koniec przerwy", NotificationManager.IMPORTANCE_HIGH);
             ch.setDescription("Powiadomienie, gdy przerwa między seriami się kończy");
+            ch.enableVibration(true);
+            nm.createNotificationChannel(ch);
+        }
+        // wyciszone w aplikacji: ta sama informacja i wibracja, bez dźwięku
+        if (nm.getNotificationChannel(END_Q) == null) {
+            NotificationChannel ch = new NotificationChannel(END_Q, "Koniec przerwy bez dźwięku", NotificationManager.IMPORTANCE_HIGH);
+            ch.setDescription("Używane, gdy dźwięki w Forge są wyłączone");
+            ch.setSound(null, null);
             ch.enableVibration(true);
             nm.createNotificationChannel(ch);
         }
@@ -111,14 +119,15 @@ public final class RestTimer {
         NotificationManagerCompat nm = NotificationManagerCompat.from(c);
         nm.cancel(RUN_ID);
         String l = label(c);
-        NotificationCompat.Builder b = new NotificationCompat.Builder(c, END_CH)
+        boolean quiet = prefs(c).getBoolean("quiet", false);
+        NotificationCompat.Builder b = new NotificationCompat.Builder(c, quiet ? END_Q : END_CH)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
             .setContentTitle("Przerwa skończona")
             .setContentText(l.isEmpty() ? "Czas na następną serię" : "Następna seria: " + l)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setDefaults(NotificationCompat.DEFAULT_ALL)
+            .setDefaults(quiet ? NotificationCompat.DEFAULT_VIBRATE | NotificationCompat.DEFAULT_LIGHTS : NotificationCompat.DEFAULT_ALL)
             .setAutoCancel(true)
             .setContentIntent(openApp(c));
         try { nm.notify(END_ID, b.build()); } catch (SecurityException ignored) {}

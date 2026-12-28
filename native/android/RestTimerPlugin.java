@@ -13,6 +13,7 @@ public class RestTimerPlugin extends Plugin {
     public void start(PluginCall call) {
         Long end = call.getLong("end");
         if (end == null) { call.reject("brak end"); return; }
+        RestTimer.prefs(getContext()).edit().putBoolean("quiet", Boolean.TRUE.equals(call.getBoolean("quiet", false))).apply();
         RestTimer.start(getContext(), end, call.getString("label", ""));
         call.resolve();
     }
