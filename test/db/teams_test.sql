@@ -264,6 +264,28 @@ select t.ok((select data->'occ'->>'pts' = '80' and data->'occ'->'c'->>'s' = 'hex
 reset role;
 select t.ok(not has_function_privilege('anon', 'public.push_on_like()', 'execute'), 'funkcje wyzwalaczy zamknięte');
 
+\warn '--- ekipy: tytuły Króla na profilu'
+select t.ok(not has_function_privilege('anon', 'public.prof_titles(uuid)', 'execute'), 'tytuły tylko po zalogowaniu');
+create temp table kch as select * from team_ch where team_id = :'cid';
+create temp table kpt as select * from team_pts where team_id = :'cid';
+delete from team_ch where team_id = :'cid'; delete from team_pts where team_id = :'cid';
+insert into team_ch (team_id, wk, part, mod) values (:'cid', team_week() - 28, 'klata', 'klasyk'), (:'cid', team_week() - 21, 'nogi', 'klasyk'), (:'cid', team_week() - 14, 'klata', 'klasyk'), (:'cid', team_week(), 'nogi', 'klasyk');
+insert into team_pts (team_id, wk, user_id, pts) values (:'cid', team_week() - 28, :'e', 80), (:'cid', team_week() - 28, :'f', 30), (:'cid', team_week() - 21, :'e', 50), (:'cid', team_week(), :'f', 200);
+set role authenticated;
+select set_config('request.uid', :'e', false) \gset
+select t.ok((select string_agg(part, ',' order by part) = 'klata,nogi' and bool_and(team = 'Czatownicy') from prof_titles(:'e')), 'Król trzyma tytuły, tydzień bez punktów i trwający tydzień go nie strącają');
+select t.ok((select count(*) = 0 from prof_titles(:'f')), 'drugie miejsce bez tytułu');
+select set_config('request.uid', '00000000-0000-0000-0000-0000000000ff', false) \gset
+select t.ok((select count(*) = 2 and count(team) = 0 from prof_titles(:'e')), 'obcy widzi tytuł bez nazwy ekipy');
+reset role;
+insert into team_pts (team_id, wk, user_id, pts) values (:'cid', team_week() - 14, :'f', 10);
+set role authenticated;
+select set_config('request.uid', :'e', false) \gset
+select t.ok((select string_agg(part, ',') = 'nogi' from prof_titles(:'e')) and (select string_agg(part, ',') = 'klata' from prof_titles(:'f')), 'nowy Król tej samej partii przejmuje tylko ten tytuł');
+reset role;
+delete from team_ch where team_id = :'cid'; delete from team_pts where team_id = :'cid';
+insert into team_ch select * from kch; insert into team_pts select * from kpt;
+
 \warn '--- ekipy: suma punktów i powiadomienia'
 create table t.pushed (u uuid, k text, title text, body text);
 create or replace function push_send(p_user uuid, p_kind text, p_title text, p_body text, p_url text default '#znajomi') returns void language sql security definer set search_path = '' as $$ insert into t.pushed values (p_user, p_kind, p_title, p_body) $$;

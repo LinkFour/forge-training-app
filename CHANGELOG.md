@@ -4,6 +4,28 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-29
+
+### Dodane
+- 39 nowych ćwiczeń: V-squat, suwnica pionowa, Smith (hip thrust, bułgarski, wykroki, RDL, łydki, szrugsy, wąskie wyciskanie), jednonóż, rwanie, podrzut, muscle-up, rotatory barku, SkiErg i inne.
+- Płeć w Ustawieniach (opcjonalnie): progi rang dla kobiet.
+- Poziom partii: rośnie od samych serii, bez bicia rekordów. Co 20 punktów nowy poziom i +30 XP, widać go po treningu i po dotknięciu mięśnia.
+- Tytuł Króla partii na profilu. Zostaje, dopóki ktoś w ekipie nie wygra tej samej partii.
+- Dotknięcie swojego zdjęcia albo nicku otwiera Twój profil z każdego miejsca.
+- Profil: duża ranga z paskiem do następnej, obok sylwetki pięć najmocniejszych partii z postępem, trzy najlepsze wyniki na kafelkach.
+- 14 nowych ćwiczeń w wersji „maszyna na talerze”, m.in. wznosy bokiem, odwrotne rozpiętki, rozpiętki, łydki, dipy siedząc, triceps i biceps. Wznosy bokiem na talerze mają własne progi rang.
+
+### Poprawione
+- Przegląd wszystkich animacji: podciąganie i ściąganie od boku, łokcie i kolana bez przeskoków, wyciskanie na maszynach na wysokości klatki, osobne rysunki dla skosu, ławki ujemnej i brzuszków skośnych. Opis ruchu jest teraz pod animacją.
+- Drugi przegląd animacji: hip thrust, wyciskanie leżąc, RDL, wiosłowanie odwrotne, brzuszki, zejście ze skrzyni i dwubój. Wskazówki techniki dopasowane do każdego ćwiczenia, na zielono tylko pracujące mięśnie.
+- Progi rang policzone od nowa dla mężczyzny 80 kg i kobiety 66 kg, sprawdzone z opublikowanymi tabelami. Masa ciała przelicza się dokładniej: osobno dla dużych bojów i maszyn, osobno dla kobiet i mężczyzn. Brzuszki, burpees, pistolety i mostek mają realne progi powtórzeń.
+- Poprawione progi rang: upright row (był za łatwy) oraz wznosy, odwrotne rozpiętki, rozpiętki i Bayesian curl na wyciągu.
+- Zdobyte odznaki za rangi i XP z nich zostają, nawet gdy po zmianie progów ranga jest niższa.
+- Długie serie z masą ciała liczą się do rangi w całości (do 150 powtórzeń), wcześniej licznik stawał na 30.
+- Profil otwiera się od razu, także bez internetu. Profil znajomego pamięta ostatni widok i odświeża się w tle.
+- Świeższe i łatwiejsze progi rang na maszynach: wznosy bokiem, łydki, uginanie nóg leżąc, pec deck, odwodzenie, wiosłowanie, odwrotne rozpiętki. Dipy siedząc mają wyższe, bo stare były zaniżone.
+- Ostry płomień i czytelna liczba w okienku zamrożenia serii.
+
 ## [5.4.0] - 2026-12-28
 
 ### Dodane
