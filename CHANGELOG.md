@@ -16,8 +16,9 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ### Poprawione
 - Przegląd wszystkich animacji: podciąganie i ściąganie od boku, łokcie i kolana bez przeskoków, wyciskanie na maszynach na wysokości klatki, osobne rysunki dla skosu, ławki ujemnej i brzuszków skośnych. Opis ruchu jest teraz pod animacją.
 - Drugi przegląd animacji: hip thrust, wyciskanie leżąc, RDL, wiosłowanie odwrotne, brzuszki, zejście ze skrzyni i dwubój. Wskazówki techniki dopasowane do każdego ćwiczenia, na zielono tylko pracujące mięśnie.
+- Progi rang policzone od nowa dla mężczyzny 80 kg i kobiety 66 kg, sprawdzone z opublikowanymi tabelami. Masa ciała przelicza się dokładniej: osobno dla dużych bojów i maszyn, osobno dla kobiet i mężczyzn. Brzuszki, burpees, pistolety i mostek mają realne progi powtórzeń.
 - Poprawione progi rang: upright row (był za łatwy) oraz wznosy, odwrotne rozpiętki, rozpiętki i Bayesian curl na wyciągu.
-- Długie serie z masą ciała liczą się do rangi w całości (do 100 powtórzeń), wcześniej licznik stawał na 30.
+- Długie serie z masą ciała liczą się do rangi w całości (do 150 powtórzeń), wcześniej licznik stawał na 30.
 - Profil otwiera się od razu, także bez internetu. Profil znajomego pamięta ostatni widok i odświeża się w tle.
 - Świeższe i łatwiejsze progi rang na maszynach: wznosy bokiem, łydki, uginanie nóg leżąc, pec deck, odwodzenie, wiosłowanie, odwrotne rozpiętki. Dipy siedząc mają wyższe, bo stare były zaniżone.
 - Ostry płomień i czytelna liczba w okienku zamrożenia serii.

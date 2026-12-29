@@ -807,7 +807,7 @@ test('ranga za próg także przy drabince orientacyjnej (bez blokady na Szmaragd
   assert.equal(r.rows, 9); assert.ok(r.tier >= 8, 'ranga powyżej Szmaragdu: ' + r.tier);
   // podpowiedź „kg × 8” zaokrąglona w górę: zrobienie jej zawsze daje próg
   const ok = await page.evaluate(() => Object.values(LIB).filter((e) => e.cls && CLS[e.cls] && e.cv !== 'bw' && e.cv !== 'tm' && !e.asst).slice(0, 40).every((e) => ladderRows(e).every((row, i) => {
-    const kg = parseFloat(row.x.replace(',', '.')); return e1rm(kg, 8, e) * bwF() / BW() >= invScore(CLS[e.cls], i + 1) - 1e-9; })));
+    const kg = parseFloat(row.x.replace(',', '.')); return e1rm(kg, 8, e) * bwF() / BW() >= invScore(TH(e.cls, BW()), i + 1) - 1e-9; })));
   assert.ok(ok, 'każda podpowiedź × 8 osiąga swój próg');
   assert.deepEqual(errors, []);
 });
@@ -1017,8 +1017,8 @@ test('trening: dyskretna podpowiedź do następnej rangi i awans od razu po seri
   const { page, errors } = await openApp(browser);
   const r = await page.evaluate(async () => {
     S.body = [{ d: '2026-01-01', kg: 80 }]; S.user.push({ d: dstr(Date.now() - 3 * 864e5), t: '10:00', w: 'A', e: [{ n: LIB.bench.h, s: [[95, 5, 'n']] }] }); save(); build();
-    const st = A.ex[LIB.bench.h], i0 = st.rank.i, cl = CLS[LIB.bench.cls];
-    const need = invScore(cl, i0 + 1) * BW() / bwF();
+    const st = A.ex[LIB.bench.h], i0 = st.rank.i;
+    const need = invScore(TH(LIB.bench.cls, BW()), i0 + 1) * BW() / bwF();
     location.hash = '#trening'; startWorkout('A', ['bench']); renderTrening();
     const hint = (document.querySelector('#v-trening .rkh') || {}).textContent || '';
     const x = S.active.ex[0], j = x.s.findIndex((q) => q.k !== 'w'); x.s[j].kg = Math.ceil(need / (1 + 5 / 30) / 2.5) * 2.5 + 2.5; x.s[j].r = 5; save(); renderTrening();

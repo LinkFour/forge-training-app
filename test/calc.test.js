@@ -72,7 +72,7 @@ test('progi podobnych ćwiczeń trzymają kolejność u obu płci, a długie ser
   const r = await app.page.evaluate(() => { const bad = [], LT = [['incline', 'bench'], ['frontsq', 'squat'], ['zerch', 'squat'], ['snat', 'cj'], ['defdl', 'dead'], ['lext1', 'legext'], ['lcurl1', 'legcurl'], ['slrdl', 'dbrdl'], ['sealr', 'row'], ['latpl', 'latmach'], ['smcg', 'smithbench'], ['musup', 'pullup'], ['dead', 'rackp']];
     [['m', CLSM], ['k', CLSW]].forEach(([p, C]) => LT.forEach(([a, b]) => [2, 3, 4].forEach((i) => { if (C[a][i] > C[b][i] * 1.02) bad.push(p + ' ' + a + '>' + b + ' ' + i); })));
     const keep = [S.user, S.body]; S.body = [{ d: '2026-11-30', kg: 80 }]; const run = (n) => { S.user = [{ d: '2026-12-01', t: '18:00', w: 'T', e: [{ n: LIB.bwsquat.h, s: [[0, n, 'n']] }] }]; build(); return A.ex[LIB.bwsquat.h].score; };
-    const a = run(30), b = run(70), c = run(500), d = run(100);[S.user, S.body] = keep; build(); return { bad, a, b, c, d }; });
+    const a = run(30), b = run(70), c = run(500), d = run(150);[S.user, S.body] = keep; build(); return { bad, a, b, c, d }; });
   assert.deepEqual(r.bad, []); assert.ok(r.b > r.a + 2, JSON.stringify(r)); assert.equal(r.c, r.d);
 });
 
@@ -89,7 +89,7 @@ test('płeć: progi kobiece są niższe i rosnące, po zmianie wracają męskie,
 test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
   const r = await app.page.evaluate(() => ({ n: PLV.length, bad: PLV.filter(([id, , , b]) => !LIB[id] || !LIB[b] || LIB[id].eq !== 'plate' || !ANOF[id] || !twinOf(id).includes(b) || LIB[id].pr[0] !== LIB[b].pr[0]).map((x) => x[0]), hint: cvOf(LIB.latpl)[0], lat: CLS[LIB.latpl.cls][4] * 80, found: exSearch(Object.values(LIB), 'wznosy bokiem', '', '').map((e) => e.id) }));
   assert.deepEqual(r.bad, []); assert.ok(r.n >= 14); assert.equal(r.hint, 'Maszyna na talerze');
-  assert.ok(Math.abs(r.lat - 60) < 1); assert.ok(r.found.includes('latpl'));
+  assert.ok(Math.abs(r.lat - 57.3) < 1); assert.ok(r.found.includes('latpl'));
 });
 
 test('progi drabinki dają kolejne rangi, a wynik rośnie razem z ciężarem', async () => {
@@ -102,6 +102,15 @@ test('progi drabinki dają kolejne rangi, a wynik rośnie razem z ciężarem', a
   assert.deepEqual(r.at.map((x) => Math.round(x)), [1, 3, 5, 7, 9]);
   assert.ok(r.mono); assert.equal(r.top, 10); assert.equal(r.zero, 0);
   assert.deepEqual(r.tiers, ['Żelazo', 'Platyna', 'Legenda', 'Legenda']);
+});
+
+test('przelicznik masy ciała trafia w tabele: 60, 80 i 100 kg u mężczyzn, 50 i 80 kg u kobiet (środek i elita, do 10%)', async () => {
+  const r = await app.page.evaluate(() => { const keep = [S.set.sex, S.user, S.body], bad = [];
+    const T = { m: { bench: { 60: [72, 119], 80: [98, 151], 100: [120, 179] }, squat: { 60: [98, 162], 80: [132, 206], 100: [163, 244] }, dead: { 60: [117, 191], 80: [155, 239], 100: [188, 279] }, pulldown: { 60: [69, 113], 80: [85, 133], 100: [98, 150] }, legpress: { 60: [173, 319], 80: [230, 395], 100: [280, 460] } },
+      k: { bench: { 50: [40, 79], 65: [50, 92], 80: [59, 104] }, squat: { 50: [63, 116], 65: [76, 134], 80: [88, 149] }, dead: { 50: [76, 136], 65: [90, 155], 80: [102, 170] }, pulldown: { 50: [42, 72], 65: [47, 79], 80: [52, 85] } } };
+    ['m', 'k'].forEach((x) => { S.set.sex = x; build(); Object.entries(T[x]).forEach(([c, W]) => Object.entries(W).forEach(([bw, v]) => { const t = TH(c, +bw), kg = (i) => t[i] * bw / Math.pow(bw / 80, .33); [2, 4].forEach((i, j) => { if (Math.abs(kg(i) / v[j] - 1) > .1) bad.push([x, c, bw, i, Math.round(kg(i)), v[j]].join(' ')); }); })); });
+    [S.set.sex, S.user, S.body] = keep; build(); return bad; });
+  assert.deepEqual(r, []);
 });
 
 /* ranga partii jako XP */
@@ -150,12 +159,12 @@ test('ranga całej postaci: nietrenowane główne partie liczą się jako 0', as
 test('ćwiczenia na czas i maszyny z asystą mają rangi', async () => {
   const { page } = app;
   await seed(page, [{ d: '2026-11-01', t: '18:00', w: 'T', e: await page.evaluate(() => [
-    { n: LIB.plank.h, s: [[0, 120, 'n']] }, { n: LIB.assistpu.h, s: [[20, 8, 'n']] }, { n: LIB.assistpu.h, s: [[60, 8, 'n']] }]) }]);
+    { n: LIB.plank.h, s: [[0, 110, 'n']] }, { n: LIB.assistpu.h, s: [[20, 8, 'n']] }, { n: LIB.assistpu.h, s: [[60, 8, 'n']] }]) }]);
   const r = await page.evaluate(() => {
     const g = (id) => Object.values(A.ex).find((x) => x.e && x.e.id === id);
     return { plank: g('plank').score, assist: g('assistpu').score };
   });
-  assert.ok(Math.abs(r.plank - 5) < 0.01, 'deska 2 min = próg średniozaawansowany');
+  assert.ok(Math.abs(r.plank - 5) < 0.01, 'deska 110 s = próg średniozaawansowany');
   assert.ok(r.assist > 0, 'asysta 20 kg przy 80 kg masy ciała ma rangę');
 });
 
