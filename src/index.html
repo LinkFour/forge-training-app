@@ -3932,14 +3932,16 @@ function achData(){const legs=new Set(GRP.legs),mm=w=>{const p=(w.t||'12:00').sp
   return {early,night,wknd,leg,fen,blz,quick,col:exs.size,ss,bench:kg('bench'),squat:kg('squat'),dl:kg('deadlift'),pull:reps('pullup'),plank:sec('plank'),full}}
 function cats(){
   const c=cum(),last=a=>a.length?a[a.length-1]:0,D=achData(),kgL=t=>wk(t,0);
+  /* zdobyta odznaka za rangę zostaje, nawet gdy zmienią się progi rang albo masa ciała */
+  const had=(id,th,v)=>{const L=(S.set.bd2||[]).reduce((m,x)=>{const [a,l]=String(x).split('.');return a===id?Math.max(m,(+l||0)+1):m},0);return Math.max(v,L?th[Math.min(L,th.length)-1]:0)};
   return [
    {id:'tr',f:['trening','treningi','treningów'],ic:'b_treningi',n:'Stały bywalec',u:'treningów',th:[1,10,25,50,100,250,500,1000],val:ALL.length,when:t=>ALL[t-1]&&ALL[t-1].d},
    {id:'st',f:['tydzień','tygodnie','tygodni'],ic:'b_seria',n:'Nie odpuszczam',u:'tygodni z rzędu z co najmniej 2 treningami',th:[2,4,8,12,26,52],val:Math.max(streaks().best,streaks((+S.set.goal||3)).best)},
    {id:'vo',f:['tona','tony','ton'],ic:'b_tonaz',n:'Przenoszę góry',u:'ton łącznie',th:[10,50,100,250,500,1000,2500],val:Math.floor(last(c.V)),when:t=>firstAt(c.V,t)},
    {id:'se',f:['seria','serie','serii'],ic:'b_serie',n:'Seria za serią',u:'serii roboczych',th:[100,500,1000,2500,5000,10000],val:last(c.S),when:t=>firstAt(c.S,t)},
    {id:'pr',f:['rekord','rekordy','rekordów'],ic:'b_rekordy',n:'Łamacz rekordów',u:'rekordów',th:[1,10,25,50,100,250],val:A.prs.length},
-   {id:'rk',ic:'b_ranga',n:'Kowal formy',u:'ranga postaci',th:[1,2,3,4,5,6,7,8,9],val:A.tier.i,lab:t=>TIERS[t][0]},
-   {id:'mu',f:['partia','partie','partii'],ic:'b_partie',n:'Złota rączka',u:'partii z rangą Złoto lub wyższą',th:[1,3,5,8,12,16],val:Object.values(A.mus).filter(x=>x.tier&&x.tier.i>=3).length},
+   {id:'rk',ic:'b_ranga',n:'Kowal formy',u:'ranga postaci',th:[1,2,3,4,5,6,7,8,9],val:had('rk',[1,2,3,4,5,6,7,8,9],A.tier.i),lab:t=>TIERS[t][0]},
+   {id:'mu',f:['partia','partie','partii'],ic:'b_partie',n:'Złota rączka',u:'partii z rangą Złoto lub wyższą',th:[1,3,5,8,12,16],val:had('mu',[1,3,5,8,12,16],Object.values(A.mus).filter(x=>x.tier&&x.tier.i>=3).length)},
    {id:'ph',f:['zdjęcie','zdjęcia','zdjęć'],ic:'b_zdjecia',n:'Lustereczko',u:'zdjęć sylwetki',th:[1,5,12,24],val:phLoad().length},
    {id:'pg',f:['trening','treningi','treningów'],ic:'b_program',n:'Plan to plan',u:'treningów z programu',th:[1,6,12,24,48,96],val:Math.max(S.set.progTot||0,(S.prog&&S.prog.done)||0)},
    {id:'ea',f:['trening','treningi','treningów'],ic:'a_sun',n:'Ranny ptaszek',u:'treningów zaczętych przed 10:00',th:[1,5,15,30,60],val:D.early},

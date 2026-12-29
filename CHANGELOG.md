@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-29
+
 ### Dodane
 - 39 nowych ćwiczeń: V-squat, suwnica pionowa, Smith (hip thrust, bułgarski, wykroki, RDL, łydki, szrugsy, wąskie wyciskanie), jednonóż, rwanie, podrzut, muscle-up, rotatory barku, SkiErg i inne.
 - Płeć w Ustawieniach (opcjonalnie): progi rang dla kobiet.
@@ -18,6 +20,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - Drugi przegląd animacji: hip thrust, wyciskanie leżąc, RDL, wiosłowanie odwrotne, brzuszki, zejście ze skrzyni i dwubój. Wskazówki techniki dopasowane do każdego ćwiczenia, na zielono tylko pracujące mięśnie.
 - Progi rang policzone od nowa dla mężczyzny 80 kg i kobiety 66 kg, sprawdzone z opublikowanymi tabelami. Masa ciała przelicza się dokładniej: osobno dla dużych bojów i maszyn, osobno dla kobiet i mężczyzn. Brzuszki, burpees, pistolety i mostek mają realne progi powtórzeń.
 - Poprawione progi rang: upright row (był za łatwy) oraz wznosy, odwrotne rozpiętki, rozpiętki i Bayesian curl na wyciągu.
+- Zdobyte odznaki za rangi i XP z nich zostają, nawet gdy po zmianie progów ranga jest niższa.
 - Długie serie z masą ciała liczą się do rangi w całości (do 150 powtórzeń), wcześniej licznik stawał na 30.
 - Profil otwiera się od razu, także bez internetu. Profil znajomego pamięta ostatni widok i odświeża się w tle.
 - Świeższe i łatwiejsze progi rang na maszynach: wznosy bokiem, łydki, uginanie nóg leżąc, pec deck, odwodzenie, wiosłowanie, odwrotne rozpiętki. Dipy siedząc mają wyższe, bo stare były zaniżone.

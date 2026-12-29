@@ -113,6 +113,11 @@ test('przelicznik masy ciała trafia w tabele: 60, 80 i 100 kg u mężczyzn, 50 
   assert.deepEqual(r, []);
 });
 
+test('zmiana progów nie odbiera XP ani poziomu za zdobyte odznaki rang', async () => {
+  const r = await app.page.evaluate(() => { const keep = S.set.bd2; S.set.bd2 = undefined; build(); const a = cats().find((c) => c.id === 'rk').val, x = A.xp; S.set.bd2 = [0, 1, 2, 3, 4, 5].map((k) => 'rk.' + k); build(); const b = cats().find((c) => c.id === 'rk').val, y = A.xp; S.set.bd2 = keep; build(); return { a, b, x, y }; });
+  assert.equal(r.b, Math.max(6, r.a)); assert.ok(r.y >= r.x);
+});
+
 /* ranga partii jako XP */
 const musScore = (page, m) => page.evaluate((m) => A.mus[m].score, m);
 const exScore = (page, id) => page.evaluate((id) => Object.values(A.ex).find((x) => x.e && x.e.id === id).score, id);
