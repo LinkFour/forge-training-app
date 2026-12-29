@@ -1,10 +1,11 @@
 {
-  "v": "5.4.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.4.0/forge-v5.4.0.apk",
+  "v": "5.5.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.5.0/forge-v5.5.0.apk",
   "notes": [
-    "Klawiatura Forge przy seriach: duże cyfry, plus i minus, Jak ostatnio",
-    "Zamrożenie serii: po 4 tygodniach z rzędu uratujesz opuszczony tydzień",
-    "Głośnik w treningu: głośno, cicho albo bez dźwięku",
-    "Wyłączony dźwięk milczy też przy zablokowanym telefonie"
+    "Nowy profil, a dotknięcie swojego nicku otwiera go z każdego miejsca",
+    "53 nowe ćwiczenia, w tym maszyny na talerze",
+    "Poziomy partii: rosną od samych serii, bez rekordów",
+    "Progi rang policzone od nowa, osobno dla kobiet. Twoja ranga może się przesunąć, XP zostaje",
+    "Poprawione animacje i wskazówki"
   ]
 }
