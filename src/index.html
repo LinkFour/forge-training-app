@@ -1320,17 +1320,20 @@ Object.assign(CLSMAP,{rdl:'rdl',sldl:'rdl',dbrdl:'dbrdl',smithbench:'smithbench'
 PLV.forEach(([id,,,b])=>{CLSMAP[id]=CLSMAP[b]||LIB[b].cls});
 /* wznosy bokiem na talerze: maszyna mieści ok. 3 x 10 kg na ramię (Hammer Strength PL-LR), a puste ramię to ok. 0,5 kg, więc norma ze stosu tu nie pasuje */
 CLS.latpl=[8,18,30,45,60].map(x=>+(x/80).toFixed(3)).concat('est');CLSMAP.latpl='latpl';
+/* upright row był wyliczony za nisko, a wyciągi jednorącz miały pierwszy próg 1-3 kg i za wysoką górę: aktualne tabele Strength Level */
+{const K=(...a)=>a.map(x=>+(x/80).toFixed(4));Object.assign(CLS,{uprow:[...K(21,37,59,85,115),'SL'],latcab:[...K(3,8,15,26,39),'SL'],curl1c:[...K(6,14,25,40,57),'SL'],rdcab:[...K(4,10,21,38,59),'SL'],fly1:[...K(3.5,9,17.5,28.5,42),'est']})}
 Object.entries(CLSMAP).forEach(([id,c])=>{if(LIB[id])LIB[id].cls=c});
 /* 5.5: normy kobiece. Stosunek progów kobiet do mężczyzn ze Strength Level przy tej samej masie ciała (średnia kobiet ok. 66 kg); gdzie brak danych, średnia dla podobnych ćwiczeń.
    Masa ciała: osobne tabele, bo stosunek zmienia się z poziomem. Bez wyboru płci zostają normy męskie, jak dotąd. */
 const CLSM=JSON.parse(JSON.stringify(CLS));
 const WFB=[.44,.54,.6,.645,.69],WFS=[.61,.63,.66,.69,.73],WFD=[.64,.66,.69,.72,.75];
 const WF={bench:WFB,incline:WFB,smithbench:WFB,smithinc:WFB,cgbench:WFB,smcg:WFB,floorpress:WFB,squat:WFS,frontsq:WFS,pausesq:WFS,ohsq:WFS,smithsq:WFS,boxsq:WFS,zerch:WFS,beltsq:WFS,dead:WFD,defdl:WFD,rackp:WFD,rdl:.68,smrdl:.68,
- ohp:.6,curl:.6,ezcurl:.63,tbar:.59,snat:.64,pushpress:.66,smithohp:.62,uprow:.62,thruster:.64,hipthrust:.82,smthr:.82,hipthm:.82,hipthst:.82,legpress:.71,legpressh:.74,vlp:.73,lp1:.7,hack:.68,legext:.72,lext1:.72,legcurl:.68,lylc:.68,
+ ohp:.6,curl:.6,ezcurl:.63,tbar:.59,snat:.64,pushpress:.66,smithohp:.62,thruster:.64,hipthrust:.82,smthr:.82,hipthm:.82,hipthst:.82,legpress:.71,legpressh:.74,vlp:.73,lp1:.7,hack:.68,legext:.72,lext1:.72,legcurl:.68,lylc:.68,
  latmach:.55,latpl:.55,ohpm:.52,pecdeck:.55,pressm:.51,incpm:.51,decpm:.51,cpress:.55,dbohp:.55,arnold:.55,rowm:.6,row:.6,calf:.74,calfse:.79,hipabd:.88,cabd:.8,kickc:.8,kickm:.8,dipm:.63,trim:.65,shrugm:.55,bbshrug:.55,cshrug:.55};
 /* tabele kobiece w kg przy 66 kg masy ciała: opublikowane albo wyważone między źródłami */
 const WKG={bench:[19,33,51,72,97],pulldown:[24,34,48,63,80],dbbench:[14,25,40,59,81],dbinc:[13,22.5,36,53,73],dbdecl:[15,26,42,62,85],dbrdl:[21,35,55,79,106],spltbb:[10,21,36,56,79],smspl:[15,27,43,63,87],lungebb:[20,33,50,71,94],lungm:[22,36,55,78,103],
- slegc:[4,14,31,54,82],slrdl:[8,16,26,39,54],fly:[4,10,19,31,45],splitx:[14,26,40,60,82],hipadd:[23,42,67,98,133],latdb:[6,12,18,26,36],cj:[28,40,55,72,91],smcalf:[20,43,75,112,154],calfbb:[20,43,75,112,154],stabd:[5.5,11,20,31,43.5],cadd:[3,6,11,17,24.5]};
+ slegc:[4,14,31,54,82],slrdl:[8,16,26,39,54],fly:[4,10,19,31,45],splitx:[14,26,40,60,82],hipadd:[23,42,67,98,133],latdb:[6,12,18,26,36],cj:[28,40,55,72,91],smcalf:[20,43,75,112,154],calfbb:[20,43,75,112,154],stabd:[5.5,11,20,31,43.5],cadd:[3,6,11,17,24.5],
+ uprow:[11,20,31,44,60],latcab:[2,6,11,18,26],curl1c:[3,7,14,22,32],rdcab:[3,7,14,22,32],fly1:[2,5,9.5,15.5,22.5],rdmach:[11,19,30,44,59]};
 const WBW={pullup:[.69,.887,1.114,1.327,1.54],chinup:[.74,.93,1.156,1.384,1.612],dips:[.71,.962,1.242,1.526,1.839],pushup:[.76,1.114,1.54,2.05,2.62],declpush:[.72,1.06,1.45,1.9,2.4],hspu:[.57,.858,1.114,1.384,1.669],pikep:[.85,1.07,1.27,1.51,1.78],musup:[.716,.858,1.028,1.185,1.37]};
 const CLSW=(()=>{const o={},low=['quads','hams','glutes','calves','adduct'],by={};Object.values(LIB).forEach(e=>{if(e.cls&&!by[e.cls])by[e.cls]=e});
  Object.keys(CLSM).forEach(c=>{const a=CLSM[c],e=by[c],v=a.slice(0,5);let w;
