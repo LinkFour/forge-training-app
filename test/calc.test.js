@@ -52,6 +52,30 @@ test('animacje: stawy nie przeskakują, kości trzymają długość, nic nie wch
   assert.match(cap, /nachwyt/);
 });
 
+test('animacje w prawdziwym czasie: bez przeskoków, całość w kadrze, każde ćwiczenie ma wskazówki', async () => {
+  const bad = await app.page.evaluate(() => {
+    const out = [], P = (s) => [...s.matchAll(/<line x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)" stroke="([^"]+)"/g)].filter((m) => /--ag|--am/.test(m[5])).map((m) => [+m[1], +m[2], +m[3], +m[4]]);
+    const H = Math.hypot, dist = (l, o) => Math.min(Math.max(H(l[0] - o[0], l[1] - o[1]), H(l[2] - o[2], l[3] - o[3])), Math.max(H(l[2] - o[0], l[3] - o[1]), H(l[0] - o[2], l[1] - o[3])));
+    const box = document.createElement('div'); box.style.cssText = 'position:fixed;left:0;top:0;width:160px'; box.innerHTML = '<svg viewBox="0 0 160 150" width="160" height="150"><g></g></svg>'; document.body.appendChild(box); const g = box.querySelector('g');
+    Object.keys(ANOF).forEach((id) => { const a = ANOF[id]; let q = null;
+      if (!(ANTIP[id] || ANTIP[a.p])) out.push(id + ' bez wskazówek');
+      for (let tm = 0; tm <= 9000; tm += 20) { const s = AN.draw(a, (1 - Math.cos(tm / 2600 * 2 * Math.PI)) / 2, tm).s, L = P(s);
+        // shtaps: przy zmianie ręki znika tylko krótka kreska dłoni
+        if (q && id !== 'shtaps' && L.some((l) => Math.min(...q.map((o) => dist(l, o))) > 13)) { out.push(id + ' przeskok ' + tm); break; } q = L;
+        if (tm % 300 === 0) { g.innerHTML = s; const c = g.getBBox(); if (c.x < -1 || c.y < -1 || c.x + c.width > 161 || c.y + c.height > 148) { out.push(id + ' poza kadrem ' + tm); break; } } } });
+    Object.keys(ANTIP).forEach((k) => { if (!ANOF[k] && !AN.P[k]) out.push('martwa wskazówka ' + k); });
+    box.remove(); return out; });
+  assert.deepEqual(bad, []);
+});
+
+test('progi podobnych ćwiczeń trzymają kolejność u obu płci, a długie serie z masą ciała się liczą', async () => {
+  const r = await app.page.evaluate(() => { const bad = [], LT = [['incline', 'bench'], ['frontsq', 'squat'], ['zerch', 'squat'], ['snat', 'cj'], ['defdl', 'dead'], ['lext1', 'legext'], ['lcurl1', 'legcurl'], ['slrdl', 'dbrdl'], ['sealr', 'row'], ['latpl', 'latmach'], ['smcg', 'smithbench'], ['musup', 'pullup'], ['dead', 'rackp']];
+    [['m', CLSM], ['k', CLSW]].forEach(([p, C]) => LT.forEach(([a, b]) => [2, 3, 4].forEach((i) => { if (C[a][i] > C[b][i] * 1.02) bad.push(p + ' ' + a + '>' + b + ' ' + i); })));
+    const keep = [S.user, S.body]; S.body = [{ d: '2026-11-30', kg: 80 }]; const run = (n) => { S.user = [{ d: '2026-12-01', t: '18:00', w: 'T', e: [{ n: LIB.bwsquat.h, s: [[0, n, 'n']] }] }]; build(); return A.ex[LIB.bwsquat.h].score; };
+    const a = run(30), b = run(70), c = run(500), d = run(100);[S.user, S.body] = keep; build(); return { bad, a, b, c, d }; });
+  assert.deepEqual(r.bad, []); assert.ok(r.b > r.a + 2, JSON.stringify(r)); assert.equal(r.c, r.d);
+});
+
 test('płeć: progi kobiece są niższe i rosnące, po zmianie wracają męskie, bez wyboru nic się nie zmienia', async () => {
   const r = await app.page.evaluate(() => { const keep = [S.set.sex, S.user, S.body, S.set.bw]; const bad = []; const m = JSON.stringify(CLS);
     S.user = [{ d: '2026-12-01', t: '18:00', w: 'T', e: [{ n: LIB.bench.h, s: [[45, 5, 'n']] }] }]; S.body = [{ d: '2026-11-30', kg: 66 }];
