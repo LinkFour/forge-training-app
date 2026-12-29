@@ -12,6 +12,7 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 - 14 nowych ćwiczeń w wersji „maszyna na talerze”, m.in. wznosy bokiem, odwrotne rozpiętki, rozpiętki, łydki, dipy siedząc, triceps i biceps. Wznosy bokiem na talerze mają własne progi rang.
 
 ### Poprawione
+- Przegląd wszystkich animacji: podciąganie i ściąganie od boku, łokcie i kolana bez przeskoków, wyciskanie na maszynach na wysokości klatki, osobne rysunki dla skosu, ławki ujemnej i brzuszków skośnych. Opis ruchu jest teraz pod animacją.
 - Profil otwiera się od razu, także bez internetu. Profil znajomego pamięta ostatni widok i odświeża się w tle.
 - Świeższe i łatwiejsze progi rang na maszynach: wznosy bokiem, łydki, uginanie nóg leżąc, pec deck, odwodzenie, wiosłowanie, odwrotne rozpiętki. Dipy siedząc mają wyższe, bo stare były zaniżone.
 - Ostry płomień i czytelna liczba w okienku zamrożenia serii.

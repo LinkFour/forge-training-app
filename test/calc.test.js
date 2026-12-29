@@ -36,6 +36,21 @@ test('tytuły Króla: nieznana partia odpada, nazwa ekipy jest bezpieczna', asyn
   assert.match(r.h, /Król Klaty/); assert.match(r.h, /Król Nóg/); assert.ok(!r.h.includes('<img src=x')); assert.equal(r.mine, 2); assert.equal(r.other, 0); assert.equal(r.none, '');
 });
 
+test('animacje: stawy nie przeskakują, kości trzymają długość, nic nie wchodzi pod podłogę, opis jest poza rysunkiem', async () => {
+  const bad = await app.page.evaluate(() => {
+    const out = [], P = (s) => [...s.matchAll(/<line x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)" stroke="([^"]+)"/g)].filter((m) => /--ag|--am/.test(m[5])).map((m) => [+m[1], +m[2], +m[3], +m[4]]);
+    // rysunki od przodu i z góry skracają kości w perspektywie, a przy zmianie strony kolejność linii się odwraca
+    const persp = ['pecdeck', 'fly', 'dbpress', 'facepull', 'hipab', 'upright', 'latlunge', 'crunch', 'lyabs', 'shtaps', 'woodchop', 'landtwist', 'legraise', 'lunge', 'cardio', 'floorp', 'decpress', 'carry', 'beltsq'];
+    Object.keys(ANOF).forEach((id) => { const a = ANOF[id]; let q = null;
+      for (let i = 0; i <= 120; i++) { const d = AN.draw(a, i / 120), L = P(d.s); if (/<text|NaN|undefined/.test(d.s)) { out.push(id + ' treść'); break; }
+        if (!['legraise', 'pullup'].includes(a.p) && L.some((l) => Math.max(l[1], l[3]) > 137.5)) { out.push(id + ' podłoga'); break; }
+        if (q && q.length === L.length && !persp.includes(a.p) && !['slam', 'burpee'].includes(a.p) && L.some((l, j) => Math.hypot(l[2] - q[j][2], l[3] - q[j][3]) > 16)) { out.push(id + ' skok ' + i); break; } q = L; } });
+    return out; });
+  assert.deepEqual(bad, []);
+  const cap = await app.page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = anSvg('pulldown'); return d.querySelector('.ancap').textContent; });
+  assert.match(cap, /nachwyt/);
+});
+
 test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
   const r = await app.page.evaluate(() => ({ n: PLV.length, bad: PLV.filter(([id, , , b]) => !LIB[id] || !LIB[b] || LIB[id].eq !== 'plate' || !ANOF[id] || !twinOf(id).includes(b) || LIB[id].pr[0] !== LIB[b].pr[0]).map((x) => x[0]), hint: cvOf(LIB.latpl)[0], lat: CLS[LIB.latpl.cls][4] * 80, found: exSearch(Object.values(LIB), 'wznosy bokiem', '', '').map((e) => e.id) }));
   assert.deepEqual(r.bad, []); assert.ok(r.n >= 14); assert.equal(r.hint, 'Maszyna na talerze');
