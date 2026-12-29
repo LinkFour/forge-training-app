@@ -5,6 +5,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 ## [Unreleased]
 
 ### Dodane
+- 39 nowych ćwiczeń: V-squat, suwnica pionowa, Smith (hip thrust, bułgarski, wykroki, RDL, łydki, szrugsy, wąskie wyciskanie), jednonóż, rwanie, podrzut, muscle-up, rotatory barku, SkiErg i inne.
+- Płeć w Ustawieniach (opcjonalnie): progi rang dla kobiet.
 - Poziom partii: rośnie od samych serii, bez bicia rekordów. Co 20 punktów nowy poziom i +30 XP, widać go po treningu i po dotknięciu mięśnia.
 - Tytuł Króla partii na profilu. Zostaje, dopóki ktoś w ekipie nie wygra tej samej partii.
 - Dotknięcie swojego zdjęcia albo nicku otwiera Twój profil z każdego miejsca.

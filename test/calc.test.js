@@ -43,12 +43,22 @@ test('animacje: stawy nie przeskakują, kości trzymają długość, nic nie wch
     const persp = ['pecdeck', 'fly', 'dbpress', 'facepull', 'hipab', 'upright', 'latlunge', 'crunch', 'lyabs', 'shtaps', 'woodchop', 'landtwist', 'legraise', 'lunge', 'cardio', 'floorp', 'decpress', 'carry', 'beltsq'];
     Object.keys(ANOF).forEach((id) => { const a = ANOF[id]; let q = null;
       for (let i = 0; i <= 120; i++) { const d = AN.draw(a, i / 120), L = P(d.s); if (/<text|NaN|undefined/.test(d.s)) { out.push(id + ' treść'); break; }
-        if (!['legraise', 'pullup'].includes(a.p) && L.some((l) => Math.max(l[1], l[3]) > 137.5)) { out.push(id + ' podłoga'); break; }
-        if (q && q.length === L.length && !persp.includes(a.p) && !['slam', 'burpee'].includes(a.p) && L.some((l, j) => Math.hypot(l[2] - q[j][2], l[3] - q[j][3]) > 16)) { out.push(id + ' skok ' + i); break; } q = L; } });
+        if (!['legraise', 'pullup', 'musup'].includes(a.p) && L.some((l) => Math.max(l[1], l[3]) > 137.5)) { out.push(id + ' podłoga'); break; }
+        if (q && q.length === L.length && !persp.includes(a.p) && !['slam', 'burpee', 'snatch', 'jerk'].includes(a.p) && L.some((l, j) => Math.hypot(l[2] - q[j][2], l[3] - q[j][3]) > 16)) { out.push(id + ' skok ' + i); break; } q = L; } });
     return out; });
   assert.deepEqual(bad, []);
   const cap = await app.page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = anSvg('pulldown'); return d.querySelector('.ancap').textContent; });
   assert.match(cap, /nachwyt/);
+});
+
+test('płeć: progi kobiece są niższe i rosnące, po zmianie wracają męskie, bez wyboru nic się nie zmienia', async () => {
+  const r = await app.page.evaluate(() => { const keep = [S.set.sex, S.user, S.body, S.set.bw]; const bad = []; const m = JSON.stringify(CLS);
+    S.user = [{ d: '2026-12-01', t: '18:00', w: 'T', e: [{ n: LIB.bench.h, s: [[45, 5, 'n']] }] }]; S.body = [{ d: '2026-11-30', kg: 66 }];
+    const run = (x) => { S.set.sex = x; build(); return A.ex[LIB.bench.h].score; };
+    const none = run(''), k = run('k');
+    Object.entries(CLS).forEach(([c, a]) => { for (let i = 0; i < 5; i++) if (!(a[i] > 0) || (i && a[i] <= a[i - 1]) || a[i] > CLSM[c][i] + .11) { bad.push(c); break; } });
+    const man = run('m'), same = JSON.stringify(CLS) === m; [S.set.sex, S.user, S.body, S.set.bw] = keep; build(); return { none, k, man, same, bad }; });
+  assert.deepEqual(r.bad, []); assert.equal(r.none, r.man); assert.ok(r.same); assert.ok(r.k > 4.5 && r.k < 5.6, 'przeciętna kobieta ma środek skali: ' + r.k); assert.ok(r.none < r.k - 1.5);
 });
 
 test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
@@ -177,5 +187,5 @@ test('nazwy z Hevy trafiają do właściwych ćwiczeń', async () => {
 test('cardio: czas w minutach, bez rangi i bez wpływu na partie', async () => {
   const r = await app.page.evaluate(() => { const e = LIB.treadmill; return { u: e.u, cls: e.cls, nr: e.nr, txt: setTxt(e, [0, 30]), n: Object.values(LIB).filter((x) => x.nr).length }; });
   assert.equal(r.u, 'min'); assert.equal(r.cls, null); assert.equal(r.txt, '30 min');
-  assert.equal(r.n, 8, 'tylko cardio i szyja są bez rang');
+  assert.equal(r.n, 16, 'bez rang są tylko cardio, szyja, rotatory, piszczele i zginacze biodra');
 });
