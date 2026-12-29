@@ -255,9 +255,19 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   await b.page.evaluate(async () => { closeSheet(); await ntLoad(); });
   assert.equal(await b.page.evaluate(() => NT.L.filter((n) => n.kind === 'reply' && n.unread).length), 1, 'odpowiedź trafia do powiadomień');
   await a.page.evaluate(() => closeSheet());
+  // dotknięcie siebie: komentarz, post, ranking i awatar u góry prowadzą na ekran profilu, a cudzy nick nie
+  await a.page.evaluate(() => { location.hash = '#znajomi'; });
+  for (const sel of ['cmn', 'pnick', 'frr', 'apphd-me', 'hello']) {
+    await a.page.evaluate((s) => { closeSheet(); location.hash = '#postac'; route();
+      const d = document.createElement('div'); d.id = 'mt'; const av = avI(sbS.id, FR.me.nick, 30);
+      d.innerHTML = { cmn: `<button class="cmn" data-fd="prof" data-k="${sbS.id}">${av}<b class="hit">Ja</b></button>`, pnick: `<button class="pnick" data-fd="prof" data-k="${sbS.id}">${av}<span class="hit">Ja</span></button>`, frr: `<div class="li frr me">${av}<span class="hit">Ja</span></div>` }[s] || ''; document.body.appendChild(d);
+      (s === 'hello' ? document.querySelector('#v-postac h1') : s === 'apphd-me' ? document.querySelector('.apphd-me .avt') : d.querySelector('.hit')).click(); }, sel);
+    await a.page.waitForFunction(() => location.hash === '#profil' && document.querySelector('#v-profil.on .pfposts'));
+    await a.page.evaluate(() => document.getElementById('mt').remove());
+  }
   // profil: zdjęcie i opis u A, podgląd u B po dotknięciu nicku
   await a.page.evaluate(() => { closeSheet(); profSheet(sbS.id); });
-  await a.page.click('#sheet [data-pf="edit"]');
+  await a.page.click('#v-profil [data-pf="edit"]');
   const png = Buffer.from((await a.page.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 200; const g = c.getContext('2d'); g.fillStyle = '#e46f2b'; g.fillRect(0, 0, 300, 200); return c.toDataURL('image/png'); })).split(',')[1], 'base64');
   await a.page.setInputFiles('#pf_f', { name: 'a.png', mimeType: 'image/png', buffer: png });
   await a.page.waitForFunction(() => !/Wysyłam/.test(document.getElementById('pf_st').textContent));

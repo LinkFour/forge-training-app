@@ -25,6 +25,12 @@ test('każde ćwiczenie ma poprawną drabinkę rang (5 rosnących progów + źr�
   assert.deepEqual(bad, []);
 });
 
+test('poziom partii rośnie od samych serii, ma limit tygodnia i nie daje XP za starą historię', async () => {
+  const r = await app.page.evaluate(() => { const keep = [S.user, S.del]; const w = (d, n) => ({ d, t: '18:00', w: 'T', e: [{ n: LIB.bench.h, s: Array.from({ length: n }, () => [60, 8, 'n']) }] }); const run = (u) => { S.user = u; build(); return { p: A.dev.chest.p, l: A.dev.chest.l, tri: A.dev.triceps.p, xp: devAll().xp }; };
+    const o = { old: run([w('2026-11-02', 10), w('2026-11-09', 10)]), cap: run([w('2026-11-02', 35)]), fresh: run([w('2026-11-02', 10), w('2027-01-05', 10)]) }; [S.user, S.del] = keep; build(); return o; });
+  assert.deepEqual(r.old, { p: 20, l: 2, tri: 10, xp: 0 }); assert.equal(r.cap.p, 20); assert.equal(r.fresh.l, 2); assert.equal(r.fresh.xp, 30);
+});
+
 test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
   const r = await app.page.evaluate(() => ({ n: PLV.length, bad: PLV.filter(([id, , , b]) => !LIB[id] || !LIB[b] || LIB[id].eq !== 'plate' || !ANOF[id] || !twinOf(id).includes(b) || LIB[id].pr[0] !== LIB[b].pr[0]).map((x) => x[0]), hint: cvOf(LIB.latpl)[0], lat: CLS[LIB.latpl.cls][4] * 80, found: exSearch(Object.values(LIB), 'wznosy bokiem', '', '').map((e) => e.id) }));
   assert.deepEqual(r.bad, []); assert.ok(r.n >= 14); assert.equal(r.hint, 'Maszyna na talerze');
