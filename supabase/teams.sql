@@ -814,6 +814,30 @@ drop trigger if exists posts_king on public.posts;
 create trigger posts_king before insert or update on public.posts for each row execute function public.posts_king();
 revoke all on function public.posts_king() from public, anon, authenticated;
 
+-- Tytuły Króla na profilu: ostatni zwycięzca danej partii w ekipie nosi tytuł, dopóki ktoś inny nie wygra tej samej partii.
+-- Tydzień bez punktów nikogo nie strąca. Tytuł znika z profilu, gdy Król odejdzie z ekipy. Nazwę ekipy widzi tylko on, jego znajomi i ekipa.
+create or replace function public.prof_titles(p_user uuid)
+returns table (part text, wk date, pts smallint, team text)
+language sql stable security definer set search_path = '' as $$
+  select k.part, k.wk, k.pts,
+         case when p_user = auth.uid()
+                or exists (select 1 from public.team_members v where v.team_id = k.team_id and v.user_id = auth.uid())
+                or exists (select 1 from public.friendships f where f.a = least(p_user, auth.uid()) and f.b = greatest(p_user, auth.uid()) and f.status = 'accepted')
+              then t.name end
+    from (select distinct on (c.team_id, c.part) c.team_id, c.part, c.wk, x.user_id, x.pts
+            from public.team_members m
+            join public.team_ch c on c.team_id = m.team_id and c.wk < public.team_week()
+            join public.team_pts x on x.team_id = c.team_id and x.wk = c.wk and x.pts > 0
+           where m.user_id = p_user
+           order by c.team_id, c.part, c.wk desc, x.pts desc, x.at) k
+    join public.teams t on t.id = k.team_id
+   where k.user_id = p_user and auth.uid() is not null
+     and not exists (select 1 from public.blocks b where b.src = p_user and b.dst = auth.uid())
+   order by k.wk desc, k.part;
+$$;
+revoke all on function public.prof_titles(uuid) from public, anon;
+grant execute on function public.prof_titles(uuid) to authenticated;
+
 -- „Możesz znać” (5.2). Osoby z moich ekip (i tak się widzimy) oraz znajomi znajomych, ale tylko gdy obie strony
 -- włączyły podpowiedzi. Bez zablokowanych, obecnych znajomych i czekających zaproszeń.
 create or replace function public.people_pool(p_me uuid) returns table (user_id uuid, mutual int, team text)

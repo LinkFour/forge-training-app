@@ -31,6 +31,11 @@ test('poziom partii rośnie od samych serii, ma limit tygodnia i nie daje XP za 
   assert.deepEqual(r.old, { p: 20, l: 2, tri: 10, xp: 0 }); assert.equal(r.cap.p, 20); assert.equal(r.fresh.l, 2); assert.equal(r.fresh.xp, 30);
 });
 
+test('tytuły Króla: nieznana partia odpada, nazwa ekipy jest bezpieczna', async () => {
+  const r = await app.page.evaluate(() => { const L = [{ part: 'klata', team: '<img src=x onerror=1>' }, { part: 'nogi', team: null }]; const h = ttHtml(L); const k = [sbS, S.set.ktt]; sbS = { id: 'u1' }; S.set.ktt = { u: 'u1', L: [...L, { part: 'zla' }] }; const mine = ttMine().length; S.set.ktt.u = 'u2'; const other = ttMine().length; [sbS, S.set.ktt] = k; return { h, mine, other, none: ttHtml([]) }; });
+  assert.match(r.h, /Król Klaty/); assert.match(r.h, /Król Nóg/); assert.ok(!r.h.includes('<img src=x')); assert.equal(r.mine, 2); assert.equal(r.other, 0); assert.equal(r.none, '');
+});
+
 test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
   const r = await app.page.evaluate(() => ({ n: PLV.length, bad: PLV.filter(([id, , , b]) => !LIB[id] || !LIB[b] || LIB[id].eq !== 'plate' || !ANOF[id] || !twinOf(id).includes(b) || LIB[id].pr[0] !== LIB[b].pr[0]).map((x) => x[0]), hint: cvOf(LIB.latpl)[0], lat: CLS[LIB.latpl.cls][4] * 80, found: exSearch(Object.values(LIB), 'wznosy bokiem', '', '').map((e) => e.id) }));
   assert.deepEqual(r.bad, []); assert.ok(r.n >= 14); assert.equal(r.hint, 'Maszyna na talerze');
