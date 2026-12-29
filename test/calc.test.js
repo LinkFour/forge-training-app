@@ -25,6 +25,12 @@ test('każde ćwiczenie ma poprawną drabinkę rang (5 rosnących progów + źr�
   assert.deepEqual(bad, []);
 });
 
+test('każda wersja na talerze ma parę na stosie, animację i wspólną rangę', async () => {
+  const r = await app.page.evaluate(() => ({ n: PLV.length, bad: PLV.filter(([id, , , b]) => !LIB[id] || !LIB[b] || LIB[id].eq !== 'plate' || !ANOF[id] || !twinOf(id).includes(b) || LIB[id].pr[0] !== LIB[b].pr[0]).map((x) => x[0]), hint: cvOf(LIB.latpl)[0], lat: CLS[LIB.latpl.cls][4] * 80, found: exSearch(Object.values(LIB), 'wznosy bokiem', '', '').map((e) => e.id) }));
+  assert.deepEqual(r.bad, []); assert.ok(r.n >= 14); assert.equal(r.hint, 'Maszyna na talerze');
+  assert.ok(Math.abs(r.lat - 60) < 1); assert.ok(r.found.includes('latpl'));
+});
+
 test('progi drabinki dają kolejne rangi, a wynik rośnie razem z ciężarem', async () => {
   const r = await app.page.evaluate(() => {
     const a = CLS.bench, at = a.slice(0, 5).map((x) => score('bench', x));

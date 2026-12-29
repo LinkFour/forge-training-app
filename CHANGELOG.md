@@ -4,6 +4,8 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+- Profil: duża ranga z paskiem do następnej, obok sylwetki pięć najmocniejszych partii z postępem, trzy najlepsze wyniki na kafelkach.
+- 14 nowych ćwiczeń w wersji „maszyna na talerze”, m.in. wznosy bokiem, odwrotne rozpiętki, rozpiętki, łydki, dipy siedząc, triceps i biceps. Wznosy bokiem na talerze mają własne progi rang.
 ### Poprawione
 - Ostry płomień i czytelna liczba w okienku zamrożenia serii.
 
