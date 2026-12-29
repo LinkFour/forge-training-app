@@ -42,6 +42,7 @@ test('animacje: stawy nie przeskakują, kości trzymają długość, nic nie wch
     // rysunki od przodu i z góry skracają kości w perspektywie, a przy zmianie strony kolejność linii się odwraca
     const persp = ['pecdeck', 'fly', 'dbpress', 'facepull', 'hipab', 'upright', 'latlunge', 'crunch', 'lyabs', 'shtaps', 'woodchop', 'landtwist', 'legraise', 'lunge', 'cardio', 'floorp', 'decpress', 'carry', 'beltsq'];
     Object.keys(ANOF).forEach((id) => { const a = ANOF[id]; let q = null;
+      for (let i = 0; i < 180; i++) { const tm = i * 50, s = AN.draw(a, (1 - Math.cos(tm / 2600 * 2 * Math.PI)) / 2, tm).s; if (/NaN|undefined|<text/.test(s) || (!['legraise', 'pullup', 'musup', 'boxjump'].includes(a.p) && P(s).some((l) => Math.max(l[1], l[3]) > 138))) { out.push(id + ' w ruchu ' + tm); break; } }
       for (let i = 0; i <= 120; i++) { const d = AN.draw(a, i / 120), L = P(d.s); if (/<text|NaN|undefined/.test(d.s)) { out.push(id + ' treść'); break; }
         if (!['legraise', 'pullup', 'musup'].includes(a.p) && L.some((l) => Math.max(l[1], l[3]) > 137.5)) { out.push(id + ' podłoga'); break; }
         if (q && q.length === L.length && !persp.includes(a.p) && !['slam', 'burpee', 'snatch', 'jerk'].includes(a.p) && L.some((l, j) => Math.hypot(l[2] - q[j][2], l[3] - q[j][3]) > 16)) { out.push(id + ' skok ' + i); break; } q = L; } });
