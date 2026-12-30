@@ -1,0 +1,17 @@
+/* Tokeny ruchu: jedyne miejsce z czasami i krzywymi. CSS bierze je przez var(), a JS przez mo('--d-...').
+   Zasada: im częstsza akcja, tym krócej. */
+:root{
+  /* wiele razy na trening: najwyżej 200 ms, nigdy nie blokuje dotknięcia */
+  --d-tap:90ms; --d-icon:180ms; --d-pulse:200ms; --d-list:180ms;
+  /* przejścia między widokami */
+  --d-sheet:300ms; --d-shared:330ms; --d-spring:380ms;
+  /* raz na trening */
+  --d-wipe:450ms; --d-stage:420ms;
+  /* rzadko: rekord, awans, seria tygodni */
+  --d-party:700ms; --d-fill:1000ms;
+  --e-out:cubic-bezier(.2,.8,.2,1);      /* wejścia i paski */
+  --e-emph:cubic-bezier(.3,0,.1,1);      /* karta rosnąca w szczegóły, maski */
+  --e-spring:cubic-bezier(.2,1.25,.35,1);/* sprężysty powrót */
+  --e-pop:cubic-bezier(.2,1.6,.4,1);     /* celebracja */
+  --blur-icon:4px;
+}
