@@ -1,5 +1,5 @@
 /* Przeklikanie aplikacji jak użytkownik: trening, historia, zakładki, konto i znajomi (na atrapie serwera). */
-const { test, before, after } = require('node:test');
+const { test, before, after, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 const { launch, openApp, seed, workout } = require('./helpers');
 const { createMock } = require('./mock-supabase');
@@ -7,6 +7,8 @@ const { createMock } = require('./mock-supabase');
 let browser;
 before(async () => { browser = await launch(); });
 after(async () => { await browser.close(); });
+// ponad 100 otwartych kart spowalniało maszynę testową tak, że ostatnie testy nie zdążały się wczytać
+afterEach(async () => { for (const c of browser.contexts()) await c.close(); });
 
 test('nowy użytkownik: trening od zera, zapis, historia, edycja i wszystkie zakładki bez błędów', async () => {
   const { page, errors } = await openApp(browser);
@@ -225,7 +227,7 @@ test('aktywność: trening publikuje się u znajomych, reakcje, komentarze i opi
   assert.equal(tpl.n, 'Push A'); assert.deepEqual(tpl.ids, ['bench']); assert.deepEqual(tpl.cp[0], [n0, 100, 8]);
   await b.page.waitForTimeout(300); // zamknięcie okienka cofa wpis w historii
   await b.page.evaluate(() => { location.hash = '#trening'; });
-  await b.page.waitForSelector('[data-a^="tpl:"]');
+  await b.page.waitForSelector('#rest [data-a^="tpl:"]');
   await b.page.evaluate((i) => document.querySelector(`[data-a="tpl:${i}"]`).click(), (await b.page.evaluate(() => S.tpl.length)) - 1);
   const act = await b.page.evaluate(() => S.active && S.active.ex.map((x) => [x.id, x.s.length, x.s[0].kg, x.s[0].r]));
   assert.deepEqual(act, [['bench', n0, 100, 8]]);
@@ -603,12 +605,12 @@ test('bark z przodu: okienko z przełącznikiem przód i bok', async () => {
 test('trening: dolny pasek z następną serią, większe pola', async () => {
   const { page, errors } = await openApp(browser);
   await page.evaluate(() => { location.hash = '#trening'; startCopy('Push A', [['bench', 2, 80, 8]]); renderTrening(); });
-  assert.match(await page.textContent('#rest'), /Następna seria/);
+  assert.match(await page.textContent('#rest'), /Seria 1 z 2/);
   await page.click('#rest .nxb');
   assert.equal(await page.evaluate(() => S.active.ex[0].s[0].done), true);
   assert.match(await page.textContent('#rest'), /Przerwa|Gotowy/);
   await page.evaluate(() => { timer = null; tick(); });
-  assert.match(await page.textContent('#rest'), /2\. seria/);
+  assert.match(await page.textContent('#rest'), /Seria 2 z 2/);
   assert.ok(await page.$eval('.sets input', (i) => i.getBoundingClientRect().height >= 50));
   assert.deepEqual(errors, []);
 });
@@ -1708,9 +1710,9 @@ test('zakładka trening: kafelki, kolejny trening, podświetlenie i podmiana ćw
   assert.deepEqual(await page.evaluate(() => [S.active.title, S.active.ex.map((x) => x.id), S.active.ex[0].s.length, S.active.ex[0].s[0].kg]), ['Pull', ['bbrow', nid], 4, 70]);
   await page.evaluate(() => { S.active = null; save(); renderTrening(); }); await page.waitForTimeout(400);
   // kafelek z historii (nazwa z dwukropkiem): szybki start, ukrycie i cofnięcie
-  await page.click('.tpk:nth-child(2) .tpp'); assert.equal(await page.evaluate(() => S.active.title), 'Nogi: ciężkie');
+  await page.click('.tpk:not(.hero) .tpp'); assert.equal(await page.evaluate(() => S.active.title), 'Nogi: ciężkie');
   await page.evaluate(() => { S.active = null; save(); renderTrening(); }); await page.waitForTimeout(400);
-  await page.click('.tpk:nth-child(2) .tpo'); await page.click('[data-tpv="hide"]'); assert.equal(await page.$$eval('.tpk', (x) => x.length), 2);
+  await page.click('.tpk:not(.hero) .tpo'); await page.click('[data-tpv="hide"]'); assert.equal(await page.$$eval('.tpk', (x) => x.length), 2);
   await page.click('[data-a="undo"]'); await page.waitForFunction(() => document.querySelectorAll('.tpk').length === 3);
   assert.deepEqual(errors, []);
 });
@@ -1834,13 +1836,13 @@ test('klawiatura Forge: pusty ciężar nie zalicza serii, zmiana zakładki chowa
   assert.deepEqual(errors, []);
 });
 
-test('dźwięk: głośno, cicho i bez dźwięku na górze treningu, na kółku przerwy i w Ustawieniach', async () => {
+test('dźwięk: głośno, cicho i bez dźwięku na górze treningu i w Ustawieniach', async () => {
   const { page, errors } = await openNp();
   const lv = () => page.evaluate(() => [sndLv(), sndGain()]);
   assert.deepEqual(await lv(), [2, 1]);
   await page.tap('.sndb'); assert.deepEqual(await lv(), [1, 0.14]); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Cicho');
-  await page.evaluate(() => { startRest(90, 'x'); tick(); }); await page.waitForSelector('.rrs');
-  await page.tap('.rrs'); assert.equal((await lv())[0], 0); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Bez dźwięku', 'oba przyciski pokazują to samo');
+  await page.evaluate(() => { startRest(90, 'x'); tick(); }); await page.waitForSelector('.dkpp');
+  await page.tap('.sndb'); assert.equal((await lv())[0], 0); assert.equal(await page.getAttribute('.sndb', 'aria-label'), 'Dźwięk: Bez dźwięku', 'trzeci stan');
   await page.waitForFunction(() => sfxGain.gain.value === 0, null, { timeout: 2000 }); // wycisza też grający dźwięk; wartość odświeża wątek audio
   // odliczanie nie podmienia przycisków pod palcem
   assert.equal(await page.evaluate(async () => { const b = document.querySelector('#rest [data-a="r0"]'), t = document.querySelector('#rest .big').textContent; timer.end -= 5000; tick(); return b === document.querySelector('#rest [data-a="r0"]') && t !== document.querySelector('#rest .big').textContent; }), true);
@@ -1870,5 +1872,53 @@ test('zamrożenie serii: okienko po opuszczonym tygodniu, zachowanie, odmowa i z
   assert.equal(await page.evaluate(() => streaks(2).best), 4);
   // w trakcie treningu nie przeszkadza
   await page.evaluate(() => { delete S.set.frx; startWorkout('A', ['bench']); frzSeen = 0; frzMaybe(); }); await page.waitForTimeout(1100); assert.equal(await page.$$eval('.frzp', (x) => x.length), 0);
+  assert.deepEqual(errors, []);
+});
+
+
+/* ---- 5.6: trening jednym kciukiem ---- */
+async function dock(ctxOpt) {
+  const o = await openApp(browser);
+  await o.page.evaluate(() => { S.set.wu = 'off'; S.user = [{ d: dstr(Date.now() - 3 * 864e5), t: '18:00', w: 'Push', e: [{ n: LIB.bench.h, s: [[80, 8, 'n'], [82.5, 7, 'n']] }] }]; save(); build(); location.hash = '#trening'; startCopy('Push', [['bench', 2, 80, 8], ['latdb', 2, 16, 12]]); S.active.ex.forEach((x) => x.s.forEach((q) => { q.auto = 0; })); renderTrening(); });
+  await o.page.waitForSelector('#rest .dkgo'); return o;
+}
+test('panel serii: plus i minus, ostatni wynik, zapis, ptaszek i przerwa sama startuje', async () => {
+  const { page, errors } = await dock();
+  await page.click('.stp[data-dk="kg"] [data-st="1"]'); await page.click('.stp[data-dk="r"] [data-st="-1"]');
+  assert.deepEqual(await page.evaluate(() => [S.active.ex[0].s[0].kg, S.active.ex[0].s[0].r, document.querySelector('.sets input.cur').value]), [82.5, 7, '82,5']);
+  await page.click('.dkp'); assert.deepEqual(await page.evaluate(() => [S.active.ex[0].s[0].kg, S.active.ex[0].s[0].r]), [80, 8]);
+  await page.click('.dkgo');
+  const r = await page.evaluate(() => ({ d: S.active.ex[0].s.map((q) => q.done), ok: document.querySelector('.dkgo .ix').classList.contains('on'), t: !!timer, jd: !!document.querySelector('.ck.jd'), t2: document.querySelector('.dkgo').textContent }));
+  assert.deepEqual([r.d, r.ok, r.t, r.jd], [[true, false], true, true, true]); assert.ok(!/Zapisano/.test(r.t2));
+  // drżąca ręka: dwa dotknięcia naraz to jedna seria
+  await page.waitForTimeout(350); assert.equal(await page.evaluate(() => { const g = document.querySelector('.dkgo'); g.click(); g.click(); return S.active.ex.flatMap((x) => x.s).filter((q) => q.done).length; }), 2);
+  assert.match(await page.textContent('.dkn'), /Wznosy/);
+  assert.deepEqual(errors, []);
+});
+test('panel serii: pauza przerwy przeżywa odświeżenie danych, a suwak na liczbie staje na granicy', async () => {
+  const { page, errors } = await dock();
+  await page.evaluate(() => { startRest(90, 'x'); }); await page.click('.dkpp');
+  assert.deepEqual(await page.evaluate(() => [timer, S.active.pt.l > 85000, JSON.parse(localStorage.getItem('forge_v1')).active.pt.total]), [null, true, 90]);
+  assert.match(await page.textContent('.dkt'), /Pauza/); await page.click('#rest [data-a="r+30"]'); await page.click('.dkpp');
+  assert.ok(await page.evaluate(() => timer && !S.active.pt && timer.end - Date.now() > 99000)); await page.click('#rest [data-a="r0"]'); assert.equal(await page.isVisible('.dkt'), false);
+  const b = await page.locator('.stp[data-dk="kg"] .sv').boundingBox();
+  await page.mouse.move(b.x + 20, b.y + 20); await page.mouse.down(); await page.mouse.move(b.x + 20 - 1400, b.y + 20, { steps: 30 });
+  assert.equal(await page.evaluate(() => S.active.ex[0].s[0].kg), 0); assert.match(await page.evaluate(() => document.querySelector('.stp .sv b').style.transform), /translateX\(-\d/);
+  await page.mouse.up(); assert.equal(await page.evaluate(() => document.querySelector('.stp .sv b').style.transform), '');
+  assert.deepEqual(errors, []);
+});
+test('karta ćwiczenia rośnie w szczegóły, da się ją zawrócić w połowie, a przy ograniczonym ruchu nic się nie rusza', async () => {
+  const { page, errors } = await dock();
+  await page.evaluate(() => { location.hash = '#rekordy'; }); await page.waitForSelector('.rrow');
+  const r = await page.evaluate(async () => { const c = document.querySelector('.rrow'); c.click(); const on = !!SX, hid = c.style.visibility; await new Promise((f) => setTimeout(f, 120)); closeSheet(); const back = SX && SX.an[0].playbackRate; await new Promise((f) => setTimeout(f, 500)); return { on, hid, back, sx: SX, vis: c.style.visibility, sheet: document.querySelector('#sheet').classList.contains('on'), left: document.querySelectorAll('.sxc').length }; });
+  assert.deepEqual(r, { on: true, hid: 'hidden', back: -1, sx: null, vis: '', sheet: false, left: 0 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.deepEqual(await page.evaluate(() => { document.querySelector('.rrow').click(); return [SX, document.querySelector('#sheet').classList.contains('on')]; }), [null, true]);
+  assert.deepEqual(errors, []);
+});
+test('błąd wysyłki do chmury widać od razu i da się ponowić, dane zostają w telefonie', async () => {
+  const { page, errors } = await dock();
+  await page.evaluate(() => { sbS = { id: 'x' }; CL.ok = true; window.__n = 0; cloudPush = async () => { __n++; cloudSet('Zapisane', 'ok'); }; cloudSet('Nie udało się zapisać w chmurze (net).', 'bad'); });
+  await page.waitForSelector('#syncw.on'); await page.click('[data-a="syncgo"]'); await page.waitForFunction(() => !document.querySelector('#syncw.on')); assert.equal(await page.evaluate(() => __n), 1);
   assert.deepEqual(errors, []);
 });

@@ -38,10 +38,11 @@ function fontsCss() {
 
 function build() {
   let html = fs.readFileSync(src('index.html'), 'utf8');
-  for (const marker of ['/*FONTS*/', '/*ALIAS*/{}', '/*SYN*/{}']) {
+  for (const marker of ['/*FONTS*/', '/*ALIAS*/{}', '/*SYN*/{}', '/*MOTION*/', '/*UXCSS*/', '/*UXJS*/']) {
     if (!html.includes(marker)) throw new Error('Brak znacznika ' + marker + ' w src/index.html');
   }
   html = html.replace('/*FONTS*/', () => fontsCss());
+  for (const [m, f] of [['/*MOTION*/', 'motion.css'], ['/*UXCSS*/', 'ux.css'], ['/*UXJS*/', 'ux.js']]) html = html.replace(m, () => fs.readFileSync(src(f), 'utf8').trim());
   html = html.replace('/*ALIAS*/{}', () => fs.readFileSync(src('alias.json'), 'utf8').trim());
   html = html.replace('/*SYN*/{}', () => fs.readFileSync(src('syn.json'), 'utf8').trim());
   html = html.replace("'/*RANKS*/'", () => JSON.stringify(['zelazo','braz','srebro','zloto','platyna','szmaragd','diament','mistrz','arcymistrz','legenda'].map((n) => 'data:image/webp;base64,' + fs.readFileSync(path.join(root, 'assets', 'ranks', n + '.webp')).toString('base64'))));

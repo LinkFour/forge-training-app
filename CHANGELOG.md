@@ -4,6 +4,17 @@ Format wg [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersjonowani
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-30
+
+- Trening jednym kciukiem: stały panel na dole z aktualną serią, ostatnim wynikiem, dużymi plusem i minusem i przyciskiem Zapisz serię. Liczbę można też przesuwać palcem.
+- Przerwa w tym samym panelu, z pauzą. Niczego już nie zasłania.
+- Aktywna seria na pierwszym planie, reszta przygaszona. Rzadsze opcje pod trzema kropkami.
+- Start: dzisiejszy trening i jeden duży przycisk Zacznij.
+- Karta ćwiczenia rośnie w szczegóły, wykres i podsumowanie odsłaniają się maską, listy sprężynują na krawędziach.
+- Podsumowanie zaczyna się od objętości, czasu i rekordów. Wykresy: jeden główny, reszta zwinięta.
+- Nieudana wysyłka do chmury jest od razu widoczna i można ją ponowić.
+- Większe przyciski, lepszy kontrast w jasnym motywie, pełna obsługa ograniczonego ruchu.
+
 ## [5.5.0] - 2026-12-29
 
 ### Dodane
