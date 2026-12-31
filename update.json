@@ -1,11 +1,11 @@
 {
-  "v": "5.5.0",
-  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.5.0/forge-v5.5.0.apk",
+  "v": "5.6.0",
+  "apk": "https://github.com/LinkFour/forge-training-app/releases/download/v5.6.0/forge-v5.6.0.apk",
   "notes": [
-    "Nowy profil, a dotknięcie swojego nicku otwiera go z każdego miejsca",
-    "53 nowe ćwiczenia, w tym maszyny na talerze",
-    "Poziomy partii: rosną od samych serii, bez rekordów",
-    "Progi rang policzone od nowa, osobno dla kobiet. Twoja ranga może się przesunąć, XP zostaje",
-    "Poprawione animacje i wskazówki"
+    "Trening jednym kciukiem: aktualna seria, duże plus i minus i zapis na dole ekranu",
+    "Przerwa w tym samym panelu, z pauzą",
+    "Start: dzisiejszy trening i jeden przycisk Zacznij",
+    "Podsumowanie zaczyna się od objętości, czasu i rekordów",
+    "Płynniejsze przejścia i większe przyciski"
   ]
 }
